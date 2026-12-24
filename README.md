@@ -18,7 +18,7 @@ A research desk for people who run or follow Indian equity funds. Pick any schem
 - **Rivals.** Each fund house's portfolios month by month, who holds the same things, and how often a scheme beat its benchmark.
 - **The market.** World markets, sectors, the supply chain between Indian industries, and what tends to move together.
 
-It covers the NIFTY 500 companies and about 780 schemes from more than 40 fund houses. A model runs in the background, and the lists of what to check next follow it.
+It covers the NIFTY 500 companies and about 850 schemes from some 50 fund houses. For a few houses only returns are readable, not portfolios. A model runs in the background, and the lists of what to check next follow it.
 
 ## Run it
 
