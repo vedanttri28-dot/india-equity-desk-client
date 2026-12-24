@@ -1,0 +1,1145 @@
+{
+ "about": "Hand-written research notes. Every quote was checked word for word against its page when this file was written.",
+ "written": "2026-12-24",
+ "notes": [
+  {
+   "id": "costs-turned",
+   "kind": "Opportunity",
+   "title": "Costs have turned. The accounts will not show it until spring.",
+   "drivers": [
+    "brent",
+    "copper",
+    "aluminium",
+    "usdinr"
+   ],
+   "gist": "On the October and November calls almost every carmaker said costs were still climbing. Since 30 October oil, copper and aluminium have all fallen hard and the rupee is firmer.",
+   "what": [
+    "Results for October to December, due from mid-January, will still carry the old, dearer materials. The relief should reach the accounts for January to March.",
+    "So the useful question is who keeps the saving. Brands that raised prices to their own buyers can keep it. Parts makers with pass-through contracts have to hand it back."
+   ],
+   "move": [
+    [
+     "brent",
+     "2026-10-30"
+    ],
+    [
+     "copper",
+     "2026-10-30"
+    ],
+    [
+     "aluminium",
+     "2026-10-30"
+    ],
+    [
+     "usdinr",
+     "2026-10-30"
+    ]
+   ],
+   "shares": [
+    [
+     "ASHOKLEY",
+     "up",
+     "Says it holds price rises that profits do not show yet"
+    ],
+    [
+     "TMPV",
+     "up",
+     "Recovered only about 40% of the rise, so a fall drops straight to profit"
+    ],
+    [
+     "BAJAJ-AUTO",
+     "up",
+     "Recovered 50% to 60% in the first half"
+    ],
+    [
+     "APOLLOTYRE",
+     "up",
+     "Raised replacement tyre prices by up to 15% and wants to keep them"
+    ],
+    [
+     "MSUMI",
+     "flat",
+     "Copper passes through to customers both ways, about three months late"
+    ],
+    [
+     "UNOMINDA",
+     "flat",
+     "Passes costs on in both directions"
+    ],
+    [
+     "TIINDIA",
+     "flat",
+     "Settles prices with customers one to two quarters late"
+    ]
+   ],
+   "against": [
+    "After nine earlier falls in oil of this size since 2008, Maruti and Bajaj Auto beat the Sensex six times each over the next six months, and MRF and Apollo twice each. That is better than even for the makers, not a rule.",
+    "Steel is the largest metal bill for a truck or a car, and Ashok Leyland expected it to rise again in this quarter. We hold no Indian steel price, so we cannot say it has turned.",
+    "Oil is still far dearer than a year ago.",
+    "A firmer rupee takes back part of the export gain at Bajaj Auto and the parts exporters.",
+    "If demand slows after the tax-cut year, price rises get given away as discounts."
+   ],
+   "wrong": "Gross margins at Ashok Leyland, Tata Motors cars and Bajaj Auto fail to rise in the January to March quarter, or list prices are cut before then.",
+   "check": "October to December results from mid-January, then April price circulars.",
+   "proof": [
+    {
+     "sym": "ASHOKLEY",
+     "page": 10,
+     "quote": "we will have a large amount in unrealized price pass-on, which should benefit us",
+     "who": "Management",
+     "doc": "BSE_ASHOKLEY_Nov_2026_95f40e81",
+     "on": "2026-11-20",
+     "url": "https://nsearchives.nseindia.in/corporate/ASHOKLEYLAND_20112026143258_47CONCALLTRANSCRIPT16112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "TMPV",
+     "page": 3,
+     "quote": "have offset roughly 40% of the commodity increase, while we have absorbed the balance",
+     "who": "Management",
+     "doc": "BSE_TMPV_Nov_2026_1085efa2",
+     "on": "2026-11-19",
+     "url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_19112026202307_NSEBSETranscriptQ2FY27.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "BAJAJ-AUTO",
+     "page": 8,
+     "quote": "covered about between 50% and 60% of the inflationary impact over this first half",
+     "who": "Management",
+     "doc": "BSE_BAJAJ-AUTO_Nov_2026_34d32a64",
+     "on": "2026-11-02",
+     "url": "https://nsearchives.nseindia.in/corporate/lkwalimbe_bajajauto_co_in_02112026165236_Transcript_of_Earning_Conference_Call_Q2_FY27.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "MSUMI",
+     "page": 4,
+     "quote": "copper is a pass-through item with a typical time lag of about three months",
+     "who": "Management",
+     "doc": "BSE_MSUMI_Nov_2026_c910cb3b",
+     "on": "2026-11-04",
+     "url": "https://nsearchives.nseindia.in/corporate/MSWIL_04112026125104_TranscriptQ2FY2627.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "UNOMINDA",
+     "page": 9,
+     "quote": "whether it is upward or downward, our endeavor is to have a pass-through to our customers",
+     "who": "Management",
+     "doc": "BSE_UNOMINDA_Nov_2026_d3e2ad63",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/MINDAIND1_11112026151509_Intimationcovering_transcript.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "TIINDIA",
+     "page": 4,
+     "quote": "it takes about one quarter to two quarters to settle prices with our customers",
+     "who": "Management",
+     "doc": "BSE_TIINDIA_Nov_2026_0e1e8909",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/TIINDIA_11112026112907_TIINSEBSEDisclosureTranscriptEarningsCall.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "ASHOKLEY",
+     "page": 10,
+     "quote": "We are already seeing some signs of that, especially on the steel side",
+     "who": "Management, on more inflation in this quarter",
+     "doc": "BSE_ASHOKLEY_Nov_2026_95f40e81",
+     "on": "2026-11-20",
+     "url": "https://nsearchives.nseindia.in/corporate/ASHOKLEYLAND_20112026143258_47CONCALLTRANSCRIPT16112026.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "hook": [
+    "copper",
+    "copper since the results calls ended"
+   ],
+   "on": "2026-12-24"
+  },
+  {
+   "id": "tyres",
+   "kind": "Opportunity",
+   "title": "Tyres took the worst cost hit. Oil has turned, but history asks for patience.",
+   "drivers": [
+    "brent"
+   ],
+   "gist": "Apollo says raw materials rose about 25% from April. A large part of a tyre is made from oil, and Brent has dropped since the calls.",
+   "what": [
+    "Apollo’s Indian margin fell to 11.1% from 15.3% a year before, even after raising replacement prices by up to 15%. JK Tyre saw costs rise 22% in one quarter and a further 9% in the next.",
+    "If the prices stick while oil-based inputs fall, the margin recovers faster than sales. Balkrishna is the weak version of the same story: it could not pass its costs on."
+   ],
+   "move": [
+    [
+     "brent",
+     "2026-10-30"
+    ],
+    [
+     "usdinr",
+     "2026-10-30"
+    ]
+   ],
+   "shares": [
+    [
+     "APOLLOTYRE",
+     "up",
+     "Prices up by as much as 15% in replacement"
+    ],
+    [
+     "JKTYRE",
+     "up",
+     "Two quarters of cost rises, being recovered through price and mix"
+    ],
+    [
+     "MRF",
+     "up",
+     "Same inputs; we hold no call from it"
+    ],
+    [
+     "CEATLTD",
+     "up",
+     "Same inputs; we hold no recent call"
+    ],
+    [
+     "BALKRISIND",
+     "flat",
+     "Says it could not pass the full rise on"
+    ]
+   ],
+   "against": [
+    "After nine earlier falls in oil of this size since 2008, Apollo and MRF beat the Sensex only twice each over the next six months. The table is on the Oil page.",
+    "Natural rubber is the other large input. We hold no rubber price, so part of the cost side is not measured.",
+    "Truck and car makers buy on formulas and will ask for the saving.",
+    "Tyre makers have given up price rises before when demand slowed."
+   ],
+   "wrong": "Apollo or JK Tyre cut replacement prices, or raw material cost rises again in the December quarter.",
+   "check": "December-quarter results in late January and February: raw material cost as a share of sales.",
+   "proof": [
+    {
+     "sym": "APOLLOTYRE",
+     "page": 4,
+     "quote": "raw material costs have increased by approximately 25%",
+     "who": "Management",
+     "doc": "BSE_APOLLOTYRE_Nov_2026_760c8b16",
+     "on": "2026-11-06",
+     "url": "https://nsearchives.nseindia.in/corporate/APOLLOTYRE1_06112026181043_intimationtranscript.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "APOLLOTYRE",
+     "page": 4,
+     "quote": "pricing actions of up to 15% in the Replacement segment",
+     "who": "Management",
+     "doc": "BSE_APOLLOTYRE_Nov_2026_760c8b16",
+     "on": "2026-11-06",
+     "url": "https://nsearchives.nseindia.in/corporate/APOLLOTYRE1_06112026181043_intimationtranscript.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "JKTYRE",
+     "page": 4,
+     "quote": "has increased by ~9% over the previous quarter, in addition to 22% increase in Q1FY27",
+     "who": "Management",
+     "doc": "BSE_JKTYRE_Oct_2026_515d58f8",
+     "on": "2026-10-30",
+     "url": "https://nsearchives.nseindia.in/corporate/JKTYRE_30102026145140_TranscriptSep2026.pdf",
+     "period": "Oct 2026"
+    },
+    {
+     "sym": "BALKRISIND",
+     "page": 3,
+     "quote": "we could not fully pass through the cost price inflation",
+     "who": "Management",
+     "doc": "BSE_BALKRISIND_Nov_2026_9c83163b",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/BALKRISIND_11112026141548_Transcriptletter_signed.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "hook": [
+    "2 of 9",
+    "times Apollo beat the market after oil fell this far"
+   ],
+   "on": "2026-12-24"
+  },
+  {
+   "id": "indigo-fuel",
+   "kind": "Opportunity",
+   "title": "IndiGo raised fares for dear fuel. Fuel has since fallen.",
+   "drivers": [
+    "brent",
+    "diesel",
+    "usdinr"
+   ],
+   "gist": "Revenue per seat rose 31% in the September quarter and still did not cover fuel. Management guided to more than 25% again this quarter, and fuel has dropped since.",
+   "what": [
+    "Jet fuel was 60% dearer than a year before in the September quarter. US diesel futures, which move with jet fuel, are well below their level when the company gave that guidance.",
+    "Seats are being held back at the same time. If fares hold for even one quarter after fuel falls, the gap goes to profit. A firmer rupee also trims its dollar rents."
+   ],
+   "move": [
+    [
+     "diesel",
+     "2026-10-29"
+    ],
+    [
+     "brent",
+     "2026-10-29"
+    ],
+    [
+     "usdinr",
+     "2026-10-29"
+    ]
+   ],
+   "shares": [
+    [
+     "INDIGO",
+     "up",
+     "Fuel, fares and the rupee all moved its way after it gave guidance"
+    ]
+   ],
+   "against": [
+    "Costs other than fuel are guided up by high single digits to low double digits.",
+    "It has ended its leased long-haul flights, so growth this year is only in low single digits.",
+    "A press report on 18 December said Adani was in talks with co-founder Rakesh Gangwal about an airline. IndiGo told the exchange it knows of no such talks. A rich new rival would hurt fares.",
+    "Fares can fall quickly once rivals see cheaper fuel."
+   ],
+   "wrong": "Revenue per seat grows by less than 25% in the December quarter, or oil climbs back above its October level.",
+   "check": "December-quarter results, usually in late January. Monthly passenger data before that.",
+   "proof": [
+    {
+     "sym": "INDIGO",
+     "page": 5,
+     "quote": "The benchmark Singapore jet fuel index was 60 percent higher than Q2 last year",
+     "who": "Kiran Thadimarri, chief financial officer",
+     "doc": "BSE_INDIGO_Nov_2026_3fb3b3fd",
+     "on": "2026-11-04",
+     "url": "https://nsearchives.nseindia.in/corporate/Indigo1_04112026174231_Transcript_Q2_FY27.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "INDIGO",
+     "page": 5,
+     "quote": "we delivered a 31 percent increase in PRASK",
+     "who": "Kiran Thadimarri, chief financial officer",
+     "doc": "BSE_INDIGO_Nov_2026_3fb3b3fd",
+     "on": "2026-11-04",
+     "url": "https://nsearchives.nseindia.in/corporate/Indigo1_04112026174231_Transcript_Q2_FY27.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "INDIGO",
+     "page": 6,
+     "quote": "we expect PRASK to grow by more than 25 percent year-on-year",
+     "who": "Management, for the December quarter",
+     "doc": "BSE_INDIGO_Nov_2026_3fb3b3fd",
+     "on": "2026-11-04",
+     "url": "https://nsearchives.nseindia.in/corporate/Indigo1_04112026174231_Transcript_Q2_FY27.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "INDIGO",
+     "filing": "Reply to the exchange",
+     "on": "2026-12-18",
+     "quote": "the Company is not aware of any negotiations or discussions between the Adani Group and Mr. Rakesh Gangwal",
+     "url": "https://nsearchives.nseindia.in/corporate/Indigo1_18122026173935_NSE_response_signed.pdf"
+    }
+   ],
+   "hook": [
+    "diesel",
+    "US diesel since IndiGo gave its guidance"
+   ],
+   "on": "2026-12-24"
+  },
+  {
+   "id": "ev-capacity",
+   "kind": "Gap",
+   "title": "In electric scooters, whoever adds capacity first takes the share.",
+   "drivers": [
+    "ev",
+    "rareearth"
+   ],
+   "gist": "Four makers say the same thing on four calls: they cannot build enough. That makes the order in which new lines open more useful than any demand forecast.",
+   "what": [
+    "Hero says share jumps as soon as anyone brings capacity online, and its own reached 13.5% to 14% in October. It is going from 30,000 a month to 45,000 by the March quarter. TVS is going from 60,000–65,000 to about 80,000. Bajaj met only 75% of its plan.",
+    "The suppliers get paid whoever wins. Endurance grew its electric sales 185% in a year, from a small base."
+   ],
+   "table": {
+    "cols": [
+     "Maker",
+     "Monthly output now",
+     "Planned",
+     "Said on"
+    ],
+    "rows": [
+     [
+      "TVS Motor",
+      "60,000 to 65,000, exports included",
+      "About 80,000",
+      "4 Nov 2026"
+     ],
+     [
+      "Hero MotoCorp",
+      "30,000 in September",
+      "45,000 by the March quarter",
+      "Nov 2026"
+     ],
+     [
+      "Ather Energy",
+      "About 31,000 (93,000 in the September quarter)",
+      "Not stated",
+      "26 Oct 2026"
+     ],
+     [
+      "Bajaj Auto",
+      "75% of its own plan was met",
+      "Not stated",
+      "27 Oct 2026"
+     ]
+    ]
+   },
+   "shares": [
+    [
+     "HEROMOTOCO",
+     "up",
+     "Largest planned step, about 50% more output"
+    ],
+    [
+     "TVSMOTOR",
+     "up",
+     "Largest volume, a further 25% or so to come"
+    ],
+    [
+     "ATHERENERG",
+     "up",
+     "Pure electric; has none of the petrol cushion"
+    ],
+    [
+     "BAJAJ-AUTO",
+     "flat",
+     "Missed its plan by a quarter for lack of parts"
+    ],
+    [
+     "ENDURANCE",
+     "up",
+     "Supplies several of the makers"
+    ],
+    [
+     "EXIDEIND",
+     "flat",
+     "Cell plant is commissioned; customers are still testing"
+    ]
+   ],
+   "against": [
+    "Every new line opens at about the same time, early in 2027. Scarcity can turn into a price war within two quarters.",
+    "Magnets from China are still restricted, so a finished line may still stand idle.",
+    "Hero’s electric arm has only just reached a positive gross margin."
+   ],
+   "wrong": "Hero stays near 30,000 a month in March, or discounts appear before the new lines are full.",
+   "check": "Monthly registrations in the first week of each month; March-quarter output.",
+   "proof": [
+    {
+     "sym": "HEROMOTOCO",
+     "page": 11,
+     "quote": "as and when anyone brings on capacity online and if the product is good, there is an immediate bump up in share",
+     "who": "Harshavardhan Chitale, chief executive",
+     "doc": "BSE_HEROMOTOCO_Nov_2026_7642bae8",
+     "on": "2026-11-03",
+     "url": "https://nsearchives.nseindia.in/corporate/HEROMOTO_03112026134115_Stxintimationtranscript03112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "HEROMOTOCO",
+     "page": 7,
+     "quote": "scale our production further to 45,000 by quarter 4",
+     "who": "Management",
+     "doc": "BSE_HEROMOTOCO_Nov_2026_7642bae8",
+     "on": "2026-11-03",
+     "url": "https://nsearchives.nseindia.in/corporate/HEROMOTO_03112026134115_Stxintimationtranscript03112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "TVSMOTOR",
+     "page": 8,
+     "quote": "the next level of capacity expansion to about 80,000",
+     "who": "Management",
+     "doc": "BSE_TVSMOTOR_Nov_2026_9a03b74b",
+     "on": "2026-11-04",
+     "url": "https://nsearchives.nseindia.in/corporate/TVSMOTOR_04112026174008_NSEBSEInvestorcalltranscript.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "BAJAJ-AUTO",
+     "page": 8,
+     "quote": "our plans being delivered only to the extent of 75% of what we had originally planned for",
+     "who": "Management",
+     "doc": "BSE_BAJAJ-AUTO_Nov_2026_34d32a64",
+     "on": "2026-11-02",
+     "url": "https://nsearchives.nseindia.in/corporate/lkwalimbe_bajajauto_co_in_02112026165236_Transcript_of_Earning_Conference_Call_Q2_FY27.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "ATHERENERG",
+     "page": 3,
+     "quote": "this is still supply constrained at an industry level",
+     "who": "Management",
+     "doc": "BSE_ATHERENERG_Oct_2026_297a0f54",
+     "on": "2026-10-30",
+     "url": "https://nsearchives.nseindia.in/corporate/ATHERENERGY_30102026150952_EarningscallQ2FY26signed.pdf",
+     "period": "Oct 2026"
+    },
+    {
+     "sym": "ENDURANCE",
+     "page": 5,
+     "quote": "grew by 185% to ₹ 229 crores",
+     "who": "Management, on electric vehicle sales",
+     "doc": "BSE_ENDURANCE_Nov_2026_49bf3f5c",
+     "on": "2026-11-12",
+     "url": "https://nsearchives.nseindia.in/corporate/ENDURANCE_12112026183008_2026_11_12_-_Transcript_of_Earnings_Conference_Call_on_04_11_2026.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "hook": [
+    "75%",
+    "of its electric plan is all Bajaj could build"
+   ],
+   "on": "2026-12-24"
+  },
+  {
+   "id": "tractors",
+   "kind": "Risk",
+   "title": "The tractor year was quietly cut to zero growth.",
+   "drivers": [
+    "monsoon",
+    "rates"
+   ],
+   "gist": "Mahindra lowered its tractor industry forecast from 5% to flat because the monsoon ended at 87% of normal. Its cars are doing well enough to hide it.",
+   "what": [
+    "Three companies that do not talk to each other agree. Mahindra cut the year. Escorts counted an industry fall of about 3% in the September quarter. Bosch, which sells the fuel systems, says the second half will be modest.",
+    "Escorts is the odd one out: it gained half a point of share while the market shrank. Lenders have moved too. Cholamandalam says it has cut back tractor loans on purpose."
+   ],
+   "shares": [
+    [
+     "M&M",
+     "down",
+     "Farm equipment is its second engine; car guidance is unchanged at mid to high teens"
+    ],
+    [
+     "ESCORTS",
+     "flat",
+     "Gaining share in a falling market"
+    ],
+    [
+     "BOSCHLTD",
+     "down",
+     "Named tractors as its main weak spot"
+    ],
+    [
+     "CHOLAFIN",
+     "flat",
+     "Has already reduced tractor lending"
+    ],
+    [
+     "SHRIRAMFIN",
+     "down",
+     "Lends to rural truck and tractor buyers"
+    ]
+   ],
+   "against": [
+    "Mahindra’s car business is much larger in value growth and its guidance held.",
+    "A good winter crop, or state loan waivers and subsidies, can bring tractor buyers back within a season.",
+    "Last year’s numbers were lifted by the tax cut, so weak growth now is partly arithmetic."
+   ],
+   "wrong": "Tractor sales for December and January grow by more than 5% on a year before.",
+   "check": "Monthly sales on the first working day of each month.",
+   "proof": [
+    {
+     "sym": "M&M",
+     "page": 6,
+     "quote": "a full year instead of 5, we're reducing it to flattish",
+     "who": "Management, on tractor industry growth",
+     "doc": "BSE_M&M_Nov_2026_f3b1f8f1",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/AmitDodani_11112026185839_Intimation_Transcript_Q2F27_Earningscall_05112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "M&M",
+     "page": 6,
+     "quote": "it's 90% of LPA then and it's now 87%",
+     "who": "Management, on the monsoon",
+     "doc": "BSE_M&M_Nov_2026_f3b1f8f1",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/AmitDodani_11112026185839_Intimation_Transcript_Q2F27_Earningscall_05112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "M&M",
+     "page": 9,
+     "quote": "For SUVs, Mahindra outlook, mid to high teens, we maintain that",
+     "who": "Management",
+     "doc": "BSE_M&M_Nov_2026_f3b1f8f1",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/AmitDodani_11112026185839_Intimation_Transcript_Q2F27_Earningscall_05112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "ESCORTS",
+     "page": 4,
+     "quote": "48 basis point improvement in the market share during the quarter",
+     "who": "Management",
+     "doc": "BSE_ESCORTS_Nov_2026_79573b42",
+     "on": "2026-11-06",
+     "url": "https://nsearchives.nseindia.in/corporate/ESCORTS2_06112026153848_EKL_2026_11_06_Intimation_of_Transcript_Signed.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "BOSCHLTD",
+     "page": 10,
+     "quote": "the second half is going to be a bit modest",
+     "who": "Guruprasad Mudlapur, managing director",
+     "doc": "BSE_BOSCHLTD_Nov_2026_10dc1258",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/BOSCHLTD2024_11112026111138_L2SETranscriptNov2026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "CHOLAFIN",
+     "page": 7,
+     "quote": "we have consciously reduced our exposure to tractor financing",
+     "who": "Management",
+     "doc": "BSE_CHOLAFIN_Nov_2026_ce4d3b38",
+     "on": "2026-11-04",
+     "url": "https://nsearchives.nseindia.in/corporate/lakshmits_04112026184158_TranscriptUpload_Nov2026.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "hook": [
+    "5% → 0%",
+    "Mahindra’s forecast for the tractor industry"
+   ],
+   "on": "2026-12-24"
+  },
+  {
+   "id": "quick-commerce",
+   "kind": "Gap",
+   "title": "Eternal and Swiggy describe two different markets.",
+   "drivers": [],
+   "gist": "In the same month one said competition is now predictable and it will open stores faster. The other said competition is still intense and it will hold back.",
+   "what": [
+    "Both cannot be fully right about the market, but both can be right about themselves. The leader has seen five to seven rivals spend for a year and thinks it knows their limits. The follower has set itself a loss limit of 0 to 1% of order value.",
+    "When the leader speeds up while the follower rations itself, the gap in stores usually widens before the gap in profit does."
+   ],
+   "shares": [
+    [
+     "ETERNAL",
+     "up",
+     "Going back to faster store openings"
+    ],
+    [
+     "SWIGGY",
+     "down",
+     "Growth capped by its own loss limit"
+    ]
+   ],
+   "against": [
+    "Managements tend to sound surer when they are raising spending.",
+    "Eternal is close to its highest price ever, so good news may be in it.",
+    "Amazon, Flipkart and Reliance can fund losses for longer than either."
+   ],
+   "wrong": "Swiggy’s Instamart grows faster than Blinkit for two quarters in a row, or Eternal slows openings again.",
+   "check": "January results: store count, order growth and contribution margin, side by side.",
+   "proof": [
+    {
+     "sym": "ETERNAL",
+     "page": 7,
+     "quote": "competition is more predictable now, and that provides an opportunity for us to become more aggressive on infrastructure expansion",
+     "who": "Akshant Goyal, chief financial officer",
+     "doc": "BSE_ETERNAL_Oct_2026_78c258b4",
+     "on": "2026-10-27",
+     "url": "https://nsearchives.nseindia.in/corporate/ZOMATO_27102026165119_Transcript_of_the_earnings_conference_call_September_2026signed.pdf",
+     "period": "Oct 2026"
+    },
+    {
+     "sym": "SWIGGY",
+     "page": 7,
+     "quote": "While the competition intensity remains high",
+     "who": "Rahul Bothra, chief financial officer",
+     "doc": "BSE_SWIGGY_Oct_2026_6b0994fb",
+     "on": "2026-10-29",
+     "url": "https://nsearchives.nseindia.in/corporate/SWIGGY_29102026153805_SE_Intimation_-_Earnings_call_Transcript_signed.pdf",
+     "period": "Oct 2026"
+    },
+    {
+     "sym": "SWIGGY",
+     "page": 7,
+     "quote": "contribution margin to remain in the range of 0 to -100 bps",
+     "who": "Analyst quoting the shareholders’ letter",
+     "doc": "BSE_SWIGGY_Oct_2026_6b0994fb",
+     "on": "2026-10-29",
+     "url": "https://nsearchives.nseindia.in/corporate/SWIGGY_29102026153805_SE_Intimation_-_Earnings_call_Transcript_signed.pdf",
+     "period": "Oct 2026"
+    }
+   ],
+   "hook": [
+    "One month",
+    "two opposite readings of the same market"
+   ],
+   "on": "2026-12-24"
+  },
+  {
+   "id": "tankers",
+   "kind": "Risk",
+   "title": "The tanker boom is already fading.",
+   "drivers": [
+    "brent",
+    "freight"
+   ],
+   "gist": "Great Eastern told investors that crude tanker rates were falling by $15,000 to $25,000 a day, every day, as ships began moving through Hormuz again.",
+   "what": [
+    "Rates of several hundred thousand dollars a day came from danger money and slow, double-loaded voyages, not from more cargo. The company said so itself.",
+    "Ship prices jumped about 50% in a quarter for the largest tankers it owns, and new ships on order equal more than a quarter of the crude fleet. Profits for the September quarter are the wrong number to value these shares on."
+   ],
+   "move": [
+    [
+     "brent",
+     "2026-10-30"
+    ]
+   ],
+   "shares": [
+    [
+     "GESHIP",
+     "down",
+     "Profits flattered by one-off rates"
+    ],
+    [
+     "SCI",
+     "down",
+     "Also owns crude and product tankers"
+    ]
+   ],
+   "against": [
+    "Product tankers had not corrected in the same way by November.",
+    "If the strait closes again, rates spike again.",
+    "Its gas carriers are on fixed contracts, so that part of the income does not fall with the market."
+   ],
+   "wrong": "Crude tanker rates in the March quarter hold above the level of a year before by more than half.",
+   "check": "December-quarter results; any notice of ship sales.",
+   "proof": [
+    {
+     "sym": "GESHIP",
+     "page": 4,
+     "quote": "every day we see these rates coming off by $15,000, $20,000, $25,000 a day",
+     "who": "Management",
+     "doc": "BSE_GESHIP_Nov_2026_f6981fe2",
+     "on": "2026-11-16",
+     "url": "https://nsearchives.nseindia.in/corporate/GESHIP_16112026105803_earningscalltranscript.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "GESHIP",
+     "page": 4,
+     "quote": "caused by the renewed traffic through the Strait of Hormuz",
+     "who": "Management",
+     "doc": "BSE_GESHIP_Nov_2026_f6981fe2",
+     "on": "2026-11-16",
+     "url": "https://nsearchives.nseindia.in/corporate/GESHIP_16112026105803_earningscalltranscript.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "GESHIP",
+     "page": 4,
+     "quote": "it has probably gone up 50% in the last quarter",
+     "who": "Management, on large crude tanker prices",
+     "doc": "BSE_GESHIP_Nov_2026_f6981fe2",
+     "on": "2026-11-16",
+     "url": "https://nsearchives.nseindia.in/corporate/GESHIP_16112026105803_earningscalltranscript.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "hook": [
+    "$25,000",
+    "a day, the fall in crude tanker rates each day"
+   ],
+   "on": "2026-12-24"
+  },
+  {
+   "id": "ports-shift",
+   "kind": "Watch",
+   "title": "Cargo moved to Indian ports because Hormuz shut. It can move back.",
+   "drivers": [
+    "brent",
+    "freight"
+   ],
+   "gist": "Container Corporation says boxes once handled in the Gulf are being handled at Indian ports. That is a windfall with an end date.",
+   "what": [
+    "The strait was still practically closed to container ships in early November, though tankers had begun to move. Containers were going through Khor Fakkan, Fujairah and Indian ports instead.",
+    "Growth at the ports this year therefore mixes lasting gains with borrowed ones. JSW Infrastructure shows the other side: its Fujairah terminal contributed nothing."
+   ],
+   "shares": [
+    [
+     "ADANIPORTS",
+     "flat",
+     "Handles some of the diverted boxes; how many is not disclosed"
+    ],
+    [
+     "CONCOR",
+     "flat",
+     "Carries more on longer routes while the diversion lasts"
+    ],
+    [
+     "JSWINFRA",
+     "up",
+     "Would get its Fujairah terminal back"
+    ]
+   ],
+   "against": [
+    "Some shipping lines may stay once they have built schedules around Indian ports.",
+    "Adani Ports is growing at home for other reasons as well."
+   ],
+   "wrong": "Container ships return to the Gulf and Adani Ports’ volumes keep growing at the same pace.",
+   "check": "Monthly cargo updates from Adani Ports in the first week of each month.",
+   "proof": [
+    {
+     "sym": "CONCOR",
+     "page": 3,
+     "quote": "the Strait of Hormuz for container traffic remains practically closed",
+     "who": "Management",
+     "doc": "BSE_CONCOR_Nov_2026_5a496c97",
+     "on": "2026-11-10",
+     "url": "https://nsearchives.nseindia.in/corporate/CONCOR_10112026154521_CONCOR_SE_10112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "CONCOR",
+     "page": 3,
+     "quote": "The trade has shifted to new ports of Khor Fakkan and Fujairah",
+     "who": "Management",
+     "doc": "BSE_CONCOR_Nov_2026_5a496c97",
+     "on": "2026-11-10",
+     "url": "https://nsearchives.nseindia.in/corporate/CONCOR_10112026154521_CONCOR_SE_10112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "JSWINFRA",
+     "page": 3,
+     "quote": "nil contribution from Fujairah Liquid Terminal",
+     "who": "Management",
+     "doc": "BSE_JSWINFRA_Nov_2026_a57a1fe2",
+     "on": "2026-10-30",
+     "url": "https://nsearchives.nseindia.in/corporate/JSWINFRA_30102026173953_SE_Intimation.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "hook": [
+    "Closed",
+    "the Strait of Hormuz, to most container ships"
+   ],
+   "on": "2026-12-24"
+  },
+  {
+   "id": "maruti-fire",
+   "kind": "Event",
+   "title": "Maruti: a supplier’s fire costs up to 35,000 cars, and prices rise in January.",
+   "drivers": [
+    "copper",
+    "aluminium"
+   ],
+   "gist": "Two filings ten days apart. Haryana output was hit by a fire at a supplier on 12 December. The company now puts the loss at 35,000 cars at most for the year.",
+   "what": [
+    "The Gujarat plant was not affected. The company also said on 15 December that some models will cost up to ₹30,000 more from January, because input costs have stayed high.",
+    "A capped, one-time loss of output in a year of strong demand can often be made up later. The price rise matters more, and it came after metals had started to fall."
+   ],
+   "shares": [
+    [
+     "MARUTI",
+     "flat",
+     "Small, dated loss of output against a price rise that should last"
+    ]
+   ],
+   "against": [
+    "The supplier is not named, so nobody outside knows how long the part will be short.",
+    "35,000 is the company’s own first estimate.",
+    "Rivals can use an empty showroom to win buyers."
+   ],
+   "wrong": "The company raises its estimate, or withdraws the price rise.",
+   "check": "December sales figures on 1 January, split by plant if given.",
+   "proof": [
+    {
+     "sym": "MARUTI",
+     "filing": "Update on the supplier fire",
+     "on": "2026-12-22",
+     "quote": "a maximum of approximately 35,000 units",
+     "url": "https://nsearchives.nseindia.in/corporate/MARUTIASHISH_22122026174739_StxIntimation_Fireincident_22Dec2026.pdf"
+    },
+    {
+     "sym": "MARUTI",
+     "filing": "Supplier fire",
+     "on": "2026-12-12",
+     "quote": "production operations at the Company’s manufacturing facilities in Haryana are likely to be impacted",
+     "url": "https://nsearchives.nseindia.in/corporate/MARUTIASHISH_12122026215643_StxIntimation_Fireincident_MSILSupplier_12Dec2026.pdf"
+    },
+    {
+     "sym": "MARUTI",
+     "filing": "Price rise",
+     "on": "2026-12-15",
+     "quote": "increase the prices of select models by up to INR 30,000",
+     "url": "https://nsearchives.nseindia.in/corporate/MARUTIASHISH_15122026180525_StxIntimation_PriceIncrease_15Dec2026.pdf"
+    }
+   ],
+   "hook": [
+    "35,000",
+    "cars at most lost to a fire at a supplier"
+   ],
+   "on": "2026-12-24"
+  },
+  {
+   "id": "rules-slip",
+   "kind": "Watch",
+   "title": "Safety and fuel rules make parts makers richer, but the dates slip.",
+   "drivers": [
+    "rules"
+   ],
+   "gist": "Tighter fuel limits start in April 2027. Endurance has already sold 70% of its new brake capacity. Motherson warns that rules here arrive, retreat and come back.",
+   "what": [
+    "The fuel limit (CAFE 3) means more electronics and cleaner engines per car. Bosch says it is ready, but would not say how much more it will earn per vehicle, twice.",
+    "Anti-lock brakes for two-wheelers are the cautionary tale. Endurance is building for 1.54 million units a year while Motherson says the rule is slowing down."
+   ],
+   "shares": [
+    [
+     "BOSCHLTD",
+     "up",
+     "Ready for the fuel rule; the share has already run far ahead"
+    ],
+    [
+     "ENDURANCE",
+     "up",
+     "70% of new brake capacity is already booked"
+    ],
+    [
+     "MOTHERSON",
+     "flat",
+     "Expects such rules to be delayed"
+    ],
+    [
+     "MARUTI",
+     "down",
+     "Has to pay for the extra technology"
+    ]
+   ],
+   "against": [
+    "The government has delayed rules of this kind before.",
+    "Bosch’s refusal to give a number may mean the number is small."
+   ],
+   "wrong": "The April 2027 date for the fuel rule is moved.",
+   "check": "Government notification before April 2027; Bosch’s February call, where it promised more detail.",
+   "proof": [
+    {
+     "sym": "BOSCHLTD",
+     "page": 13,
+     "quote": "CAFE 3 norms kick in effective April '27",
+     "who": "Guruprasad Mudlapur, managing director",
+     "doc": "BSE_BOSCHLTD_Nov_2026_10dc1258",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/BOSCHLTD2024_11112026111138_L2SETranscriptNov2026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "BOSCHLTD",
+     "page": 13,
+     "quote": "The exact content-per-vehicle increase, I will not be able to give you right away",
+     "who": "Guruprasad Mudlapur, managing director",
+     "doc": "BSE_BOSCHLTD_Nov_2026_10dc1258",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/BOSCHLTD2024_11112026111138_L2SETranscriptNov2026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "ENDURANCE",
+     "page": 5,
+     "quote": "70% is already booked by Bajaj Auto and Royal Enfield",
+     "who": "Management",
+     "doc": "BSE_ENDURANCE_Nov_2026_49bf3f5c",
+     "on": "2026-11-12",
+     "url": "https://nsearchives.nseindia.in/corporate/ENDURANCE_12112026183008_2026_11_12_-_Transcript_of_Earnings_Conference_Call_on_04_11_2026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "MOTHERSON",
+     "page": 17,
+     "quote": "It came in, and now it will slow down a little bit, but it will eventually come back",
+     "who": "Rajat Jain, on two-wheeler brakes",
+     "doc": "BSE_MOTHERSON_Nov_2026_7b3d4211",
+     "on": "2026-11-13",
+     "url": "https://nsearchives.nseindia.in/corporate/MOTHERSON_13112026170229_SE_Disclosure_Transcript.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "hook": [
+    "April 2027",
+    "the tighter fuel limit for cars begins"
+   ],
+   "on": "2026-12-24"
+  },
+  {
+   "id": "magnets",
+   "kind": "Risk",
+   "title": "China’s magnet ban is still in force, and one supplier sees no sign of it easing.",
+   "drivers": [
+    "rareearth",
+    "ev"
+   ],
+   "gist": "Sona Comstar, which makes drive motors, says heavy rare earths are simply not available. Its freight bill nearly doubled in a quarter as well.",
+   "what": [
+    "Motors that need heavy rare earths are being redesigned to do without. That favours firms that did the engineering early, and hurts those that still depend on imported motors.",
+    "It also explains part of why Bajaj missed its electric output plan, and why Tata Motors says electric truck sales could have been higher."
+   ],
+   "shares": [
+    [
+     "SONACOMS",
+     "flat",
+     "Has motors without heavy rare earths, but costs are rising"
+    ],
+    [
+     "BAJAJ-AUTO",
+     "down",
+     "Short of electric parts"
+    ],
+    [
+     "TMCV",
+     "down",
+     "Electric trucks held back by imported parts"
+    ]
+   ],
+   "against": [
+    "China has eased and tightened these rules more than once.",
+    "Motors without heavy rare earths already work for scooters."
+   ],
+   "wrong": "China grants general export licences, or Bajaj reports full electric output.",
+   "check": "China’s commerce ministry notices; February calls.",
+   "proof": [
+    {
+     "sym": "SONACOMS",
+     "page": 18,
+     "quote": "right now we don't see any signs that those restrictions will be eased",
+     "who": "Vivek Vikram Singh, managing director",
+     "doc": "BSE_SONACOMS_Oct_2026_5e00d24a",
+     "on": "2026-10-31",
+     "url": "https://nsearchives.nseindia.in/corporate/SONACOMS_31102026183421_Intimation.pdf",
+     "period": "Oct 2026"
+    },
+    {
+     "sym": "SONACOMS",
+     "page": 3,
+     "quote": "they've nearly doubled from the previous quarter's level",
+     "who": "Management, on freight rates",
+     "doc": "BSE_SONACOMS_Oct_2026_5e00d24a",
+     "on": "2026-10-31",
+     "url": "https://nsearchives.nseindia.in/corporate/SONACOMS_31102026183421_Intimation.pdf",
+     "period": "Oct 2026"
+    },
+    {
+     "sym": "TMCV",
+     "page": 6,
+     "quote": "constrained by the supply chain and availability of some of the imported aggregates",
+     "who": "Management, on electric trucks",
+     "doc": "BSE_TMCV_Oct_2026_7da60dd2",
+     "on": "2026-10-27",
+     "url": "https://nsearchives.nseindia.in/corporate/TML2_27102026193839_NSEBSETranscript.pdf",
+     "period": "Oct 2026"
+    }
+   ],
+   "hook": [
+    "Double",
+    "Sona Comstar’s freight rates in one quarter"
+   ],
+   "on": "2026-12-24"
+  },
+  {
+   "id": "trucks",
+   "kind": "Watch",
+   "title": "Trucks: a 39% quarter meets a harder comparison.",
+   "drivers": [
+    "diesel",
+    "rates"
+   ],
+   "gist": "Heavy truck sales rose 39% in the September quarter. From here every month is compared with the surge that followed last year’s tax cut.",
+   "what": [
+    "Freight rates were rising and truckers’ profits recovering, so demand was real. Ashok Leyland also holds price rises that have not reached profit.",
+    "Bharat Forge gives the view from America: orders fell in October, yet customers are booking its capacity for the next 18 to 20 months. Tata Motors starts to add Iveco to its accounts, which will blur its own trend."
+   ],
+   "shares": [
+    [
+     "ASHOKLEY",
+     "up",
+     "Cleaner way to own the truck cycle; no large purchase to digest"
+    ],
+    [
+     "TMCV",
+     "flat",
+     "Iveco joins the accounts from this quarter"
+    ],
+    [
+     "BHARATFORG",
+     "up",
+     "American customers are booking capacity well ahead"
+    ]
+   ],
+   "against": [
+    "A comparison with a tax-cut surge will make growth look poor even if sales are fine.",
+    "Policy rates went up in October and December. Trucks are bought on loans.",
+    "American truck orders did weaken in October."
+   ],
+   "wrong": "Heavy truck volumes fall on a year before for two months running.",
+   "check": "Monthly sales on the first working day of January and February.",
+   "proof": [
+    {
+     "sym": "ASHOKLEY",
+     "page": 3,
+     "quote": "The domestic M&HCV industry recorded volume growth of 39% year-on-year during the quarter",
+     "who": "Management",
+     "doc": "BSE_ASHOKLEY_Nov_2026_95f40e81",
+     "on": "2026-11-20",
+     "url": "https://nsearchives.nseindia.in/corporate/ASHOKLEYLAND_20112026143258_47CONCALLTRANSCRIPT16112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "TMCV",
+     "page": 5,
+     "quote": "The freight rates also strengthened during Q2",
+     "who": "Management",
+     "doc": "BSE_TMCV_Oct_2026_7da60dd2",
+     "on": "2026-10-27",
+     "url": "https://nsearchives.nseindia.in/corporate/TML2_27102026193839_NSEBSETranscript.pdf",
+     "period": "Oct 2026"
+    },
+    {
+     "sym": "TMCV",
+     "page": 6,
+     "quote": "On IVECO, consolidation will begin next quarter",
+     "who": "Management",
+     "doc": "BSE_TMCV_Oct_2026_7da60dd2",
+     "on": "2026-10-27",
+     "url": "https://nsearchives.nseindia.in/corporate/TML2_27102026193839_NSEBSETranscript.pdf",
+     "period": "Oct 2026"
+    },
+    {
+     "sym": "BHARATFORG",
+     "page": 7,
+     "quote": "actually blocking capacity for the next, I would say, 18 to 20 months in a row",
+     "who": "Subodh Tandale, executive director",
+     "doc": "BSE_BHARATFORG_Nov_2026_73ef5296",
+     "on": "2026-11-06",
+     "url": "https://nsearchives.nseindia.in/corporate/ANILSHINDE_06112026155750_SEIntimationTranscript_sd.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "hook": [
+    "+39%",
+    "heavy truck sales in the September quarter"
+   ],
+   "on": "2026-12-24"
+  }
+ ]
+}

@@ -26,6 +26,7 @@ import hedge
 import ledger
 import mandate
 import statements
+import front                                                                   # noqa: E402  the new pages, since 24 Dec 2026
 
 # name -> (sql, takes_isin). Fixed whitelist: the browser can never send SQL.
 Q = {
@@ -357,6 +358,8 @@ def plain(name, qs):
         return 200, sync()
     con = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
     try:
+        if name in front.NAMES:
+            return front.route(con, name, one)
         if name in ("desks", "fund", "ship", "next", "ffactors", "trade", "versus", "outcome", "tech", "factors", "fgrid", "brokers") or name in OWN:
             return fund_desk(con, name, one)
         if name == "supply":
@@ -507,10 +510,11 @@ def waiting(confirm=None, queue=None, now=None):
     return {"yours": yours, "later": later, "source": [{"title": t["title"]} for t in tasks if t["status"] == "blocked"]}
 
 
-PLAIN = markets.NAMES | OWN | {"sync", "desks", "fund", "ship", "next", "trade", "versus", "outcome", "tech", "factors", "ffactors", "fgrid", "brokers", "supply", "boats", "tape", "fundstock", "boat", "xray", "combine", "portfolio", "alerts", "brief", "manager", "ideas", "crowd", "compliance", "starter", "saved", "smart", "overlap", "map", "candor", "longterm", "page", "names", "ask", "stock", "sector", "graduation", "drivers", "driver", "sectors", "flow", "method", "blockers"}
+PLAIN = front.NAMES | markets.NAMES | OWN | {"sync", "desks", "fund", "ship", "next", "trade", "versus", "outcome", "tech", "factors", "ffactors", "fgrid", "brokers", "supply", "boats", "tape", "fundstock", "boat", "xray", "combine", "portfolio", "alerts", "brief", "manager", "ideas", "crowd", "compliance", "starter", "saved", "smart", "overlap", "map", "candor", "longterm", "page", "names", "ask", "stock", "sector", "graduation", "drivers", "driver", "sectors", "flow", "method", "blockers"}
 HOSTS = re.compile(r"(127\.0\.0\.1|localhost|\[::1\]|[a-z0-9-]+\.[a-z0-9-]+\.ts\.net)(:\d+)?$", re.I)      # this PC, and its private Tailscale name
-ASSETS = {"app.js": "text/javascript", "keep.js": "text/javascript", "deep.js": "text/javascript", "deep.css": "text/css", "desk.js": "text/javascript", "desk.css": "text/css", "term.js": "text/javascript", "supply.js": "text/javascript", "pm.js": "text/javascript", "update.js": "text/javascript", "own.js": "text/javascript", "home.js": "text/javascript", "books.js": "text/javascript", "pm.css": "text/css", "term.css": "text/css", "calm.css": "text/css", "phone.css": "text/css"}
-FONTS = ("fraunces", "plus-jakarta-sans", "ibm-plex-mono-400", "ibm-plex-mono-500", "ibm-plex-sans")
+ASSETS = {"app.js": "text/javascript", "keep.js": "text/javascript", "deep.js": "text/javascript", "deep.css": "text/css", "desk.js": "text/javascript", "desk.css": "text/css", "term.js": "text/javascript", "supply.js": "text/javascript", "pm.js": "text/javascript", "update.js": "text/javascript", "own.js": "text/javascript", "home.js": "text/javascript", "books.js": "text/javascript", "pm.css": "text/css", "term.css": "text/css", "calm.css": "text/css", "phone.css": "text/css",
+          "front.css": "text/css", **{f"front{x}.js": "text/javascript" for x in ("", "_rivals", "_pages", "_keep")}}
+FONTS = ("fraunces", "plus-jakarta-sans", "ibm-plex-mono-400", "ibm-plex-mono-500", "ibm-plex-sans", "overpass", "overpass-mono")
 VENDOR = {"alpine-3.14.9.min.js": "text/javascript", "app.webmanifest": "application/manifest+json", **{f"icon-{s}.png": "image/png" for s in (180, 192, 512)}, **{f"{n}-{s}.woff2": "font/woff2" for n in FONTS for s in ("latin", "latin-ext")}}   # nothing else is served from disk
 
 
@@ -602,6 +606,8 @@ class H(BaseHTTPRequestHandler):
             if u.path.startswith("/api/") and self.headers.get("Sec-Fetch-Site") == "cross-site":      # another website must not make this page search or fetch for it
                 return self._send(403, {"error": "Open the dashboard itself."})
             if u.path in ("/", "/index.html"):
+                return self._send(200, (HERE / "front.html").read_bytes(), "text/html", "no-cache")
+            if u.path == "/classic":                                                # every page of before 24 Dec 2026
                 return self._send(200, (HERE / "index.html").read_bytes(), "text/html", "no-cache")
             if u.path in ("/advanced", "/advanced.html"):
                 return self._send(200, (HERE / "advanced.html").read_bytes(), "text/html")
@@ -676,6 +682,7 @@ def _selftest(full=True):
     if full:
         assert plain("stock", {"isin": ["INE009A01021"]})[1]["symbol"] == "INFY" and plain("sector", {"key": ["banks"]})[1]["links"] and plain("driver", {"key": ["brent"], "move": ["10"]})[1]["sectors"]
     assert plain("driver", {"key": ["brent"], "move": ["abc"]})[0] == 400 and all((HERE / f).is_file() for f in ASSETS)
+    assert plain("f_names", {})[1]["found"] and plain("f_share", {"isin": ["x' OR 1"]})[1] == {"found": False} and plain("f_today", {"f": ["nobody"]})[0] == 404
     con = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
     if full:
         explore._selftest(con)
@@ -687,6 +694,8 @@ def _selftest(full=True):
         __import__("model")._selftest(con)
         markets._selftest()
         supply._selftest(con)
+        for m in (front, front.R, front.W, front.H, front.F, front.I):
+            m._selftest(con)
         assert sheet("stocks", {})[0] == 200 and sheet("history", {"key": ["x:Nifty 50"]})[1].startswith("\ufeffDate,Nifty 50".encode()) and sheet("history", {"key": ["a'b"]})[0] == 400 and plain("comove", {"key": ["m:NOPE;"]})[0] == 400
         assert plain("boat", {"key": ["s-x' OR 1"]})[0] == 400 and plain("combine", {"keys": ["h-ppfas"]})[0] == 400 and plain("fundstock", {"isin": ["x"]})[0] == 400
         assert plain("portfolio", {"p": ["INE009A01021:3"], "rupee": ["99"]})[0] == 400 and plain("portfolio", {"p": ["x"]})[0] == 400 and plain("portfolio", {"p": ["INE009A01021:3"], "crude": ["abc"]})[0] == 400 and plain("brief", {"kind": ["../x"]})[0] == 400
@@ -721,7 +730,7 @@ def warm_loop():
 
 
 # ---------- answers kept for a moment ----------
-HOT, HOTL, AGE = {}, threading.Lock(), {"page": 30, "pulse": 20, "alerts": 60, "fnews": 60, "sync": 0}      # seconds an answer counts as new; others 120
+HOT, HOTL, AGE = {}, threading.Lock(), {"page": 30, "pulse": 20, "alerts": 60, "fnews": 60, "sync": 0, "f_today": 60, "f_news": 60}      # seconds an answer counts as new; others 120
 LIVE = {"board", "chart", "find", "wire", "talk", "lookup", "comove", "world", "heat"}                        # markets.py keeps its own
 
 

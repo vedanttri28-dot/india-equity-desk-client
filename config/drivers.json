@@ -1,0 +1,1052 @@
+{
+ "about": "What moves transport shares, written by hand. Quotes checked word for word on their page when this file was written. Side: fall = helped when it falls, rise = helped when it rises.",
+ "written": "2026-12-24",
+ "drivers": [
+  {
+   "id": "oil",
+   "name": "Oil",
+   "group": "Costs",
+   "series": "brent",
+   "more": [
+    "diesel"
+   ],
+   "line": "Fuel for airlines, and the raw material of a tyre.",
+   "why": [
+    "For IndiGo, fuel took 30 paise of every rupee of sales last year. For tyre makers, oil decides the price of synthetic rubber and carbon black.",
+    "For trucks and cars oil works through the pump price, more slowly. Tata Motors trucks named diesel as the thing to watch."
+   ],
+   "shares": [
+    [
+     "INDIGO",
+     "fall",
+     "Fuel is its largest cost"
+    ],
+    [
+     "APOLLOTYRE",
+     "fall",
+     "Raised prices for dearer inputs"
+    ],
+    [
+     "JKTYRE",
+     "fall",
+     "Two quarters of rising raw material cost"
+    ],
+    [
+     "MRF",
+     "fall",
+     "Same inputs"
+    ],
+    [
+     "CEATLTD",
+     "fall",
+     "Same inputs"
+    ],
+    [
+     "BALKRISIND",
+     "fall",
+     "Could not pass the full rise on"
+    ],
+    [
+     "TMCV",
+     "fall",
+     "Names diesel prices as a risk to truck demand"
+    ],
+    [
+     "GESHIP",
+     "rise",
+     "Tanker rates rose with trouble in the Gulf"
+    ]
+   ],
+   "show": "BU.raw_material_share",
+   "fig": "Materials, share of sales",
+   "ask": [
+    "INDIGO",
+    "APOLLOTYRE",
+    "MRF",
+    "MARUTI",
+    "BAJAJ-AUTO",
+    "TMPV"
+   ],
+   "notes": [
+    "indigo-fuel",
+    "tyres",
+    "costs-turned",
+    "tankers"
+   ],
+   "proof": [
+    {
+     "sym": "INDIGO",
+     "page": 5,
+     "quote": "The benchmark Singapore jet fuel index was 60 percent higher than Q2 last year",
+     "who": "Kiran Thadimarri, chief financial officer",
+     "doc": "BSE_INDIGO_Nov_2026_3fb3b3fd",
+     "on": "2026-11-04",
+     "url": "https://nsearchives.nseindia.in/corporate/Indigo1_04112026174231_Transcript_Q2_FY27.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "APOLLOTYRE",
+     "page": 4,
+     "quote": "raw material costs have increased by approximately 25%",
+     "who": "Management",
+     "doc": "BSE_APOLLOTYRE_Nov_2026_760c8b16",
+     "on": "2026-11-06",
+     "url": "https://nsearchives.nseindia.in/corporate/APOLLOTYRE1_06112026181043_intimationtranscript.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "TMCV",
+     "page": 7,
+     "quote": "diesel prices will continue to be a very important monitorable, as also the interest rates",
+     "who": "Management",
+     "doc": "BSE_TMCV_Oct_2026_7da60dd2",
+     "on": "2026-10-27",
+     "url": "https://nsearchives.nseindia.in/corporate/TML2_27102026193839_NSEBSETranscript.pdf",
+     "period": "Oct 2026"
+    }
+   ],
+   "words": "\\b(crude|brent|oil price|oil (rises|falls|slips|jumps|holds|prices)|opec|jet fuel|atf price|petrol|diesel)\\b"
+  },
+  {
+   "id": "gulf",
+   "name": "The Gulf and shipping",
+   "group": "World",
+   "series": "gpr",
+   "more": [
+    "freight"
+   ],
+   "line": "Hormuz decides fuel, freight and which port gets the box.",
+   "why": [
+    "The war in West Asia closed the Strait of Hormuz to most container ships. Boxes moved to other ports, freight rates jumped, and tanker owners earned danger money.",
+    "The effect runs both ways inside this fund’s universe: Indian ports and tanker owners gained, exporters and Ashok Leyland’s plant in the Emirates lost."
+   ],
+   "shares": [
+    [
+     "GESHIP",
+     "rise",
+     "Tanker rates include a danger premium"
+    ],
+    [
+     "ADANIPORTS",
+     "rise",
+     "Handles boxes that used to go to the Gulf"
+    ],
+    [
+     "CONCOR",
+     "rise",
+     "Longer rail routes while the diversion lasts"
+    ],
+    [
+     "JSWINFRA",
+     "fall",
+     "Its Fujairah terminal contributes nothing"
+    ],
+    [
+     "ASHOKLEY",
+     "fall",
+     "Its Ras Al Khaimah plant is disrupted"
+    ],
+    [
+     "BAJAJ-AUTO",
+     "fall",
+     "Export shipping is erratic"
+    ],
+    [
+     "SONACOMS",
+     "fall",
+     "Freight rates nearly doubled in a quarter"
+    ],
+    [
+     "INDIGO",
+     "fall",
+     "Dearer fuel and closed routes"
+    ]
+   ],
+   "ask": [
+    "ADANIPORTS",
+    "INDIGO",
+    "BAJAJ-AUTO",
+    "ASHOKLEY",
+    "GESHIP",
+    "CONCOR"
+   ],
+   "notes": [
+    "ports-shift",
+    "tankers"
+   ],
+   "proof": [
+    {
+     "sym": "CONCOR",
+     "page": 3,
+     "quote": "the Strait of Hormuz for container traffic remains practically closed",
+     "who": "Management",
+     "doc": "BSE_CONCOR_Nov_2026_5a496c97",
+     "on": "2026-11-10",
+     "url": "https://nsearchives.nseindia.in/corporate/CONCOR_10112026154521_CONCOR_SE_10112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "ASHOKLEY",
+     "page": 4,
+     "quote": "significant logistics and operating challenges, particularly in relation to shipping availability, freight costs, transit times",
+     "who": "Management",
+     "doc": "BSE_ASHOKLEY_Nov_2026_95f40e81",
+     "on": "2026-11-20",
+     "url": "https://nsearchives.nseindia.in/corporate/ASHOKLEYLAND_20112026143258_47CONCALLTRANSCRIPT16112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "GESHIP",
+     "page": 4,
+     "quote": "caused by the renewed traffic through the Strait of Hormuz",
+     "who": "Management, on falling tanker rates",
+     "doc": "BSE_GESHIP_Nov_2026_f6981fe2",
+     "on": "2026-11-16",
+     "url": "https://nsearchives.nseindia.in/corporate/GESHIP_16112026105803_earningscalltranscript.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "BAJAJ-AUTO",
+     "page": 8,
+     "quote": "logistics and shipping challenges for our fast-growing exports business",
+     "who": "Management",
+     "doc": "BSE_BAJAJ-AUTO_Nov_2026_34d32a64",
+     "on": "2026-11-02",
+     "url": "https://nsearchives.nseindia.in/corporate/lkwalimbe_bajajauto_co_in_02112026165236_Transcript_of_Earning_Conference_Call_Q2_FY27.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "words": "\\b(hormuz|red sea|suez|iran|israel|gulf (war|crisis)|ceasefire|west asia|middle east|houthi|tanker|freight rate|shipping (line|rate|cost))\\b"
+  },
+  {
+   "id": "rupee",
+   "name": "The rupee",
+   "group": "Money",
+   "series": "usdinr",
+   "more": [
+    "jpyinr"
+   ],
+   "line": "Exporters gain when it falls, IndiGo and Bosch when it rises.",
+   "why": [
+    "The annual reports print what each company earned and spent in foreign currency. The gap between the two shows who really gains, and it is not always who you expect.",
+    "Those figures are for the parent company only, so foreign factories owned through subsidiaries are not in them."
+   ],
+   "shares": [
+    [
+     "BAJAJ-AUTO",
+     "fall",
+     "A weaker rupee helped protect its margin this year"
+    ],
+    [
+     "BHARATFORG",
+     "fall",
+     "Exports forgings"
+    ],
+    [
+     "SONACOMS",
+     "fall",
+     "Exports drive parts"
+    ],
+    [
+     "ZFCVINDIA",
+     "fall",
+     "Exports to its parent"
+    ],
+    [
+     "TVSMOTOR",
+     "fall",
+     "Exports two-wheelers"
+    ],
+    [
+     "INDIGO",
+     "rise",
+     "Rents and repairs are paid in dollars"
+    ],
+    [
+     "BOSCHLTD",
+     "rise",
+     "Buys parts in euros"
+    ],
+    [
+     "ASAHIINDIA",
+     "rise",
+     "Imports more than it exports"
+    ]
+   ],
+   "show": "fx",
+   "ask": [
+    "BAJAJ-AUTO",
+    "BHARATFORG",
+    "MOTHERSON",
+    "INDIGO",
+    "BOSCHLTD",
+    "MARUTI"
+   ],
+   "notes": [
+    "indigo-fuel",
+    "costs-turned"
+   ],
+   "proof": [
+    {
+     "sym": "INDIGO",
+     "page": 6,
+     "quote": "The 9 percent depreciation of the Indian rupee over the past 12 months",
+     "who": "Management",
+     "doc": "BSE_INDIGO_Nov_2026_3fb3b3fd",
+     "on": "2026-11-04",
+     "url": "https://nsearchives.nseindia.in/corporate/Indigo1_04112026174231_Transcript_Q2_FY27.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "BOSCHLTD",
+     "page": 4,
+     "quote": "adverse forex development due to depreciation of INR versus euro",
+     "who": "Management",
+     "doc": "BSE_BOSCHLTD_Nov_2026_10dc1258",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/BOSCHLTD2024_11112026111138_L2SETranscriptNov2026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "BAJAJ-AUTO",
+     "page": 8,
+     "quote": "The balance was largely offset through favorable currency realization",
+     "who": "Management, on higher material costs",
+     "doc": "BSE_BAJAJ-AUTO_Nov_2026_34d32a64",
+     "on": "2026-11-02",
+     "url": "https://nsearchives.nseindia.in/corporate/lkwalimbe_bajajauto_co_in_02112026165236_Transcript_of_Earning_Conference_Call_Q2_FY27.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "words": "\\b(rupee|usd/?inr|dollar index|forex reserve|currency market)\\b"
+  },
+  {
+   "id": "metals",
+   "name": "Metals",
+   "group": "Costs",
+   "series": "copper",
+   "more": [
+    "aluminium"
+   ],
+   "line": "Copper and aluminium have fallen. Contracts decide who keeps it.",
+   "why": [
+    "Wiring is copper, wheels and engine blocks are aluminium. Between half and three quarters of a vehicle maker’s sales goes on materials, so a small change in metal prices is a large change in profit.",
+    "Steel is the biggest item of all and we hold no Indian steel price. Read the two metals here as part of the story."
+   ],
+   "shares": [
+    [
+     "TMPV",
+     "fall",
+     "Has recovered only about 40% of the rise"
+    ],
+    [
+     "BAJAJ-AUTO",
+     "fall",
+     "Recovered 50% to 60% in the first half"
+    ],
+    [
+     "MARUTI",
+     "fall",
+     "Raising prices in January because of input costs"
+    ],
+    [
+     "ASHOKLEY",
+     "fall",
+     "Materials took 74.9% of sales in the September quarter"
+    ],
+    [
+     "MSUMI",
+     "flat",
+     "Copper passes through after about three months"
+    ],
+    [
+     "ENDURANCE",
+     "flat",
+     "Aluminium parts, with pass-through"
+    ],
+    [
+     "EXIDEIND",
+     "flat",
+     "Lead, which we do not track"
+    ]
+   ],
+   "show": "BU.raw_material_share",
+   "fig": "Materials, share of sales",
+   "ask": [
+    "MARUTI",
+    "TMPV",
+    "BAJAJ-AUTO",
+    "ASHOKLEY",
+    "ENDURANCE",
+    "MOTHERSON"
+   ],
+   "notes": [
+    "costs-turned",
+    "maruti-fire"
+   ],
+   "proof": [
+    {
+     "sym": "TMPV",
+     "page": 3,
+     "quote": "have offset roughly 40% of the commodity increase, while we have absorbed the balance",
+     "who": "Management",
+     "doc": "BSE_TMPV_Nov_2026_1085efa2",
+     "on": "2026-11-19",
+     "url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_19112026202307_NSEBSETranscriptQ2FY27.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "BAJAJ-AUTO",
+     "page": 8,
+     "quote": "covered about between 50% and 60% of the inflationary impact over this first half",
+     "who": "Management",
+     "doc": "BSE_BAJAJ-AUTO_Nov_2026_34d32a64",
+     "on": "2026-11-02",
+     "url": "https://nsearchives.nseindia.in/corporate/lkwalimbe_bajajauto_co_in_02112026165236_Transcript_of_Earning_Conference_Call_Q2_FY27.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "MSUMI",
+     "page": 4,
+     "quote": "copper is a pass-through item with a typical time lag of about three months",
+     "who": "Management",
+     "doc": "BSE_MSUMI_Nov_2026_c910cb3b",
+     "on": "2026-11-04",
+     "url": "https://nsearchives.nseindia.in/corporate/MSWIL_04112026125104_TranscriptQ2FY2627.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "words": "\\b(copper|alumin(i)?um|steel price|metal(s)? (price|stocks|index)|commodity price|lme)\\b"
+  },
+  {
+   "id": "rates",
+   "name": "Interest rates",
+   "group": "Money",
+   "series": "repo",
+   "more": [
+    "us10y"
+   ],
+   "line": "Two rises since October. Trucks and tractors are bought on loans.",
+   "why": [
+    "The Reserve Bank raised its rate on 7 October and again, by half a point, on 4 December. Most trucks, tractors and two-wheelers in the country are bought on credit.",
+    "In November Ashok Leyland expected one more rise and thought demand would hold. The December rise was twice the size of the first."
+   ],
+   "shares": [
+    [
+     "ASHOKLEY",
+     "fall",
+     "Truck buyers borrow"
+    ],
+    [
+     "TMCV",
+     "fall",
+     "Truck buyers borrow"
+    ],
+    [
+     "SHRIRAMFIN",
+     "fall",
+     "Borrows to lend to truck owners"
+    ],
+    [
+     "CHOLAFIN",
+     "fall",
+     "Says a half-point rise adds 0.15 to 0.20 points to its cost this year"
+    ],
+    [
+     "M&M",
+     "fall",
+     "Tractors and SUVs on loans; owns a lender"
+    ],
+    [
+     "ESCORTS",
+     "fall",
+     "Tractor buyers borrow"
+    ]
+   ],
+   "ask": [
+    "ASHOKLEY",
+    "M&M",
+    "SHRIRAMFIN",
+    "CHOLAFIN",
+    "MARUTI",
+    "EICHERMOT"
+   ],
+   "notes": [
+    "trucks",
+    "tractors"
+   ],
+   "proof": [
+    {
+     "sym": "ASHOKLEY",
+     "page": 9,
+     "quote": "we think there might be one more round of interest rate hikes",
+     "who": "Management",
+     "doc": "BSE_ASHOKLEY_Nov_2026_95f40e81",
+     "on": "2026-11-20",
+     "url": "https://nsearchives.nseindia.in/corporate/ASHOKLEYLAND_20112026143258_47CONCALLTRANSCRIPT16112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "CHOLAFIN",
+     "page": 10,
+     "quote": "may increase by only around 15 to 20 basis points on a year-on-year basis",
+     "who": "Arul Selvan, chief financial officer, if rates rise by half a point",
+     "doc": "BSE_CHOLAFIN_Nov_2026_ce4d3b38",
+     "on": "2026-11-04",
+     "url": "https://nsearchives.nseindia.in/corporate/lakshmits_04112026184158_TranscriptUpload_Nov2026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "TMCV",
+     "page": 7,
+     "quote": "I think a 25-basis point hike has already been taken",
+     "who": "Management",
+     "doc": "BSE_TMCV_Oct_2026_7da60dd2",
+     "on": "2026-10-27",
+     "url": "https://nsearchives.nseindia.in/corporate/TML2_27102026193839_NSEBSETranscript.pdf",
+     "period": "Oct 2026"
+    }
+   ],
+   "words": "\\b(repo rate|rbi (policy|mpc|raises|hikes|cuts|holds)|monetary policy|rate (hike|cut)s?|bond yield|g-?sec|fed (rate|meeting))\\b"
+  },
+  {
+   "id": "magnets",
+   "name": "China and rare earths",
+   "group": "World",
+   "series": null,
+   "more": [],
+   "line": "A magnet the size of a coin can stop a scooter line.",
+   "why": [
+    "China has controlled exports of medium and heavy rare earths since April 2025. Electric scooters and trucks here still run short of parts.",
+    "Companies that designed motors without heavy rare earths early are safer than those that import a finished motor."
+   ],
+   "shares": [
+    [
+     "SONACOMS",
+     "flat",
+     "Makes motors; says heavy rare earths are not available"
+    ],
+    [
+     "BAJAJ-AUTO",
+     "rise",
+     "Met 75% of its electric plan"
+    ],
+    [
+     "TMCV",
+     "rise",
+     "Imported parts held back electric trucks"
+    ],
+    [
+     "ATHERENERG",
+     "rise",
+     "All its sales are electric"
+    ],
+    [
+     "TVSMOTOR",
+     "rise",
+     "Largest electric scooter volume"
+    ]
+   ],
+   "ask": [
+    "SONACOMS",
+    "BAJAJ-AUTO",
+    "TVSMOTOR",
+    "ATHERENERG",
+    "TMCV",
+    "UNOMINDA"
+   ],
+   "notes": [
+    "magnets",
+    "ev-capacity"
+   ],
+   "proof": [
+    {
+     "sym": "SONACOMS",
+     "page": 18,
+     "quote": "right now we don't see any signs that those restrictions will be eased",
+     "who": "Vivek Vikram Singh, managing director",
+     "doc": "BSE_SONACOMS_Oct_2026_5e00d24a",
+     "on": "2026-10-31",
+     "url": "https://nsearchives.nseindia.in/corporate/SONACOMS_31102026183421_Intimation.pdf",
+     "period": "Oct 2026"
+    },
+    {
+     "sym": "TMCV",
+     "page": 6,
+     "quote": "constrained by the supply chain and availability of some of the imported aggregates",
+     "who": "Management, on electric trucks",
+     "doc": "BSE_TMCV_Oct_2026_7da60dd2",
+     "on": "2026-10-27",
+     "url": "https://nsearchives.nseindia.in/corporate/TML2_27102026193839_NSEBSETranscript.pdf",
+     "period": "Oct 2026"
+    }
+   ],
+   "words": "\\b(rare earths?|magnets?|mofcom|china.{0,30}(export|curb|ban)s?)\\b"
+  },
+  {
+   "id": "electric",
+   "name": "Electric vehicles",
+   "group": "Demand",
+   "series": null,
+   "more": [],
+   "line": "Demand is ahead of what the factories can build.",
+   "why": [
+    "Electric two-wheelers passed one in ten sales for the first time in the September quarter. Four makers say they cannot build enough.",
+    "Cells are next. Exide has finished the first 6 gigawatt hours of its plant and is waiting for customers to approve the product."
+   ],
+   "shares": [
+    [
+     "HEROMOTOCO",
+     "rise",
+     "Going from 30,000 to 45,000 a month"
+    ],
+    [
+     "TVSMOTOR",
+     "rise",
+     "Going to about 80,000 a month"
+    ],
+    [
+     "ATHERENERG",
+     "rise",
+     "Pure electric"
+    ],
+    [
+     "TMPV",
+     "rise",
+     "43% of electric car sales"
+    ],
+    [
+     "M&M",
+     "rise",
+     "Electric SUVs are part of its growth plan"
+    ],
+    [
+     "ENDURANCE",
+     "rise",
+     "Electric sales up 185% in a year"
+    ],
+    [
+     "EXIDEIND",
+     "rise",
+     "Cell plant commissioned in September"
+    ],
+    [
+     "MARUTI",
+     "fall",
+     "Has the most petrol sales to protect"
+    ]
+   ],
+   "ask": [
+    "HEROMOTOCO",
+    "TVSMOTOR",
+    "ATHERENERG",
+    "TMPV",
+    "EXIDEIND",
+    "M&M"
+   ],
+   "notes": [
+    "ev-capacity",
+    "magnets"
+   ],
+   "proof": [
+    {
+     "sym": "ATHERENERG",
+     "page": 3,
+     "quote": "pan-India E2W penetration crossed 10%, netting out at about 11.2% for the full quarter",
+     "who": "Management",
+     "doc": "BSE_ATHERENERG_Oct_2026_297a0f54",
+     "on": "2026-10-30",
+     "url": "https://nsearchives.nseindia.in/corporate/ATHERENERGY_30102026150952_EarningscallQ2FY26signed.pdf",
+     "period": "Oct 2026"
+    },
+    {
+     "sym": "TMPV",
+     "page": 3,
+     "quote": "Our EV market share rose to 43% despite rising competition",
+     "who": "Management",
+     "doc": "BSE_TMPV_Nov_2026_1085efa2",
+     "on": "2026-11-19",
+     "url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_19112026202307_NSEBSETranscriptQ2FY27.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "EXIDEIND",
+     "page": 5,
+     "quote": "completed commissioning of 6 GWh of lithium-ion cell plant in Bengaluru",
+     "who": "Management",
+     "doc": "BSE_EXIDEIND_Nov_2026_cbc41f07",
+     "on": "2026-11-10",
+     "url": "https://nsearchives.nseindia.in/corporate/EXIDEIND_10112026125437_sdSETranscript.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "words": "\\b(electric (vehicle|scooter|car|bus|truck|two)|e-?scooter|EVs?|battery (plant|cell)|charging station|pm e-?drive)\\b"
+  },
+  {
+   "id": "rules",
+   "name": "Fuel and safety rules",
+   "group": "Rules",
+   "series": null,
+   "more": [],
+   "line": "April 2027 brings a tighter fuel limit. More rules sit behind it.",
+   "why": [
+    "The third stage of the fuel-use limit for cars (CAFE 3) is final and starts in April 2027. A draft of the next exhaust standard, BS-VII, names 2029 for cars and 2031 for trucks.",
+    "Each rule adds parts to a vehicle, which pays suppliers and costs the makers. Dates in this field have moved before."
+   ],
+   "table": {
+    "cols": [
+     "Rule",
+     "Date",
+     "State",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Fuel-use limit for cars, third stage (CAFE 3)",
+      "April 2027",
+      "Final notification",
+      "Bosch call, Nov 2026, p5"
+     ],
+     [
+      "Exhaust standard BS-VII, cars",
+      "2029",
+      "Draft",
+      "Bosch call, Nov 2026, p6"
+     ],
+     [
+      "Exhaust standard BS-VII, trucks and buses",
+      "2031",
+      "Draft",
+      "Bosch call, Nov 2026, p6"
+     ],
+     [
+      "Anti-lock brakes, two-wheelers",
+      "Not settled",
+      "Slowed, says Motherson",
+      "Motherson call, Nov 2026, p17"
+     ]
+    ]
+   },
+   "shares": [
+    [
+     "BOSCHLTD",
+     "rise",
+     "Fuel systems and engine control"
+    ],
+    [
+     "ENDURANCE",
+     "rise",
+     "Brake capacity 70% booked"
+    ],
+    [
+     "UNOMINDA",
+     "rise",
+     "Sensors and switches"
+    ],
+    [
+     "TENNIND",
+     "rise",
+     "Exhaust systems; says it is ready for Euro 7"
+    ],
+    [
+     "TMPV",
+     "rise",
+     "Electric cars count in its favour"
+    ],
+    [
+     "MARUTI",
+     "fall",
+     "Pays for the extra technology"
+    ]
+   ],
+   "ask": [
+    "BOSCHLTD",
+    "ENDURANCE",
+    "TENNIND",
+    "UNOMINDA",
+    "MARUTI",
+    "TMPV"
+   ],
+   "notes": [
+    "rules-slip"
+   ],
+   "proof": [
+    {
+     "sym": "BOSCHLTD",
+     "page": 5,
+     "quote": "Following the final gazette notification for CAFE Phase 3 effective April 2027",
+     "who": "Management",
+     "doc": "BSE_BOSCHLTD_Nov_2026_10dc1258",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/BOSCHLTD2024_11112026111138_L2SETranscriptNov2026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "BOSCHLTD",
+     "page": 6,
+     "quote": "BS-VII implementation 2029 for passenger cars and 2031 for commercial vehicles",
+     "who": "Management",
+     "doc": "BSE_BOSCHLTD_Nov_2026_10dc1258",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/BOSCHLTD2024_11112026111138_L2SETranscriptNov2026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "MOTHERSON",
+     "page": 17,
+     "quote": "It came in, and now it will slow down a little bit, but it will eventually come back",
+     "who": "Rajat Jain, on two-wheeler brakes",
+     "doc": "BSE_MOTHERSON_Nov_2026_7b3d4211",
+     "on": "2026-11-13",
+     "url": "https://nsearchives.nseindia.in/corporate/MOTHERSON_13112026170229_SE_Disclosure_Transcript.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "words": "\\b(cafe (norm|iii|3)|bs-?(vii|7)|emission norm|scrappage|e20|ethanol|flex.?fuel|abs (rule|mandate|norm)|bharat ncap)\\b"
+  },
+  {
+   "id": "rain",
+   "name": "Rain and rural demand",
+   "group": "Demand",
+   "series": null,
+   "more": [],
+   "line": "The monsoon ended at 87% of normal. Tractor makers have cut their forecasts.",
+   "why": [
+    "Tractors, entry motorcycles and small trucks follow farm income. This year’s rain was 87% of the long-run average, below the 92% the weather office forecast in April.",
+    "Lenders feel it next, through late instalments. Cholamandalam says it had already cut back on tractor loans."
+   ],
+   "shares": [
+    [
+     "M&M",
+     "rise",
+     "Largest tractor maker; cut its industry forecast to flat"
+    ],
+    [
+     "ESCORTS",
+     "rise",
+     "Tractors; gained half a point of share"
+    ],
+    [
+     "HEROMOTOCO",
+     "rise",
+     "Entry motorcycles"
+    ],
+    [
+     "SHRIRAMFIN",
+     "rise",
+     "Rural truck and tractor loans"
+    ],
+    [
+     "BOSCHLTD",
+     "rise",
+     "Fuel systems for tractors"
+    ],
+    [
+     "BALKRISIND",
+     "flat",
+     "Farm tyres, mostly sold abroad"
+    ]
+   ],
+   "ask": [
+    "M&M",
+    "ESCORTS",
+    "HEROMOTOCO",
+    "SHRIRAMFIN",
+    "CHOLAFIN",
+    "BOSCHLTD"
+   ],
+   "notes": [
+    "tractors"
+   ],
+   "proof": [
+    {
+     "sym": "M&M",
+     "page": 6,
+     "quote": "it's 90% of LPA then and it's now 87%",
+     "who": "Management",
+     "doc": "BSE_M&M_Nov_2026_f3b1f8f1",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/AmitDodani_11112026185839_Intimation_Transcript_Q2F27_Earningscall_05112026.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "ESCORTS",
+     "page": 3,
+     "quote": "monsoon-related disruption to rural sentiment as well as a high base from the last year",
+     "who": "Management",
+     "doc": "BSE_ESCORTS_Nov_2026_79573b42",
+     "on": "2026-11-06",
+     "url": "https://nsearchives.nseindia.in/corporate/ESCORTS2_06112026153848_EKL_2026_11_06_Intimation_of_Transcript_Signed.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "CHOLAFIN",
+     "page": 7,
+     "quote": "we have consciously reduced our exposure to tractor financing",
+     "who": "Management",
+     "doc": "BSE_CHOLAFIN_Nov_2026_ce4d3b38",
+     "on": "2026-11-04",
+     "url": "https://nsearchives.nseindia.in/corporate/lakshmits_04112026184158_TranscriptUpload_Nov2026.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "words": "\\b(monsoon|rainfall|drought|el ni|rabi|kharif|rural (demand|india)|tractor sales|msp)\\b"
+  },
+  {
+   "id": "taxcut",
+   "name": "Last year’s tax cut",
+   "group": "Demand",
+   "series": null,
+   "more": [],
+   "line": "The surge it caused is now the number to beat.",
+   "why": [
+    "Vehicle taxes were cut in September 2025 and sales jumped. From October 2026 every growth figure is measured against that jump.",
+    "A drop in growth over the next two quarters is arithmetic first and weakness second. The two-year growth rate tells you which."
+   ],
+   "shares": [
+    [
+     "MARUTI",
+     "fall",
+     "Largest car maker, so the largest base"
+    ],
+    [
+     "TMPV",
+     "fall",
+     "Says growth will slow on the high base"
+    ],
+    [
+     "ASHOKLEY",
+     "fall",
+     "Calls the cut the trigger for truck demand"
+    ],
+    [
+     "HEROMOTOCO",
+     "fall",
+     "Entry motorcycles"
+    ],
+    [
+     "M&M",
+     "fall",
+     "More than a year since the cut"
+    ]
+   ],
+   "ask": [
+    "MARUTI",
+    "TMPV",
+    "ASHOKLEY",
+    "HEROMOTOCO",
+    "M&M",
+    "BAJAJ-AUTO"
+   ],
+   "notes": [
+    "trucks"
+   ],
+   "proof": [
+    {
+     "sym": "TMPV",
+     "page": 4,
+     "quote": "year-on-year growth rates are likely to moderate due to a high base post-GST 2.0",
+     "who": "Management",
+     "doc": "BSE_TMPV_Nov_2026_1085efa2",
+     "on": "2026-11-19",
+     "url": "https://nsearchives.nseindia.in/corporate/TATAMOTORSSJS_19112026202307_NSEBSETranscriptQ2FY27.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "ASHOKLEY",
+     "page": 8,
+     "quote": "the trigger that was created in the last year, September, October timeframe, because of GST rationalization",
+     "who": "Management",
+     "doc": "BSE_ASHOKLEY_Nov_2026_95f40e81",
+     "on": "2026-11-20",
+     "url": "https://nsearchives.nseindia.in/corporate/ASHOKLEYLAND_20112026143258_47CONCALLTRANSCRIPT16112026.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "words": "\\b(gst (council|rate|cut|2\\.0|collection)|auto sales|passenger vehicle sales|two-?wheeler sales|vahan|fada|siam)\\b"
+  },
+  {
+   "id": "tariffs",
+   "name": "US tariffs",
+   "group": "World",
+   "series": null,
+   "more": [],
+   "line": "The shock was last year. American truck orders are what matters now.",
+   "why": [
+    "Parts makers that sell to America had a bad 2025. This year’s growth is measured against that weak base, so it flatters.",
+    "Sansera says its customers now pay the tariff directly. Bharat Forge says American truck customers are booking capacity 18 to 20 months ahead."
+   ],
+   "shares": [
+    [
+     "BHARATFORG",
+     "fall",
+     "Forgings for American trucks"
+    ],
+    [
+     "RKFORGE",
+     "fall",
+     "Exports to North America"
+    ],
+    [
+     "BALKRISIND",
+     "fall",
+     "Farm tyres to America"
+    ],
+    [
+     "SONACOMS",
+     "fall",
+     "Drive parts to American carmakers"
+    ],
+    [
+     "SANSERA",
+     "flat",
+     "Customers now pay the tariff themselves"
+    ]
+   ],
+   "ask": [
+    "BHARATFORG",
+    "RKFORGE",
+    "BALKRISIND",
+    "SONACOMS",
+    "SANSERA",
+    "MOTHERSON"
+   ],
+   "notes": [
+    "trucks"
+   ],
+   "proof": [
+    {
+     "sym": "RKFORGE",
+     "page": 11,
+     "quote": "North America last year, because of the tariff issues, the market was very lull",
+     "who": "Management",
+     "doc": "BSE_RKFORGE_Nov_2026_d39d2916",
+     "on": "2026-11-06",
+     "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_06112026161508_STExchQ2FY27EarningsCallTranscript.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "SANSERA",
+     "page": 12,
+     "quote": "since now it's being paid through a different mechanism by the customers",
+     "who": "Vikas Goel, on the US tariff",
+     "doc": "BSE_SANSERA_Nov_2026_7a6379ff",
+     "on": "2026-11-13",
+     "url": "https://nsearchives.nseindia.in/corporate/SANSERA_13112026120144_transcript.pdf",
+     "period": "Nov 2026"
+    },
+    {
+     "sym": "BALKRISIND",
+     "page": 4,
+     "quote": "last year Q2 was marred by very low sales from U.S. owing to Tariff situation",
+     "who": "Management",
+     "doc": "BSE_BALKRISIND_Nov_2026_9c83163b",
+     "on": "2026-11-11",
+     "url": "https://nsearchives.nseindia.in/corporate/BALKRISIND_11112026141548_Transcriptletter_signed.pdf",
+     "period": "Nov 2026"
+    }
+   ],
+   "words": "\\b(tariff|trade deal|section 232|us trade|class 8)\\b"
+  }
+ ]
+}

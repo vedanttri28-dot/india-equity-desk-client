@@ -54,7 +54,7 @@ FILE = E.ROOT / "data/cache/boat.pkl"
 
 
 EXTRA = []                                                 # slow figures of the pages built on top of this one, worked out in the same quiet run
-CODE = [Path(__file__).with_name(n + ".py") for n in ("boat", "pm", "tech", "factors", "trade", "openings", "company", "mine", "hedge", "mandate", "desk", "model")]
+CODE = [Path(__file__).with_name(n + ".py") for n in ("boat", "pm", "tech", "factors", "trade", "openings", "company", "mine", "hedge", "mandate", "desk", "model", "front", "notes", "ideas", "drivers", "investors", "charts", "why", "rivals")]
 
 
 def stamp(con):

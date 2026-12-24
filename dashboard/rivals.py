@@ -1,0 +1,218 @@
+"""You against the funds you compete with: every month, every sector, every share, every trade.
+
+Rivals are the schemes measured against the same official benchmark. For a broad fund (more than 14 schemes share the index) they are the largest of its own AMFI category.
+One payload carries everything, so the page can turn it from fund to sector to share without asking again.
+
+What a position earned in a month = (fund weight - benchmark weight at the start of the month) x (share's return - benchmark's return in the month). In basis points: 100 = 1%.
+Sources: the funds' own monthly portfolio files, NSE index files, AMFI NAVs. Share counts are adjusted for splits and bonuses before a trade is called a trade.
+"""
+import json
+import re
+import sqlite3
+import statistics as st
+import sys
+from pathlib import Path
+
+sys.path[:0] = [p for p in (str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1] / "scripts")) if p not in sys.path]
+import boat as B                                                               # noqa: E402
+import pm as P                                                                 # noqa: E402
+import today as T                                                              # noqa: E402
+
+FLAT = 0.10                                                                    # a gap under 0.1% of the fund is no position (10 basis points)
+BROAD = 14
+OHLC = Path(__file__).resolve().parents[1] / "data/ohlc.db"
+SEG = {"Passenger Cars & Utility Vehicles": "Cars and SUVs", "2/3 Wheelers": "Two and three wheelers", "Commercial Vehicles": "Trucks and buses", "Tractors": "Tractors", "Construction Vehicles": "Construction equipment",
+       "Auto Components & Equipments": "Auto parts", "Tyres & Rubber Products": "Tyres", "Airline": "Airlines", "Airport & Airport services": "Airports", "Port & Port services": "Ports", "Shipping": "Shipping",
+       "Logistics Solution Provider": "Logistics", "Transport Related Services": "Logistics", "Road Transport": "Logistics", "E-Retail/ E-Commerce": "Online shopping", "Railway Wagons": "Rail", "Ship Building & Allied Services": "Shipbuilding",
+       "Tour, Travel Related Services": "Travel", "Castings & Forgings": "Forgings and bearings", "Abrasives & Bearings": "Forgings and bearings", "Aerospace & Defense": "Aerospace and defence", "Oil Storage & Transportation": "Storage terminals",
+       "Compressors, Pumps & Diesel Engines": "Engines", "Dealers\u2013Commercial Vehicles, Tractors, Construction Vehicles": "Dealers", "Auto Dealer": "Dealers", "Trading - Minerals": "Minerals trading"}
+WORDS = [(r"two.?wheel|2/3|motorcycle", "Two and three wheelers"), (r"passenger car|automobile", "Cars and SUVs"), (r"tyre|rubber", "Tyres"), (r"auto (component|ancill)|auto part", "Auto parts"), (r"logistic|road|courier|transport s", "Logistics"),
+         (r"port", "Ports"), (r"airline|aviation", "Airlines"), (r"retail|e-?commerce", "Online shopping"), (r"bearing|cast|forg|industrial prod", "Forgings and bearings"), (r"aero|defen", "Aerospace and defence"), (r"commercial serv", "Business services")]
+
+
+def segments(con):
+    """isin -> the part of the industry it is in: NSE's own label, else the label in the fund's file."""
+    def build():
+        out = {i: SEG.get(b, b) for i, b in con.execute("SELECT isin, basic_industry FROM company_classification") if b}
+        own = set(out)
+        for i, x in con.execute("SELECT isin, industry FROM fund_position WHERE superseded_by IS NULL AND industry IS NOT NULL GROUP BY isin, industry ORDER BY count(*)"):      # the label most files print comes last
+            if i not in own:
+                out[i] = next((s for p, s in WORDS if re.search(p, x or "", re.I)), (x or "Other").strip().capitalize())
+        return out
+    return B.mem("rv_seg", build)
+
+
+def rivals(con, key):
+    """(scheme keys with a portfolio, me first; schemes with published returns only; the rule in words)"""
+    t, b = P.tables(con), B.base(con)["schemes"]
+    me = t["bench"].get(key) or {}
+    same = [k for k, x in t["bench"].items() if x["name"] == me.get("name") and k in b and not b[k]["passive"] and x["kind"] != "stand-in"]
+    size = lambda k: -((t["official"].get(k) or {}).get("aum_cr") or P.size_of(b[k]) or 0) if k in b else 0
+    if me.get("name") and 2 <= len([k for k in same if b[k]["live"]]) <= BROAD:
+        rule = f"funds measured against the same benchmark, {me['name']}"
+        live = [k for k in same if b[k]["live"] and k != key]
+    else:
+        cat = (t["official"].get(key) or {}).get("category") or me.get("category")
+        live = [k for k, o in t["official"].items() if cat and o["category"] == cat and k in b and b[k]["live"] and not b[k]["passive"] and k != key]
+        live = sorted(live, key=size)[:7]
+        rule = f"the largest {P.CAT(cat) if cat else 'equity'} funds"
+    houses = {k.split("-")[1] for k in live + [key]}
+    only = [k for k, x in t["bench"].items() if x["name"] == me.get("name") and me.get("name") and (k not in b or not b[k]["live"]) and k.split("-")[1] not in houses and len(live) <= BROAD and "same" in rule]
+    return [key] + sorted(live, key=size), only, rule
+
+
+def ohlc_last(con, isins, d0):
+    """isin -> return from the close of d0 to the newest close, split-adjusted. Also the newest date."""
+    if not OHLC.exists() or not d0:
+        return {}, None
+    o = sqlite3.connect(f"file:{OHLC.as_posix()}?mode=ro", uri=True)
+    try:
+        last = o.execute("SELECT max(date) FROM ohlc WHERE isin = 'INE101A01026'").fetchone()[0] or o.execute("SELECT max(date) FROM ohlc").fetchone()[0]
+        out = {}
+        for i in isins:
+            c = [x for x, in con.execute("SELECT max(adj_close) FROM price_daily WHERE entity = ? AND date IN (?, ?) AND adj_close > 0 GROUP BY date ORDER BY date", (i, d0, last))]
+            if len(c) != 2:
+                c = [x for x, in o.execute("SELECT c FROM ohlc WHERE isin = ? AND date >= ? ORDER BY date", (i, d0))]
+                if any(not 0.6 < b / a < 1.6 for a, b in zip(c, c[1:])):       # a split we cannot adjust for: no figure
+                    continue
+            if len(c) >= 2 and c[0]:
+                out[i] = c[-1] / c[0] - 1
+        return out, last
+    finally:
+        o.close()
+
+
+def r3(x):
+    return None if x is None else round(x, 3)
+
+
+def versus(con, key):
+    B.fresh(con)
+    if key not in B.base(con)["schemes"]:
+        return {"found": False}
+    return B.mem(("versus", key), lambda: _versus(con, key))
+
+
+def _versus(con, key):
+    b, t = B.base(con)["schemes"], P.tables(con)
+    ks, only, rule = rivals(con, key)
+    newest = max(b[k]["last"] for k in ks)
+    first = min(b[key]["months"])
+    months, p = [], first
+    while p <= newest:
+        months.append(p); p = B.back(p, -1)
+    fx, sg, nav = B.facts(con), segments(con), B.navs(con)
+    ix = (t["bench"].get(key) or {}).get("name") or "NIFTY 500"
+    lev = P.level(con, ((t["bench"].get(key) or {}).get("legs") or [["NIFTY 500", 1]])[0][0])[0]
+    idx, rows = {}, []
+
+    def at(i):
+        if i not in idx:
+            f = fx.get(i) or {"symbol": i, "name": i, "size": "Small"}
+            idx[i] = len(rows)
+            rows.append([f["symbol"], f["name"], sg.get(i, "Other"), i, f["size"]])
+        return idx[i]
+    W, how, moves = {}, {}, {}
+    for k in ks:
+        W[k], how[k], moves[k], prev = {}, {}, {}, None
+        for p in months:
+            m = b[k]["months"].get(p)
+            pos = B.pos_of(con, k, p) if m else None
+            if pos:
+                W[k][p] = {at(i): r3(w) for i, (w, v, q) in pos.items() if w}
+                if prev:
+                    f, a, mv = B.split_factor(con, prev, p), B.pos_of(con, k, prev), {}
+                    for i in set(a) | set(pos):
+                        q0, q1 = a.get(i, (0, 0, 0))[2] * f.get(i, 1), pos.get(i, (0, 0, 0))[2]
+                        if not q0 and not q1:
+                            continue
+                        px = pos[i][1] / q1 if q1 else a[i][1] / q0 if q0 else 0
+                        ch = q1 / q0 - 1 if q0 else None
+                        if q0 and q1 and abs(ch) <= B.STILL:
+                            continue
+                        what = "N" if not q0 else "X" if not q1 else "A" if ch > 0 else "T"
+                        cr, aum = (q1 - q0) * px, m["aum"] or 0
+                        mv[at(i)] = [what, None if ch is None or not q1 else round(100 * ch, 1), round(cr, 2), round(1e4 * cr / aum, 1) if aum else None]
+                    moves[k][p] = {"from": prev, "m": mv}
+                prev = p
+            elif prev:                                                         # no file this month: the last one is carried and marked
+                W[k][p] = W[k][months[months.index(p) - 1]]
+                how[k][p] = prev
+    bench = {p: {at(i): r3(w) for i, w in P.bench_w(con, key, p).items()} for p in [B.back(first)] + months}
+    R = {}
+    for p in months:
+        got = P.rets(con, B.back(p))
+        R[p] = {n: r3(100 * got[i]) for i, n in idx.items() if i in got}
+    now, last = ohlc_last(con, list(idx), B.month_end(con, newest))
+    now = {idx[i]: r3(100 * x) for i, x in now.items()}
+    wb = bench[newest]
+    cov = sum(w for i, w in wb.items() if i in now)
+    ixnow = level_now(con, ((t["bench"].get(key) or {}).get("legs") or [["NIFTY 500", 1]])[0][0], B.month_end(con, newest))
+    if ixnow is None and cov > 80:
+        ixnow = sum(w * now[i] for i, w in wb.items() if i in now) / cov
+    F = []
+    for k in ks + only:
+        o, s = t["official"].get(k) or {}, b.get(k) or {}
+        F.append({"key": k, "name": short(s.get("name") or o.get("scheme") or k), "full": s.get("name") or o.get("scheme"), "house": s.get("house_name") or P.house_name(con, k.split("-")[1]), "me": k == key, "files": k in W,
+                  "who": [{"name": w["name"], "since": w["since"], "role": w["role"]} for w in (t["who"].get(k) or [])[:3]], "size": round(o.get("aum_cr") or 0) or None,
+                  "ret": {str(y): o.get(f"direct_{y}y") for y in (1, 3, 5, 10)}, "months": sorted(m for m in s.get("months", {}) if k in W), "nav": {p: r3(100 * x) for p, x in (nav.get(k) or {}).items() if p >= first}, "carried": how.get(k) or {}})
+    o = t["official"].get(key) or {}
+    return {"found": True, "key": key, "rule": rule, "bench": {"name": ix, "ret": {str(y): o.get(f"bench_{y}y") for y in (1, 3, 5, 10)}, "month": {p: r3(100 * x) for p, x in lev.items() if p >= first}}, "ret_on": T.day(o["as_of"]) if o.get("as_of") else None,
+            "months": months, "start": B.back(first), "funds": F, "rows": rows, "w": W, "b": bench, "r": R, "mv": moves, "now": {"r": now, "bench": r3(ixnow), "from": T.day(B.month_end(con, newest)), "to": T.day(last) if last else None}, "flat": FLAT,
+            "src": [["Holdings and share counts", "each fund house's own monthly portfolio file"], ["Benchmark weights", "NSE index files, worked out from today's members and free float"], ["Fund returns", "AMFI month-end NAV, direct plan, after costs"],
+                    ["Share returns", "NSE closing prices, adjusted for splits and bonuses; for a few small shares, the price inside the fund files"]]}
+
+
+def level_now(con, ix, d0):
+    n = P.LEVEL.get(ix, ix)
+    r = con.execute("SELECT close FROM index_daily WHERE lower(index_name) = lower(?) AND date IN (?, (SELECT max(date) FROM index_daily WHERE lower(index_name) = lower(?))) ORDER BY date", (n, d0, n)).fetchall()
+    return 100 * (r[1][0] / r[0][0] - 1) if len(r) == 2 else None
+
+
+def short(n):
+    n = re.sub(r"\s*(transportation (and|&) logistics|fund|direct|growth|mutual)\b.*$", "", n or "", flags=re.I).strip(" -")
+    return {"Aditya Birla Sun Life": "Aditya Birla", "ICICI Prudential": "ICICI Pru"}.get(n, n)
+
+
+# ---- the same sums in Python, for the stories, the notes and the test
+
+def earned(v, k, p, against="b"):
+    """share index -> basis points earned in month p by holding a different weight from the benchmark (or from another fund)."""
+    ps = [v["start"]] + v["months"]
+    q = ps[ps.index(p) - 1]
+    w, r, m = v["w"][k].get(q), v["r"][p], v["bench"]["month"].get(p)
+    if w is None or m is None:
+        return {}
+    o = v["b"][q] if against == "b" else v["w"][against].get(q)
+    if o is None:
+        return {}
+    return {i: (w.get(i, 0) - o.get(i, 0)) * (r[i] - m) for i in set(w) | set(o) if i in r}
+
+
+def total(v, k, ps, against="b"):
+    out = {}
+    for p in ps:
+        for i, x in earned(v, k, p, against).items():
+            out[i] = out.get(i, 0) + x
+    return out
+
+
+def _selftest(con=None):
+    own = con is None
+    con = con or sqlite3.connect(f"file:{(Path(__file__).resolve().parents[1] / 'data/research.db').as_posix()}?mode=ro", uri=True)
+    k = "s-uti-utitransportationandlogistics"
+    v = _versus(con, k)
+    live = [f for f in v["funds"] if f["files"]]
+    assert v["found"] and live[0]["key"] == k and 4 <= len(live) <= 8 and all("transport" in f["full"].lower() for f in v["funds"]), [f["full"] for f in v["funds"]]
+    p = v["months"][-2]
+    for f in live[:2]:                                                         # what the positions earned must sit close to what the NAV did against the benchmark
+        got = [(sum(earned(v, f["key"], q).values()) / 100, f["nav"][q] - v["bench"]["month"][q]) for q in v["months"][1:] if q in f["nav"] and q in v["bench"]["month"]]
+        assert len(got) > 8 and st.median(abs(a - c) for a, c in got) < 0.6, (f["name"], got)
+    assert abs(sum(v["b"][p].values()) - 100) < 0.5
+    if own:
+        con.close()
+
+
+if __name__ == "__main__":
+    _selftest()
+    print("rivals self-test passed")

@@ -7,6 +7,8 @@ import math
 import re
 import statistics as st
 import sys
+from bisect import bisect_right
+from calendar import monthrange
 from datetime import date
 from pathlib import Path
 
@@ -20,7 +22,7 @@ import today as T                                                              #
 import ohlc                                                                    # noqa: E402
 
 PARTS = {"trend": ("Trend", 30), "strength": ("Against the market", 25), "momentum": ("Momentum", 15), "volume": ("Volume", 15), "risk": ("Room and risk", 15)}      # judgement, never fitted to returns
-SPAN = {21: "1 month", 63: "3 months", 126: "6 months", 252: "12 months"}
+SPAN = {21: "1 month", 63: "3 months", 126: "6 months", 252: "1 year"}        # each is counted from the same date that many months earlier, see ago()
 
 
 def sma(x, n):
@@ -87,8 +89,17 @@ def levels(h, l, c, a, days=250):
     return [(st.mean(p for p, _ in g), len(g), max(i for _, i in g)) for g in out if len(g) >= 2]
 
 
-def ret(x, n):
-    return float(x[-1] / x[-1 - n] - 1) if len(x) > n and x[-1 - n] > 0 else None
+def ago(d, months, slack=10):
+    """Place of the last session on or before the same date some months earlier. The one rule for '1 month', '3 months' and '1 year' on every page; None when the history is too short."""
+    e = date.fromisoformat(d[-1])
+    y, m = divmod(e.year * 12 + e.month - 1 - months, 12)
+    day = next(date(y, m + 1, k) for k in range(e.day, 0, -1) if k <= monthrange(y, m + 1)[1])
+    j = bisect_right(d, day.isoformat()) - 1
+    return j if j >= 0 and (day - date.fromisoformat(d[j])).days <= slack else None
+
+
+def ret(x, j):
+    return float(x[-1] / x[j] - 1) if j is not None and x[j] > 0 and x[-1] > 0 else None
 
 
 def index_line(con, name, days):
@@ -131,7 +142,7 @@ def read(con, isin):
     ups = sum(v[-50:][i] for i in range(min(50, n)) if n - 50 + i > 0 and c[n - min(50, n) + i] > c[n - min(50, n) + i - 1])
     lv = levels(h, l, c, A[-1])
     out = {"d": d, "o": o, "h": h, "l": l, "c": c, "v": v, "m": m, "rsi": R, "macd": mac, "sig": sig, "obv": obv, "x500": x500, "xs": xs, "sx": sx, "atr": float(A[-1]), "n": n, "f": f,
-           "rs": {k: (ret(c, k), ret(x500, k), ret(xs, k) if xs is not None else None) for k in SPAN}, "high": float(back[0]), "low": float(back[1]), "fall": float(fall[-1]), "worst": float(fall.min()),
+           "rs": {k: (ret(c, j), ret(x500, j), ret(xs, j) if xs is not None else None) for k in SPAN for j in [ago(d, k // 21)]}, "high": float(back[0]), "low": float(back[1]), "fall": float(fall[-1]), "worst": float(fall.min()),
            "vol": {k: float(lr[-k:].std(ddof=1) * 252 ** .5) for k in (20, 60, 250) if len(lr) >= k}, "gaps": int((abs(g[-250:]) > .03).sum()), "vb": vb, "ups": float(ups / v[-50:].sum()) if v[-50:].sum() else None, "levels": lv, "full": sum(r[1] is not None for r in rows) / len(rows)}
     return out
 
@@ -183,11 +194,13 @@ def setup(r):
     """The patterns a chart reader would name today, each with the plain rule that found it."""
     c, h, l, v, m, out = r["c"], r["h"], r["l"], r["v"], r["m"], []
     n = r["n"]
-    busy = v[-1] / r["vb"][20] if r["vb"][20] else 1
+    u = float(np.median(v[-61:-1]))                                             # the usual volume, as everywhere: the middle of the 60 sessions before
+    busy = v[-1] / u if u else 1
+    much = f"{busy:.0f}" if busy >= 3 else f"{busy:.1f}"
     hi55 = h[-56:-1].max() if n > 56 else None
     add = lambda name, tone, text: out.append({"name": name, "tone": tone, "text": text})
     if hi55 and c[-1] > hi55:
-        add("Broke out", "good", f"Closed above the highest price of the last 55 sessions ({hi55:,.0f})" + (f" on {busy:.1f} times its normal volume." if busy >= 1.5 else ", but without extra volume, which makes it easier to fail."))
+        add("Broke out", "good", f"Closed above the highest price of the last 55 sessions ({hi55:,.0f})" + (f" on {much} times its usual volume." if busy >= 1.5 else ", but without extra volume, which makes it easier to fail."))
     if n > 56 and c[-1] < l[-56:-1].min():
         add("Broke down", "bad", f"Closed below the lowest price of the last 55 sessions ({l[-56:-1].min():,.0f}).")
     if n > 200 and c[-1] > m[200][-1] and m[50][-1] > m[200][-1] and abs(c[-1] / m[50][-1] - 1) < .02 and c[-1] < h[-20:].max() * .97:
@@ -211,7 +224,7 @@ def setup(r):
         if c[b] > c[a] * 1.01 and dv[b] < dv[a] - 5 and dv[a] > 60:
             add("Tiring", "mid", "The price made a new high but momentum did not. The rise is losing force.")
     if busy >= 3:
-        add("Unusual volume", "mid", f"Yesterday's volume was {busy:.1f} times normal. Look for news before reading the chart.")
+        add("Unusual volume", "mid", f"On {T.day(r['d'][-1])} the volume was {much} times its usual. Look for news before reading the chart.")
     return out
 
 
@@ -240,14 +253,15 @@ def tech(con, isin):
     rel = lambda n: None if r["rs"][n][0] is None or r["rs"][n][1] is None else 100 * (r["rs"][n][0] - r["rs"][n][1])
     say = []
     r6 = rel(126) if rel(126) is not None else rel(63)
+    pt = lambda x: f"{abs(x):.0f} point" + ("" if round(abs(x)) == 1 else "s")
     say.append(why)
     if r6 is not None:
-        say.append(f"Over {'six' if rel(126) is not None else 'three'} months it is {abs(r6):.0f} points {'ahead of' if r6 > 0 else 'behind'} the Nifty 500" + (f", and over the last month {abs(rel(21)):.0f} points {'ahead' if rel(21) > 0 else 'behind'}." if rel(21) is not None else "."))
+        say.append(f"Over {'six' if rel(126) is not None else 'three'} months it is {pt(r6)} {'ahead of' if r6 > 0 else 'behind'} the Nifty 500" + ("." if rel(21) is None else ", and over the last month level with it." if abs(rel(21)) < .5 else f", and over the last month {pt(rel(21))} {'ahead' if rel(21) > 0 else 'behind'}."))
     q = r["rsi"][-1]
     say.append("Momentum is strong." if q > 60 else "Momentum is weak." if q < 40 else "Momentum is in the middle: neither side is in charge.")
     if r["ups"]:
         say.append(f"In the last 50 sessions {100 * r['ups']:.0f}% of the volume came on up days" + (", a sign of buying." if r["ups"] > .56 else ", a sign of selling." if r["ups"] < .44 else ", which is balanced."))
-    say.append(f"A normal day moves it about {100 * a / c:.1f}%." + (f" It is {abs(100 * r['fall']):.0f}% below its high of the last year." if r["fall"] < -.02 else " It is at or near its high of the last year."))
+    say.append(f"Its daily range, opening jumps included, averaged {100 * a / c:.1f}% over the last 14 sessions." + (f" It is {abs(100 * r['fall']):.0f}% below its high of the last year." if r["fall"] < -.02 else " It is at or near its high of the last year."))
     # what a chart reader would do with a decision already taken on fundamentals
     stretch = (c / m[50][-1] - 1) / (a / c) if m[50][-1] == m[50][-1] else 0
     timing = (("Wait", "The trend is down. If the fundamental case is strong, a chart reader would still wait for the price to get back above its 200-day average, or buy a first small part only.") if k == "down" else
@@ -264,7 +278,7 @@ def tech(con, isin):
     figures = [("Price", tidy(c), f"Close on {T.day(r['d'][-1])}")] + [(f"{n}-day average", tidy(float(m[n][-1])) if m[n][-1] == m[n][-1] else "Not enough prices", f"Price is {100 * (c / m[n][-1] - 1):+.1f}% from it, average {'rising' if (slope(m[n]) or 0) > 0 else 'falling'}" if m[n][-1] == m[n][-1] else "") for n in (20, 50, 100, 200)] + [
         ("High of the year", tidy(r["high"]), f"{100 * (c / r['high'] - 1):.1f}% from here"), ("Low of the year", tidy(r["low"]), f"{100 * (c / r['low'] - 1):+.1f}% above it"),
         ("RSI, 14 days", f"{q:.0f}", "Over 70 is hot, under 30 is cold"), ("MACD", "Above its signal" if r["macd"][-1] > r["sig"][-1] else "Below its signal", f"{100 * (r['macd'][-1] - r['sig'][-1]) / c:+.2f}% of the price"),
-        ("20-day change", f"{100 * ret(r['c'], 20):+.1f}%", "Rate of change"), ("Normal daily range", f"{100 * a / c:.1f}%", f"Average true range, 14 days: {tidy(a)}"),
+        ("20-day change", f"{100 * ret(r['c'], -21):+.1f}%", "Rate of change"), ("Normal daily range", f"{100 * a / c:.1f}%", f"Average true range, 14 days: {tidy(a)}"),
         ("Volatility a year", f"{100 * r['vol'].get(60, r['vol'].get(20, 0)):.0f}%", "From the last 60 sessions"), ("Largest fall in a year", f"{100 * r['worst']:.0f}%", "Peak to low, closing prices"), ("Opening jumps over 3%", str(r["gaps"]), "In the last 250 sessions"),
         ("Volume, last 5 days", f"{r['vb'][5] / v20:.1f} times" if v20 else "Not known", "Against its 20-day average"), ("Volume, 20 days", f"{v20 / r['vb'][50]:.1f} times" if r["vb"][50] else "Not known", "Against its 50-day average"),
         ("Delivery a day", f"₹{f['delivery']:,.0f} crore" if f.get("delivery") else "Not known", "Shares really changing hands, average"), ("Money flow (OBV)", "Rising" if r["obv"][-1] > r["obv"][-21] else "Falling", "Volume added on up days, taken off on down days, over 20 sessions")]

@@ -91,6 +91,14 @@ def numbers(con, isin):
         if k in P[s] and not (lender and k in ("Free Cash Flow", "Working Capital Days", "Debtor Days", "Inventory Days")):
             years.append({"name": n, "unit": "%" if "%" in k else "", "v": [P[s][k].get(c) if c != "TTM" else None for c in cols]})
     quarters = [x for x in (line(qt, k, n, q) for k, n in names if k != "Dividend Payout %") if x]
+    # a split or bonus after the vendor's page was read: put earnings a share on today's share count, as the price is
+    ex = [d for d, x in con.execute("SELECT event_date, description FROM catalyst_calendar WHERE isin = ? AND kind LIKE 'ex_date:%' AND event_date > ? AND event_date <= (SELECT max(date) FROM price_daily WHERE entity = ?)", (isin, on, isin)) if re.search(r"split|sub-?division|bonus", x or "", re.I)]
+    v, eps = con.execute("SELECT price, pe FROM valuation_snapshot WHERE isin = ?", (isin,)).fetchone() if ex else None, pl.get("EPS in Rs", {}).get("TTM")
+    if v and v[0] and v[1] and eps and eps > 0:
+        for x in years + quarters:
+            if x["name"] == "Earnings a share":
+                x["v"] = [None if e is None else round(e * v[0] / v[1] / eps, 1) for e in x["v"]]
+                x["name"] = "Earnings a share, split adjusted"
     top = "Revenue" if lender else "Sales"
     S, N = pl.get(top, {}), pl.get("Net Profit", {})
     qs, qn = qt.get(top, {}), qt.get("Net Profit", {})

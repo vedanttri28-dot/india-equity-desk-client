@@ -60,8 +60,18 @@ FEEDS = {"Economic Times": ["https://economictimes.indiatimes.com/markets/rssfee
          "The Guardian": ["https://www.theguardian.com/uk/business/rss"], "Al Jazeera": ["https://www.aljazeera.com/xml/rss/all.xml"], "MarketWatch": ["https://feeds.content.dowjones.io/public/rss/mw_topstories"],
          "OilPrice": ["https://oilprice.com/rss/main"], "Financial Times": ["https://www.ft.com/markets?format=rss"], "New York Times": ["https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"],
          "Investing.com": ["https://www.investing.com/rss/news_11.rss"], "US Federal Reserve": ["https://www.federalreserve.gov/feeds/press_all.xml"]}
+_ET, _BL, _BS = "https://economictimes.indiatimes.com/", "https://www.thehindubusinessline.com/{}/feeder/default.rss", "https://www.business-standard.com/rss/{}.rss"
+TRADE = {"ET Infra": ["https://infra.economictimes.indiatimes.com/rss/" + x for x in ("ports-shipping", "aviation", "railways", "roads-highways", "logistics")],      # read only when someone searches a word; each answered on 24 Dec 2026
+         "ET EnergyWorld": ["https://energy.economictimes.indiatimes.com/rss/oil-and-gas"], "ET Retail": ["https://retail.economictimes.indiatimes.com/rss/e-commerce"],
+         "Economic Times": [_ET + x for x in ("industry/rssfeeds/13352306.cms", "industry/auto/rssfeeds/64829342.cms", "news/company/rssfeeds/2143429.cms", "industry/energy/rssfeeds/13358350.cms")],
+         "BusinessLine": [_BL.format(x) for x in ("companies", "economy/logistics", "markets/commodities", "markets/stock-markets", "news")],
+         "Business Standard": [_BS.format(x) for x in ("industry/auto-21701", "industry/aviation-21703", "industry-217", "markets/commodities-10608", "world-news-221")],
+         "Mint": ["https://www.livemint.com/rss/industry", "https://www.livemint.com/rss/news"], "The Hindu": ["https://www.thehindu.com/business/Industry/feeder/default.rss", "https://www.thehindu.com/business/feeder/default.rss"],
+         "Autocar Professional": ["https://www.autocarpro.in/rssfeeds/all"], "Rushlane": ["https://www.rushlane.com/feed"], "Electrive": ["https://www.electrive.com/feed/"], "The Loadstar": ["https://theloadstar.com/feed/"],
+         "gCaptain": ["https://gcaptain.com/feed/"], "Splash247": ["https://splash247.com/feed/"], "Hellenic Shipping News": ["https://www.hellenicshippingnews.com/feed/"]}
+BING = True                                                                    # off in the clients' copy: that feed is for personal reading only
 _mem, _lock, _busy = {}, threading.RLock(), {}
-POOL = ThreadPoolExecutor(12, thread_name_prefix="feeds")
+POOL = ThreadPoolExecutor(16, thread_name_prefix="feeds")
 
 
 def memo(key, ttl, fn):
@@ -678,24 +688,26 @@ def feed(url, source=None, ttl=300):
 def wire(con, q):
     """Every article we can reach for the words, newest first: Bing News, the publishers' own feeds, and the filings and press we store."""
     ws = [w for w in re.findall(r"[a-z0-9&]+", q.lower()) if len(w) > 1] or [q.lower()]
-    pats = [re.compile(rf"\b{re.escape(w)}", re.I) for w in ws]
+    pats = [re.compile(rf"\b{re.escape(w)}" + (r"(e?s)?\b" if len(w) < 5 else ""), re.I) for w in ws]      # a short word must stand alone: "port" is not "portal"
     hit = lambda t: all(p.search(t) for p in pats)
     e = quote_plus(q)
     bing = [f"https://www.bing.com/news/search?q={e}&format=rss&mkt=en-IN", f"https://www.bing.com/news/search?q={e}&format=rss&mkt=en-IN&first=11", f"https://www.bing.com/news/search?q={e}&format=rss&mkt=en-US",
-            f"https://www.bing.com/news/search?q={e}&format=rss&mkt=en-IN&qft=sortbydate%3d%221%22", f"https://www.bing.com/news/search?q={e}+india+stocks&format=rss&mkt=en-IN"]
-    jobs = [(u, None, 240) for u in bing] + [(u, n, 300) for n, us in FEEDS.items() for u in us]
+            f"https://www.bing.com/news/search?q={e}&format=rss&mkt=en-IN&qft=sortbydate%3d%221%22", f"https://www.bing.com/news/search?q={e}+india+stocks&format=rss&mkt=en-IN"] if BING else []
+    jobs = [(u, None, 240) for u in bing] + [(u, n, 300) for n, us in FEEDS.items() for u in us] + [(u, n, 900) for n, us in TRADE.items() for u in us]
     todo, t0 = [POOL.submit(feed, *j) for j in jobs], time.time()               # they load while our own filings are read; a slow site finishes in the background and is there on the next call
-    like = " AND ".join("n.headline LIKE ? ESCAPE '!'" for _ in ws)
-    args = ["%" + re.sub(r"([%_!])", r"!\1", w) + "%" for w in ws]
+    like = " AND ".join("' ' || n.headline LIKE ? ESCAPE '!'" for _ in ws)
+    args = ["% " + re.sub(r"([%_!])", r"!\1", w) + "%" for w in ws]
     isin = next((h["isin"] for h in find(con, q)["hits"][:1] if h.get("isin")), None)
     since = (T.now() - timedelta(days=400)).isoformat()
     ours = con.execute(f"SELECT n.headline, n.source_url, n.source, n.announced_at, n.isin FROM news_item n WHERE n.announced_at >= ? AND NOT (n.source_type = 'press' AND (n.headline LIKE '%House Q%' OR n.headline LIKE '%House Q%' OR n.headline LIKE '%House Q%')) AND ({like}{' OR n.isin = ?' if isin else ''}) ORDER BY n.announced_at DESC LIMIT 120", (since, *args, *([isin] if isin else []))).fetchall()
     nm = names(con)
     wait_for(todo, timeout=max(0.3, 2.6 - (time.time() - t0)))
+    if sum(hit(r["headline"]) for f in todo if f.done() for r in f.result()) < 12:            # few articles so far: give the slower publishers their chance
+        wait_for(todo, timeout=2.5)
     got = [f.result() if f.done() else [] for f in todo]
     late = sum(not f.done() for f in todo)
     rows = [{**r, "from": "World press"} for g in got[:len(bing)] for r in g] + [{**r, "from": "Publisher feed"} for g in got[len(bing):] for r in g if hit(f"{r['headline']} {r['more']}")]
-    rows += [{"headline": strip(h)[:300], "url": u if re.match(r"https?://", u or "") else None, "source": (nm[i]["symbol"] + ", " if i in nm else "") + ("NSE filing" if s.startswith("NSE") else s), "at": a, "more": "", "from": "Filing" if s.startswith("NSE") else "Regulator" if s.startswith(("RBI", "SEBI")) else "Indian press", "isin": i} for h, u, s, a, i in ours]
+    rows += [{"headline": strip(h)[:300], "url": u if re.match(r"https?://", u or "") else None, "source": (nm[i]["symbol"] + ", " if i in nm else "") + ("NSE filing" if s.startswith("NSE") else s), "at": a, "more": "", "from": "Filing" if s.startswith("NSE") else "Regulator" if s.startswith(("RBI", "SEBI")) else "Indian press", "isin": i} for h, u, s, a, i in ours if i == isin and i or hit(strip(h))]
     seen, out = set(), []
     for r in sorted(rows, key=lambda r: (r["at"] or "", r["from"] == "World press"), reverse=True):
         k = re.sub(r"[^a-z0-9]+", "", r["headline"].lower())[:70] + (r.get("isin") or "" if r["from"] == "Filing" else "")

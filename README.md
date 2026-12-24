@@ -1,24 +1,24 @@
 # India fund desk
 
-A research desk for people who run or follow Indian equity funds. Pick any scheme, and every page follows it: its holdings, its own benchmark, its rivals, the companies it owns and what moves them.
+A research desk for the managers of Indian equity funds, set up first for transport and logistics funds. It looks for what managements, suppliers and rivals have said that the market has not put together yet, and shows the page each figure comes from.
 
-![Home page](docs/home.png)
+![Today](docs/home.png)
 
-| A fund as a map | A company file |
+| Rivals, month by month | A driver and who it touches |
 |---|---|
-| ![Fund holdings sized by weight and coloured by move](docs/fund.png) | ![Price chart with averages and levels](docs/company.png) |
+| ![Transport funds against each other](docs/rivals.png) | ![Oil: history, gainers and losers](docs/driver.png) |
 
-![Fund houses](docs/houses.png)
+![A share: what happened and why](docs/share.png)
 
 ## What it answers
 
-- **My fund.** Am I ahead of my benchmark, and which holdings did it? Where is my risk, and what would a hedge held for a quarter have done?
-- **A trade.** The case for and against, what the closest rivals did, and what the trade does to the fund's limits.
-- **A company.** Price and chart levels, ten years of statements, who owns it, brokers' published targets (always marked as estimates), and what management said on calls.
-- **Rivals.** Each fund house's portfolios month by month, who holds the same things, and how often a scheme beat its benchmark.
-- **The market.** World markets, sectors, the supply chain between Indian industries, and what tends to move together.
-
-It covers the NIFTY 500 companies and about 850 schemes from some 50 fund houses. For a few houses only returns are readable, not portfolios. A model runs in the background, and the lists of what to check next follow it.
+- **Today.** What moved, why, and what is still unexplained.
+- **Opportunities.** Gaps between what companies said and what has happened since, with quotes and page numbers.
+- **Rivals.** Only funds of the same category: the whole fund, then the sector, then the share, for every month on file.
+- **Drivers.** Oil, metals, the rupee, war, rules and rain: who gains, who loses, and what past moves of this size did.
+- **Charts.** One quarter to thirty years, with averages, volume and RSI.
+- **Investors.** How the published methods of well-known investors would read each share. This is our reading, not theirs.
+- **Search.** Type any word to get filings and articles.
 
 ## Run it
 
@@ -33,12 +33,12 @@ The first start unpacks the figures into `data/`: about 1.2 GB on disk, and a mi
 
 ## How it works
 
-- `web/` is the page itself: plain HTML, CSS and JavaScript with [Alpine](https://alpinejs.dev), no build step.
+- `web/` is the page itself: plain HTML, CSS and JavaScript, no library and no build step.
 - `dashboard/` answers the page's questions in Python, from a read-only SQLite database.
 - `db/` holds that database, compressed and split into parts.
 - `streamlit_app.py` puts the page inside Streamlit and passes questions and answers between the two. `web/bridge.js` is the other half.
 
-Portfolios, notes and followed funds that you type stay in your own browser.
+Holdings that you type stay in your own browser unless the owner has given you a saving code.
 
 ## Where the figures come from
 
@@ -49,14 +49,13 @@ Portfolios, notes and followed funds that you type stay in your own browser.
 | Results, announcements, ownership, large deals | NSE filings |
 | Daily prices | Yahoo Finance, checked against NSE's daily files |
 | Restated ratios and ten-year statements | Screener.in |
-| Links between industries | MoSPI Supply and Use Tables, 2023-24 |
 | Rates, currencies, commodities | RBI, ECB, Yahoo Finance |
 
 The figures belong to those sources and keep their terms. Check them before you reuse the data, above all for anything commercial.
 
 ## Read this before you use a number
 
-- This is a dated copy, not a live feed. The date of the newest price is at the top left of every page.
+- This is a dated copy, not a live feed. Each page says which day its prices are from.
 - Fund portfolios are published once a month, with a delay. A holding may have changed since.
 - Figures read by a program can be wrong. Pages say which ones are filed, estimated or not checked.
 - It is research information only. It is not investment advice, not an offer to buy or sell, and not connected to or endorsed by any fund house, broker or exchange named in it.

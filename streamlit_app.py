@@ -41,7 +41,6 @@ HERE = Path(__file__).resolve().parent
 DAYS, KEEP = 14, 180                                                           # how long one sign-in lasts in a browser: for looking, for saving
 EVERY = 900                                                                    # seconds between two looks for newer figures
 SHORT = 10                                                                     # a code shorter than this is not accepted as set up
-OWNER = {"sync", "method", "graduation", "blockers", "compliance"}                       # pages that are not in this copy
 st.set_page_config(page_title="Fund desk", page_icon=str(HERE / "web/vendor/icon-192.png"), layout="wide", initial_sidebar_state="collapsed")
 
 
@@ -143,26 +142,28 @@ def look(man):
 
 def opened(man):
     """Put the figures in place, load the pages' own code, and switch off what only makes sense on the owner's PC."""
-    for rel, f in man["files"].items():
-        dst, came = HERE / rel, HERE / "next" / rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        mark = dst.with_name(dst.name + ".from")
-        if there(man, rel):
-            continue
-        if man.get("tag"):                                                     # from the release page: unpacked already
-            mark.unlink(missing_ok=True)
-            came.replace(dst)
-            if rel.endswith(".zip"):
-                with zipfile.ZipFile(dst) as z:
-                    z.extractall(HERE)
+    with ThreadPoolExecutor(3) as three:
+        for rel, f in man["files"].items():
+            dst, came = HERE / rel, HERE / "next" / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            mark = dst.with_name(dst.name + ".from")
+            if there(man, rel):
+                continue
+            if man.get("tag"):                                                     # from the release page: unpacked already
+                mark.unlink(missing_ok=True)
+                came.replace(dst)
+                if rel.endswith(".zip"):
+                    with zipfile.ZipFile(dst) as z:
+                        z.extractall(HERE)
+                mark.write_text(man["built"])
+                continue
+            tmp = dst.with_name(dst.name + ".new")
+            with tmp.open("wb") as out:
+                for i in range(0, len(f["parts"]), 3):                             # three at a time: about twice as fast, and never more than three in memory
+                    for b in three.map(lambda p: lzma.decompress((HERE / "db" / p).read_bytes()), f["parts"][i:i + 3]):
+                        out.write(b)
+            tmp.replace(dst)
             mark.write_text(man["built"])
-            continue
-        tmp = dst.with_name(dst.name + ".new")
-        with tmp.open("wb") as out:
-            for p in f["parts"]:
-                out.write(lzma.decompress((HERE / "db" / p).read_bytes()))
-        tmp.replace(dst)
-        mark.write_text(man["built"])
     for p in [*(HERE / "dashboard").glob("*.py"), *(HERE / "scripts").rglob("*.py")]:
         os.utime(p, (man["stamp"], man["stamp"]))
     sys.path[:0] = [p for p in (str(HERE / "dashboard"), str(HERE / "scripts")) if p not in sys.path]
@@ -170,7 +171,6 @@ def opened(man):
 
     import server
     import markets
-    import statements
     import today
     built = man["built"]
 
@@ -179,27 +179,17 @@ def opened(man):
         old = not px or (t.date() - today.date.fromisoformat(px)).days > 5
         return {"ok": not old, "problems": [f"Prices in this copy stop at {today.day(px) if px else 'an unknown date'}."] if old else [], "updated": built, "prices": px and today.day(px, False)}
     today.status = status
-    markets.feed = lambda *a, **k: []                                           # Bing's feed and Yahoo's live prices are for one person's own reading, so they stay on the owner's PC
+    markets.BING = False                                                       # Bing's feed and Yahoo's live prices are for one person's own reading, so they stay on the owner's PC; publishers' own feeds are open to all
     markets.one_quote = markets.bars = lambda *a, **k: None
     markets.far = lambda *a, **k: []
     markets.lookup = lambda q: {"rows": [], "error": "Only the markets on this list are in this copy."}
     markets.LIVE.q, markets.LIVE.every, markets.LIVE.at = {}, 1e9, time.time()
-    said = HERE / "data/statements.db"
-    if said.exists():
-        def books(con, isin, *a, **k):
-            c = sqlite3.connect(f"file:{said.as_posix()}?mode=ro", uri=True)
-            try:
-                r = c.execute("SELECT body FROM books WHERE isin = ?", (isin,)).fetchone()
-            finally:
-                c.close()
-            return json.loads(gzip.decompress(r[0])) if r else {"found": False}
-        statements.books = books
     con = sqlite3.connect(f"file:{server.DB.as_posix()}?mode=ro", uri=True)
     try:
         server.boat.load(con), server.desk.load(con)
     finally:
         con.close()
-    names = set(server.PLAIN) - OWNER
+    names = server.front.NAMES                                                 # the new pages only; nothing else answers here
     sys.setswitchinterval(0.002)
     shelf()["ledger"] = None                                                   # new code: the store is opened again with it
 
@@ -209,9 +199,6 @@ def opened(man):
             if path.startswith("/api/plain/") and path[11:] in names:
                 code, out = server.plain_hot(path[11:], q)
                 kind = "application/json"
-            elif path.startswith("/api/sheet/") and path[11:].removesuffix(".csv") in markets.SHEETS:
-                code, out, *t = server.sheet(path[11:].removesuffix(".csv"), server.parse_qs(q))
-                kind = t[0] if t else "application/json"
             else:
                 code, out, kind = 404, {"error": "This page is not part of this copy."}, "application/json"
         except KeyError:
@@ -332,7 +319,7 @@ def reply(v):
 
 def main():
     st.html("""<style>header,footer,[data-testid="stToolbar"],[data-testid="stDecoration"],[data-testid="stStatusWidget"],[data-testid="stSidebar"]{display:none!important}
-      html,body,.stApp{background:#F6F3EC;overflow:hidden}.stMainBlockContainer,.block-container{padding:0!important;max-width:none!important}
+      html,body,.stApp{background:#f5f7fa;overflow:hidden}.stMainBlockContainer,.block-container{padding:0!important;max-width:none!important}
       iframe[title*="fund_desk"]{position:fixed!important;inset:0;width:100vw!important;height:100vh!important;height:100dvh!important;border:0;z-index:10}</style>""")
     page = declare_component("fund_desk", path=str(HERE / "web"))
     page(reply=reply(st.session_state.get("desk") or {}), key="desk", default=None)

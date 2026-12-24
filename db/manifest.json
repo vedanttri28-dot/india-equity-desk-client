@@ -1,7 +1,7 @@
 {
- "built": "2026-12-24T18:57:09+05:30",
+ "built": "2026-12-25T00:06:30+05:30",
  "stamp": 1700000000,
- "code": "b79dbe663aaced4a",
+ "code": "3a45ef6a8066406e",
  "from": "https://github.com/vedanttri28-dot/india-equity-desk-client/releases/download/figures/",
  "rows": {
   "entity": 502,
@@ -20,40 +20,40 @@
   "concall_text_metric": 0,
   "disclosure_gap": 1168,
   "audio_prosody_metric": 1040,
-  "news_item": 35255,
+  "news_item": 52786,
   "vendor_fundamentals_snapshot": 318376,
   "company_classification": 502,
   "sector_member": 445,
   "company_document": 34870,
   "index_daily": 213519,
-  "news_link": 3203,
-  "forward_prediction": 2046,
+  "news_link": 3233,
+  "forward_prediction": 2055,
   "market_snapshot": 24325,
-  "text_metric": 25172,
-  "text_flag": 576,
+  "text_metric": 27551,
+  "text_flag": 620,
   "audio_baseline": 232,
   "sector_link": 20,
   "large_deal": 1942,
   "analog_summary": 7283,
-  "call_alignment": 2222,
+  "call_alignment": 2425,
   "exposure_disclosure": 166,
   "estimate_basis": 325,
   "selective_long_screen": 3,
   "paper_long": 6,
   "shadow_avoid": 10,
-  "policy_state": 5,
-  "catalyst_calendar": 40,
-  "paper_attribution": 26,
+  "policy_state": 6,
+  "catalyst_calendar": 49,
+  "paper_attribution": 34,
   "gap_identity": 1164,
   "thesis": 27,
-  "thesis_check": 248,
+  "thesis_check": 272,
   "pledge_snapshot": 371,
   "factor_summary": 80,
   "factor_leg": 128436,
-  "exploratory_screen": 4,
+  "exploratory_screen": 5,
   "exploratory_log": 3,
   "exploratory_outcome": 3,
-  "one_step_away": 4,
+  "one_step_away": 5,
   "fund_manager_holding": 692462,
   "fund_benchmark_weight": 30113,
   "fund_manager_performance": 10260,
@@ -63,21 +63,21 @@
   "fund_position_file": 1050,
   "fund_nav": 41242,
   "amfi_cap_rank": 21054,
-  "valuation_snapshot": 501,
   "fund_nav_scheme": 678,
   "scheme_official": 1632,
   "scheme_benchmark": 951,
   "index_weight": 125115,
   "fund_manager_role": 2605,
-  "broker_view": 568,
-  "holder_trade": 9656,
+  "broker_view": 678,
+  "holder_trade": 10213,
   "fund_mandate": 788,
   "fund_hedge_q": 571,
-  "fund_hedge_q_score": 0
+  "fund_hedge_q_score": 0,
+  "valuation_snapshot": 501
  },
  "files": {
   "data/research.db": {
-   "bytes": 991006720,
+   "bytes": 1007882240,
    "parts": [
     "data__research.db.00.xz",
     "data__research.db.01.xz",
@@ -103,28 +103,28 @@
    ]
   },
   "data/ohlc.db": {
-   "bytes": 139382784,
+   "bytes": 139468800,
    "parts": [
     "data__ohlc.db.00.xz",
     "data__ohlc.db.01.xz",
     "data__ohlc.db.02.xz"
    ]
   },
-  "data/statements.db": {
-   "bytes": 4378624,
+  "data/long.db": {
+   "bytes": 18558976,
    "parts": [
-    "data__statements.db.00.xz"
+    "data__long.db.00.xz"
    ]
   },
   "data/cache/boat.pkl": {
-   "bytes": 54764928,
+   "bytes": 69192726,
    "parts": [
     "data__cache__boat.pkl.00.xz",
     "data__cache__boat.pkl.01.xz"
    ]
   },
   "data/cache/desk.pkl": {
-   "bytes": 7715368,
+   "bytes": 7715254,
    "parts": [
     "data__cache__desk.pkl.00.xz"
    ]
