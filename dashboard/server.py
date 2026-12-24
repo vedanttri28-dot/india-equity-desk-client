@@ -23,6 +23,7 @@ import markets                                                                # 
 import supply                                                                 # noqa: E402
 import brokers, company, factors, mine, openings, pm, tech, trade                            # noqa: E402
 import hedge
+import ledger
 import mandate
 import statements
 
@@ -271,6 +272,19 @@ OWN = {"books", "hedge", "homes", "numbers", "peers", "owners", "results", "seas
 SYNC = ROOT / "data/raw/fund_managers_source/_sync.json"
 
 
+def copies():
+    """Where the lists people typed are kept, from the last run of scripts/ledger_sync.py. None in the clients' app, which has no such file."""
+    try:
+        s = json.loads((ROOT / "data/ledger/status.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    m, new = s.get("mirrors") or {}, s.get("last_new") or {}
+    row = lambda k, name: {"name": name, "at": (m.get(k) or {}).get("at"), "n": (m.get(k) or {}).get("versions"), "say": "whole copy, every past version"}
+    return {"at": s.get("at"), "wrong": s.get("mismatch") or 0, "faults": len(s.get("faults") or []), "new": new.get("at"), "rows": [
+        {"name": "This PC", "at": s.get("at"), "n": s.get("total"), "say": "typed lists, one file a version"}, {"name": "Private online store", "at": s.get("online_at"), "n": s.get("online"), "say": "the same files on GitHub"},
+        {"name": "Database", "at": s.get("at"), "n": s.get("database"), "say": "the same versions, with check sums"}, row("pl-final", "fund-house files"), row("pl-dashboard-vault", "fund-house files, private part")]}
+
+
 def sync():
     """When the fund portfolios were last checked against the fund-house files, and what that brought in."""
     try:
@@ -279,7 +293,7 @@ def sync():
         return {"found": False}
     ev = [{"at": e["at"], "files": e.get("files"), "houses": len(e.get("houses") or []), "rows": e.get("rows"), "months": e.get("months"), "newest": today.month(e["newest_period"]) if e.get("newest_period") else None} for e in (s.get("events") or [])][-12:]
     r = s.get("remote") or {}
-    return {"found": True, "checked": s.get("checked_at"), "loaded": s.get("loaded_at"), "same": bool(r.get("folder")) and r.get("folder") == r.get("github"), "ahead": bool(r.get("ahead")), "waiting": len(r.get("files") or []), "error": s.get("error"), "events": ev}
+    return {"found": True, "checked": s.get("checked_at"), "loaded": s.get("loaded_at"), "same": bool(r.get("folder")) and r.get("folder") == r.get("github"), "ahead": bool(r.get("ahead")), "waiting": len(r.get("files") or []), "error": s.get("error"), "events": ev, "typed": copies()}
 
 
 def fund_desk(con, name, one):
@@ -495,7 +509,7 @@ def waiting(confirm=None, queue=None, now=None):
 
 PLAIN = markets.NAMES | OWN | {"sync", "desks", "fund", "ship", "next", "trade", "versus", "outcome", "tech", "factors", "ffactors", "fgrid", "brokers", "supply", "boats", "tape", "fundstock", "boat", "xray", "combine", "portfolio", "alerts", "brief", "manager", "ideas", "crowd", "compliance", "starter", "saved", "smart", "overlap", "map", "candor", "longterm", "page", "names", "ask", "stock", "sector", "graduation", "drivers", "driver", "sectors", "flow", "method", "blockers"}
 HOSTS = re.compile(r"(127\.0\.0\.1|localhost|\[::1\]|[a-z0-9-]+\.[a-z0-9-]+\.ts\.net)(:\d+)?$", re.I)      # this PC, and its private Tailscale name
-ASSETS = {"app.js": "text/javascript", "deep.js": "text/javascript", "deep.css": "text/css", "desk.js": "text/javascript", "desk.css": "text/css", "term.js": "text/javascript", "supply.js": "text/javascript", "pm.js": "text/javascript", "update.js": "text/javascript", "own.js": "text/javascript", "home.js": "text/javascript", "books.js": "text/javascript", "pm.css": "text/css", "term.css": "text/css", "calm.css": "text/css", "phone.css": "text/css"}
+ASSETS = {"app.js": "text/javascript", "keep.js": "text/javascript", "deep.js": "text/javascript", "deep.css": "text/css", "desk.js": "text/javascript", "desk.css": "text/css", "term.js": "text/javascript", "supply.js": "text/javascript", "pm.js": "text/javascript", "update.js": "text/javascript", "own.js": "text/javascript", "home.js": "text/javascript", "books.js": "text/javascript", "pm.css": "text/css", "term.css": "text/css", "calm.css": "text/css", "phone.css": "text/css"}
 FONTS = ("fraunces", "plus-jakarta-sans", "ibm-plex-mono-400", "ibm-plex-mono-500", "ibm-plex-sans")
 VENDOR = {"alpine-3.14.9.min.js": "text/javascript", "app.webmanifest": "application/manifest+json", **{f"icon-{s}.png": "image/png" for s in (180, 192, 512)}, **{f"{n}-{s}.woff2": "font/woff2" for n in FONTS for s in ("latin", "latin-ext")}}   # nothing else is served from disk
 
@@ -513,6 +527,21 @@ def packed(tag, b):
             ZIPPED.clear()
         ZIPPED[tag] = z
     return z
+
+
+KEPT = ledger.Ledger(ledger.Folder(ROOT / "data/ledger"), fresh=5)              # what is typed on this desk; the database itself stays read-only here
+ME = "Desk owner"
+
+
+def kept(what, ask):
+    """Saving on the owner's own desk: no code is asked, because only this PC and the owner's private network reach this server."""
+    if what == "sync":
+        done = ROOT / "data/ledger/status.json"
+        if not KEPT.store.root.exists() or time.time() - (done.stat().st_mtime if done.exists() else 0) < 20:
+            return 200, {"say": "The copy was made a moment ago."}
+        subprocess.Popen([sys.executable, "-X", "utf8", str(ROOT / "scripts/ledger_sync.py"), "run"], cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        return 200, {"say": "Copying between this PC and the online store. It takes about 20 seconds."}
+    return ledger.answer(KEPT, what, ask, ME, "admin", "desk on this PC")
 
 
 class H(BaseHTTPRequestHandler):
@@ -541,6 +570,28 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(b)))
         self.end_headers()
         self.wfile.write(b)
+
+    def do_POST(self):
+        """Only for saving what is typed, and only from our own page: another site cannot send JSON here without the browser saying where it comes from."""
+        try:
+            n, host, origin = int(self.headers.get("Content-Length") or 0), self.headers.get("Host") or "", self.headers.get("Origin")
+            body = self.rfile.read(n) if 0 < n <= 400_000 else b""                   # read first: an answer with the question still unread cuts the connection
+            if not HOSTS.match(host) or not origin or urlparse(origin).netloc != host or self.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin" or self.headers.get("Content-Type") != "application/json":
+                self.close_connection = True
+                return self._send(403, {"error": "Open the dashboard itself."})
+            if not self.path.startswith("/api/ledger/") or not 0 < n <= 400_000:
+                self.close_connection = True
+                return self._send(404 if n <= 400_000 else 413, {"error": "Not found." if n <= 400_000 else "This is too large to save."})
+            try:
+                ask = json.loads(body)
+            except ValueError:
+                ask = None
+            return self._send(*(kept(self.path[12:], ask) if isinstance(ask, dict) else (400, {"error": "Nothing to save."})))
+        except ConnectionError:
+            self.close_connection = True
+        except Exception:
+            traceback.print_exc()
+            return self._send(500, {"error": "The desk could not write to its disk. The change stays in this browser and is tried again."})
 
     def do_GET(self):
         u = urlparse(self.path)
@@ -593,6 +644,12 @@ def _selftest(full=True):
     srv, good = ExclusiveServer(("127.0.0.1", 0), H), globals()["query"]          # any fault in a view answers 500 with a reason, never a dropped connection
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
+        for head, code in (({}, 403), ({"Origin": "http://evil.example"}, 403), ({"Origin": f"http://127.0.0.1:{srv.server_port}", "Sec-Fetch-Site": "cross-site"}, 403), ({"Origin": f"http://127.0.0.1:{srv.server_port}"}, 404)):
+            try:                                                                   # nothing is saved for another site, and nothing but the store takes a POST
+                urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{srv.server_port}/api/plain/page", b"{}", {"Content-Type": "application/json", **head}), timeout=10)
+                raise AssertionError("a foreign POST was answered")
+            except urllib.error.HTTPError as e:
+                assert e.code == code, (head, e.code)
         globals()["query"] = lambda *a: 1 / 0
         with contextlib.redirect_stderr(io.StringIO()) as log:
             urllib.request.urlopen(f"http://127.0.0.1:{srv.server_port}/api/rules", timeout=10)

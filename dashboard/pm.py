@@ -412,7 +412,7 @@ def fund(con, key, picks=None):
                          "Straying from the benchmark (tracking error) uses the last year of daily prices and today's gaps. It is an estimate of size, not of direction.",
                          "Days to sell assumes one fund can trade a fifth of a normal day's delivery without moving the price. That share is our judgement.", B.cover(con)]}
         if u.get("typed"):
-            out["notes"] = ["This is the list you typed, not the published portfolio. It stays in your browser." + (f" {u['lost']} of its companies are not in our files and count as cash." if u["lost"] else "")] + out["notes"]
+            out["notes"] = ["This is the list you typed, not the published portfolio." + (f" {u['lost']} of its companies are not in our files and count as cash." if u["lost"] else "")] + out["notes"]
         T.assert_plain(out, skip=SKIP)
         return out
     return build() if key == "me" or picks else mem(("pm_fund", key), build)

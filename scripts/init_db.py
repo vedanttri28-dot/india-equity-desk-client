@@ -36,7 +36,7 @@ PRESERVE = ("forward_prediction", "forward_decision", "forward_watch", "test_reg
             "module_admission", "agent_review", "operator_label",
             "exploratory_screen", "exploratory_log", "exploratory_outcome", "job_first_seen", "periodic_review", "graduation_state",
             "broker_view", "broker_check", "fund_hedge", "fund_hedge_score", "fund_hedge_q", "fund_hedge_q_score",      # what brokers published on the day we looked; the records of tests 59 and 60
-            "portfolio", "portfolio_holding", "portfolio_snapshot")   # gap_identity: stable cross-sector gap ids (gap_ids.py). price_daily_former is NOT carried: init_db reloads Yahoo + bhavcopy rows from raw (vintage is in the PK)
+            "portfolio", "portfolio_holding", "portfolio_snapshot", "app_event", "app_event_conflict", "app_sync_log")   # gap_identity: stable cross-sector gap ids (gap_ids.py). price_daily_former is NOT carried: init_db reloads Yahoo + bhavcopy rows from raw (vintage is in the PK)
 
 
 def backup(db_path):

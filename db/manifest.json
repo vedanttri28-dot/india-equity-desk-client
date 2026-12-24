@@ -1,13 +1,13 @@
 {
- "built": "2026-12-24T18:26:49+05:30",
+ "built": "2026-12-24T18:57:09+05:30",
  "stamp": 1700000000,
- "code": "5c2428ebf4b28cab",
+ "code": "b79dbe663aaced4a",
  "from": "https://github.com/vedanttri28-dot/india-equity-desk-client/releases/download/figures/",
  "rows": {
   "entity": 502,
   "entity_alias": 634,
-  "macro_series": 40333,
-  "price_daily": 910553,
+  "macro_series": 40340,
+  "price_daily": 911100,
   "transmission_rule": 99,
   "company_financials": 22958,
   "exposure_registry": 15,
@@ -20,20 +20,20 @@
   "concall_text_metric": 0,
   "disclosure_gap": 1168,
   "audio_prosody_metric": 1040,
-  "news_item": 35205,
+  "news_item": 35255,
   "vendor_fundamentals_snapshot": 318376,
   "company_classification": 502,
   "sector_member": 445,
   "company_document": 34870,
-  "index_daily": 213366,
-  "news_link": 3165,
-  "forward_prediction": 1977,
+  "index_daily": 213519,
+  "news_link": 3203,
+  "forward_prediction": 2046,
   "market_snapshot": 24325,
   "text_metric": 25172,
   "text_flag": 576,
   "audio_baseline": 232,
   "sector_link": 20,
-  "large_deal": 1660,
+  "large_deal": 1942,
   "analog_summary": 7283,
   "call_alignment": 2222,
   "exposure_disclosure": 166,
@@ -77,7 +77,7 @@
  },
  "files": {
   "data/research.db": {
-   "bytes": 990691328,
+   "bytes": 991006720,
    "parts": [
     "data__research.db.00.xz",
     "data__research.db.01.xz",
@@ -117,7 +117,7 @@
    ]
   },
   "data/cache/boat.pkl": {
-   "bytes": 54759298,
+   "bytes": 54764928,
    "parts": [
     "data__cache__boat.pkl.00.xz",
     "data__cache__boat.pkl.01.xz"

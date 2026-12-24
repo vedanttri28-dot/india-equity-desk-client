@@ -7,9 +7,9 @@ window.CLIENT = true;
   const me = Math.random().toString(36).slice(2, 9) + "-";                     // a reload starts its own numbering, so it never takes an answer meant for the page before
   try { pass = localStorage.getItem(KEY); } catch (e) { /* private window: sign in each time */ }
   const post = (type, more) => parent.postMessage({isStreamlitMessage: true, type: "streamlit:" + type, ...more}, "*");
-  const send = extra => post("setComponentValue", {dataType: "json", value: {n: ++n, pass, ask: [...open].map(([k, w]) => [k, w.url]), ...extra}});
+  const send = extra => post("setComponentValue", {dataType: "json", value: {n: ++n, pass, ask: [...open].map(([k, w]) => w.body ? [k, w.url, w.body] : [k, w.url]), ...extra}});
   const soon = () => { clearTimeout(timer); timer = setTimeout(send, 6); };
-  window.fetch = (url, opt) => typeof url === "string" && url.startsWith("/api/") ? new Promise(ok => { open.set(me + ++id, {url, ok}); if (!box) soon(); }) : real(url, opt);
+  window.fetch = (url, opt) => typeof url === "string" && url.startsWith("/api/") ? new Promise(ok => { open.set(me + ++id, {url, ok, body: opt?.body}); if (!box) soon(); }) : real(url, opt);
 
   const body = async a => {
     if (!a.z) return a.b;

@@ -3,6 +3,16 @@
 Anyone with the link can read it. To make the app ask for a code, put codes into its Secrets on Streamlit, never in this repository:
     [codes]
     "Client name" = "a long code you made up"
+
+What a reader types stays in their browser. To let people save it for good as well, add a private GitHub repository and one code a person. Looking
+stays open to everyone; saving never is. Writers see and change their own lists, admins everybody's:
+    [ledger]
+    repo = "owner/name-of-the-private-repository"
+    token = "a GitHub key that can write to that one repository and nothing else"
+    [writers]
+    "Client name" = "a long code"
+    [admins]
+    "Your name" = "another long code"
 """
 import base64
 import gc
@@ -28,7 +38,7 @@ import streamlit as st
 from streamlit.components.v1 import declare_component
 
 HERE = Path(__file__).resolve().parent
-DAYS = 14                                                                      # how long one sign-in lasts in a browser
+DAYS, KEEP = 14, 180                                                           # how long one sign-in lasts in a browser: for looking, for saving
 EVERY = 900                                                                    # seconds between two looks for newer figures
 SHORT = 10                                                                     # a code shorter than this is not accepted as set up
 OWNER = {"sync", "method", "graduation", "blockers", "compliance"}                       # pages that are not in this copy
@@ -191,6 +201,7 @@ def opened(man):
         con.close()
     names = set(server.PLAIN) - OWNER
     sys.setswitchinterval(0.002)
+    shelf()["ledger"] = None                                                   # new code: the store is opened again with it
 
     def answer(url):
         path, _, q = url.partition("?")
@@ -208,10 +219,46 @@ def opened(man):
         except Exception:
             traceback.print_exc()                                              # the reason goes to the app's log, not to the reader
             code, out, kind = 500, {"error": "That did not work. Try again in a minute."}, "application/json"
-        b = out if isinstance(out, bytes) else json.dumps(out, default=str).encode()
-        z = len(b) > 2000
-        return {"s": code, "t": kind, "z": z, "b": base64.b64encode(gzip.compress(b, 4)).decode() if z else b.decode()}
+        return pack(code, out, kind)
     return answer
+
+
+def pack(code, out, kind="application/json"):
+    b = out if isinstance(out, bytes) else json.dumps(out, default=str).encode()
+    z = len(b) > 2000
+    return {"s": code, "t": kind, "z": z, "b": base64.b64encode(gzip.compress(b, 4)).decode() if z else b.decode()}
+
+
+def savers():
+    """{"repo", "token", "codes": name -> code, "admins"} from Secrets, or None when saving online is not set up."""
+    try:
+        s = {k: {str(a): str(b).strip() for a, b in dict(st.secrets[k]).items()} if k in st.secrets else {} for k in ("ledger", "writers", "admins")}
+    except (FileNotFoundError, st.errors.StreamlitSecretNotFoundError, TypeError, ValueError):
+        return None
+    C = {k: v for k, v in {**s["writers"], **s["admins"]}.items() if len(v) >= SHORT}
+    return {**s["ledger"], "codes": C, "admins": set(s["admins"])} if s["ledger"].get("repo") and s["ledger"].get("token") and C else None
+
+
+def typed(what, body, S, D):
+    """Save or read back what a person typed. The code or sign-in is checked on every request, and the name on a save comes from it."""
+    try:
+        import ledger
+        ask = json.loads(body) if isinstance(body, str) and len(body) <= 400_000 else None
+        if not isinstance(ask, dict):
+            return pack(400, {"error": "Nothing to save, or too large to save."})
+        if not S:
+            return pack(200, {"on": False})
+        if what == "join":
+            new, say = enter(ask.get("code") or "", S["codes"], D, KEEP)
+            return pack(200, {"on": True, "who": None, "pass": new, "say": say})
+        with D["lock"]:
+            if not D.get("ledger") or D["ledger"][0] != (S["repo"], S["token"]):
+                D["ledger"] = ((S["repo"], S["token"]), ledger.Ledger(ledger.GitHub(S["repo"], S["token"])))
+        name = who(str(ask.get("pass") or ""), S["codes"])
+        return pack(*ledger.answer(D["ledger"][1], what, ask, name, "admin" if name in S["admins"] else "contributor", "clients' app"))
+    except Exception:
+        traceback.print_exc()
+        return pack(500, {"error": "Not saved online yet: the app had a fault. The change stays in this browser and is tried again."})
 
 
 def codes():
@@ -227,8 +274,8 @@ def sign(name, code, until):
     return hmac.new(hashlib.sha256(("fund desk " + code).encode()).digest(), f"{name}|{until}".encode(), hashlib.sha256).hexdigest()
 
 
-def make_pass(name, code, now=None):
-    until = int((now or time.time()) + DAYS * 86400)
+def make_pass(name, code, now=None, days=DAYS):
+    until = int((now or time.time()) + days * 86400)
     return f"{until}.{sign(name, code, until)}"
 
 
@@ -240,7 +287,7 @@ def who(token, C, now=None):
     return next((k for k, v in C.items() if hmac.compare_digest(sign(k, v, int(m[1])), m[2])), None)
 
 
-def enter(code, C, D):
+def enter(code, C, D, days=DAYS):
     """Check a typed code. Ten wrong ones in ten minutes, from anyone, and the door rests."""
     now = time.time()
     with D["lock"]:
@@ -253,7 +300,7 @@ def enter(code, C, D):
     if not hit:
         time.sleep(.6)
         return None, "That code is not right."
-    return make_pass(hit[0], C[hit[0]]), ""
+    return make_pass(hit[0], C[hit[0]], days=days), ""
 
 
 def reply(v):
@@ -268,12 +315,13 @@ def reply(v):
     if C and not who(new or v.get("pass"), C):
         return {"ok": False, "n": n, "say": say}
     D, jobs = desk(), st.session_state.setdefault("jobs", {})
-    ask = {str(k): u for k, u in (v.get("ask") or [])[:80] if isinstance(u, str) and len(u) < 20000}
+    ask = {str(a[0]): a[1:] for a in (v.get("ask") or [])[:80] if len(a) > 1 and isinstance(a[1], str) and len(a[1]) < 20000}
+    S = savers() if any(a[0].startswith("/api/ledger/") for a in ask.values()) else None
     for k in [k for k in jobs if k not in ask]:
         jobs.pop(k)                                                            # the page has it, or no longer wants it
-    for k, u in ask.items():
+    for k, (u, *body) in ask.items():
         if k not in jobs:
-            jobs[k] = D["pool"].submit(D["answer"], u)
+            jobs[k] = D["pool"].submit(typed, u[12:], body[0] if body else None, S, D) if u.startswith("/api/ledger/") else D["pool"].submit(D["answer"], u)
     if jobs:
         wait(jobs.values(), timeout=.12)                                       # answers that are ready travel together
         if not any(j.done() for j in jobs.values()):

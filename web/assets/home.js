@@ -53,7 +53,7 @@ window.homePart = get => ({
         [`Should I sell ${S}?`, this.hmHeld || "The same checks, from the other side.", () => this.setTr({isin: i, side: "sell"})],
         ["I have two companies and room for one", "Both go through the same checks. The answer can be neither.", go("trade", "versus")],
         ["What if I changed a few weights?", this.tries1.length ? `You have ${this.tries1.length} changes waiting.` : "See risk, limits and past shocks before and after.", go("fund", "try")],
-        ["What did I decide before, and was I right?", this.journal.length ? `${this.journal.length} decisions kept in this browser.` : "Your notes and how each one has done since.", go("trade", "journal")],
+        ["What did I decide before, and was I right?", this.journal.length ? `${this.journal.length} decisions written down.` : "Your notes and how each one has done since.", go("trade", "journal")],
         ["I'm stuck", "Say what the problem is and get the page that settles it.", go("stuck")]],
       co: [
         [`What does the chart of ${S} say?`, "The trend, the floor and ceiling prices and what would break it, in words.", go("file", i)],
