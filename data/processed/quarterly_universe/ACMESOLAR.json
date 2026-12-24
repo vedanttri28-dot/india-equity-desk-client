@@ -1,0 +1,199 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ACMESOLAR",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ACMESOLAR",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-25T20:55:57",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117017_1319334_25112024085556.xml",
+"revenue": 259.592,
+"other_income": 35.554,
+"ebitda": 220.76200000000003,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 259.592,
+"OtherIncome": 35.554,
+"FinanceCosts": 178.3,
+"DepreciationDepletionAndAmortisationExpense": 59.869,
+"ProfitBeforeExceptionalItemsAndTax": 18.147,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 104.442
+}
+},
+{
+"symbol": "ACMESOLAR",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-29T19:26:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118068_1365116_29012025072610.xml",
+"revenue": 349.012,
+"other_income": 51.814,
+"ebitda": 307.199,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 349.012,
+"OtherIncome": 51.814,
+"FinanceCosts": 179.078,
+"DepreciationDepletionAndAmortisationExpense": 69.662,
+"ProfitBeforeExceptionalItemsAndTax": 110.273,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 121.018
+}
+},
+{
+"symbol": "ACMESOLAR",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-19T23:40:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1443735_19052025114004_WEB.xml",
+"revenue": 486.887,
+"other_income": 52.368,
+"ebitda": 435.747,
+"facts": {
+"RevenueFromOperations": 486.887,
+"OtherIncome": 52.368,
+"FinanceCosts": 205.546,
+"DepreciationDepletionAndAmortisationExpense": 102.22,
+"ProfitBeforeExceptionalItemsAndTax": 180.349,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 121.018
+}
+},
+{
+"symbol": "ACMESOLAR",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-25T23:22:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1494210_25072025112217_WEB.xml",
+"revenue": 510.984,
+"other_income": 73.006,
+"ebitda": 457.812,
+"facts": {
+"RevenueFromOperations": 510.984,
+"OtherIncome": 73.006,
+"FinanceCosts": 232.963,
+"DepreciationDepletionAndAmortisationExpense": 107.551,
+"ProfitBeforeExceptionalItemsAndTax": 190.304,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 121.018
+}
+},
+{
+"symbol": "ACMESOLAR",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-03T22:02:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1564263_03112025100243_WEB.xml",
+"revenue": 467.748,
+"other_income": 133.618,
+"ebitda": 400.21,
+"facts": {
+"RevenueFromOperations": 467.748,
+"OtherIncome": 133.618,
+"FinanceCosts": 264.521,
+"DepreciationDepletionAndAmortisationExpense": 117.377,
+"ProfitBeforeExceptionalItemsAndTax": 151.93,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 121.018
+}
+},
+{
+"symbol": "ACMESOLAR",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-29T22:32:26",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1613919_29012026103226_WEB.xml",
+"revenue": 496.793,
+"other_income": 120.019,
+"ebitda": 444.47800000000007,
+"facts": {
+"RevenueFromOperations": 496.793,
+"OtherIncome": 120.019,
+"FinanceCosts": 288.026,
+"DepreciationDepletionAndAmortisationExpense": 120.181,
+"ProfitBeforeExceptionalItemsAndTax": 156.29,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 121.059
+}
+},
+{
+"symbol": "ACMESOLAR",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-08T01:41:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664772_08052026014103_WEB.xml",
+"revenue": 547.854,
+"other_income": 157.058,
+"ebitda": 478.836,
+"facts": {
+"RevenueFromOperations": 547.854,
+"OtherIncome": 157.058,
+"FinanceCosts": 337.478,
+"DepreciationDepletionAndAmortisationExpense": 122.793,
+"ProfitBeforeExceptionalItemsAndTax": 175.623,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 121.078
+}
+},
+{
+"symbol": "ACMESOLAR",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-29T20:28:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1704546_29072026082806_WEB.xml",
+"revenue": 857.5,
+"other_income": 96.273,
+"ebitda": 734.261,
+"facts": {
+"RevenueFromOperations": 857.5,
+"OtherIncome": 96.273,
+"FinanceCosts": 344.271,
+"DepreciationDepletionAndAmortisationExpense": 154.799,
+"ProfitBeforeExceptionalItemsAndTax": 331.464,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 141.124
+}
+},
+{
+"symbol": "ACMESOLAR",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-28T21:55:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1748336_28102026095516_WEB.xml",
+"revenue": 887.011,
+"other_income": 120.07,
+"ebitda": 753.462,
+"facts": {
+"RevenueFromOperations": 887.011,
+"OtherIncome": 120.07,
+"FinanceCosts": 345.212,
+"DepreciationDepletionAndAmortisationExpense": 172.306,
+"ProfitBeforeExceptionalItemsAndTax": 356.014,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 141.197
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

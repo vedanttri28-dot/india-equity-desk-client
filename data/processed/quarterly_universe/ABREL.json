@@ -1,0 +1,371 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ABREL",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ABREL",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-10-27T13:05:52",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_797717_4709_27102022130552_WEB.xml",
+"revenue": 1232.53,
+"other_income": 9.58,
+"ebitda": 179.67,
+"facts": {
+"RevenueFromOperations": 1232.53,
+"OtherIncome": 9.58,
+"FinanceCosts": 15.49,
+"DepreciationDepletionAndAmortisationExpense": 56.9,
+"ProfitBeforeExceptionalItemsAndTax": 116.86,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-01-31T18:38:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88189_782192_31012023063814_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-04-25T17:48:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_90834_832757_25042023054811.xml",
+"revenue": 1208.54,
+"other_income": 9.54,
+"ebitda": 121.33000000000001,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1208.54,
+"OtherIncome": 9.54,
+"FinanceCosts": 14.19,
+"DepreciationDepletionAndAmortisationExpense": 56.93,
+"ProfitBeforeExceptionalItemsAndTax": 59.75,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-19T17:50:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_94268_893142_19072023055014.xml",
+"revenue": 1117.33,
+"other_income": 8.05,
+"ebitda": 126.31000000000002,
+"facts": {
+"RevenueFromOperations": 1117.33,
+"OtherIncome": 8.05,
+"FinanceCosts": 12.96,
+"DepreciationDepletionAndAmortisationExpense": 58.42,
+"ProfitBeforeExceptionalItemsAndTax": 62.98,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-20T18:50:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_97773_963980_20102023065018.xml",
+"revenue": 1103.07,
+"other_income": 11.81,
+"ebitda": 33.84,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1103.07,
+"OtherIncome": 11.81,
+"FinanceCosts": 16.96,
+"DepreciationDepletionAndAmortisationExpense": 59.21,
+"ProfitBeforeExceptionalItemsAndTax": -30.52,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-02T18:40:33",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_102168_1043234_02022024064033.xml",
+"revenue": 1271.94,
+"other_income": 26.39,
+"ebitda": 177.63,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1271.94,
+"OtherIncome": 26.39,
+"FinanceCosts": 15.55,
+"DepreciationDepletionAndAmortisationExpense": 61.17,
+"ProfitBeforeExceptionalItemsAndTax": 127.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-08T12:48:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105432_1117749_08052024124816.xml",
+"revenue": 1685.88,
+"other_income": 13.82,
+"ebitda": 268.17,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1685.88,
+"OtherIncome": 13.82,
+"FinanceCosts": 11.55,
+"DepreciationDepletionAndAmortisationExpense": 54.78,
+"ProfitBeforeExceptionalItemsAndTax": 215.66,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-16T18:16:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109033_1187961_16072024061631.xml",
+"revenue": 1149.24,
+"other_income": 18.35,
+"ebitda": 106.53999999999999,
+"facts": {
+"RevenueFromOperations": 1149.24,
+"OtherIncome": 18.35,
+"FinanceCosts": 12.2,
+"DepreciationDepletionAndAmortisationExpense": 54.64,
+"ProfitBeforeExceptionalItemsAndTax": 58.05,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-22T18:28:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113032_1285177_22102024062830.xml",
+"revenue": 1127.56,
+"other_income": 10.52,
+"ebitda": 88.01,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1127.56,
+"OtherIncome": 10.52,
+"FinanceCosts": 16.97,
+"DepreciationDepletionAndAmortisationExpense": 55.1,
+"ProfitBeforeExceptionalItemsAndTax": 26.46,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-21T17:05:27",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117439_1355490_21012025050527.xml",
+"revenue": 956.7,
+"other_income": 4.62,
+"ebitda": 12.77,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 956.7,
+"OtherIncome": 4.62,
+"FinanceCosts": 9.64,
+"DepreciationDepletionAndAmortisationExpense": 55.74,
+"ProfitBeforeExceptionalItemsAndTax": -47.99,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-14T21:57:22",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1439225_14052025095722_WEB.xml",
+"revenue": 394.76,
+"other_income": 13.02,
+"ebitda": -25.019999999999996,
+"facts": {
+"RevenueFromOperations": 394.76,
+"OtherIncome": 13.02,
+"FinanceCosts": 11.5,
+"DepreciationDepletionAndAmortisationExpense": 15.83,
+"ProfitBeforeExceptionalItemsAndTax": -39.33,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-23T19:01:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1491672_23072025070113_WEB.xml",
+"revenue": 145.56,
+"other_income": 11.85,
+"ebitda": -39.92,
+"facts": {
+"RevenueFromOperations": 145.56,
+"OtherIncome": 11.85,
+"FinanceCosts": 7.06,
+"DepreciationDepletionAndAmortisationExpense": 15.5,
+"ProfitBeforeExceptionalItemsAndTax": -50.63,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-28T21:25:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1559280_28102025092550_WEB.xml",
+"revenue": 97.84,
+"other_income": 15.39,
+"ebitda": -70.08999999999999,
+"facts": {
+"RevenueFromOperations": 97.84,
+"OtherIncome": 15.39,
+"FinanceCosts": 17.73,
+"DepreciationDepletionAndAmortisationExpense": 15.73,
+"ProfitBeforeExceptionalItemsAndTax": -88.16,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-28T18:20:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1612016_28012026062014_WEB.xml",
+"revenue": 81.17,
+"other_income": 9.16,
+"ebitda": -89.07,
+"facts": {
+"RevenueFromOperations": 81.17,
+"OtherIncome": 9.16,
+"FinanceCosts": 19.01,
+"DepreciationDepletionAndAmortisationExpense": 17.77,
+"ProfitBeforeExceptionalItemsAndTax": -116.69,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-06T22:54:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664294_06052026105412_WEB.xml",
+"revenue": 82.61,
+"other_income": 15.58,
+"ebitda": -160.11,
+"facts": {
+"RevenueFromOperations": 82.61,
+"OtherIncome": 15.58,
+"FinanceCosts": 20.6,
+"DepreciationDepletionAndAmortisationExpense": 18.5,
+"ProfitBeforeExceptionalItemsAndTax": -183.63,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-13T18:54:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1713872_13082026065505_WEB.xml",
+"revenue": 188.85,
+"other_income": 16.87,
+"ebitda": -55.31,
+"facts": {
+"RevenueFromOperations": 188.85,
+"OtherIncome": 16.87,
+"FinanceCosts": 25.83,
+"DepreciationDepletionAndAmortisationExpense": 17.35,
+"ProfitBeforeExceptionalItemsAndTax": -81.62,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+},
+{
+"symbol": "ABREL",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-26T20:07:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1746264_26102026080802_WEB.xml",
+"revenue": 825.03,
+"other_income": 35.83,
+"ebitda": 159.39,
+"facts": {
+"RevenueFromOperations": 825.03,
+"OtherIncome": 35.83,
+"FinanceCosts": 0.0,
+"DepreciationDepletionAndAmortisationExpense": 19.98,
+"ProfitBeforeExceptionalItemsAndTax": 175.24,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.69
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

@@ -1,0 +1,74 @@
+{
+"fetched_at": "2026-12-24",
+"symbol": "CMPDI",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "CMPDI",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-21T22:47:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1656910_21042026104728_WEB.xml",
+"basis": "standalone",
+"revenue": 826.88,
+"other_income": 26.64,
+"ebitda": 237.99,
+"facts": {
+"RevenueFromOperations": 826.88,
+"OtherIncome": 26.64,
+"FinanceCosts": 0.02,
+"DepreciationDepletionAndAmortisationExpense": 9.49,
+"ProfitBeforeExceptionalItemsAndTax": 255.12,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 142.8
+}
+},
+{
+"symbol": "CMPDI",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-20T22:02:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1697627_20072026100346_WEB.xml",
+"basis": "standalone",
+"revenue": 481.37,
+"other_income": 22.65,
+"ebitda": 145.45,
+"facts": {
+"RevenueFromOperations": 481.37,
+"OtherIncome": 22.65,
+"FinanceCosts": 0.02,
+"DepreciationDepletionAndAmortisationExpense": 7.94,
+"ProfitBeforeExceptionalItemsAndTax": 160.14,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 142.8
+}
+},
+{
+"symbol": "CMPDI",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-23T15:06:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1744533_23102026030658_WEB.xml",
+"basis": "standalone",
+"revenue": 593.31,
+"other_income": 23.67,
+"ebitda": 243.89999999999998,
+"facts": {
+"RevenueFromOperations": 593.31,
+"OtherIncome": 23.67,
+"FinanceCosts": 0.02,
+"DepreciationDepletionAndAmortisationExpense": 8.04,
+"ProfitBeforeExceptionalItemsAndTax": 259.51,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 142.8
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

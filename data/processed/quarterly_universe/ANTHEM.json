@@ -1,0 +1,134 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ANTHEM",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ANTHEM",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-13T21:37:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1512310_13082025093700_WEB.xml",
+"revenue": 540.209,
+"other_income": 22.812,
+"ebitda": 191.492,
+"facts": {
+"RevenueFromOperations": 540.209,
+"OtherIncome": 22.812,
+"FinanceCosts": 1.61,
+"DepreciationDepletionAndAmortisationExpense": 26.446,
+"ProfitBeforeExceptionalItemsAndTax": 186.248,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 112.322
+}
+},
+{
+"symbol": "ANTHEM",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-09T12:42:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1569383_09112025124218_WEB.xml",
+"revenue": 550.027,
+"other_income": 48.229,
+"ebitda": 217.90500000000003,
+"facts": {
+"RevenueFromOperations": 550.027,
+"OtherIncome": 48.229,
+"FinanceCosts": 3.031,
+"DepreciationDepletionAndAmortisationExpense": 33.5,
+"ProfitBeforeExceptionalItemsAndTax": 229.603,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 112.322
+}
+},
+{
+"symbol": "ANTHEM",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-05T19:27:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1619532_05022026072721_WEB.xml",
+"revenue": 423.153,
+"other_income": 33.53,
+"ebitda": 157.20000000000002,
+"facts": {
+"RevenueFromOperations": 423.153,
+"OtherIncome": 33.53,
+"FinanceCosts": 0.353,
+"DepreciationDepletionAndAmortisationExpense": 34.533,
+"ProfitBeforeExceptionalItemsAndTax": 155.844,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 112.322
+}
+},
+{
+"symbol": "ANTHEM",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-20T00:12:22",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669713_20052026121228_WEB.xml",
+"revenue": 610.943,
+"other_income": 51.212,
+"ebitda": 267.215,
+"facts": {
+"RevenueFromOperations": 610.943,
+"OtherIncome": 51.212,
+"FinanceCosts": 1.9,
+"DepreciationDepletionAndAmortisationExpense": 39.591,
+"ProfitBeforeExceptionalItemsAndTax": 276.936,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 112.343
+}
+},
+{
+"symbol": "ANTHEM",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-21T17:07:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1698413_21072026050713_WEB.xml",
+"revenue": 418.218,
+"other_income": 24.889,
+"ebitda": 150.56599999999997,
+"facts": {
+"RevenueFromOperations": 418.218,
+"OtherIncome": 24.889,
+"FinanceCosts": 0.887,
+"DepreciationDepletionAndAmortisationExpense": 29.987,
+"ProfitBeforeExceptionalItemsAndTax": 144.581,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 112.677
+}
+},
+{
+"symbol": "ANTHEM",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-03T22:27:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1752342_03112026102741_WEB.xml",
+"revenue": 594.032,
+"other_income": 58.897,
+"ebitda": 271.495,
+"facts": {
+"RevenueFromOperations": 594.032,
+"OtherIncome": 58.897,
+"FinanceCosts": 3.31,
+"DepreciationDepletionAndAmortisationExpense": 30.711,
+"ProfitBeforeExceptionalItemsAndTax": 296.371,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 112.706
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

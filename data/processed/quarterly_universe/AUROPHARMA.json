@@ -1,0 +1,393 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "AUROPHARMA",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-12T11:53:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_654877_2540_12082022115308_WEB.xml",
+"revenue": 6235.92,
+"other_income": 40.62,
+"ebitda": 936.48,
+"facts": {
+"RevenueFromOperations": 6235.92,
+"OtherIncome": 40.62,
+"FinanceCosts": 14.63,
+"DepreciationDepletionAndAmortisationExpense": 279.51,
+"ProfitBeforeExceptionalItemsAndTax": 682.96,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.59
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-12T20:36:39",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_866751_4881_12112022203639_WEB.xml",
+"revenue": 5739.37,
+"other_income": 57.19,
+"ebitda": 790.79,
+"facts": {
+"RevenueFromOperations": 5739.37,
+"OtherIncome": 57.19,
+"FinanceCosts": 25.29,
+"DepreciationDepletionAndAmortisationExpense": 298.1,
+"ProfitBeforeExceptionalItemsAndTax": 524.59,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.59
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-10T12:11:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_89310_790441_10022023121149.xml",
+"revenue": 6407.13,
+"other_income": 92.65,
+"ebitda": 954.41,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 6407.13,
+"OtherIncome": 92.65,
+"FinanceCosts": 44.96,
+"DepreciationDepletionAndAmortisationExpense": 321.4,
+"ProfitBeforeExceptionalItemsAndTax": 680.7,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.59
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-27T22:10:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_93209_855635_27052023101002.xml",
+"revenue": 6472.96,
+"other_income": 134.91,
+"ebitda": 1002.18,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 6472.96,
+"OtherIncome": 134.91,
+"FinanceCosts": 55.6,
+"DepreciationDepletionAndAmortisationExpense": 345.57,
+"ProfitBeforeExceptionalItemsAndTax": 735.92,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.59
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-12T19:57:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_97029_917568_12082023075753.xml",
+"revenue": 6850.52,
+"other_income": 116.33,
+"ebitda": 1151.3700000000001,
+"facts": {
+"RevenueFromOperations": 6850.52,
+"OtherIncome": 116.33,
+"FinanceCosts": 56.55,
+"DepreciationDepletionAndAmortisationExpense": 326.56,
+"ProfitBeforeExceptionalItemsAndTax": 884.59,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.59
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-10T14:12:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_100248_984831_10112023021212.xml",
+"revenue": 7219.42,
+"other_income": 186.98,
+"ebitda": 1373.44,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 7219.42,
+"OtherIncome": 186.98,
+"FinanceCosts": 68.18,
+"DepreciationDepletionAndAmortisationExpense": 417.5,
+"ProfitBeforeExceptionalItemsAndTax": 1074.74,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.59
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-10T19:44:38",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_103389_1051468_10022024074438.xml",
+"revenue": 7351.78,
+"other_income": 162.52,
+"ebitda": 1601.31,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 7351.78,
+"OtherIncome": 162.52,
+"FinanceCosts": 75.55,
+"DepreciationDepletionAndAmortisationExpense": 423.27,
+"ProfitBeforeExceptionalItemsAndTax": 1265.01,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.59
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-25T21:32:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_107279_1139442_25052024093242.xml",
+"revenue": 7580.15,
+"other_income": 135.62,
+"ebitda": 1672.81,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 7580.15,
+"OtherIncome": 135.62,
+"FinanceCosts": 89.43,
+"DepreciationDepletionAndAmortisationExpense": 354.33,
+"ProfitBeforeExceptionalItemsAndTax": 1364.67,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.59
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-10T20:07:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_111335_1220639_10082024080709.xml",
+"revenue": 7567.02,
+"other_income": 220.93,
+"ebitda": 1619.57,
+"facts": {
+"RevenueFromOperations": 7567.02,
+"OtherIncome": 220.93,
+"FinanceCosts": 111.04,
+"DepreciationDepletionAndAmortisationExpense": 404.18,
+"ProfitBeforeExceptionalItemsAndTax": 1325.28,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.59
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-09T21:01:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_114799_1303292_09112024090136.xml",
+"revenue": 7796.07,
+"other_income": 136.0,
+"ebitda": 1566.14,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 7796.07,
+"OtherIncome": 136.0,
+"FinanceCosts": 112.7,
+"DepreciationDepletionAndAmortisationExpense": 382.28,
+"ProfitBeforeExceptionalItemsAndTax": 1207.16,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.08
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-06T22:06:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118972_1373816_06022025100611.xml",
+"revenue": 7978.52,
+"other_income": 157.29,
+"ebitda": 1577.98,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 7978.52,
+"OtherIncome": 157.29,
+"FinanceCosts": 118.48,
+"DepreciationDepletionAndAmortisationExpense": 418.53,
+"ProfitBeforeExceptionalItemsAndTax": 1198.26,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.08
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-27T00:01:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1452169_27052025120119_WEB.xml",
+"revenue": 8382.12,
+"other_income": 134.81,
+"ebitda": 1791.92,
+"facts": {
+"RevenueFromOperations": 8382.12,
+"OtherIncome": 134.81,
+"FinanceCosts": 115.02,
+"DepreciationDepletionAndAmortisationExpense": 444.43,
+"ProfitBeforeExceptionalItemsAndTax": 1367.28,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.08
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-04T20:57:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1502271_04082025085737_WEB.xml",
+"revenue": 7868.14,
+"other_income": 105.3,
+"ebitda": 1603.0300000000002,
+"facts": {
+"RevenueFromOperations": 7868.14,
+"OtherIncome": 105.3,
+"FinanceCosts": 97.75,
+"DepreciationDepletionAndAmortisationExpense": 405.7,
+"ProfitBeforeExceptionalItemsAndTax": 1204.88,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.08
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-05T21:46:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1566250_05112025094600_WEB.xml",
+"revenue": 8285.7,
+"other_income": 120.59,
+"ebitda": 1678.1000000000001,
+"facts": {
+"RevenueFromOperations": 8285.7,
+"OtherIncome": 120.59,
+"FinanceCosts": 95.24,
+"DepreciationDepletionAndAmortisationExpense": 429.19,
+"ProfitBeforeExceptionalItemsAndTax": 1274.26,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.08
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-09T21:10:43",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1622074_09022026091042_WEB.xml",
+"revenue": 8645.9,
+"other_income": 187.64,
+"ebitda": 1773.3400000000001,
+"facts": {
+"RevenueFromOperations": 8645.9,
+"OtherIncome": 187.64,
+"FinanceCosts": 92.77,
+"DepreciationDepletionAndAmortisationExpense": 464.73,
+"ProfitBeforeExceptionalItemsAndTax": 1403.48,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.08
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-21T22:12:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671039_21052026101258_WEB.xml",
+"revenue": 8853.34,
+"other_income": 117.04,
+"ebitda": 1752.78,
+"facts": {
+"RevenueFromOperations": 8853.34,
+"OtherIncome": 117.04,
+"FinanceCosts": 98.21,
+"DepreciationDepletionAndAmortisationExpense": 478.57,
+"ProfitBeforeExceptionalItemsAndTax": 1293.04,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 58.08
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-05T21:13:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1708706_05082026091312_WEB.xml",
+"revenue": 9150.35,
+"other_income": 264.23,
+"ebitda": 1881.06,
+"facts": {
+"RevenueFromOperations": 9150.35,
+"OtherIncome": 264.23,
+"FinanceCosts": 101.66,
+"DepreciationDepletionAndAmortisationExpense": 486.82,
+"ProfitBeforeExceptionalItemsAndTax": 1556.81,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 57.54
+}
+},
+{
+"symbol": "AUROPHARMA",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-04T22:45:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1753288_04112026104818_WEB.xml",
+"revenue": 10263.29,
+"other_income": 168.22,
+"ebitda": 2155.75,
+"facts": {
+"RevenueFromOperations": 10263.29,
+"OtherIncome": 168.22,
+"FinanceCosts": 102.21,
+"DepreciationDepletionAndAmortisationExpense": 531.15,
+"ProfitBeforeExceptionalItemsAndTax": 1690.61,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 57.54
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

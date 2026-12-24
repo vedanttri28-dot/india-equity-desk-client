@@ -1,0 +1,392 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "APLAPOLLO",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-07-27T16:51:27",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_607886_3461_27072022165127_WEB.xml",
+"revenue": 3438.55,
+"other_income": 8.32,
+"ebitda": 193.93,
+"facts": {
+"RevenueFromOperations": 3438.55,
+"OtherIncome": 8.32,
+"FinanceCosts": 9.98,
+"DepreciationDepletionAndAmortisationExpense": 29.36,
+"ProfitBeforeExceptionalItemsAndTax": 162.91,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 50.06
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-10T13:05:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_852371_5800_10112022130515_WEB.xml",
+"revenue": 3969.21,
+"other_income": 11.6,
+"ebitda": 231.87,
+"facts": {
+"RevenueFromOperations": 3969.21,
+"OtherIncome": 11.6,
+"FinanceCosts": 13.59,
+"DepreciationDepletionAndAmortisationExpense": 27.62,
+"ProfitBeforeExceptionalItemsAndTax": 202.26,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.43
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-03T10:09:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88429_784379_03022023100915_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.47
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-13T15:07:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91663_842133_13052023030722.xml",
+"revenue": 4431.09,
+"other_income": 17.96,
+"ebitda": 322.90000000000003,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4431.09,
+"OtherIncome": 17.96,
+"FinanceCosts": 24.89,
+"DepreciationDepletionAndAmortisationExpense": 46.81,
+"ProfitBeforeExceptionalItemsAndTax": 269.16,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.47
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-05T17:54:22",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95482_909385_05082023055421.xml",
+"revenue": 4544.9,
+"other_income": 21.67,
+"ebitda": 307.24,
+"facts": {
+"RevenueFromOperations": 4544.9,
+"OtherIncome": 21.67,
+"FinanceCosts": 27.14,
+"DepreciationDepletionAndAmortisationExpense": 40.92,
+"ProfitBeforeExceptionalItemsAndTax": 260.85,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.47
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-31T13:22:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_98267_971895_31102023012207.xml",
+"revenue": 4630.4,
+"other_income": 19.61,
+"ebitda": 325.01,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4630.4,
+"OtherIncome": 19.61,
+"FinanceCosts": 26.62,
+"DepreciationDepletionAndAmortisationExpense": 41.34,
+"ProfitBeforeExceptionalItemsAndTax": 276.66,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.47
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-27T18:55:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101616_1037200_27012024065513.xml",
+"revenue": 4177.76,
+"other_income": 15.02,
+"ebitda": 279.55,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4177.76,
+"OtherIncome": 15.02,
+"FinanceCosts": 28.5,
+"DepreciationDepletionAndAmortisationExpense": 47.08,
+"ProfitBeforeExceptionalItemsAndTax": 218.99,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.51
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-12T13:27:55",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105738_1121456_12052024012754.xml",
+"revenue": 4765.74,
+"other_income": 18.57,
+"ebitda": 280.37,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4765.74,
+"OtherIncome": 18.57,
+"FinanceCosts": 31.13,
+"DepreciationDepletionAndAmortisationExpense": 46.59,
+"ProfitBeforeExceptionalItemsAndTax": 221.22,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.51
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-10T17:05:01",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_111292_1220361_10082024050501.xml",
+"revenue": 4974.3,
+"other_income": 24.71,
+"ebitda": 301.65000000000003,
+"facts": {
+"RevenueFromOperations": 4974.3,
+"OtherIncome": 24.71,
+"FinanceCosts": 27.84,
+"DepreciationDepletionAndAmortisationExpense": 46.5,
+"ProfitBeforeExceptionalItemsAndTax": 252.02,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.51
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-30T12:20:38",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113939_1293647_30102024122037.xml",
+"revenue": 4773.91,
+"other_income": 14.78,
+"ebitda": 138.06,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4773.91,
+"OtherIncome": 14.78,
+"FinanceCosts": 36.37,
+"DepreciationDepletionAndAmortisationExpense": 46.88,
+"ProfitBeforeExceptionalItemsAndTax": 69.59,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.51
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-20T15:52:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117391_1352483_20012025035239.xml",
+"revenue": 5432.73,
+"other_income": 21.65,
+"ebitda": 345.58000000000004,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 5432.73,
+"OtherIncome": 21.65,
+"FinanceCosts": 36.79,
+"DepreciationDepletionAndAmortisationExpense": 50.34,
+"ProfitBeforeExceptionalItemsAndTax": 280.1,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.51
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-08T13:03:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433769_08052025010303_WEB.xml",
+"revenue": 5508.6,
+"other_income": 34.92,
+"ebitda": 413.69,
+"facts": {
+"RevenueFromOperations": 5508.6,
+"OtherIncome": 34.92,
+"FinanceCosts": 32.28,
+"DepreciationDepletionAndAmortisationExpense": 57.6,
+"ProfitBeforeExceptionalItemsAndTax": 358.73,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.51
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-24T17:17:30",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1492462_24072025051730_WEB.xml",
+"revenue": 5169.77,
+"other_income": 25.57,
+"ebitda": 372.0,
+"facts": {
+"RevenueFromOperations": 5169.77,
+"OtherIncome": 25.57,
+"FinanceCosts": 33.26,
+"DepreciationDepletionAndAmortisationExpense": 54.36,
+"ProfitBeforeExceptionalItemsAndTax": 309.95,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.51
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-29T18:19:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1560365_29102025061900_WEB.xml",
+"revenue": 5206.3,
+"other_income": 25.07,
+"ebitda": 447.02000000000004,
+"facts": {
+"RevenueFromOperations": 5206.3,
+"OtherIncome": 25.07,
+"FinanceCosts": 27.6,
+"DepreciationDepletionAndAmortisationExpense": 58.13,
+"ProfitBeforeExceptionalItemsAndTax": 386.36,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.53
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-22T16:02:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1608222_22012026040214_WEB.xml",
+"revenue": 5815.13,
+"other_income": 24.72,
+"ebitda": 471.7900000000001,
+"facts": {
+"RevenueFromOperations": 5815.13,
+"OtherIncome": 24.72,
+"FinanceCosts": 32.86,
+"DepreciationDepletionAndAmortisationExpense": 59.18,
+"ProfitBeforeExceptionalItemsAndTax": 404.47,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.53
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-02T18:54:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663022_02052026065414_WEB.xml",
+"revenue": 6269.16,
+"other_income": 36.49,
+"ebitda": 511.03,
+"facts": {
+"RevenueFromOperations": 6269.16,
+"OtherIncome": 36.49,
+"FinanceCosts": 31.65,
+"DepreciationDepletionAndAmortisationExpense": 59.26,
+"ProfitBeforeExceptionalItemsAndTax": 456.61,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.54
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-01T16:04:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1706580_01082026040412_WEB.xml",
+"revenue": 5606.71,
+"other_income": 39.52,
+"ebitda": 411.28000000000003,
+"facts": {
+"RevenueFromOperations": 5606.71,
+"OtherIncome": 39.52,
+"FinanceCosts": 38.94,
+"DepreciationDepletionAndAmortisationExpense": 59.43,
+"ProfitBeforeExceptionalItemsAndTax": 352.43,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.54
+}
+},
+{
+"symbol": "APLAPOLLO",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-26T17:55:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1746046_26102026055540_WEB.xml",
+"revenue": 7001.7,
+"other_income": 40.16,
+"ebitda": 577.8100000000001,
+"facts": {
+"RevenueFromOperations": 7001.7,
+"OtherIncome": 40.16,
+"FinanceCosts": 52.4,
+"DepreciationDepletionAndAmortisationExpense": 65.87,
+"ProfitBeforeExceptionalItemsAndTax": 499.7,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.54
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

@@ -1,0 +1,391 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "AXISBANK",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "AXISBANK",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-07-26T11:57:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_604079_2760_26072022115718_WEB.xml",
+"revenue": null,
+"other_income": 3493.13,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 3493.13,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 19193.33,
+"InterestExpended": 9564.8,
+"OperatingProfitBeforeProvisionAndContingencies": 6266.87,
+"hotel_segment_revenue": null,
+"paid_up_capital": 614.29
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-10-21T13:25:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_784898_5101_21102022132511_WEB.xml",
+"revenue": null,
+"other_income": 4476.0,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 4476.0,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 20782.8,
+"InterestExpended": 10149.98,
+"OperatingProfitBeforeProvisionAndContingencies": 8119.92,
+"hotel_segment_revenue": null,
+"paid_up_capital": 614.46
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-01-23T20:01:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_87695_777819_23012023080116_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 614.99
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-04-28T16:34:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_90963_834548_28042023043449.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 615.37
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-27T13:11:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_94655_901296_27072023011131.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 615.95
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-26T13:09:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_97920_967635_26102023010923.xml",
+"revenue": null,
+"other_income": 5704.7,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 5704.7,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 27417.53,
+"InterestExpended": 14748.97,
+"OperatingProfitBeforeProvisionAndContingencies": 9165.96,
+"hotel_segment_revenue": null,
+"paid_up_capital": 616.35
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-24T10:39:48",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_101369_1034367_24012024103948.xml",
+"revenue": null,
+"other_income": 6271.63,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 6271.63,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 28865.2,
+"InterestExpended": 15942.63,
+"OperatingProfitBeforeProvisionAndContingencies": 9736.76,
+"hotel_segment_revenue": null,
+"paid_up_capital": 616.8
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-04-25T14:35:59",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_104697_1107859_25042024023559.xml",
+"revenue": null,
+"other_income": 7605.52,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 7605.52,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 30230.58,
+"InterestExpended": 16727.24,
+"OperatingProfitBeforeProvisionAndContingencies": 11201.65,
+"hotel_segment_revenue": null,
+"paid_up_capital": 617.31
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-25T11:42:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_109420_1201878_25072024114207.xml",
+"revenue": null,
+"other_income": 6637.36,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 6637.36,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 31158.52,
+"InterestExpended": 17261.0,
+"OperatingProfitBeforeProvisionAndContingencies": 10744.85,
+"hotel_segment_revenue": null,
+"paid_up_capital": 618.05
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-18T13:28:33",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_112866_1276943_18102024012833.xml",
+"revenue": null,
+"other_income": 7602.72,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 7602.72,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 31601.05,
+"InterestExpended": 17614.92,
+"OperatingProfitBeforeProvisionAndContingencies": 11451.87,
+"hotel_segment_revenue": null,
+"paid_up_capital": 618.65
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-16T20:06:54",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_117296_1348238_16012025080654.xml",
+"revenue": null,
+"other_income": 6796.97,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 6796.97,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 32162.2,
+"InterestExpended": 18039.68,
+"OperatingProfitBeforeProvisionAndContingencies": 11246.74,
+"hotel_segment_revenue": null,
+"paid_up_capital": 619.03
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-04-24T19:51:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1424250_24042025075151_WEB.xml",
+"revenue": null,
+"other_income": 7505.72,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 7505.72,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 32452.32,
+"InterestExpended": 18120.71,
+"OperatingProfitBeforeProvisionAndContingencies": 11445.05,
+"hotel_segment_revenue": null,
+"paid_up_capital": 619.47
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-17T18:31:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1485753_17072025063040_WEB.xml",
+"revenue": null,
+"other_income": 8052.69,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 8052.69,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 32348.31,
+"InterestExpended": 18238.69,
+"OperatingProfitBeforeProvisionAndContingencies": 12213.89,
+"hotel_segment_revenue": null,
+"paid_up_capital": 620.24
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-15T20:48:30",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1549525_15102025084830_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 620.58
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-26T16:15:25",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1610054_26012026041525_WEB.xml",
+"revenue": null,
+"other_income": 7189.24,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 7189.24,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 33709.17,
+"InterestExpended": 18785.12,
+"OperatingProfitBeforeProvisionAndContingencies": 11738.91,
+"hotel_segment_revenue": null,
+"paid_up_capital": 621.02
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-28T15:55:45",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1660196_28042026035545_WEB.xml",
+"revenue": null,
+"other_income": 6971.7,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 6971.7,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 34170.99,
+"InterestExpended": 19079.71,
+"OperatingProfitBeforeProvisionAndContingencies": 10819.26,
+"hotel_segment_revenue": null,
+"paid_up_capital": 621.63
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-18T15:19:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1696070_18072026031922_WEB.xml",
+"revenue": null,
+"other_income": 7670.86,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 7670.86,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 35541.96,
+"InterestExpended": 20214.7,
+"OperatingProfitBeforeProvisionAndContingencies": 12498.75,
+"hotel_segment_revenue": null,
+"paid_up_capital": 622.16
+}
+},
+{
+"symbol": "AXISBANK",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-17T16:19:48",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1740813_17102026042004_WEB.xml",
+"revenue": null,
+"other_income": 7586.89,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 7586.89,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 38087.48,
+"InterestExpended": 21932.93,
+"OperatingProfitBeforeProvisionAndContingencies": 12109.11,
+"hotel_segment_revenue": null,
+"paid_up_capital": 622.74
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

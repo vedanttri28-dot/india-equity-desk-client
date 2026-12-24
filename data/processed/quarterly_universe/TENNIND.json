@@ -1,0 +1,118 @@
+{
+"fetched_at": "2026-12-20",
+"symbol": "TENNIND",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "TENNIND",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-12-05T10:12:41",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1582977_05122025101241_WEB.xml",
+"basis": "consolidated",
+"revenue": 1280.642,
+"other_income": 12.063,
+"ebitda": 216.78400000000002,
+"facts": {
+"RevenueFromOperations": 1280.642,
+"OtherIncome": 12.063,
+"FinanceCosts": 10.6,
+"DepreciationDepletionAndAmortisationExpense": 25.822,
+"ProfitBeforeExceptionalItemsAndTax": 192.425,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 403.604
+}
+},
+{
+"symbol": "TENNIND",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-13T23:29:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1625812_13022026112922_WEB.xml",
+"basis": "consolidated",
+"revenue": 1285.264,
+"other_income": 4.675,
+"ebitda": 222.511,
+"facts": {
+"RevenueFromOperations": 1285.264,
+"OtherIncome": 4.675,
+"FinanceCosts": 7.12,
+"DepreciationDepletionAndAmortisationExpense": 28.306,
+"ProfitBeforeExceptionalItemsAndTax": 191.76,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 403.604
+}
+},
+{
+"symbol": "TENNIND",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-31T01:01:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678202_31052026010314_WEB.xml",
+"basis": "consolidated",
+"revenue": 1552.449,
+"other_income": 11.404,
+"ebitda": 257.29200000000003,
+"facts": {
+"RevenueFromOperations": 1552.449,
+"OtherIncome": 11.404,
+"FinanceCosts": 8.757,
+"DepreciationDepletionAndAmortisationExpense": 28.663,
+"ProfitBeforeExceptionalItemsAndTax": 231.276,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 403.604
+}
+},
+{
+"symbol": "TENNIND",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-05T22:27:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1708745_05082026102713_WEB.xml",
+"basis": "consolidated",
+"revenue": 1544.753,
+"other_income": 8.659,
+"ebitda": 246.87800000000004,
+"facts": {
+"RevenueFromOperations": 1544.753,
+"OtherIncome": 8.659,
+"FinanceCosts": 8.377,
+"DepreciationDepletionAndAmortisationExpense": 27.759,
+"ProfitBeforeExceptionalItemsAndTax": 219.401,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 403.604
+}
+},
+{
+"symbol": "TENNIND",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-04T22:38:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1753283_04112026103842_WEB.xml",
+"basis": "consolidated",
+"revenue": 1718.341,
+"other_income": 9.158,
+"ebitda": 261.58,
+"facts": {
+"RevenueFromOperations": 1718.341,
+"OtherIncome": 9.158,
+"FinanceCosts": 9.934,
+"DepreciationDepletionAndAmortisationExpense": 28.03,
+"ProfitBeforeExceptionalItemsAndTax": 232.774,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 403.604
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

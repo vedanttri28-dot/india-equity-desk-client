@@ -1,0 +1,393 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ADANIGREEN",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-02T20:06:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_622929_3863_02082022200649_WEB.xml",
+"revenue": 1635.0,
+"other_income": 66.0,
+"ebitda": 948.0,
+"facts": {
+"RevenueFromOperations": 1635.0,
+"OtherIncome": 66.0,
+"FinanceCosts": 458.0,
+"DepreciationDepletionAndAmortisationExpense": 280.0,
+"ProfitBeforeExceptionalItemsAndTax": 276.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1584.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-11T13:58:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_858421_6301_11112022135837_WEB.xml",
+"revenue": 1586.0,
+"other_income": 100.0,
+"ebitda": 866.0,
+"facts": {
+"RevenueFromOperations": 1586.0,
+"OtherIncome": 100.0,
+"FinanceCosts": 498.0,
+"DepreciationDepletionAndAmortisationExpense": 298.0,
+"ProfitBeforeExceptionalItemsAndTax": 170.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1584.032
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-07T19:50:01",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88880_788078_07022023075001.xml",
+"revenue": 1973.0,
+"other_income": 285.0,
+"ebitda": 853.0,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1973.0,
+"OtherIncome": 285.0,
+"FinanceCosts": 617.0,
+"DepreciationDepletionAndAmortisationExpense": 330.0,
+"ProfitBeforeExceptionalItemsAndTax": 191.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1584.032
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-02T10:57:47",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91076_835892_02052023105746.xml",
+"revenue": 2598.0,
+"other_income": 390.0,
+"ebitda": 2264.0,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2598.0,
+"OtherIncome": 390.0,
+"FinanceCosts": 1338.0,
+"DepreciationDepletionAndAmortisationExpense": 392.0,
+"ProfitBeforeExceptionalItemsAndTax": 924.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1584.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-31T21:22:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_94985_904816_31072023092203.xml",
+"revenue": 2176.0,
+"other_income": 228.0,
+"ebitda": 2081.0,
+"facts": {
+"RevenueFromOperations": 2176.0,
+"OtherIncome": 228.0,
+"FinanceCosts": 1393.0,
+"DepreciationDepletionAndAmortisationExpense": 451.0,
+"ProfitBeforeExceptionalItemsAndTax": 465.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1585.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-30T16:51:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_98210_971028_30102023045149.xml",
+"revenue": 2220.0,
+"other_income": 369.0,
+"ebitda": 1699.0,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2220.0,
+"OtherIncome": 369.0,
+"FinanceCosts": 1165.0,
+"DepreciationDepletionAndAmortisationExpense": 474.0,
+"ProfitBeforeExceptionalItemsAndTax": 429.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1584.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-29T15:01:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101634_1037529_29012024030143.xml",
+"revenue": 2311.0,
+"other_income": 364.0,
+"ebitda": 1666.0,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2311.0,
+"OtherIncome": 364.0,
+"FinanceCosts": 1242.0,
+"DepreciationDepletionAndAmortisationExpense": 481.0,
+"ProfitBeforeExceptionalItemsAndTax": 307.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1584.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-03T17:00:01",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105229_1114721_03052024050001.xml",
+"revenue": 2527.0,
+"other_income": 279.0,
+"ebitda": 1851.0,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2527.0,
+"OtherIncome": 279.0,
+"FinanceCosts": 1206.0,
+"DepreciationDepletionAndAmortisationExpense": 497.0,
+"ProfitBeforeExceptionalItemsAndTax": 427.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1584.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-25T15:48:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109457_1202259_25072024034812.xml",
+"revenue": 2834.0,
+"other_income": 288.0,
+"ebitda": 2420.0,
+"facts": {
+"RevenueFromOperations": 2834.0,
+"OtherIncome": 288.0,
+"FinanceCosts": 1440.0,
+"DepreciationDepletionAndAmortisationExpense": 593.0,
+"ProfitBeforeExceptionalItemsAndTax": 675.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1584.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-22T16:05:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113006_1284798_22102024040459.xml",
+"revenue": 3055.0,
+"other_income": 321.0,
+"ebitda": 2205.0,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3055.0,
+"OtherIncome": 321.0,
+"FinanceCosts": 1369.0,
+"DepreciationDepletionAndAmortisationExpense": 618.0,
+"ProfitBeforeExceptionalItemsAndTax": 539.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1584.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-23T19:55:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117577_1359751_23012025075549.xml",
+"revenue": 2365.0,
+"other_income": 265.0,
+"ebitda": 1601.0,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2365.0,
+"OtherIncome": 265.0,
+"FinanceCosts": 944.0,
+"DepreciationDepletionAndAmortisationExpense": 615.0,
+"ProfitBeforeExceptionalItemsAndTax": 307.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1584.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-04-28T21:04:01",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1426951_28042025090401_WEB.xml",
+"revenue": 3073.0,
+"other_income": 214.0,
+"ebitda": 2393.0,
+"facts": {
+"RevenueFromOperations": 3073.0,
+"OtherIncome": 214.0,
+"FinanceCosts": 1368.0,
+"DepreciationDepletionAndAmortisationExpense": 663.0,
+"ProfitBeforeExceptionalItemsAndTax": 576.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1584.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-28T15:11:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1495013_28072025031059_WEB.xml",
+"revenue": 3800.0,
+"other_income": 206.0,
+"ebitda": 3042.0,
+"facts": {
+"RevenueFromOperations": 3800.0,
+"OtherIncome": 206.0,
+"FinanceCosts": 1525.0,
+"DepreciationDepletionAndAmortisationExpense": 767.0,
+"ProfitBeforeExceptionalItemsAndTax": 956.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1625.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-28T17:24:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1558874_28102025052440_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1647.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-23T14:49:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1608989_23012026024904_WEB.xml",
+"revenue": 2618.0,
+"other_income": 219.0,
+"ebitda": 2241.0,
+"facts": {
+"RevenueFromOperations": 2618.0,
+"OtherIncome": 219.0,
+"FinanceCosts": 1698.0,
+"DepreciationDepletionAndAmortisationExpense": 886.0,
+"ProfitBeforeExceptionalItemsAndTax": -124.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1647.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-24T16:25:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1658435_24042026042517_WEB.xml",
+"revenue": 3502.0,
+"other_income": 225.0,
+"ebitda": 2882.0,
+"facts": {
+"RevenueFromOperations": 3502.0,
+"OtherIncome": 225.0,
+"FinanceCosts": 1626.0,
+"DepreciationDepletionAndAmortisationExpense": 885.0,
+"ProfitBeforeExceptionalItemsAndTax": 596.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1647.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-22T14:30:26",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1699150_22072026023203_WEB.xml",
+"revenue": 4431.0,
+"other_income": 232.0,
+"ebitda": 3985.0,
+"facts": {
+"RevenueFromOperations": 4431.0,
+"OtherIncome": 232.0,
+"FinanceCosts": 2001.0,
+"DepreciationDepletionAndAmortisationExpense": 1026.0,
+"ProfitBeforeExceptionalItemsAndTax": 1190.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1647.0
+}
+},
+{
+"symbol": "ADANIGREEN",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-21T17:12:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1743133_21102026051244_WEB.xml",
+"revenue": 4258.0,
+"other_income": 262.0,
+"ebitda": 3797.0,
+"facts": {
+"RevenueFromOperations": 4258.0,
+"OtherIncome": 262.0,
+"FinanceCosts": 2119.0,
+"DepreciationDepletionAndAmortisationExpense": 1084.0,
+"ProfitBeforeExceptionalItemsAndTax": 856.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1647.0
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

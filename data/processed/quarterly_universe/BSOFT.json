@@ -1,0 +1,392 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "BSOFT",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BSOFT",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-04T11:33:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_627228_2782_04082022113319_WEB.xml",
+"revenue": 1154.412,
+"other_income": 15.474,
+"ebitda": 169.79500000000002,
+"facts": {
+"RevenueFromOperations": 1154.412,
+"OtherIncome": 15.474,
+"FinanceCosts": 3.252,
+"DepreciationDepletionAndAmortisationExpense": 19.642,
+"ProfitBeforeExceptionalItemsAndTax": 162.375,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 56.001
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-10-22T10:08:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_789376_5123_22102022100840_WEB.xml",
+"revenue": 1192.077,
+"other_income": -2.72,
+"ebitda": 176.351,
+"facts": {
+"RevenueFromOperations": 1192.077,
+"OtherIncome": -2.72,
+"FinanceCosts": 5.807,
+"DepreciationDepletionAndAmortisationExpense": 20.668,
+"ProfitBeforeExceptionalItemsAndTax": 147.156,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 54.441
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-02T18:36:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88405_784197_02022023063642_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 54.656
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-09T14:16:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91388_839372_09052023021609.xml",
+"revenue": 1226.388,
+"other_income": -2.309,
+"ebitda": 166.96,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1226.388,
+"OtherIncome": -2.309,
+"FinanceCosts": 3.969,
+"DepreciationDepletionAndAmortisationExpense": 20.96,
+"ProfitBeforeExceptionalItemsAndTax": 139.722,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 54.974
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-27T18:27:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_94712_901832_27072023062753.xml",
+"revenue": 1262.771,
+"other_income": 14.058,
+"ebitda": 193.12,
+"facts": {
+"RevenueFromOperations": 1262.771,
+"OtherIncome": 14.058,
+"FinanceCosts": 4.226,
+"DepreciationDepletionAndAmortisationExpense": 21.378,
+"ProfitBeforeExceptionalItemsAndTax": 181.574,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.032
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-01T13:08:58",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_98382_973066_01112023010857.xml",
+"revenue": 1309.875,
+"other_income": 15.564,
+"ebitda": 207.14700000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1309.875,
+"OtherIncome": 15.564,
+"FinanceCosts": 5.686,
+"DepreciationDepletionAndAmortisationExpense": 21.503,
+"ProfitBeforeExceptionalItemsAndTax": 195.522,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.111
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-24T19:17:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101459_1035335_24012024071734.xml",
+"revenue": 1342.951,
+"other_income": 28.166,
+"ebitda": 214.285,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1342.951,
+"OtherIncome": 28.166,
+"FinanceCosts": 5.95,
+"DepreciationDepletionAndAmortisationExpense": 21.055,
+"ProfitBeforeExceptionalItemsAndTax": 215.446,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.15
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-04-29T19:15:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_104945_1111183_29042024071508.xml",
+"revenue": 1362.548,
+"other_income": 45.718,
+"ebitda": 221.66899999999998,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1362.548,
+"OtherIncome": 45.718,
+"FinanceCosts": 4.08,
+"DepreciationDepletionAndAmortisationExpense": 21.09,
+"ProfitBeforeExceptionalItemsAndTax": 242.217,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.187
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-31T17:04:30",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109945_1207940_31072024050430.xml",
+"revenue": 1327.431,
+"other_income": 34.536,
+"ebitda": 195.105,
+"facts": {
+"RevenueFromOperations": 1327.431,
+"OtherIncome": 34.536,
+"FinanceCosts": 4.195,
+"DepreciationDepletionAndAmortisationExpense": 20.584,
+"ProfitBeforeExceptionalItemsAndTax": 204.862,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.216
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-24T10:54:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113158_1286685_24102024105440.xml",
+"revenue": 1368.217,
+"other_income": 33.355,
+"ebitda": 165.346,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1368.217,
+"OtherIncome": 33.355,
+"FinanceCosts": 6.787,
+"DepreciationDepletionAndAmortisationExpense": 22.23,
+"ProfitBeforeExceptionalItemsAndTax": 169.684,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.26
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-11T22:55:43",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_119758_1378950_11022025105543.xml",
+"revenue": 1362.703,
+"other_income": 20.775,
+"ebitda": 163.418,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1362.703,
+"OtherIncome": 20.775,
+"FinanceCosts": 6.947,
+"DepreciationDepletionAndAmortisationExpense": 21.261,
+"ProfitBeforeExceptionalItemsAndTax": 155.985,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.32
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-29T11:00:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456205_29052025110009_WEB.xml",
+"revenue": 1316.888,
+"other_income": 19.871,
+"ebitda": 173.57500000000002,
+"facts": {
+"RevenueFromOperations": 1316.888,
+"OtherIncome": 19.871,
+"FinanceCosts": 5.509,
+"DepreciationDepletionAndAmortisationExpense": 21.634,
+"ProfitBeforeExceptionalItemsAndTax": 166.303,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.575
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-07T21:09:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1506193_07082025090915_WEB.xml",
+"revenue": 1284.898,
+"other_income": 33.101,
+"ebitda": 158.80599999999998,
+"facts": {
+"RevenueFromOperations": 1284.898,
+"OtherIncome": 33.101,
+"FinanceCosts": 4.962,
+"DepreciationDepletionAndAmortisationExpense": 20.772,
+"ProfitBeforeExceptionalItemsAndTax": 166.173,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.578
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-06T20:52:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1567422_06112025085228_WEB.xml",
+"revenue": 1328.903,
+"other_income": 22.031,
+"ebitda": 213.26500000000001,
+"facts": {
+"RevenueFromOperations": 1328.903,
+"OtherIncome": 22.031,
+"FinanceCosts": 5.097,
+"DepreciationDepletionAndAmortisationExpense": 20.175,
+"ProfitBeforeExceptionalItemsAndTax": 210.024,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.708
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-28T20:50:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1612331_28012026085016_WEB.xml",
+"revenue": 1347.532,
+"other_income": 13.41,
+"ebitda": 244.799,
+"facts": {
+"RevenueFromOperations": 1347.532,
+"OtherIncome": 13.41,
+"FinanceCosts": 5.687,
+"DepreciationDepletionAndAmortisationExpense": 20.077,
+"ProfitBeforeExceptionalItemsAndTax": 232.445,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.738
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-06T23:28:32",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664302_06052026112838_WEB.xml",
+"revenue": 1348.625,
+"other_income": -3.737,
+"ebitda": 249.17799999999997,
+"facts": {
+"RevenueFromOperations": 1348.625,
+"OtherIncome": -3.737,
+"FinanceCosts": 3.856,
+"DepreciationDepletionAndAmortisationExpense": 19.301,
+"ProfitBeforeExceptionalItemsAndTax": 222.284,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.901
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-28T17:29:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1703165_28072026052912_WEB.xml",
+"revenue": 1379.396,
+"other_income": 29.027,
+"ebitda": 222.76,
+"facts": {
+"RevenueFromOperations": 1379.396,
+"OtherIncome": 29.027,
+"FinanceCosts": 4.296,
+"DepreciationDepletionAndAmortisationExpense": 19.317,
+"ProfitBeforeExceptionalItemsAndTax": 228.174,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.92
+}
+},
+{
+"symbol": "BSOFT",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-28T19:50:27",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1748207_28102026075126_WEB.xml",
+"revenue": 1416.2,
+"other_income": 42.477,
+"ebitda": 215.314,
+"facts": {
+"RevenueFromOperations": 1416.2,
+"OtherIncome": 42.477,
+"FinanceCosts": 7.737,
+"DepreciationDepletionAndAmortisationExpense": 25.056,
+"ProfitBeforeExceptionalItemsAndTax": 224.998,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 55.933
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

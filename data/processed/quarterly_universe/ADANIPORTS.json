@@ -1,0 +1,393 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ADANIPORTS",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-08T16:27:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_638051_3199_08082022162702_WEB.xml",
+"revenue": 4637.95,
+"other_income": 461.3,
+"ebitda": 1804.3499999999997,
+"facts": {
+"RevenueFromOperations": 4637.95,
+"OtherIncome": 461.3,
+"FinanceCosts": 616.88,
+"DepreciationDepletionAndAmortisationExpense": 723.76,
+"ProfitBeforeExceptionalItemsAndTax": 925.01,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 422.47
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-01T19:43:38",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_828229_5538_01112022194338_WEB.xml",
+"revenue": 5210.8,
+"other_income": 438.11,
+"ebitda": 2890.61,
+"facts": {
+"RevenueFromOperations": 5210.8,
+"OtherIncome": 438.11,
+"FinanceCosts": 577.05,
+"DepreciationDepletionAndAmortisationExpense": 854.3,
+"ProfitBeforeExceptionalItemsAndTax": 1897.37,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 422.47
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-07T17:09:43",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88838_787723_07022023050942.xml",
+"revenue": 4786.17,
+"other_income": 265.0,
+"ebitda": 2696.5,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4786.17,
+"OtherIncome": 265.0,
+"FinanceCosts": 533.88,
+"DepreciationDepletionAndAmortisationExpense": 883.63,
+"ProfitBeforeExceptionalItemsAndTax": 1543.99,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 432.03
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-31T15:26:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_93867_860115_31052023032630.xml",
+"revenue": 5796.85,
+"other_income": 382.27,
+"ebitda": 3270.68,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 5796.85,
+"OtherIncome": 382.27,
+"FinanceCosts": 622.56,
+"DepreciationDepletionAndAmortisationExpense": 844.89,
+"ProfitBeforeExceptionalItemsAndTax": 2185.5,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 432.03
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-08T19:01:38",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95753_911331_08082023070138.xml",
+"revenue": 6247.55,
+"other_income": 383.68,
+"ebitda": 3764.5800000000004,
+"facts": {
+"RevenueFromOperations": 6247.55,
+"OtherIncome": 383.68,
+"FinanceCosts": 632.69,
+"DepreciationDepletionAndAmortisationExpense": 949.58,
+"ProfitBeforeExceptionalItemsAndTax": 2565.99,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 432.03
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-09T19:09:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_100042_983722_09112023070942.xml",
+"revenue": 6646.41,
+"other_income": 305.45,
+"ebitda": 3663.9800000000005,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 6646.41,
+"OtherIncome": 305.45,
+"FinanceCosts": 520.1,
+"DepreciationDepletionAndAmortisationExpense": 974.47,
+"ProfitBeforeExceptionalItemsAndTax": 2474.86,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 432.03
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-01T17:05:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_102001_1041614_01022024050524.xml",
+"revenue": 6920.1,
+"other_income": 506.85,
+"ebitda": 4293.2,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 6920.1,
+"OtherIncome": 506.85,
+"FinanceCosts": 975.88,
+"DepreciationDepletionAndAmortisationExpense": 985.32,
+"ProfitBeforeExceptionalItemsAndTax": 2838.85,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 432.03
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-02T18:09:58",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105162_1113884_02052024060958.xml",
+"revenue": 6896.5,
+"other_income": 303.44,
+"ebitda": 4043.85,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 6896.5,
+"OtherIncome": 303.44,
+"FinanceCosts": 618.78,
+"DepreciationDepletionAndAmortisationExpense": 979.09,
+"ProfitBeforeExceptionalItemsAndTax": 2749.42,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 432.03
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-01T15:57:54",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110049_1209088_01082024035754.xml",
+"revenue": 7559.59,
+"other_income": 494.59,
+"ebitda": 4847.749999999999,
+"facts": {
+"RevenueFromOperations": 7559.59,
+"OtherIncome": 494.59,
+"FinanceCosts": 515.23,
+"DepreciationDepletionAndAmortisationExpense": 1011.87,
+"ProfitBeforeExceptionalItemsAndTax": 3815.24,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 432.03
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-29T20:25:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113896_1293237_29102024082535.xml",
+"revenue": 7067.02,
+"other_income": 305.35,
+"ebitda": 4368.869999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 7067.02,
+"OtherIncome": 305.35,
+"FinanceCosts": 659.24,
+"DepreciationDepletionAndAmortisationExpense": 1076.57,
+"ProfitBeforeExceptionalItemsAndTax": 2938.41,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 432.03
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-30T16:10:38",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118144_1365888_30012025041037.xml",
+"revenue": 7963.55,
+"other_income": 223.35,
+"ebitda": 4802.0599999999995,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 7963.55,
+"OtherIncome": 223.35,
+"FinanceCosts": 923.28,
+"DepreciationDepletionAndAmortisationExpense": 1105.76,
+"ProfitBeforeExceptionalItemsAndTax": 2996.37,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 432.03
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-01T21:56:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1430305_01052025095650_WEB.xml",
+"revenue": 8488.44,
+"other_income": 281.19,
+"ebitda": 5005.96,
+"facts": {
+"RevenueFromOperations": 8488.44,
+"OtherIncome": 281.19,
+"FinanceCosts": 714.92,
+"DepreciationDepletionAndAmortisationExpense": 1184.73,
+"ProfitBeforeExceptionalItemsAndTax": 3387.5,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 432.03
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-05T16:13:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1502710_05082025041313_WEB.xml",
+"revenue": 9126.14,
+"other_income": 296.04,
+"ebitda": 5495.33,
+"facts": {
+"RevenueFromOperations": 9126.14,
+"OtherIncome": 296.04,
+"FinanceCosts": 846.16,
+"DepreciationDepletionAndAmortisationExpense": 1254.91,
+"ProfitBeforeExceptionalItemsAndTax": 3690.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 432.03
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-04T17:24:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1564828_04112025052400_WEB.xml",
+"revenue": 9167.46,
+"other_income": 836.6,
+"ebitda": 5550.27,
+"facts": {
+"RevenueFromOperations": 9167.46,
+"OtherIncome": 836.6,
+"FinanceCosts": 1222.88,
+"DepreciationDepletionAndAmortisationExpense": 1263.52,
+"ProfitBeforeExceptionalItemsAndTax": 3900.47,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 432.03
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-03T15:46:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1617057_03022026034608_WEB.xml",
+"revenue": 9704.59,
+"other_income": 234.08,
+"ebitda": 5786.030000000001,
+"facts": {
+"RevenueFromOperations": 9704.59,
+"OtherIncome": 234.08,
+"FinanceCosts": 979.72,
+"DepreciationDepletionAndAmortisationExpense": 1384.31,
+"ProfitBeforeExceptionalItemsAndTax": 3656.08,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 460.79
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-30T18:33:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662399_30042026063302_WEB.xml",
+"revenue": 10737.58,
+"other_income": 751.87,
+"ebitda": 6019.780000000001,
+"facts": {
+"RevenueFromOperations": 10737.58,
+"OtherIncome": 751.87,
+"FinanceCosts": 1605.22,
+"DepreciationDepletionAndAmortisationExpense": 1614.64,
+"ProfitBeforeExceptionalItemsAndTax": 3551.79,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 460.79
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-29T20:24:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1704541_29072026082418_WEB.xml",
+"revenue": 10820.8,
+"other_income": 852.91,
+"ebitda": 6540.6,
+"facts": {
+"RevenueFromOperations": 10820.8,
+"OtherIncome": 852.91,
+"FinanceCosts": 1087.17,
+"DepreciationDepletionAndAmortisationExpense": 1711.27,
+"ProfitBeforeExceptionalItemsAndTax": 4595.07,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 460.79
+}
+},
+{
+"symbol": "ADANIPORTS",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-28T15:53:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1747684_28102026035327_WEB.xml",
+"revenue": 11340.4,
+"other_income": 269.37,
+"ebitda": 6806.650000000001,
+"facts": {
+"RevenueFromOperations": 11340.4,
+"OtherIncome": 269.37,
+"FinanceCosts": 1006.05,
+"DepreciationDepletionAndAmortisationExpense": 1712.96,
+"ProfitBeforeExceptionalItemsAndTax": 4357.01,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 460.79
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

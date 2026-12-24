@@ -1,0 +1,162 @@
+{
+"fetched_at": "2026-12-20",
+"symbol": "STARHEALTH",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "STARHEALTH",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-04-30T15:25:41",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GI_1428968_30042025032541_WEB.xml",
+"basis": "standalone",
+"revenue": null,
+"other_income": 2.38,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 2.38,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+},
+{
+"symbol": "STARHEALTH",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-29T19:20:56",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GI_1497036_29072025072056_WEB.xml",
+"basis": "standalone",
+"revenue": null,
+"other_income": 0.36,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 0.36,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+},
+{
+"symbol": "STARHEALTH",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-28T20:37:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GI_1559242_28102025083718_WEB.xml",
+"basis": "standalone",
+"revenue": null,
+"other_income": 2.95,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 2.95,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+},
+{
+"symbol": "STARHEALTH",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-28T19:34:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GI_1612228_28012026073406_WEB.xml",
+"basis": "standalone",
+"revenue": null,
+"other_income": 1.71,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 1.71,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+},
+{
+"symbol": "STARHEALTH",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-28T20:53:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GI_1660681_28042026085314_WEB.xml",
+"basis": "standalone",
+"revenue": null,
+"other_income": 1.9,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 1.9,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+},
+{
+"symbol": "STARHEALTH",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-10-20T19:12:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/IF_INS_COM_IND_AS_19799_WebXMLFile_20261020_191249443.xml",
+"basis": "standalone",
+"revenue": null,
+"other_income": 7.51,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 7.51,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+},
+{
+"symbol": "STARHEALTH",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-27T21:27:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/IF_INS_COM_IND_AS_19799_WebXMLFile_20261027_212749295.xml",
+"basis": "standalone",
+"revenue": null,
+"other_income": 6.1554,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 6.1554,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

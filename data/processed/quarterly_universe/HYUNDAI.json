@@ -1,0 +1,208 @@
+{
+"fetched_at": "2026-12-24",
+"symbol": "HYUNDAI",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "HYUNDAI",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-13T11:53:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_115444_1307633_13112024115319.xml",
+"basis": "consolidated",
+"revenue": 17260.384,
+"other_income": 192.255,
+"ebitda": 2205.31,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 17260.384,
+"OtherIncome": 192.255,
+"FinanceCosts": 29.172,
+"DepreciationDepletionAndAmortisationExpense": 518.547,
+"ProfitBeforeExceptionalItemsAndTax": 1849.846,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 812.541
+}
+},
+{
+"symbol": "HYUNDAI",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-28T17:10:57",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117866_1363247_28012025051057.xml",
+"basis": "consolidated",
+"revenue": 16647.993,
+"other_income": 244.463,
+"ebitda": 1875.5313000000003,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 16647.993,
+"OtherIncome": 244.463,
+"FinanceCosts": 29.891,
+"DepreciationDepletionAndAmortisationExpense": 527.3779,
+"ProfitBeforeExceptionalItemsAndTax": 1562.7254,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 812.5411
+}
+},
+{
+"symbol": "HYUNDAI",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-16T16:51:26",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1441182_16052025045125_WEB.xml",
+"basis": "consolidated",
+"revenue": 17940.277,
+"other_income": 209.581,
+"ebitda": 2532.6629999999996,
+"facts": {
+"RevenueFromOperations": 17940.277,
+"OtherIncome": 209.581,
+"FinanceCosts": 36.497,
+"DepreciationDepletionAndAmortisationExpense": 530.352,
+"ProfitBeforeExceptionalItemsAndTax": 2175.395,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 812.541
+}
+},
+{
+"symbol": "HYUNDAI",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-30T15:59:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1497787_30072025035928_WEB.xml",
+"basis": "consolidated",
+"revenue": 16412.875,
+"other_income": 214.794,
+"ebitda": 2185.235,
+"facts": {
+"RevenueFromOperations": 16412.875,
+"OtherIncome": 214.794,
+"FinanceCosts": 24.728,
+"DepreciationDepletionAndAmortisationExpense": 528.105,
+"ProfitBeforeExceptionalItemsAndTax": 1847.196,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 812.541
+}
+},
+{
+"symbol": "HYUNDAI",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-30T18:54:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1561907_30102025065422_WEB.xml",
+"basis": "consolidated",
+"revenue": 17460.822,
+"other_income": 231.206,
+"ebitda": 2428.936,
+"facts": {
+"RevenueFromOperations": 17460.822,
+"OtherIncome": 231.206,
+"FinanceCosts": 16.664,
+"DepreciationDepletionAndAmortisationExpense": 517.515,
+"ProfitBeforeExceptionalItemsAndTax": 2125.963,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 812.541
+}
+},
+{
+"symbol": "HYUNDAI",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-02T15:16:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1616172_02022026031622_WEB.xml",
+"basis": "consolidated",
+"revenue": 17973.487,
+"other_income": 243.654,
+"ebitda": 2018.346,
+"facts": {
+"RevenueFromOperations": 17973.487,
+"OtherIncome": 243.654,
+"FinanceCosts": 27.206,
+"DepreciationDepletionAndAmortisationExpense": 568.764,
+"ProfitBeforeExceptionalItemsAndTax": 1666.03,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 812.541
+}
+},
+{
+"symbol": "HYUNDAI",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-08T16:50:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664912_08052026045014_WEB.xml",
+"basis": "consolidated",
+"revenue": 18916.15,
+"other_income": 259.381,
+"ebitda": 1965.9679999999998,
+"facts": {
+"RevenueFromOperations": 18916.15,
+"OtherIncome": 259.381,
+"FinanceCosts": 37.87,
+"DepreciationDepletionAndAmortisationExpense": 583.611,
+"ProfitBeforeExceptionalItemsAndTax": 1603.868,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 812.541
+}
+},
+{
+"symbol": "HYUNDAI",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-30T16:14:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1705135_30072026041411_WEB.xml",
+"basis": "consolidated",
+"revenue": 16334.633,
+"other_income": 274.369,
+"ebitda": 1511.708,
+"facts": {
+"RevenueFromOperations": 16334.633,
+"OtherIncome": 274.369,
+"FinanceCosts": 27.326,
+"DepreciationDepletionAndAmortisationExpense": 557.101,
+"ProfitBeforeExceptionalItemsAndTax": 1201.65,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 812.541
+}
+},
+{
+"symbol": "HYUNDAI",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-28T15:30:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1747643_28102026033334_WEB.xml",
+"basis": "consolidated",
+"revenue": 20696.056,
+"other_income": 223.959,
+"ebitda": 1974.4800000000002,
+"facts": {
+"RevenueFromOperations": 20696.056,
+"OtherIncome": 223.959,
+"FinanceCosts": 25.236,
+"DepreciationDepletionAndAmortisationExpense": 555.369,
+"ProfitBeforeExceptionalItemsAndTax": 1617.834,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 812.541
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

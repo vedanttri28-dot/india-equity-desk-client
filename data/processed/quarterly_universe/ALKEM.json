@@ -1,0 +1,372 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ALKEM",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ALKEM",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-11T17:07:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_860517_5968_11112022170749_WEB.xml",
+"revenue": 3079.37,
+"other_income": 50.67,
+"ebitda": 453.91,
+"facts": {
+"RevenueFromOperations": 3079.37,
+"OtherIncome": 50.67,
+"FinanceCosts": 24.85,
+"DepreciationDepletionAndAmortisationExpense": 77.4,
+"ProfitBeforeExceptionalItemsAndTax": 402.33,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-10T16:49:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_89438_791027_10022023044904.xml",
+"revenue": 3040.91,
+"other_income": 45.33,
+"ebitda": 599.0499999999998,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3040.91,
+"OtherIncome": 45.33,
+"FinanceCosts": 27.05,
+"DepreciationDepletionAndAmortisationExpense": 78.44,
+"ProfitBeforeExceptionalItemsAndTax": 538.89,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-19T18:41:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_92132_847225_19052023064100.xml",
+"revenue": 2902.6,
+"other_income": 68.67,
+"ebitda": 353.24999999999994,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2902.6,
+"OtherIncome": 68.67,
+"FinanceCosts": 28.96,
+"DepreciationDepletionAndAmortisationExpense": 78.32,
+"ProfitBeforeExceptionalItemsAndTax": 314.64,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-10T16:12:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_96097_913170_10082023041228.xml",
+"revenue": 2967.72,
+"other_income": 65.84,
+"ebitda": 389.18999999999994,
+"facts": {
+"RevenueFromOperations": 2967.72,
+"OtherIncome": 65.84,
+"FinanceCosts": 29.77,
+"DepreciationDepletionAndAmortisationExpense": 72.41,
+"ProfitBeforeExceptionalItemsAndTax": 352.85,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-07T16:06:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_99139_978808_07112023040606.xml",
+"revenue": 3440.17,
+"other_income": 63.19,
+"ebitda": 746.73,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3440.17,
+"OtherIncome": 63.19,
+"FinanceCosts": 30.32,
+"DepreciationDepletionAndAmortisationExpense": 73.9,
+"ProfitBeforeExceptionalItemsAndTax": 705.7,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-09T17:50:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_103118_1050145_09022024055034.xml",
+"revenue": 3323.87,
+"other_income": 93.64,
+"ebitda": 707.59,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3323.87,
+"OtherIncome": 93.64,
+"FinanceCosts": 25.46,
+"DepreciationDepletionAndAmortisationExpense": 69.56,
+"ProfitBeforeExceptionalItemsAndTax": 706.21,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-29T20:05:46",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_107993_1145799_29052024080545.xml",
+"revenue": 2935.82,
+"other_income": 88.17,
+"ebitda": 401.98,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2935.82,
+"OtherIncome": 88.17,
+"FinanceCosts": 26.86,
+"DepreciationDepletionAndAmortisationExpense": 83.43,
+"ProfitBeforeExceptionalItemsAndTax": 379.86,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-09T16:15:29",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_111019_1218682_09082024041529.xml",
+"revenue": 3031.82,
+"other_income": 120.31,
+"ebitda": 608.6400000000001,
+"facts": {
+"RevenueFromOperations": 3031.82,
+"OtherIncome": 120.31,
+"FinanceCosts": 29.11,
+"DepreciationDepletionAndAmortisationExpense": 80.48,
+"ProfitBeforeExceptionalItemsAndTax": 619.36,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-13T16:35:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_115617_1308629_13112024043553.xml",
+"revenue": 3414.67,
+"other_income": 134.48,
+"ebitda": 752.8299999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3414.67,
+"OtherIncome": 134.48,
+"FinanceCosts": 28.14,
+"DepreciationDepletionAndAmortisationExpense": 78.91,
+"ProfitBeforeExceptionalItemsAndTax": 780.26,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-07T18:10:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_119099_1374764_07022025061006.xml",
+"revenue": 3374.28,
+"other_income": 92.99,
+"ebitda": 759.39,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3374.28,
+"OtherIncome": 92.99,
+"FinanceCosts": 36.03,
+"DepreciationDepletionAndAmortisationExpense": 85.28,
+"ProfitBeforeExceptionalItemsAndTax": 731.07,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-29T23:52:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458505_29052025115249_WEB.xml",
+"revenue": 3143.75,
+"other_income": 145.96,
+"ebitda": 391.28999999999996,
+"facts": {
+"RevenueFromOperations": 3143.75,
+"OtherIncome": 145.96,
+"FinanceCosts": 28.42,
+"DepreciationDepletionAndAmortisationExpense": 112.49,
+"ProfitBeforeExceptionalItemsAndTax": 396.34,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-12T16:36:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1509583_12082025043610_WEB.xml",
+"revenue": 3371.14,
+"other_income": 136.49,
+"ebitda": 739.05,
+"facts": {
+"RevenueFromOperations": 3371.14,
+"OtherIncome": 136.49,
+"FinanceCosts": 29.78,
+"DepreciationDepletionAndAmortisationExpense": 87.68,
+"ProfitBeforeExceptionalItemsAndTax": 758.08,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-13T18:06:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1573770_13112025060624_WEB.xml",
+"revenue": 4000.99,
+"other_income": 103.69,
+"ebitda": 920.77,
+"facts": {
+"RevenueFromOperations": 4000.99,
+"OtherIncome": 103.69,
+"FinanceCosts": 35.02,
+"DepreciationDepletionAndAmortisationExpense": 93.61,
+"ProfitBeforeExceptionalItemsAndTax": 895.83,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-13T17:45:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1625281_13022026054548_WEB.xml",
+"revenue": 3736.82,
+"other_income": 143.1,
+"ebitda": 828.0,
+"facts": {
+"RevenueFromOperations": 3736.82,
+"OtherIncome": 143.1,
+"FinanceCosts": 42.1,
+"DepreciationDepletionAndAmortisationExpense": 95.01,
+"ProfitBeforeExceptionalItemsAndTax": 833.99,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-28T20:06:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675329_28052026080610_WEB.xml",
+"revenue": 3603.32,
+"other_income": 200.07,
+"ebitda": 517.3900000000001,
+"facts": {
+"RevenueFromOperations": 3603.32,
+"OtherIncome": 200.07,
+"FinanceCosts": 53.88,
+"DepreciationDepletionAndAmortisationExpense": 105.76,
+"ProfitBeforeExceptionalItemsAndTax": 557.82,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-14T17:49:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1714695_14082026055201_WEB.xml",
+"revenue": 3740.15,
+"other_income": 152.75,
+"ebitda": 766.05,
+"facts": {
+"RevenueFromOperations": 3740.15,
+"OtherIncome": 152.75,
+"FinanceCosts": 46.62,
+"DepreciationDepletionAndAmortisationExpense": 100.19,
+"ProfitBeforeExceptionalItemsAndTax": 771.99,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+},
+{
+"symbol": "ALKEM",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-12T16:47:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1756589_12112026044834_WEB.xml",
+"revenue": 4551.99,
+"other_income": 134.21,
+"ebitda": 1025.1899999999998,
+"facts": {
+"RevenueFromOperations": 4551.99,
+"OtherIncome": 134.21,
+"FinanceCosts": 57.67,
+"DepreciationDepletionAndAmortisationExpense": 137.08,
+"ProfitBeforeExceptionalItemsAndTax": 964.65,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 23.91
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

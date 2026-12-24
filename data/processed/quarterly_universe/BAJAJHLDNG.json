@@ -1,0 +1,392 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "BAJAJHLDNG",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-07-29T12:31:30",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_612825_2335_29072022123130_WEB.xml",
+"revenue": 91.33,
+"other_income": 12.91,
+"ebitda": 54.5,
+"facts": {
+"RevenueFromOperations": 91.33,
+"OtherIncome": 12.91,
+"FinanceCosts": 0.66,
+"DepreciationDepletionAndAmortisationExpense": 8.44,
+"ProfitBeforeExceptionalItemsAndTax": 58.31,
+"InterestEarned": 64.64,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-10-22T12:35:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_789897_4676_22102022123523_WEB.xml",
+"revenue": 187.6,
+"other_income": 13.39,
+"ebitda": 151.07999999999998,
+"facts": {
+"RevenueFromOperations": 187.6,
+"OtherIncome": 13.39,
+"FinanceCosts": 0.67,
+"DepreciationDepletionAndAmortisationExpense": 8.45,
+"ProfitBeforeExceptionalItemsAndTax": 155.35,
+"InterestEarned": 69.08,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-01-31T10:37:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_88107_781339_31012023103738_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-04-27T20:50:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_90929_834157_27042023085011.xml",
+"revenue": 86.69,
+"other_income": 19.4,
+"ebitda": 54.809999999999995,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 86.69,
+"OtherIncome": 19.4,
+"FinanceCosts": 4.92,
+"DepreciationDepletionAndAmortisationExpense": 8.5,
+"ProfitBeforeExceptionalItemsAndTax": 60.79,
+"InterestEarned": 67.71,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-28T11:53:52",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_94755_902207_28072023115347.xml",
+"revenue": 104.07,
+"other_income": 15.22,
+"ebitda": 68.19,
+"facts": {
+"RevenueFromOperations": 104.07,
+"OtherIncome": 15.22,
+"FinanceCosts": 0.54,
+"DepreciationDepletionAndAmortisationExpense": 8.46,
+"ProfitBeforeExceptionalItemsAndTax": 74.41,
+"InterestEarned": 69.12,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-28T11:09:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_98115_969789_28102023110923.xml",
+"revenue": 224.73,
+"other_income": 15.33,
+"ebitda": 191.51999999999998,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 224.73,
+"OtherIncome": 15.33,
+"FinanceCosts": 0.53,
+"DepreciationDepletionAndAmortisationExpense": 8.45,
+"ProfitBeforeExceptionalItemsAndTax": 197.87,
+"InterestEarned": 80.27,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-30T18:13:30",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_101776_1039365_30012024061325.xml",
+"revenue": 108.05,
+"other_income": 24.45,
+"ebitda": 72.03999999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 108.05,
+"OtherIncome": 24.45,
+"FinanceCosts": 0.55,
+"DepreciationDepletionAndAmortisationExpense": 8.47,
+"ProfitBeforeExceptionalItemsAndTax": 87.47,
+"InterestEarned": 77.97,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-04-27T11:35:20",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_104852_1109820_27042024113513.xml",
+"revenue": 1211.84,
+"other_income": 9.77,
+"ebitda": 1176.71,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1211.84,
+"OtherIncome": 9.77,
+"FinanceCosts": 0.54,
+"DepreciationDepletionAndAmortisationExpense": 8.48,
+"ProfitBeforeExceptionalItemsAndTax": 1177.46,
+"InterestEarned": 76.54,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-25T12:36:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_109432_1201963_25072024123611.xml",
+"revenue": 133.76,
+"other_income": 14.35,
+"ebitda": 72.84,
+"facts": {
+"RevenueFromOperations": 133.76,
+"OtherIncome": 14.35,
+"FinanceCosts": 0.37,
+"DepreciationDepletionAndAmortisationExpense": 8.47,
+"ProfitBeforeExceptionalItemsAndTax": 78.35,
+"InterestEarned": 98.62,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-23T20:53:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113143_1286543_23102024085309.xml",
+"revenue": 279.07,
+"other_income": 13.73,
+"ebitda": 232.85,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 279.07,
+"OtherIncome": 13.73,
+"FinanceCosts": 0.37,
+"DepreciationDepletionAndAmortisationExpense": 8.42,
+"ProfitBeforeExceptionalItemsAndTax": 237.79,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-30T19:26:26",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118208_1366543_30012025072626.xml",
+"revenue": 126.33,
+"other_income": 31.9,
+"ebitda": 95.67000000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 126.33,
+"OtherIncome": 31.9,
+"FinanceCosts": 0.37,
+"DepreciationDepletionAndAmortisationExpense": 8.44,
+"ProfitBeforeExceptionalItemsAndTax": 118.76,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-30T18:53:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1459926_30052025065312_WEB.xml",
+"revenue": 145.26,
+"other_income": 87.05,
+"ebitda": 103.17,
+"facts": {
+"RevenueFromOperations": 145.26,
+"OtherIncome": 87.05,
+"FinanceCosts": 0.37,
+"DepreciationDepletionAndAmortisationExpense": 8.45,
+"ProfitBeforeExceptionalItemsAndTax": 181.4,
+"InterestEarned": 118.33,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-06T19:35:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1504480_06082025073515_WEB.xml",
+"revenue": 324.66,
+"other_income": 12.93,
+"ebitda": 283.82,
+"facts": {
+"RevenueFromOperations": 324.66,
+"OtherIncome": 12.93,
+"FinanceCosts": 0.2,
+"DepreciationDepletionAndAmortisationExpense": 7.98,
+"ProfitBeforeExceptionalItemsAndTax": 288.57,
+"InterestEarned": 181.86,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-11T23:19:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1571880_11112025111908_WEB.xml",
+"revenue": 396.87,
+"other_income": 12.92,
+"ebitda": 353.41999999999996,
+"facts": {
+"RevenueFromOperations": 396.87,
+"OtherIncome": 12.92,
+"FinanceCosts": 0.19,
+"DepreciationDepletionAndAmortisationExpense": 7.96,
+"ProfitBeforeExceptionalItemsAndTax": 358.19,
+"InterestEarned": 154.53,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-04T17:22:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1618179_04022026052219_WEB.xml",
+"revenue": 287.51,
+"other_income": 12.93,
+"ebitda": 246.51999999999998,
+"facts": {
+"RevenueFromOperations": 287.51,
+"OtherIncome": 12.93,
+"FinanceCosts": 0.2,
+"DepreciationDepletionAndAmortisationExpense": 7.98,
+"ProfitBeforeExceptionalItemsAndTax": 251.27,
+"InterestEarned": 89.41,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-07T18:39:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1664556_07052026063935_WEB.xml",
+"revenue": 60.54,
+"other_income": 15.51,
+"ebitda": 23.57,
+"facts": {
+"RevenueFromOperations": 60.54,
+"OtherIncome": 15.51,
+"FinanceCosts": 0.13,
+"DepreciationDepletionAndAmortisationExpense": 7.99,
+"ProfitBeforeExceptionalItemsAndTax": 30.96,
+"InterestEarned": 34.37,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 111.29
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-31T17:51:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1706152_31072026055117_WEB.xml",
+"revenue": 394.33,
+"other_income": 24.99,
+"ebitda": 341.36999999999995,
+"facts": {
+"RevenueFromOperations": 394.33,
+"OtherIncome": 24.99,
+"FinanceCosts": 0.0,
+"DepreciationDepletionAndAmortisationExpense": 10.59,
+"ProfitBeforeExceptionalItemsAndTax": 355.77,
+"InterestEarned": 32.82,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 10.0
+}
+},
+{
+"symbol": "BAJAJHLDNG",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-03T23:07:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1752355_03112026110746_WEB.xml",
+"revenue": 181.73,
+"other_income": 1.92,
+"ebitda": 143.75,
+"facts": {
+"RevenueFromOperations": 181.73,
+"OtherIncome": 1.92,
+"FinanceCosts": 0.0,
+"DepreciationDepletionAndAmortisationExpense": 0.97,
+"ProfitBeforeExceptionalItemsAndTax": 144.7,
+"InterestEarned": 39.52,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 10.0
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

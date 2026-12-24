@@ -1,0 +1,118 @@
+{
+"fetched_at": "2026-12-21",
+"symbol": "URBANCO",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "URBANCO",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-01T20:27:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1563323_01112025082716_WEB.xml",
+"basis": "consolidated",
+"revenue": 380.03,
+"other_income": 32.63,
+"ebitda": -68.36000000000001,
+"facts": {
+"RevenueFromOperations": 380.03,
+"OtherIncome": 32.63,
+"FinanceCosts": 2.93,
+"DepreciationDepletionAndAmortisationExpense": 10.41,
+"ProfitBeforeExceptionalItemsAndTax": -49.07,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 143.59
+}
+},
+{
+"symbol": "URBANCO",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-23T17:15:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1609264_23012026051552_WEB.xml",
+"basis": "consolidated",
+"revenue": 382.68,
+"other_income": 36.1,
+"ebitda": -35.31,
+"facts": {
+"RevenueFromOperations": 382.68,
+"OtherIncome": 36.1,
+"FinanceCosts": 3.11,
+"DepreciationDepletionAndAmortisationExpense": 11.73,
+"ProfitBeforeExceptionalItemsAndTax": -14.05,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 144.61
+}
+},
+{
+"symbol": "URBANCO",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-08T16:07:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664889_08052026040717_WEB.xml",
+"basis": "consolidated",
+"revenue": 425.56,
+"other_income": 36.74,
+"ebitda": -114.44,
+"facts": {
+"RevenueFromOperations": 425.56,
+"OtherIncome": 36.74,
+"FinanceCosts": 3.28,
+"DepreciationDepletionAndAmortisationExpense": 13.57,
+"ProfitBeforeExceptionalItemsAndTax": -94.55,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 146.22
+}
+},
+{
+"symbol": "URBANCO",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-31T17:16:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1706087_31072026051753_WEB.xml",
+"basis": "consolidated",
+"revenue": 528.34,
+"other_income": 37.83,
+"ebitda": -92.63999999999999,
+"facts": {
+"RevenueFromOperations": 528.34,
+"OtherIncome": 37.83,
+"FinanceCosts": 3.11,
+"DepreciationDepletionAndAmortisationExpense": 15.79,
+"ProfitBeforeExceptionalItemsAndTax": -73.71,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 147.26
+}
+},
+{
+"symbol": "URBANCO",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-16T17:41:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1740195_16102026054128_WEB.xml",
+"basis": "consolidated",
+"revenue": 537.29,
+"other_income": 41.16,
+"ebitda": -187.64,
+"facts": {
+"RevenueFromOperations": 537.29,
+"OtherIncome": 41.16,
+"FinanceCosts": 3.28,
+"DepreciationDepletionAndAmortisationExpense": 17.46,
+"ProfitBeforeExceptionalItemsAndTax": -167.22,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 148.28
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

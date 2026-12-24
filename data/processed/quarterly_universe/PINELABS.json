@@ -1,0 +1,118 @@
+{
+"fetched_at": "2026-12-20",
+"symbol": "PINELABS",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "PINELABS",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-12-03T17:23:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1582480_03122025052337_WEB.xml",
+"basis": "consolidated",
+"revenue": 649.9,
+"other_income": 23.01,
+"ebitda": 75.36,
+"facts": {
+"RevenueFromOperations": 649.9,
+"OtherIncome": 23.01,
+"FinanceCosts": 21.27,
+"DepreciationDepletionAndAmortisationExpense": 65.87,
+"ProfitBeforeExceptionalItemsAndTax": 11.23,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 44.71
+}
+},
+{
+"symbol": "PINELABS",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-28T15:05:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1611472_28012026030517_WEB.xml",
+"basis": "consolidated",
+"revenue": 744.27,
+"other_income": 35.45,
+"ebitda": 131.98000000000002,
+"facts": {
+"RevenueFromOperations": 744.27,
+"OtherIncome": 35.45,
+"FinanceCosts": 24.49,
+"DepreciationDepletionAndAmortisationExpense": 68.13,
+"ProfitBeforeExceptionalItemsAndTax": 74.81,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 114.83
+}
+},
+{
+"symbol": "PINELABS",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-25T21:54:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672787_25052026095413_WEB.xml",
+"basis": "consolidated",
+"revenue": 700.51,
+"other_income": 40.93,
+"ebitda": 106.43,
+"facts": {
+"RevenueFromOperations": 700.51,
+"OtherIncome": 40.93,
+"FinanceCosts": 16.95,
+"DepreciationDepletionAndAmortisationExpense": 70.89,
+"ProfitBeforeExceptionalItemsAndTax": 59.52,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 114.83
+}
+},
+{
+"symbol": "PINELABS",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-28T14:57:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1702868_28072026025727_WEB.xml",
+"basis": "consolidated",
+"revenue": 736.92,
+"other_income": 28.95,
+"ebitda": 94.89,
+"facts": {
+"RevenueFromOperations": 736.92,
+"OtherIncome": 28.95,
+"FinanceCosts": 12.81,
+"DepreciationDepletionAndAmortisationExpense": 73.3,
+"ProfitBeforeExceptionalItemsAndTax": 37.73,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 115.39
+}
+},
+{
+"symbol": "PINELABS",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-29T13:31:20",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1748597_29102026013403_WEB.xml",
+"basis": "consolidated",
+"revenue": 806.19,
+"other_income": 25.55,
+"ebitda": 125.95,
+"facts": {
+"RevenueFromOperations": 806.19,
+"OtherIncome": 25.55,
+"FinanceCosts": 14.21,
+"DepreciationDepletionAndAmortisationExpense": 75.92,
+"ProfitBeforeExceptionalItemsAndTax": 61.37,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 115.47
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

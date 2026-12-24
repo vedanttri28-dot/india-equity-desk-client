@@ -1,0 +1,372 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "BALKRISIND",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-14T19:44:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_872503_4752_14112022194423_WEB.xml",
+"revenue": 2657.52,
+"other_income": 226.65,
+"ebitda": 426.2600000000001,
+"facts": {
+"RevenueFromOperations": 2657.52,
+"OtherIncome": 226.65,
+"FinanceCosts": 4.77,
+"DepreciationDepletionAndAmortisationExpense": 137.33,
+"ProfitBeforeExceptionalItemsAndTax": 510.81,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-11T15:55:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_89694_792118_11022023035513.xml",
+"revenue": 2165.57,
+"other_income": 44.97,
+"ebitda": 269.28999999999996,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2165.57,
+"OtherIncome": 44.97,
+"FinanceCosts": 14.22,
+"DepreciationDepletionAndAmortisationExpense": 148.56,
+"ProfitBeforeExceptionalItemsAndTax": 151.48,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-27T19:26:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_93170_855344_27052023072615.xml",
+"revenue": 2317.01,
+"other_income": 57.01,
+"ebitda": 479.76,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2317.01,
+"OtherIncome": 57.01,
+"FinanceCosts": 26.1,
+"DepreciationDepletionAndAmortisationExpense": 155.65,
+"ProfitBeforeExceptionalItemsAndTax": 355.02,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-05T17:15:32",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95475_909333_05082023051532.xml",
+"revenue": 2159.35,
+"other_income": 105.76,
+"ebitda": 500.93999999999994,
+"facts": {
+"RevenueFromOperations": 2159.35,
+"OtherIncome": 105.76,
+"FinanceCosts": 21.71,
+"DepreciationDepletionAndAmortisationExpense": 155.29,
+"ProfitBeforeExceptionalItemsAndTax": 429.7,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-21T17:22:41",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_97831_965478_21102023052241.xml",
+"revenue": 2253.19,
+"other_income": 107.09,
+"ebitda": 532.7099999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2253.19,
+"OtherIncome": 107.09,
+"FinanceCosts": 23.85,
+"DepreciationDepletionAndAmortisationExpense": 160.43,
+"ProfitBeforeExceptionalItemsAndTax": 455.52,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-24T18:16:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101443_1035186_24012024061609.xml",
+"revenue": 2274.41,
+"other_income": 65.63,
+"ebitda": 540.6,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2274.41,
+"OtherIncome": 65.63,
+"FinanceCosts": 36.44,
+"DepreciationDepletionAndAmortisationExpense": 160.85,
+"ProfitBeforeExceptionalItemsAndTax": 408.94,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-17T19:45:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_106274_1128823_17052024074459.xml",
+"revenue": 2681.92,
+"other_income": 170.74,
+"ebitda": 681.12,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2681.92,
+"OtherIncome": 170.74,
+"FinanceCosts": 30.87,
+"DepreciationDepletionAndAmortisationExpense": 174.15,
+"ProfitBeforeExceptionalItemsAndTax": 646.84,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-09T18:22:56",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_111112_1219326_09082024062256.xml",
+"revenue": 2714.5,
+"other_income": 161.63,
+"ebitda": 663.6099999999999,
+"facts": {
+"RevenueFromOperations": 2714.5,
+"OtherIncome": 161.63,
+"FinanceCosts": 21.92,
+"DepreciationDepletionAndAmortisationExpense": 163.4,
+"ProfitBeforeExceptionalItemsAndTax": 639.92,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-25T18:41:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113404_1288979_25102024064106.xml",
+"revenue": 2419.74,
+"other_income": 90.5,
+"ebitda": 579.79,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2419.74,
+"OtherIncome": 90.5,
+"FinanceCosts": 41.21,
+"DepreciationDepletionAndAmortisationExpense": 166.44,
+"ProfitBeforeExceptionalItemsAndTax": 462.64,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-25T18:38:33",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117747_1361495_25012025063833.xml",
+"revenue": 2560.33,
+"other_income": 187.29,
+"ebitda": 600.69,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2560.33,
+"OtherIncome": 187.29,
+"FinanceCosts": 15.71,
+"DepreciationDepletionAndAmortisationExpense": 172.59,
+"ProfitBeforeExceptionalItemsAndTax": 599.68,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-24T14:08:47",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1449945_24052025020847_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-26T17:33:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1494533_26072025053303_WEB.xml",
+"revenue": 2760.02,
+"other_income": 107.14,
+"ebitda": 506.20000000000005,
+"facts": {
+"RevenueFromOperations": 2760.02,
+"OtherIncome": 107.14,
+"FinanceCosts": 30.79,
+"DepreciationDepletionAndAmortisationExpense": 188.17,
+"ProfitBeforeExceptionalItemsAndTax": 394.38,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-31T18:52:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1562837_31102025065210_WEB.xml",
+"revenue": 2393.45,
+"other_income": 71.2,
+"ebitda": 511.2300000000001,
+"facts": {
+"RevenueFromOperations": 2393.45,
+"OtherIncome": 71.2,
+"FinanceCosts": 32.54,
+"DepreciationDepletionAndAmortisationExpense": 192.59,
+"ProfitBeforeExceptionalItemsAndTax": 357.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-29T13:35:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1612681_29012026013514_WEB.xml",
+"revenue": 2736.79,
+"other_income": 77.41,
+"ebitda": 643.0400000000001,
+"facts": {
+"RevenueFromOperations": 2736.79,
+"OtherIncome": 77.41,
+"FinanceCosts": 34.05,
+"DepreciationDepletionAndAmortisationExpense": 195.34,
+"ProfitBeforeExceptionalItemsAndTax": 491.06,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-08T20:44:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665130_08052026084412_WEB.xml",
+"revenue": 2932.82,
+"other_income": -3.92,
+"ebitda": 639.9599999999999,
+"facts": {
+"RevenueFromOperations": 2932.82,
+"OtherIncome": -3.92,
+"FinanceCosts": 36.24,
+"DepreciationDepletionAndAmortisationExpense": 198.86,
+"ProfitBeforeExceptionalItemsAndTax": 400.94,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-29T18:54:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1704403_29072026065414_WEB.xml",
+"revenue": 3455.27,
+"other_income": 99.67,
+"ebitda": 744.4,
+"facts": {
+"RevenueFromOperations": 3455.27,
+"OtherIncome": 99.67,
+"FinanceCosts": 36.77,
+"DepreciationDepletionAndAmortisationExpense": 206.25,
+"ProfitBeforeExceptionalItemsAndTax": 601.05,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+},
+{
+"symbol": "BALKRISIND",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-04T21:03:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1753209_04112026090343_WEB.xml",
+"revenue": 3471.74,
+"other_income": 43.52,
+"ebitda": 633.52,
+"facts": {
+"RevenueFromOperations": 3471.74,
+"OtherIncome": 43.52,
+"FinanceCosts": 67.48,
+"DepreciationDepletionAndAmortisationExpense": 220.2,
+"ProfitBeforeExceptionalItemsAndTax": 389.36,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.66
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

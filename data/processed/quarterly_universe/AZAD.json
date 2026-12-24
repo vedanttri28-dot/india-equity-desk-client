@@ -1,0 +1,264 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "AZAD",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "AZAD",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-07T15:35:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_102558_1046776_07022024033550.xml",
+"revenue": 89.226,
+"other_income": 18.442,
+"ebitda": 32.7392,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 89.226,
+"OtherIncome": 18.442,
+"FinanceCosts": 19.371,
+"DepreciationDepletionAndAmortisationExpense": 5.225,
+"ProfitBeforeExceptionalItemsAndTax": 26.5852,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 11.823
+}
+},
+{
+"symbol": "AZAD",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-22T16:53:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_106686_1133707_22052024045334.xml",
+"revenue": 92.798,
+"other_income": 2.768,
+"ebitda": 31.354999999999997,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 92.798,
+"OtherIncome": 2.768,
+"FinanceCosts": 6.034,
+"DepreciationDepletionAndAmortisationExpense": 5.462,
+"ProfitBeforeExceptionalItemsAndTax": 22.627,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 11.823
+}
+},
+{
+"symbol": "AZAD",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-09T15:44:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110998_1218546_09082024034442.xml",
+"revenue": 98.409,
+"other_income": 0.612,
+"ebitda": 33.041,
+"facts": {
+"RevenueFromOperations": 98.409,
+"OtherIncome": 0.612,
+"FinanceCosts": 3.282,
+"DepreciationDepletionAndAmortisationExpense": 6.015,
+"ProfitBeforeExceptionalItemsAndTax": 24.356,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 11.823
+}
+},
+{
+"symbol": "AZAD",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-12T15:27:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_115079_1305603_12112024032748.xml",
+"revenue": 111.535,
+"other_income": 1.528,
+"ebitda": 39.859,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 111.535,
+"OtherIncome": 1.528,
+"FinanceCosts": 4.871,
+"DepreciationDepletionAndAmortisationExpense": 6.765,
+"ProfitBeforeExceptionalItemsAndTax": 29.751,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 11.823
+}
+},
+{
+"symbol": "AZAD",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-05T15:30:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118722_1371515_05022025033016.xml",
+"revenue": 120.484,
+"other_income": 5.073,
+"ebitda": 42.821,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 120.484,
+"OtherIncome": 5.073,
+"FinanceCosts": 6.415,
+"DepreciationDepletionAndAmortisationExpense": 7.438,
+"ProfitBeforeExceptionalItemsAndTax": 34.041,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 11.823
+}
+},
+{
+"symbol": "AZAD",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-23T22:20:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1449638_23052025102034_WEB.xml",
+"revenue": 126.926,
+"other_income": 3.378,
+"ebitda": 45.586999999999996,
+"facts": {
+"RevenueFromOperations": 126.926,
+"OtherIncome": 3.378,
+"FinanceCosts": 3.821,
+"DepreciationDepletionAndAmortisationExpense": 9.266,
+"ProfitBeforeExceptionalItemsAndTax": 35.878,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 12.916
+}
+},
+{
+"symbol": "AZAD",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-04T19:25:33",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1502153_04082025072533_WEB.xml",
+"revenue": 137.092,
+"other_income": 8.69,
+"ebitda": 49.229,
+"facts": {
+"RevenueFromOperations": 137.092,
+"OtherIncome": 8.69,
+"FinanceCosts": 5.911,
+"DepreciationDepletionAndAmortisationExpense": 10.141,
+"ProfitBeforeExceptionalItemsAndTax": 41.867,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 12.916
+}
+},
+{
+"symbol": "AZAD",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-01T15:58:01",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1563179_01112025035801_WEB.xml",
+"revenue": 145.625,
+"other_income": 12.246,
+"ebitda": 52.546,
+"facts": {
+"RevenueFromOperations": 145.625,
+"OtherIncome": 12.246,
+"FinanceCosts": 6.708,
+"DepreciationDepletionAndAmortisationExpense": 11.656,
+"ProfitBeforeExceptionalItemsAndTax": 46.428,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 12.916
+}
+},
+{
+"symbol": "AZAD",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-13T20:25:01",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1625679_13022026082501_WEB.xml",
+"revenue": 158.719,
+"other_income": 8.137,
+"ebitda": 62.215999999999994,
+"facts": {
+"RevenueFromOperations": 158.719,
+"OtherIncome": 8.137,
+"FinanceCosts": 8.337,
+"DepreciationDepletionAndAmortisationExpense": 14.24,
+"ProfitBeforeExceptionalItemsAndTax": 47.776,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 12.916
+}
+},
+{
+"symbol": "AZAD",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-15T20:20:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668037_15052026082010_WEB.xml",
+"revenue": 161.539,
+"other_income": 16.581,
+"ebitda": 61.32199999999999,
+"facts": {
+"RevenueFromOperations": 161.539,
+"OtherIncome": 16.581,
+"FinanceCosts": 9.863,
+"DepreciationDepletionAndAmortisationExpense": 16.805,
+"ProfitBeforeExceptionalItemsAndTax": 51.235,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 12.916
+}
+},
+{
+"symbol": "AZAD",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-07T17:42:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1709925_07082026054206_WEB.xml",
+"revenue": 172.599,
+"other_income": 3.549,
+"ebitda": 64.362,
+"facts": {
+"RevenueFromOperations": 172.599,
+"OtherIncome": 3.549,
+"FinanceCosts": 10.323,
+"DepreciationDepletionAndAmortisationExpense": 18.623,
+"ProfitBeforeExceptionalItemsAndTax": 38.965,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 12.916
+}
+},
+{
+"symbol": "AZAD",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-06T19:28:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1755083_06112026072850_WEB.xml",
+"revenue": 190.935,
+"other_income": 4.17,
+"ebitda": 72.273,
+"facts": {
+"RevenueFromOperations": 190.935,
+"OtherIncome": 4.17,
+"FinanceCosts": 12.443,
+"DepreciationDepletionAndAmortisationExpense": 22.508,
+"ProfitBeforeExceptionalItemsAndTax": 41.492,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 12.916
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

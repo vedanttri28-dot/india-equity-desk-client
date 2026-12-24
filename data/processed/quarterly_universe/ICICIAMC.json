@@ -1,0 +1,96 @@
+{
+"fetched_at": "2026-12-18",
+"symbol": "ICICIAMC",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ICICIAMC",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-14T19:15:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1601139_14012026071531_WEB.xml",
+"basis": "standalone",
+"revenue": 1514.669,
+"other_income": 108.913,
+"ebitda": 1140.3329999999999,
+"facts": {
+"RevenueFromOperations": 1514.669,
+"OtherIncome": 108.913,
+"FinanceCosts": 4.463,
+"DepreciationDepletionAndAmortisationExpense": 25.985,
+"ProfitBeforeExceptionalItemsAndTax": 1218.798,
+"InterestEarned": 0.0,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 49.43
+}
+},
+{
+"symbol": "ICICIAMC",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-13T18:54:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1650156_13042026065414_WEB.xml",
+"basis": "standalone",
+"revenue": 1517.006,
+"other_income": -89.281,
+"ebitda": 1160.0620000000001,
+"facts": {
+"RevenueFromOperations": 1517.006,
+"OtherIncome": -89.281,
+"FinanceCosts": 4.585,
+"DepreciationDepletionAndAmortisationExpense": 27.63,
+"ProfitBeforeExceptionalItemsAndTax": 1038.566,
+"InterestEarned": 0.0,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 49.426
+}
+},
+{
+"symbol": "ICICIAMC",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-13T16:57:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1691516_13072026045704_WEB.xml",
+"basis": "standalone",
+"revenue": 1564.221,
+"other_income": 180.796,
+"ebitda": 1132.648,
+"facts": {
+"RevenueFromOperations": 1564.221,
+"OtherIncome": 180.796,
+"FinanceCosts": 4.735,
+"DepreciationDepletionAndAmortisationExpense": 28.057,
+"ProfitBeforeExceptionalItemsAndTax": 1280.652,
+"InterestEarned": 0.0,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 49.426
+}
+},
+{
+"symbol": "ICICIAMC",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-12T18:07:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1736335_12102026060721_WEB.xml",
+"basis": "standalone",
+"revenue": 1673.786,
+"other_income": 16.91,
+"ebitda": 1214.9719999999998,
+"facts": {
+"RevenueFromOperations": 1673.786,
+"OtherIncome": 16.91,
+"FinanceCosts": 4.753,
+"DepreciationDepletionAndAmortisationExpense": 29.433,
+"ProfitBeforeExceptionalItemsAndTax": 1197.696,
+"InterestEarned": 0.0,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 49.426
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

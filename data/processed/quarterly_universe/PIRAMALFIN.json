@@ -1,0 +1,96 @@
+{
+"fetched_at": "2026-12-20",
+"symbol": "PIRAMALFIN",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "PIRAMALFIN",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-23T18:38:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1609486_23012026063816_WEB.xml",
+"basis": "consolidated",
+"revenue": 2917.68,
+"other_income": 57.41,
+"ebitda": 1935.03,
+"facts": {
+"RevenueFromOperations": 2917.68,
+"OtherIncome": 57.41,
+"FinanceCosts": 1646.38,
+"DepreciationDepletionAndAmortisationExpense": 57.02,
+"ProfitBeforeExceptionalItemsAndTax": 289.04,
+"InterestEarned": 2730.32,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 45.22
+}
+},
+{
+"symbol": "PIRAMALFIN",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-27T19:39:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1659724_27042026073908_WEB.xml",
+"basis": "consolidated",
+"revenue": 3424.01,
+"other_income": 42.12,
+"ebitda": 1446.3,
+"facts": {
+"RevenueFromOperations": 3424.01,
+"OtherIncome": 42.12,
+"FinanceCosts": 1673.62,
+"DepreciationDepletionAndAmortisationExpense": 645.0,
+"ProfitBeforeExceptionalItemsAndTax": -830.2,
+"InterestEarned": 2914.23,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 45.22
+}
+},
+{
+"symbol": "PIRAMALFIN",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-16T18:42:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1694546_16072026064206_WEB.xml",
+"basis": "consolidated",
+"revenue": 3368.27,
+"other_income": 61.27,
+"ebitda": 2072.7400000000002,
+"facts": {
+"RevenueFromOperations": 3368.27,
+"OtherIncome": 61.27,
+"FinanceCosts": 1733.86,
+"DepreciationDepletionAndAmortisationExpense": 56.03,
+"ProfitBeforeExceptionalItemsAndTax": 344.12,
+"InterestEarned": 3085.48,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 45.25
+}
+},
+{
+"symbol": "PIRAMALFIN",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-19T18:32:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1741893_19102026063303_WEB.xml",
+"basis": "consolidated",
+"revenue": 3659.19,
+"other_income": 57.97,
+"ebitda": 2368.77,
+"facts": {
+"RevenueFromOperations": 3659.19,
+"OtherIncome": 57.97,
+"FinanceCosts": 1825.21,
+"DepreciationDepletionAndAmortisationExpense": 58.39,
+"ProfitBeforeExceptionalItemsAndTax": 543.14,
+"InterestEarned": 3253.46,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 47.31
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

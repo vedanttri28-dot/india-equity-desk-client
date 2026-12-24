@@ -1,0 +1,134 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ABB",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ABB",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-09T21:55:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_643351_2496_09082022215540_WEB.xml",
+"revenue": 2097.85,
+"other_income": 25.3,
+"ebitda": 206.5,
+"facts": {
+"RevenueFromOperations": 2097.85,
+"OtherIncome": 25.3,
+"FinanceCosts": 2.84,
+"DepreciationDepletionAndAmortisationExpense": 25.85,
+"ProfitBeforeExceptionalItemsAndTax": 203.11,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 42.38
+}
+},
+{
+"symbol": "ABB",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-06T17:13:26",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1566904_06112025051326_WEB.xml",
+"revenue": 3310.72,
+"other_income": 83.95,
+"ebitda": 500.39000000000004,
+"facts": {
+"RevenueFromOperations": 3310.72,
+"OtherIncome": 83.95,
+"FinanceCosts": 5.64,
+"DepreciationDepletionAndAmortisationExpense": 36.59,
+"ProfitBeforeExceptionalItemsAndTax": 542.11,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 42.38
+}
+},
+{
+"symbol": "ABB",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-19T18:26:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1628024_19022026062642_WEB.xml",
+"revenue": 3557.01,
+"other_income": 76.33,
+"ebitda": 546.25,
+"facts": {
+"RevenueFromOperations": 3557.01,
+"OtherIncome": 76.33,
+"FinanceCosts": 5.35,
+"DepreciationDepletionAndAmortisationExpense": 39.64,
+"ProfitBeforeExceptionalItemsAndTax": 577.59,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 42.38
+}
+},
+{
+"symbol": "ABB",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-08T18:07:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664967_08052026060714_WEB.xml",
+"revenue": 3184.06,
+"other_income": 99.64,
+"ebitda": 408.40000000000003,
+"facts": {
+"RevenueFromOperations": 3184.06,
+"OtherIncome": 99.64,
+"FinanceCosts": 3.81,
+"DepreciationDepletionAndAmortisationExpense": 42.36,
+"ProfitBeforeExceptionalItemsAndTax": 461.87,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 42.38
+}
+},
+{
+"symbol": "ABB",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-31T18:22:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1706219_31072026062228_WEB.xml",
+"revenue": 3558.87,
+"other_income": 92.67,
+"ebitda": 447.0399999999999,
+"facts": {
+"RevenueFromOperations": 3558.87,
+"OtherIncome": 92.67,
+"FinanceCosts": 1.71,
+"DepreciationDepletionAndAmortisationExpense": 39.23,
+"ProfitBeforeExceptionalItemsAndTax": 498.77,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 42.38
+}
+},
+{
+"symbol": "ABB",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-13T18:00:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1757594_13112026060337_WEB.xml",
+"revenue": 3738.13,
+"other_income": 78.35,
+"ebitda": 551.9799999999999,
+"facts": {
+"RevenueFromOperations": 3738.13,
+"OtherIncome": 78.35,
+"FinanceCosts": 5.42,
+"DepreciationDepletionAndAmortisationExpense": 44.27,
+"ProfitBeforeExceptionalItemsAndTax": 580.64,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 42.38
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

@@ -1,0 +1,393 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "CEMPRO",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "CEMPRO",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-13T14:36:58",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_661713_2759_13082022143658_WEB.xml",
+"revenue": 1097.837,
+"other_income": 8.5404,
+"ebitda": 89.52749999999999,
+"facts": {
+"RevenueFromOperations": 1097.837,
+"OtherIncome": 8.5404,
+"FinanceCosts": 34.7347,
+"DepreciationDepletionAndAmortisationExpense": 25.1609,
+"ProfitBeforeExceptionalItemsAndTax": 38.1723,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-10T16:49:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_854346_5100_10112022164953_WEB.xml",
+"revenue": 1034.6518,
+"other_income": 12.0627,
+"ebitda": 59.693999999999996,
+"facts": {
+"RevenueFromOperations": 1034.6518,
+"OtherIncome": 12.0627,
+"FinanceCosts": 39.2067,
+"DepreciationDepletionAndAmortisationExpense": 27.554,
+"ProfitBeforeExceptionalItemsAndTax": 4.996,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-09T15:32:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_89152_789598_09022023033214.xml",
+"revenue": 1327.0166,
+"other_income": 0.742,
+"ebitda": 104.0375,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1327.0166,
+"OtherIncome": 0.742,
+"FinanceCosts": 40.3181,
+"DepreciationDepletionAndAmortisationExpense": 29.9305,
+"ProfitBeforeExceptionalItemsAndTax": 34.5309,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-26T15:38:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_92832_853218_26052023033822.xml",
+"revenue": 1631.4058,
+"other_income": 7.2769,
+"ebitda": 146.63419999999996,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1631.4058,
+"OtherIncome": 7.2769,
+"FinanceCosts": 51.1266,
+"DepreciationDepletionAndAmortisationExpense": 30.872,
+"ProfitBeforeExceptionalItemsAndTax": 71.9125,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-07T18:07:30",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95574_910224_07082023060730.xml",
+"revenue": 1832.5706,
+"other_income": 8.5731,
+"ebitda": 161.546,
+"facts": {
+"RevenueFromOperations": 1832.5706,
+"OtherIncome": 8.5731,
+"FinanceCosts": 50.9455,
+"DepreciationDepletionAndAmortisationExpense": 44.6826,
+"ProfitBeforeExceptionalItemsAndTax": 74.491,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-09T15:07:41",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_99798_982486_09112023030741.xml",
+"revenue": 1610.4199,
+"other_income": 5.7692,
+"ebitda": 158.1739,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1610.4199,
+"OtherIncome": 5.7692,
+"FinanceCosts": 51.6737,
+"DepreciationDepletionAndAmortisationExpense": 52.7458,
+"ProfitBeforeExceptionalItemsAndTax": 59.5236,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-09T15:53:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_103018_1049623_09022024035337.xml",
+"revenue": 2017.1612,
+"other_income": 12.3219,
+"ebitda": 204.7954,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2017.1612,
+"OtherIncome": 12.3219,
+"FinanceCosts": 57.9519,
+"DepreciationDepletionAndAmortisationExpense": 56.1054,
+"ProfitBeforeExceptionalItemsAndTax": 103.06,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-29T15:01:36",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_107759_1143914_29052024030136.xml",
+"revenue": 2257.7211,
+"other_income": 21.3618,
+"ebitda": 220.5465,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2257.7211,
+"OtherIncome": 21.3618,
+"FinanceCosts": 57.4151,
+"DepreciationDepletionAndAmortisationExpense": 54.3492,
+"ProfitBeforeExceptionalItemsAndTax": 130.144,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-08T16:06:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110777_1216843_08082024040614.xml",
+"revenue": 2381.4897,
+"other_income": 15.9368,
+"ebitda": 221.42290000000003,
+"facts": {
+"RevenueFromOperations": 2381.4897,
+"OtherIncome": 15.9368,
+"FinanceCosts": 52.8752,
+"DepreciationDepletionAndAmortisationExpense": 49.431,
+"ProfitBeforeExceptionalItemsAndTax": 135.0535,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-08T15:54:59",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_114536_1301399_08112024035459.xml",
+"revenue": 1990.8712,
+"other_income": 22.473,
+"ebitda": 181.65640000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1990.8712,
+"OtherIncome": 22.473,
+"FinanceCosts": 57.2129,
+"DepreciationDepletionAndAmortisationExpense": 46.8476,
+"ProfitBeforeExceptionalItemsAndTax": 100.0689,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-13T16:03:54",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_120236_1381845_13022025040354.xml",
+"revenue": 2244.8641,
+"other_income": 7.5148,
+"ebitda": 206.058,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2244.8641,
+"OtherIncome": 7.5148,
+"FinanceCosts": 56.9912,
+"DepreciationDepletionAndAmortisationExpense": 44.6952,
+"ProfitBeforeExceptionalItemsAndTax": 111.8864,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-13T20:43:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1437825_13052025084344_WEB.xml",
+"revenue": 2479.7158,
+"other_income": 9.7054,
+"ebitda": 259.4384,
+"facts": {
+"RevenueFromOperations": 2479.7158,
+"OtherIncome": 9.7054,
+"FinanceCosts": 61.6902,
+"DepreciationDepletionAndAmortisationExpense": 50.8597,
+"ProfitBeforeExceptionalItemsAndTax": 156.5939,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-30T17:16:29",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1498008_30072025051629_WEB.xml",
+"revenue": 2542.3651,
+"other_income": 14.5284,
+"ebitda": 232.8429,
+"facts": {
+"RevenueFromOperations": 2542.3651,
+"OtherIncome": 14.5284,
+"FinanceCosts": 49.8456,
+"DepreciationDepletionAndAmortisationExpense": 41.0648,
+"ProfitBeforeExceptionalItemsAndTax": 156.4609,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.1788
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-30T23:37:27",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1562277_30102025113727_WEB.xml",
+"revenue": 2175.45,
+"other_income": 38.54,
+"ebitda": 203.32000000000002,
+"facts": {
+"RevenueFromOperations": 2175.45,
+"OtherIncome": 38.54,
+"FinanceCosts": 52.71,
+"DepreciationDepletionAndAmortisationExpense": 43.14,
+"ProfitBeforeExceptionalItemsAndTax": 146.01,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.18
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-05T18:46:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1619436_05022026064626_WEB.xml",
+"revenue": 2315.48,
+"other_income": 23.12,
+"ebitda": 221.8,
+"facts": {
+"RevenueFromOperations": 2315.48,
+"OtherIncome": 23.12,
+"FinanceCosts": 50.11,
+"DepreciationDepletionAndAmortisationExpense": 42.69,
+"ProfitBeforeExceptionalItemsAndTax": 152.12,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.18
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-29T22:49:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1661605_29042026104928_WEB.xml",
+"revenue": 2973.49,
+"other_income": 92.28,
+"ebitda": 357.73,
+"facts": {
+"RevenueFromOperations": 2973.49,
+"OtherIncome": 92.28,
+"FinanceCosts": 61.08,
+"DepreciationDepletionAndAmortisationExpense": 38.68,
+"ProfitBeforeExceptionalItemsAndTax": 350.25,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.18
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-28T18:02:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1703243_28072026060542_WEB.xml",
+"revenue": 2720.92,
+"other_income": 10.43,
+"ebitda": 274.65999999999997,
+"facts": {
+"RevenueFromOperations": 2720.92,
+"OtherIncome": 10.43,
+"FinanceCosts": 49.98,
+"DepreciationDepletionAndAmortisationExpense": 42.74,
+"ProfitBeforeExceptionalItemsAndTax": 192.37,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.18
+}
+},
+{
+"symbol": "CEMPRO",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-05T20:20:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1754186_05112026082124_WEB.xml",
+"revenue": 2748.65,
+"other_income": 12.26,
+"ebitda": 267.68,
+"facts": {
+"RevenueFromOperations": 2748.65,
+"OtherIncome": 12.26,
+"FinanceCosts": 57.69,
+"DepreciationDepletionAndAmortisationExpense": 42.1,
+"ProfitBeforeExceptionalItemsAndTax": 180.15,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 17.18
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

@@ -1,0 +1,392 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "AJANTPHARM",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-07-29T10:20:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_612189_2809_29072022102050_WEB.xml",
+"revenue": 950.93,
+"other_income": 32.76,
+"ebitda": 221.76000000000002,
+"facts": {
+"RevenueFromOperations": 950.93,
+"OtherIncome": 32.76,
+"FinanceCosts": 0.88,
+"DepreciationDepletionAndAmortisationExpense": 31.78,
+"ProfitBeforeExceptionalItemsAndTax": 221.86,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.71
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-04T16:58:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_838026_5150_04112022165850_WEB.xml",
+"revenue": 938.1,
+"other_income": 40.35,
+"ebitda": 196.34,
+"facts": {
+"RevenueFromOperations": 938.1,
+"OtherIncome": 40.35,
+"FinanceCosts": 0.99,
+"DepreciationDepletionAndAmortisationExpense": 32.7,
+"ProfitBeforeExceptionalItemsAndTax": 203.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.71
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-02T11:14:21",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88324_783463_02022023111421_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.71
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-05T17:54:27",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91250_837984_05052023055426.xml",
+"revenue": 881.84,
+"other_income": 36.83,
+"ebitda": 149.37,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 881.84,
+"OtherIncome": 36.83,
+"FinanceCosts": 1.13,
+"DepreciationDepletionAndAmortisationExpense": 33.02,
+"ProfitBeforeExceptionalItemsAndTax": 152.05,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.27
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-27T19:15:58",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_94725_901939_27072023071558.xml",
+"revenue": 1021.04,
+"other_income": 31.75,
+"ebitda": 271.32000000000005,
+"facts": {
+"RevenueFromOperations": 1021.04,
+"OtherIncome": 31.75,
+"FinanceCosts": 0.85,
+"DepreciationDepletionAndAmortisationExpense": 33.18,
+"ProfitBeforeExceptionalItemsAndTax": 269.04,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.27
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-31T17:36:43",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_98320_972364_31102023053643.xml",
+"revenue": 1028.44,
+"other_income": 21.33,
+"ebitda": 290.65999999999997,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1028.44,
+"OtherIncome": 21.33,
+"FinanceCosts": 2.34,
+"DepreciationDepletionAndAmortisationExpense": 33.71,
+"ProfitBeforeExceptionalItemsAndTax": 275.94,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.27
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-31T20:16:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101936_1040896_31012024081644.xml",
+"revenue": 1105.15,
+"other_income": 13.59,
+"ebitda": 314.07000000000005,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1105.15,
+"OtherIncome": 13.59,
+"FinanceCosts": 2.49,
+"DepreciationDepletionAndAmortisationExpense": 34.26,
+"ProfitBeforeExceptionalItemsAndTax": 290.91,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.27
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-02T19:50:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105173_1114087_02052024075035.xml",
+"revenue": 1054.08,
+"other_income": 35.5,
+"ebitda": 278.32,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1054.08,
+"OtherIncome": 35.5,
+"FinanceCosts": 1.53,
+"DepreciationDepletionAndAmortisationExpense": 34.25,
+"ProfitBeforeExceptionalItemsAndTax": 278.04,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.27
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-30T18:00:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109832_1206826_30072024060010.xml",
+"revenue": 1144.92,
+"other_income": 26.47,
+"ebitda": 330.35,
+"facts": {
+"RevenueFromOperations": 1144.92,
+"OtherIncome": 26.47,
+"FinanceCosts": 0.73,
+"DepreciationDepletionAndAmortisationExpense": 33.97,
+"ProfitBeforeExceptionalItemsAndTax": 322.12,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.07
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-29T11:22:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113749_1291841_29102024112224.xml",
+"revenue": 1186.64,
+"other_income": 19.48,
+"ebitda": 311.16999999999996,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1186.64,
+"OtherIncome": 19.48,
+"FinanceCosts": 6.02,
+"DepreciationDepletionAndAmortisationExpense": 34.39,
+"ProfitBeforeExceptionalItemsAndTax": 290.24,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.07
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-30T17:11:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118161_1366089_30012025051110.xml",
+"revenue": 1146.13,
+"other_income": 30.44,
+"ebitda": 320.83,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1146.13,
+"OtherIncome": 30.44,
+"FinanceCosts": 7.91,
+"DepreciationDepletionAndAmortisationExpense": 35.97,
+"ProfitBeforeExceptionalItemsAndTax": 307.39,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.07
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-04-30T17:09:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1429258_30042025050912_WEB.xml",
+"revenue": 1170.41,
+"other_income": 18.11,
+"ebitda": 297.15,
+"facts": {
+"RevenueFromOperations": 1170.41,
+"OtherIncome": 18.11,
+"FinanceCosts": 6.07,
+"DepreciationDepletionAndAmortisationExpense": 39.78,
+"ProfitBeforeExceptionalItemsAndTax": 269.41,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.07
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-28T16:29:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1495199_28072025042940_WEB.xml",
+"revenue": 1302.65,
+"other_income": 26.33,
+"ebitda": 351.35,
+"facts": {
+"RevenueFromOperations": 1302.65,
+"OtherIncome": 26.33,
+"FinanceCosts": 5.26,
+"DepreciationDepletionAndAmortisationExpense": 41.29,
+"ProfitBeforeExceptionalItemsAndTax": 331.13,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.07
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-03T15:48:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1563647_03112025034842_WEB.xml",
+"revenue": 1353.73,
+"other_income": 59.34,
+"ebitda": 327.8299999999999,
+"facts": {
+"RevenueFromOperations": 1353.73,
+"OtherIncome": 59.34,
+"FinanceCosts": 3.39,
+"DepreciationDepletionAndAmortisationExpense": 42.97,
+"ProfitBeforeExceptionalItemsAndTax": 340.81,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.07
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-30T16:15:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1614540_30012026041750_WEB.xml",
+"revenue": 1374.84,
+"other_income": 24.97,
+"ebitda": 382.24,
+"facts": {
+"RevenueFromOperations": 1374.84,
+"OtherIncome": 24.97,
+"FinanceCosts": 5.1,
+"DepreciationDepletionAndAmortisationExpense": 43.51,
+"ProfitBeforeExceptionalItemsAndTax": 358.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.07
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-05T16:45:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663654_05052026044747_WEB.xml",
+"revenue": 1421.64,
+"other_income": 61.43,
+"ebitda": 333.41,
+"facts": {
+"RevenueFromOperations": 1421.64,
+"OtherIncome": 61.43,
+"FinanceCosts": 2.36,
+"DepreciationDepletionAndAmortisationExpense": 45.37,
+"ProfitBeforeExceptionalItemsAndTax": 347.11,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.07
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-30T15:52:01",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1705089_30072026035202_WEB.xml",
+"revenue": 1625.96,
+"other_income": 70.9,
+"ebitda": 423.58000000000004,
+"facts": {
+"RevenueFromOperations": 1625.96,
+"OtherIncome": 70.9,
+"FinanceCosts": 3.18,
+"DepreciationDepletionAndAmortisationExpense": 44.5,
+"ProfitBeforeExceptionalItemsAndTax": 446.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.07
+}
+},
+{
+"symbol": "AJANTPHARM",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-30T15:14:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1749791_30102026031429_WEB.xml",
+"revenue": 1794.16,
+"other_income": 37.39,
+"ebitda": 547.5600000000001,
+"facts": {
+"RevenueFromOperations": 1794.16,
+"OtherIncome": 37.39,
+"FinanceCosts": 2.24,
+"DepreciationDepletionAndAmortisationExpense": 47.56,
+"ProfitBeforeExceptionalItemsAndTax": 535.15,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.07
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

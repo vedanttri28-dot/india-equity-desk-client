@@ -1,0 +1,185 @@
+{
+"fetched_at": "2026-12-20",
+"symbol": "SAILIFE",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "SAILIFE",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-07T16:02:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_119051_1374417_07022025040212.xml",
+"basis": "consolidated",
+"revenue": 439.778,
+"other_income": 9.115,
+"ebitda": 119.753,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 439.778,
+"OtherIncome": 9.115,
+"FinanceCosts": 23.127,
+"DepreciationDepletionAndAmortisationExpense": 34.093,
+"ProfitBeforeExceptionalItemsAndTax": 71.648,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.799
+}
+},
+{
+"symbol": "SAILIFE",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-14T00:40:57",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1438060_14052025124057_WEB.xml",
+"basis": "consolidated",
+"revenue": 579.507,
+"other_income": 9.599,
+"ebitda": 157.573,
+"facts": {
+"RevenueFromOperations": 579.507,
+"OtherIncome": 9.599,
+"FinanceCosts": 10.887,
+"DepreciationDepletionAndAmortisationExpense": 37.488,
+"ProfitBeforeExceptionalItemsAndTax": 118.797,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.841
+}
+},
+{
+"symbol": "SAILIFE",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-07T23:44:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1506296_07082025114416_WEB.xml",
+"basis": "consolidated",
+"revenue": 496.419,
+"other_income": 9.904,
+"ebitda": 120.93200000000002,
+"facts": {
+"RevenueFromOperations": 496.419,
+"OtherIncome": 9.904,
+"FinanceCosts": 12.364,
+"DepreciationDepletionAndAmortisationExpense": 37.724,
+"ProfitBeforeExceptionalItemsAndTax": 80.748,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.855
+}
+},
+{
+"symbol": "SAILIFE",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-06T20:36:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1567403_06112025083634_WEB.xml",
+"basis": "consolidated",
+"revenue": 537.47,
+"other_income": 15.325,
+"ebitda": 145.82500000000002,
+"facts": {
+"RevenueFromOperations": 537.47,
+"OtherIncome": 15.325,
+"FinanceCosts": 9.351,
+"DepreciationDepletionAndAmortisationExpense": 39.748,
+"ProfitBeforeExceptionalItemsAndTax": 112.051,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.983
+}
+},
+{
+"symbol": "SAILIFE",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-05T21:38:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1619663_05022026093814_WEB.xml",
+"basis": "consolidated",
+"revenue": 556.464,
+"other_income": 8.38,
+"ebitda": 187.853,
+"facts": {
+"RevenueFromOperations": 556.464,
+"OtherIncome": 8.38,
+"FinanceCosts": 9.699,
+"DepreciationDepletionAndAmortisationExpense": 44.075,
+"ProfitBeforeExceptionalItemsAndTax": 142.459,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 21.123
+}
+},
+{
+"symbol": "SAILIFE",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-14T23:15:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667461_14052026111749_WEB.xml",
+"basis": "consolidated",
+"revenue": 602.139,
+"other_income": 15.519,
+"ebitda": 176.54899999999998,
+"facts": {
+"RevenueFromOperations": 602.139,
+"OtherIncome": 15.519,
+"FinanceCosts": 7.825,
+"DepreciationDepletionAndAmortisationExpense": 45.308,
+"ProfitBeforeExceptionalItemsAndTax": 138.935,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 21.178
+}
+},
+{
+"symbol": "SAILIFE",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-06T23:47:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1709508_06082026114731_WEB.xml",
+"basis": "consolidated",
+"revenue": 554.285,
+"other_income": 3.543,
+"ebitda": 148.004,
+"facts": {
+"RevenueFromOperations": 554.285,
+"OtherIncome": 3.543,
+"FinanceCosts": 7.636,
+"DepreciationDepletionAndAmortisationExpense": 45.937,
+"ProfitBeforeExceptionalItemsAndTax": 97.974,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 21.229
+}
+},
+{
+"symbol": "SAILIFE",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-05T23:22:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1754391_05112026112228_WEB.xml",
+"basis": "consolidated",
+"revenue": 658.585,
+"other_income": 3.969,
+"ebitda": 186.38500000000002,
+"facts": {
+"RevenueFromOperations": 658.585,
+"OtherIncome": 3.969,
+"FinanceCosts": 10.941,
+"DepreciationDepletionAndAmortisationExpense": 48.133,
+"ProfitBeforeExceptionalItemsAndTax": 131.28,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 21.242
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

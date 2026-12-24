@@ -1,0 +1,10 @@
+{
+ "source": "NSE holiday master, trading, segment CM, read 2026-12-19 (it listed 2026 only)",
+ "years": [
+  2026
+ ],
+ "closed": [
+  "2026-12-25"
+ ],
+ "todo": "NSE had not published its 2027 trading holiday list on 2026-12-19 (holiday master, and all 448 circulars dated 1 to 18 December 2026). When it does: add the closed weekdays here and 2027 to years, with the circular number in source. Until then every 2027 date carries a session shift caveat. Never type in guessed holidays."
+}

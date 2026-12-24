@@ -1,0 +1,392 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ACUTAAS",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-10T19:08:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_649447_4051_10082022190805_WEB.xml",
+"revenue": 131.0057,
+"other_income": 0.619,
+"ebitda": 22.921900000000004,
+"facts": {
+"RevenueFromOperations": 131.0057,
+"OtherIncome": 0.619,
+"FinanceCosts": 0.1824,
+"DepreciationDepletionAndAmortisationExpense": 3.0376,
+"ProfitBeforeExceptionalItemsAndTax": 20.3209,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 36.4371
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-05T17:52:30",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_840999_6542_05112022175230_WEB.xml",
+"revenue": 146.9877,
+"other_income": 0.8544,
+"ebitda": 28.124899999999997,
+"facts": {
+"RevenueFromOperations": 146.9877,
+"OtherIncome": 0.8544,
+"FinanceCosts": 0.4486,
+"DepreciationDepletionAndAmortisationExpense": 2.8192,
+"ProfitBeforeExceptionalItemsAndTax": 25.7115,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 36.4371
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-04T17:47:26",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88661_785987_04022023054726_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 36.4371
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-14T12:34:38",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91703_842422_14052023123438.xml",
+"revenue": 186.384,
+"other_income": -0.1738,
+"ebitda": 40.8589,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 186.384,
+"OtherIncome": -0.1738,
+"FinanceCosts": 0.5936,
+"DepreciationDepletionAndAmortisationExpense": 3.4267,
+"ProfitBeforeExceptionalItemsAndTax": 36.6648,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 36.4371
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-11T18:22:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_96640_915776_11082023062240.xml",
+"revenue": 142.3508,
+"other_income": 1.1022,
+"ebitda": 25.1511,
+"facts": {
+"RevenueFromOperations": 142.3508,
+"OtherIncome": 1.1022,
+"FinanceCosts": 0.5095,
+"DepreciationDepletionAndAmortisationExpense": 3.4249,
+"ProfitBeforeExceptionalItemsAndTax": 22.3189,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 36.4371
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-09T16:40:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_99886_982872_09112023044006.xml",
+"revenue": 172.3571,
+"other_income": 1.502,
+"ebitda": 24.8151,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 172.3571,
+"OtherIncome": 1.502,
+"FinanceCosts": 0.8175,
+"DepreciationDepletionAndAmortisationExpense": 3.6892,
+"ProfitBeforeExceptionalItemsAndTax": 21.8104,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 36.8806
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-13T10:57:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_103607_1052786_13022024105715.xml",
+"revenue": 166.4449,
+"other_income": 3.4928,
+"ebitda": 26.5106,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 166.4449,
+"OtherIncome": 3.4928,
+"FinanceCosts": 2.5436,
+"DepreciationDepletionAndAmortisationExpense": 3.7566,
+"ProfitBeforeExceptionalItemsAndTax": 23.7032,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 36.8806
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-12T10:35:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105728_1121372_12052024103500.xml",
+"revenue": 224.957,
+"other_income": 1.3434,
+"ebitda": 43.1585,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 224.957,
+"OtherIncome": 1.3434,
+"FinanceCosts": 2.0697,
+"DepreciationDepletionAndAmortisationExpense": 4.8985,
+"ProfitBeforeExceptionalItemsAndTax": 37.5337,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 36.8806
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-13T14:02:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_111649_1222712_13082024020208.xml",
+"revenue": 176.6709,
+"other_income": 1.0426,
+"ebitda": 29.5173,
+"facts": {
+"RevenueFromOperations": 176.6709,
+"OtherIncome": 1.0426,
+"FinanceCosts": 4.4264,
+"DepreciationDepletionAndAmortisationExpense": 6.1792,
+"ProfitBeforeExceptionalItemsAndTax": 19.9543,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.9056
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-29T17:13:29",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113842_1292709_29102024051329.xml",
+"revenue": 246.7336,
+"other_income": 8.4365,
+"ebitda": 48.93189999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 246.7336,
+"OtherIncome": 8.4365,
+"FinanceCosts": 0.5027,
+"DepreciationDepletionAndAmortisationExpense": 6.8253,
+"ProfitBeforeExceptionalItemsAndTax": 50.0404,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.9275
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-29T15:56:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117986_1364444_29012025035618.xml",
+"revenue": 274.9876,
+"other_income": 1.6712,
+"ebitda": 68.66749999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 274.9876,
+"OtherIncome": 1.6712,
+"FinanceCosts": 0.6861,
+"DepreciationDepletionAndAmortisationExpense": 6.3187,
+"ProfitBeforeExceptionalItemsAndTax": 63.3339,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.9345
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-02T18:01:38",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1430679_02052025060138_WEB.xml",
+"revenue": 308.4834,
+"other_income": 5.7791,
+"ebitda": 84.9567,
+"facts": {
+"RevenueFromOperations": 308.4834,
+"OtherIncome": 5.7791,
+"FinanceCosts": 0.6032,
+"DepreciationDepletionAndAmortisationExpense": 7.2982,
+"ProfitBeforeExceptionalItemsAndTax": 82.8344,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.9345
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-30T16:57:45",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1497935_30072025045744_WEB.xml",
+"revenue": 207.2372,
+"other_income": 15.9377,
+"ebitda": 50.9073,
+"facts": {
+"RevenueFromOperations": 207.2372,
+"OtherIncome": 15.9377,
+"FinanceCosts": 0.6385,
+"DepreciationDepletionAndAmortisationExpense": 8.1308,
+"ProfitBeforeExceptionalItemsAndTax": 58.0757,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.9345
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-17T19:05:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1552694_17102025070501_WEB.xml",
+"revenue": 306.1958,
+"other_income": 9.8373,
+"ebitda": 95.3228,
+"facts": {
+"RevenueFromOperations": 306.1958,
+"OtherIncome": 9.8373,
+"FinanceCosts": 0.5787,
+"DepreciationDepletionAndAmortisationExpense": 8.4016,
+"ProfitBeforeExceptionalItemsAndTax": 96.1798,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.9356
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-28T18:09:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1611990_28012026060920_WEB.xml",
+"revenue": 393.1833,
+"other_income": 4.6992,
+"ebitda": 150.65540000000001,
+"facts": {
+"RevenueFromOperations": 393.1833,
+"OtherIncome": 4.6992,
+"FinanceCosts": 0.8612,
+"DepreciationDepletionAndAmortisationExpense": 9.8249,
+"ProfitBeforeExceptionalItemsAndTax": 144.6685,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.9356
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-30T19:05:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662486_30042026070517_WEB.xml",
+"revenue": 432.7505,
+"other_income": 11.111,
+"ebitda": 183.5107,
+"facts": {
+"RevenueFromOperations": 432.7505,
+"OtherIncome": 11.111,
+"FinanceCosts": 1.1897,
+"DepreciationDepletionAndAmortisationExpense": 9.6303,
+"ProfitBeforeExceptionalItemsAndTax": 183.8017,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.9356
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-24T16:30:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1700824_24072026043447_WEB.xml",
+"revenue": 329.6748,
+"other_income": 1.8013,
+"ebitda": 113.0711,
+"facts": {
+"RevenueFromOperations": 329.6748,
+"OtherIncome": 1.8013,
+"FinanceCosts": 1.141,
+"DepreciationDepletionAndAmortisationExpense": 9.8213,
+"ProfitBeforeExceptionalItemsAndTax": 103.9101,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.9356
+}
+},
+{
+"symbol": "ACUTAAS",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-27T18:42:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1747102_27102026064220_WEB.xml",
+"revenue": 436.9164,
+"other_income": 5.0985,
+"ebitda": 175.9655,
+"facts": {
+"RevenueFromOperations": 436.9164,
+"OtherIncome": 5.0985,
+"FinanceCosts": 1.0156,
+"DepreciationDepletionAndAmortisationExpense": 12.6866,
+"ProfitBeforeExceptionalItemsAndTax": 167.3618,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.9356
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

@@ -1,0 +1,391 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "CANBK",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "CANBK",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-07-25T20:31:52",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_603226_2859_25072022203152_WEB.xml",
+"revenue": null,
+"other_income": 5202.38,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 5202.38,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 18536.89,
+"InterestExpended": 11395.61,
+"OperatingProfitBeforeProvisionAndContingencies": 6649.97,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-10-20T18:33:52",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_782284_5200_20102022183352_WEB.xml",
+"revenue": null,
+"other_income": 6876.02,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 6876.02,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 20482.35,
+"InterestExpended": 12681.08,
+"OperatingProfitBeforeProvisionAndContingencies": 6988.62,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-01-23T18:12:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_87678_777703_23012023061216_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-08T19:40:55",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_91360_839117_08052023074054.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-24T15:56:43",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_94441_898967_24072023035643.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-26T20:09:46",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_97983_968409_26102023080946.xml",
+"revenue": null,
+"other_income": 6601.6,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 6601.6,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 27289.61,
+"InterestExpended": 17934.27,
+"OperatingProfitBeforeProvisionAndContingencies": 7706.6,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-24T15:22:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_101392_1034678_24012024032223.xml",
+"revenue": null,
+"other_income": 7137.94,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 7137.94,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 28492.24,
+"InterestExpended": 18620.26,
+"OperatingProfitBeforeProvisionAndContingencies": 6907.62,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-08T17:43:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_105463_1118156_08052024054318.xml",
+"revenue": null,
+"other_income": 8098.02,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 8098.02,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 29286.12,
+"InterestExpended": 19226.09,
+"OperatingProfitBeforeProvisionAndContingencies": 7443.74,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-25T15:36:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_109452_1202222_25072024033610.xml",
+"revenue": null,
+"other_income": 7792.78,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 7792.78,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 29172.97,
+"InterestExpended": 19534.13,
+"OperatingProfitBeforeProvisionAndContingencies": 7704.14,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-29T17:28:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_113845_1292742_29102024052840.xml",
+"revenue": null,
+"other_income": 7824.2,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 7824.2,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 30181.85,
+"InterestExpended": 20427.19,
+"OperatingProfitBeforeProvisionAndContingencies": 7764.51,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-27T16:51:46",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_117767_1362030_27012025045146.xml",
+"revenue": null,
+"other_income": 6679.17,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 6679.17,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 30750.73,
+"InterestExpended": 21163.4,
+"OperatingProfitBeforeProvisionAndContingencies": 7913.35,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-09T10:09:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1434523_09052025100937_WEB.xml",
+"revenue": null,
+"other_income": 8760.62,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 8760.62,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 31495.57,
+"InterestExpended": 21555.96,
+"OperatingProfitBeforeProvisionAndContingencies": 8406.66,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-24T15:47:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1492265_24072025034753_WEB.xml",
+"revenue": null,
+"other_income": 9918.53,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 9918.53,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 31522.98,
+"InterestExpended": 21992.16,
+"OperatingProfitBeforeProvisionAndContingencies": 8667.31,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-30T18:04:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1561739_30102025060404_WEB.xml",
+"revenue": null,
+"other_income": 9941.77,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 9941.77,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 32071.97,
+"InterestExpended": 22412.22,
+"OperatingProfitBeforeProvisionAndContingencies": 8704.56,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-29T19:02:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1613587_29012026070207_WEB.xml",
+"revenue": null,
+"other_income": 2151.65,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 2151.65,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 30937.71,
+"InterestExpended": 22708.79,
+"OperatingProfitBeforeProvisionAndContingencies": 8796.09,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-11T23:31:20",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1665782_11052026113120_WEB.xml",
+"revenue": null,
+"other_income": 4700.07,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 4700.07,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 31838.54,
+"InterestExpended": 22024.35,
+"OperatingProfitBeforeProvisionAndContingencies": 6635.88,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-27T15:42:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1701969_27072026034249_WEB.xml",
+"revenue": null,
+"other_income": 6738.55,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 6738.55,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 32957.16,
+"InterestExpended": 22737.4,
+"OperatingProfitBeforeProvisionAndContingencies": 8646.94,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+},
+{
+"symbol": "CANBK",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-14T17:40:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1737954_14102026054037_WEB.xml",
+"revenue": null,
+"other_income": 5776.83,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 5776.83,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 35161.97,
+"InterestExpended": 24150.6,
+"OperatingProfitBeforeProvisionAndContingencies": 8767.6,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1814.13
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

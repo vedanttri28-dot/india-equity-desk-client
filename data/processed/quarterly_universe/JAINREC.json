@@ -1,0 +1,140 @@
+{
+"fetched_at": "2026-12-18",
+"symbol": "JAINREC",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "JAINREC",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-10-21T21:39:59",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1555088_21102025093958_WEB.xml",
+"basis": "consolidated",
+"revenue": 1549.25,
+"other_income": 7.181,
+"ebitda": 90.07900000000001,
+"facts": {
+"RevenueFromOperations": 1549.25,
+"OtherIncome": 7.181,
+"FinanceCosts": 16.215,
+"DepreciationDepletionAndAmortisationExpense": 3.038,
+"ProfitBeforeExceptionalItemsAndTax": 78.007,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.707
+}
+},
+{
+"symbol": "JAINREC",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-21T21:42:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1555090_21102025094217_WEB.xml",
+"basis": "consolidated",
+"revenue": 2113.706,
+"other_income": 6.093,
+"ebitda": 160.027,
+"facts": {
+"RevenueFromOperations": 2113.706,
+"OtherIncome": 6.093,
+"FinanceCosts": 27.494,
+"DepreciationDepletionAndAmortisationExpense": 3.283,
+"ProfitBeforeExceptionalItemsAndTax": 135.343,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 69.017
+}
+},
+{
+"symbol": "JAINREC",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-09T18:42:25",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1621856_09022026064237_WEB.xml",
+"basis": "consolidated",
+"revenue": 2775.174,
+"other_income": 5.419,
+"ebitda": 198.87300000000002,
+"facts": {
+"RevenueFromOperations": 2775.174,
+"OtherIncome": 5.419,
+"FinanceCosts": 25.783,
+"DepreciationDepletionAndAmortisationExpense": 3.81,
+"ProfitBeforeExceptionalItemsAndTax": 174.699,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 69.017
+}
+},
+{
+"symbol": "JAINREC",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-18T20:16:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668950_18052026081616_WEB.xml",
+"basis": "consolidated",
+"revenue": 3104.983,
+"other_income": 9.678,
+"ebitda": 109.95300000000002,
+"facts": {
+"RevenueFromOperations": 3104.983,
+"OtherIncome": 9.678,
+"FinanceCosts": 26.23,
+"DepreciationDepletionAndAmortisationExpense": 4.415,
+"ProfitBeforeExceptionalItemsAndTax": 88.986,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 69.017
+}
+},
+{
+"symbol": "JAINREC",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-03T20:11:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707251_03082026081123_WEB.xml",
+"basis": "consolidated",
+"revenue": 2724.458,
+"other_income": 9.13,
+"ebitda": 109.534,
+"facts": {
+"RevenueFromOperations": 2724.458,
+"OtherIncome": 9.13,
+"FinanceCosts": 18.921,
+"DepreciationDepletionAndAmortisationExpense": 4.379,
+"ProfitBeforeExceptionalItemsAndTax": 95.364,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 69.017
+}
+},
+{
+"symbol": "JAINREC",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-03T19:46:21",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1752179_03112026074759_WEB.xml",
+"basis": "consolidated",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 69.017
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

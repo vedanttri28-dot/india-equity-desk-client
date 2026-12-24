@@ -1,0 +1,370 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "BANKBARODA",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-05T16:08:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_840619_5067_05112022160831_WEB.xml",
+"revenue": null,
+"other_income": 3976.78,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 3976.78,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 22343.71,
+"InterestExpended": 11494.57,
+"OperatingProfitBeforeProvisionAndContingencies": 6934.96,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-03T15:40:52",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_88483_784770_03022023034052_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-16T17:05:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_91783_843740_16052023050513.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-05T15:56:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_95450_909192_05082023035607.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-04T16:04:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_98831_976730_04112023040403.xml",
+"revenue": null,
+"other_income": 6503.24,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 6503.24,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 29262.76,
+"InterestExpended": 17527.69,
+"OperatingProfitBeforeProvisionAndContingencies": 9807.93,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-31T17:05:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_101873_1040350_31012024050514.xml",
+"revenue": null,
+"other_income": 5042.23,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 5042.23,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 30041.75,
+"InterestExpended": 18002.05,
+"OperatingProfitBeforeProvisionAndContingencies": 8428.79,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-10T18:23:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_105632_1120356_10052024062305.xml",
+"revenue": null,
+"other_income": 6538.42,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 6538.42,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 31072.17,
+"InterestExpended": 18309.02,
+"OperatingProfitBeforeProvisionAndContingencies": 9810.19,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-31T17:46:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_109960_1208071_31072024054633.xml",
+"revenue": null,
+"other_income": 4657.93,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 4657.93,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 31143.01,
+"InterestExpended": 18582.48,
+"OperatingProfitBeforeProvisionAndContingencies": 8781.31,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-25T19:08:54",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_113415_1289072_25102024070854.xml",
+"revenue": null,
+"other_income": 7568.06,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 7568.06,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 31886.92,
+"InterestExpended": 19266.01,
+"OperatingProfitBeforeProvisionAndContingencies": 11206.55,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-30T17:58:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/BANKING_118177_1366266_30012025055814.xml",
+"revenue": null,
+"other_income": 5162.65,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"_disambiguated": true,
+"OtherIncome": 5162.65,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 32569.84,
+"InterestExpended": 20143.22,
+"OperatingProfitBeforeProvisionAndContingencies": 8431.72,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-06T18:14:56",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1432448_06052025061456_WEB.xml",
+"revenue": null,
+"other_income": 7550.73,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 7550.73,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 32345.0,
+"InterestExpended": 20273.21,
+"OperatingProfitBeforeProvisionAndContingencies": 9478.89,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-25T18:09:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1493754_25072025060911_WEB.xml",
+"revenue": null,
+"other_income": 5537.85,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 5537.85,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 32866.31,
+"InterestExpended": 20306.54,
+"OperatingProfitBeforeProvisionAndContingencies": 8585.63,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-31T19:08:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1562872_31102025070853_WEB.xml",
+"revenue": null,
+"other_income": 5115.86,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 5115.86,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 33318.24,
+"InterestExpended": 20191.35,
+"OperatingProfitBeforeProvisionAndContingencies": 8492.78,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-30T19:21:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1615150_30012026072121_WEB.xml",
+"revenue": null,
+"other_income": 6399.16,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 6399.16,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 33599.84,
+"InterestExpended": 20585.82,
+"OperatingProfitBeforeProvisionAndContingencies": 9651.64,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-08T20:49:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1665132_08052026084912_WEB.xml",
+"revenue": null,
+"other_income": 5474.45,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 5474.45,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 34513.73,
+"InterestExpended": 20776.22,
+"OperatingProfitBeforeProvisionAndContingencies": 9518.02,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-24T19:05:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1701167_24072026070516_WEB.xml",
+"revenue": null,
+"other_income": 6202.19,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 6202.19,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 35114.52,
+"InterestExpended": 21301.13,
+"OperatingProfitBeforeProvisionAndContingencies": 10583.94,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+},
+{
+"symbol": "BANKBARODA",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-30T19:48:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_BANKING_1750420_30102026075023_WEB.xml",
+"revenue": null,
+"other_income": 8763.12,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 8763.12,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": 37020.59,
+"InterestExpended": 22660.48,
+"OperatingProfitBeforeProvisionAndContingencies": 12674.17,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1035.53
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

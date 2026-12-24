@@ -1,0 +1,393 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "BHARTIARTL",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-09T13:34:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_640547_2848_09082022133434_WEB.xml",
+"revenue": 32804.6,
+"other_income": 192.2,
+"ebitda": 16529.399999999998,
+"facts": {
+"RevenueFromOperations": 32804.6,
+"OtherIncome": 192.2,
+"FinanceCosts": 4510.9,
+"DepreciationDepletionAndAmortisationExpense": 8781.4,
+"ProfitBeforeExceptionalItemsAndTax": 3429.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2795.0
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-01T14:35:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_826331_5189_01112022143524_WEB.xml",
+"revenue": 34526.8,
+"other_income": 201.9,
+"ebitda": 17593.799999999996,
+"facts": {
+"RevenueFromOperations": 34526.8,
+"OtherIncome": 201.9,
+"FinanceCosts": 4940.3,
+"DepreciationDepletionAndAmortisationExpense": 8946.8,
+"ProfitBeforeExceptionalItemsAndTax": 3908.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2830.6
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-08T12:51:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88934_788374_08022023125117.xml",
+"revenue": 35804.4,
+"other_income": 257.6,
+"ebitda": 18453.200000000004,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 35804.4,
+"OtherIncome": 257.6,
+"FinanceCosts": 4685.6,
+"DepreciationDepletionAndAmortisationExpense": 9297.7,
+"ProfitBeforeExceptionalItemsAndTax": 4727.5,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2831.2
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-16T21:20:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91823_844128_16052023092017.xml",
+"revenue": 36009.0,
+"other_income": 284.9,
+"ebitda": 18697.1,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 36009.0,
+"OtherIncome": 284.9,
+"FinanceCosts": 5163.1,
+"DepreciationDepletionAndAmortisationExpense": 9405.9,
+"ProfitBeforeExceptionalItemsAndTax": 4413.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2836.6
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-04T14:13:29",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95317_908013_04082023021328.xml",
+"revenue": 37440.0,
+"other_income": 348.3,
+"ebitda": 19598.5,
+"facts": {
+"RevenueFromOperations": 37440.0,
+"OtherIncome": 348.3,
+"FinanceCosts": 5613.7,
+"DepreciationDepletionAndAmortisationExpense": 9653.8,
+"ProfitBeforeExceptionalItemsAndTax": 4679.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2839.7
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-31T22:46:54",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_98372_972858_31102023104654.xml",
+"revenue": 37043.8,
+"other_income": 330.4,
+"ebitda": 19513.699999999997,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 37043.8,
+"OtherIncome": 330.4,
+"FinanceCosts": 5185.8,
+"DepreciationDepletionAndAmortisationExpense": 9734.3,
+"ProfitBeforeExceptionalItemsAndTax": 4924.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2857.7
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-05T20:20:55",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_102380_1045209_05022024082053.xml",
+"revenue": 37899.5,
+"other_income": 439.8,
+"ebitda": 19814.8,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 37899.5,
+"OtherIncome": 439.8,
+"FinanceCosts": 6644.9,
+"DepreciationDepletionAndAmortisationExpense": 10074.3,
+"ProfitBeforeExceptionalItemsAndTax": 3535.4,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2861.5
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-14T21:57:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105899_1124342_14052024095730.xml",
+"revenue": 37599.1,
+"other_income": 316.9,
+"ebitda": 19364.8,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 37599.1,
+"OtherIncome": 316.9,
+"FinanceCosts": 5203.3,
+"DepreciationDepletionAndAmortisationExpense": 10075.2,
+"ProfitBeforeExceptionalItemsAndTax": 4403.2,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2876.6
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-05T21:02:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110417_1213293_05082024090212.xml",
+"revenue": 38506.4,
+"other_income": 363.5,
+"ebitda": 19707.6,
+"facts": {
+"RevenueFromOperations": 38506.4,
+"OtherIncome": 363.5,
+"FinanceCosts": 5152.4,
+"DepreciationDepletionAndAmortisationExpense": 10540.1,
+"ProfitBeforeExceptionalItemsAndTax": 4378.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2894.5
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-28T22:29:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113728_1291666_28102024102934.xml",
+"revenue": 41473.3,
+"other_income": 254.7,
+"ebitda": 21846.2,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 41473.3,
+"OtherIncome": 254.7,
+"FinanceCosts": 5423.7,
+"DepreciationDepletionAndAmortisationExpense": 11000.0,
+"ProfitBeforeExceptionalItemsAndTax": 5677.2,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2895.6
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-06T22:19:57",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118975_1373825_06022025101955.xml",
+"revenue": 45129.3,
+"other_income": 469.7,
+"ebitda": 24596.600000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 45129.3,
+"OtherIncome": 469.7,
+"FinanceCosts": 5675.5,
+"DepreciationDepletionAndAmortisationExpense": 11704.2,
+"ProfitBeforeExceptionalItemsAndTax": 7686.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2897.0
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-13T20:17:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1437761_13052025081737_WEB.xml",
+"revenue": 47876.2,
+"other_income": 485.8,
+"ebitda": 27008.8,
+"facts": {
+"RevenueFromOperations": 47876.2,
+"OtherIncome": 485.8,
+"FinanceCosts": 5502.3,
+"DepreciationDepletionAndAmortisationExpense": 12326.0,
+"ProfitBeforeExceptionalItemsAndTax": 9666.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2900.1
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-05T20:14:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1503396_05082025081439_WEB.xml",
+"revenue": 49462.6,
+"other_income": 508.8,
+"ebitda": 27838.7,
+"facts": {
+"RevenueFromOperations": 49462.6,
+"OtherIncome": 508.8,
+"FinanceCosts": 5460.8,
+"DepreciationDepletionAndAmortisationExpense": 12465.1,
+"ProfitBeforeExceptionalItemsAndTax": 10421.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2900.1
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-03T19:32:48",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1564143_03112025073247_WEB.xml",
+"revenue": 52145.4,
+"other_income": 727.7,
+"ebitda": 29561.399999999998,
+"facts": {
+"RevenueFromOperations": 52145.4,
+"OtherIncome": 727.7,
+"FinanceCosts": 4865.7,
+"DepreciationDepletionAndAmortisationExpense": 13182.1,
+"ProfitBeforeExceptionalItemsAndTax": 12241.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2900.1
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-05T19:48:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1619556_05022026074814_WEB.xml",
+"revenue": 53981.6,
+"other_income": 702.3,
+"ebitda": 30782.8,
+"facts": {
+"RevenueFromOperations": 53981.6,
+"OtherIncome": 702.3,
+"FinanceCosts": 5623.2,
+"DepreciationDepletionAndAmortisationExpense": 13420.1,
+"ProfitBeforeExceptionalItemsAndTax": 12441.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2900.1
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-13T21:45:58",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666751_13052026094558_WEB.xml",
+"revenue": 55383.2,
+"other_income": 878.5,
+"ebitda": 31491.6,
+"facts": {
+"RevenueFromOperations": 55383.2,
+"OtherIncome": 878.5,
+"FinanceCosts": 5605.6,
+"DepreciationDepletionAndAmortisationExpense": 13643.5,
+"ProfitBeforeExceptionalItemsAndTax": 13121.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3046.8
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-04T20:21:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707993_04082026082135_WEB.xml",
+"revenue": 58539.1,
+"other_income": 906.6,
+"ebitda": 33302.8,
+"facts": {
+"RevenueFromOperations": 58539.1,
+"OtherIncome": 906.6,
+"FinanceCosts": 5956.4,
+"DepreciationDepletionAndAmortisationExpense": 14235.0,
+"ProfitBeforeExceptionalItemsAndTax": 14018.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3120.2
+}
+},
+{
+"symbol": "BHARTIARTL",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-05T19:29:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1754085_05112026073328_WEB.xml",
+"revenue": 60877.5,
+"other_income": 876.9,
+"ebitda": 34945.9,
+"facts": {
+"RevenueFromOperations": 60877.5,
+"OtherIncome": 876.9,
+"FinanceCosts": 5707.3,
+"DepreciationDepletionAndAmortisationExpense": 14617.1,
+"ProfitBeforeExceptionalItemsAndTax": 15498.4,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3120.4
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

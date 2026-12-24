@@ -1,0 +1,371 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "BAJAJ-AUTO",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-10-14T17:09:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_763866_5586_14102022170934_WEB.xml",
+"revenue": 10202.71,
+"other_income": 333.85,
+"ebitda": 1749.6399999999999,
+"facts": {
+"RevenueFromOperations": 10202.71,
+"OtherIncome": 333.85,
+"FinanceCosts": 10.92,
+"DepreciationDepletionAndAmortisationExpense": 67.48,
+"ProfitBeforeExceptionalItemsAndTax": 2005.09,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 283.65
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-01-25T17:07:29",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_87864_778882_25012023050729_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 282.96
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-04-25T19:18:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_90840_832891_25042023071806.xml",
+"revenue": 8929.23,
+"other_income": 263.5,
+"ebitda": 1657.21,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 8929.23,
+"OtherIncome": 263.5,
+"FinanceCosts": 15.77,
+"DepreciationDepletionAndAmortisationExpense": 75.99,
+"ProfitBeforeExceptionalItemsAndTax": 1828.95,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 282.96
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-25T18:39:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_94516_900003_25072023063942.xml",
+"revenue": 10311.91,
+"other_income": 351.1,
+"ebitda": 1932.2700000000004,
+"facts": {
+"RevenueFromOperations": 10311.91,
+"OtherIncome": 351.1,
+"FinanceCosts": 12.09,
+"DepreciationDepletionAndAmortisationExpense": 87.23,
+"ProfitBeforeExceptionalItemsAndTax": 2184.05,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 282.96
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-18T17:48:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_97667_958590_18102023054805.xml",
+"revenue": 10838.24,
+"other_income": 368.6,
+"ebitda": 2130.13,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 10838.24,
+"OtherIncome": 368.6,
+"FinanceCosts": 6.54,
+"DepreciationDepletionAndAmortisationExpense": 91.82,
+"ProfitBeforeExceptionalItemsAndTax": 2400.37,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 282.96
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-24T16:55:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101420_1034942_24012024045516.xml",
+"revenue": 12165.33,
+"other_income": 356.33,
+"ebitda": 2414.8999999999996,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 12165.33,
+"OtherIncome": 356.33,
+"FinanceCosts": 12.1,
+"DepreciationDepletionAndAmortisationExpense": 92.91,
+"ProfitBeforeExceptionalItemsAndTax": 2666.22,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 283.18
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-04-18T20:06:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_104581_1099573_18042024080650.xml",
+"revenue": 11554.95,
+"other_income": 359.99,
+"ebitda": 2284.26,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 11554.95,
+"OtherIncome": 359.99,
+"FinanceCosts": 29.63,
+"DepreciationDepletionAndAmortisationExpense": 92.81,
+"ProfitBeforeExceptionalItemsAndTax": 2521.81,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 279.18
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-16T17:43:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109030_1187795_16072024054316.xml",
+"revenue": 11932.07,
+"other_income": 335.32,
+"ebitda": 2370.44,
+"facts": {
+"RevenueFromOperations": 11932.07,
+"OtherIncome": 335.32,
+"FinanceCosts": 46.97,
+"DepreciationDepletionAndAmortisationExpense": 95.01,
+"ProfitBeforeExceptionalItemsAndTax": 2563.78,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 279.18
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-16T17:42:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_112807_1272949_16102024054217.xml",
+"revenue": 13247.28,
+"other_income": 399.33,
+"ebitda": 2653.5299999999997,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 13247.28,
+"OtherIncome": 399.33,
+"FinanceCosts": 75.2,
+"DepreciationDepletionAndAmortisationExpense": 98.27,
+"ProfitBeforeExceptionalItemsAndTax": 2879.39,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 279.26
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-29T12:31:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117953_1364158_29012025123151.xml",
+"revenue": 13168.88,
+"other_income": 347.53,
+"ebitda": 2750.83,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 13168.88,
+"OtherIncome": 347.53,
+"FinanceCosts": 120.21,
+"DepreciationDepletionAndAmortisationExpense": 101.72,
+"ProfitBeforeExceptionalItemsAndTax": 2876.43,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 279.26
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-29T21:51:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458176_29052025095102_WEB.xml",
+"revenue": 12646.32,
+"other_income": 392.23,
+"ebitda": 2692.93,
+"facts": {
+"RevenueFromOperations": 12646.32,
+"OtherIncome": 392.23,
+"FinanceCosts": 146.52,
+"DepreciationDepletionAndAmortisationExpense": 119.23,
+"ProfitBeforeExceptionalItemsAndTax": 2819.41,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 279.26
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-06T15:15:22",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1503878_06082025031522_WEB.xml",
+"revenue": 13133.35,
+"other_income": 508.98,
+"ebitda": 2792.94,
+"facts": {
+"RevenueFromOperations": 13133.35,
+"OtherIncome": 508.98,
+"FinanceCosts": 223.76,
+"DepreciationDepletionAndAmortisationExpense": 117.51,
+"ProfitBeforeExceptionalItemsAndTax": 2960.65,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 279.26
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-07T17:59:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1568214_07112025055902_WEB.xml",
+"revenue": 15734.74,
+"other_income": 575.8,
+"ebitda": 3463.16,
+"facts": {
+"RevenueFromOperations": 15734.74,
+"OtherIncome": 575.8,
+"FinanceCosts": 286.84,
+"DepreciationDepletionAndAmortisationExpense": 118.99,
+"ProfitBeforeExceptionalItemsAndTax": 3633.13,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 279.26
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-30T18:13:38",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1614922_30012026061338_WEB.xml",
+"revenue": 16204.45,
+"other_income": 436.04,
+"ebitda": 3729.75,
+"facts": {
+"RevenueFromOperations": 16204.45,
+"OtherIncome": 436.04,
+"FinanceCosts": 313.63,
+"DepreciationDepletionAndAmortisationExpense": 119.26,
+"ProfitBeforeExceptionalItemsAndTax": 3732.9,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 279.5
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-06T20:23:27",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664225_06052026082335_WEB.xml",
+"revenue": 17832.46,
+"other_income": 661.4,
+"ebitda": 3075.22,
+"facts": {
+"RevenueFromOperations": 17832.46,
+"OtherIncome": 661.4,
+"FinanceCosts": 344.36,
+"DepreciationDepletionAndAmortisationExpense": 288.93,
+"ProfitBeforeExceptionalItemsAndTax": 3103.33,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 279.5
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-21T17:52:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1698553_21072026055208_WEB.xml",
+"revenue": 21688.83,
+"other_income": 687.86,
+"ebitda": 4531.150000000001,
+"facts": {
+"RevenueFromOperations": 21688.83,
+"OtherIncome": 687.86,
+"FinanceCosts": 387.34,
+"DepreciationDepletionAndAmortisationExpense": 404.83,
+"ProfitBeforeExceptionalItemsAndTax": 4426.84,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 279.5
+}
+},
+{
+"symbol": "BAJAJ-AUTO",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-27T16:15:26",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1746744_27102026041526_WEB.xml",
+"revenue": 25125.56,
+"other_income": 551.12,
+"ebitda": 4895.929999999999,
+"facts": {
+"RevenueFromOperations": 25125.56,
+"OtherIncome": 551.12,
+"FinanceCosts": 468.69,
+"DepreciationDepletionAndAmortisationExpense": 409.04,
+"ProfitBeforeExceptionalItemsAndTax": 4569.32,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 274.81
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

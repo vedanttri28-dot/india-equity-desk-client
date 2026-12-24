@@ -1,0 +1,372 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "BOSCHLTD",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-08T15:50:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_846194_4690_08112022155003_WEB.xml",
+"revenue": 3661.6,
+"other_income": 149.6,
+"ebitda": 431.19999999999993,
+"facts": {
+"RevenueFromOperations": 3661.6,
+"OtherIncome": 149.6,
+"FinanceCosts": 1.9,
+"DepreciationDepletionAndAmortisationExpense": 91.9,
+"ProfitBeforeExceptionalItemsAndTax": 487.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-14T15:13:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_90124_794169_14022023031340.xml",
+"revenue": 3659.9,
+"other_income": 131.2,
+"ebitda": 403.7,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3659.9,
+"OtherIncome": 131.2,
+"FinanceCosts": 2.0,
+"DepreciationDepletionAndAmortisationExpense": 108.3,
+"ProfitBeforeExceptionalItemsAndTax": 424.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-10T23:39:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91498_840463_10052023113939.xml",
+"revenue": 4063.4,
+"other_income": 135.8,
+"ebitda": 522.4000000000001,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4063.4,
+"OtherIncome": 135.8,
+"FinanceCosts": 4.6,
+"DepreciationDepletionAndAmortisationExpense": 120.6,
+"ProfitBeforeExceptionalItemsAndTax": 533.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.4936
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-31T20:27:39",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_94984_904795_31072023082738.xml",
+"revenue": 4158.4,
+"other_income": 187.4,
+"ebitda": 467.9,
+"facts": {
+"RevenueFromOperations": 4158.4,
+"OtherIncome": 187.4,
+"FinanceCosts": 30.8,
+"DepreciationDepletionAndAmortisationExpense": 92.1,
+"ProfitBeforeExceptionalItemsAndTax": 532.4,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-09T15:42:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_99825_982609_09112023034216.xml",
+"revenue": 4130.1,
+"other_income": 154.2,
+"ebitda": 491.3,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4130.1,
+"OtherIncome": 154.2,
+"FinanceCosts": 12.2,
+"DepreciationDepletionAndAmortisationExpense": 101.3,
+"ProfitBeforeExceptionalItemsAndTax": 532.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-13T19:30:26",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_103919_1054265_13022024073026.xml",
+"revenue": 4205.2,
+"other_income": 154.7,
+"ebitda": 578.3999999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4205.2,
+"OtherIncome": 154.7,
+"FinanceCosts": 3.9,
+"DepreciationDepletionAndAmortisationExpense": 117.3,
+"ProfitBeforeExceptionalItemsAndTax": 611.9,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-24T18:40:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_107078_1137923_24052024064002.xml",
+"revenue": 4233.4,
+"other_income": 226.1,
+"ebitda": 557.1999999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4233.4,
+"OtherIncome": 226.1,
+"FinanceCosts": 3.9,
+"DepreciationDepletionAndAmortisationExpense": 118.8,
+"ProfitBeforeExceptionalItemsAndTax": 660.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-06T19:43:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110541_1214597_06082024074319.xml",
+"revenue": 4316.8,
+"other_income": 179.2,
+"ebitda": 519.7,
+"facts": {
+"RevenueFromOperations": 4316.8,
+"OtherIncome": 179.2,
+"FinanceCosts": 2.6,
+"DepreciationDepletionAndAmortisationExpense": 85.6,
+"ProfitBeforeExceptionalItemsAndTax": 610.7,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-12T16:35:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_115143_1305920_12112024043528.xml",
+"revenue": 4394.3,
+"other_income": 208.9,
+"ebitda": 560.5000000000001,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4394.3,
+"OtherIncome": 208.9,
+"FinanceCosts": 2.2,
+"DepreciationDepletionAndAmortisationExpense": 90.0,
+"ProfitBeforeExceptionalItemsAndTax": 677.2,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-28T18:15:20",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117889_1363498_28012025061520.xml",
+"revenue": 4465.7,
+"other_income": 189.0,
+"ebitda": 582.6,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4465.7,
+"OtherIncome": 189.0,
+"FinanceCosts": 6.2,
+"DepreciationDepletionAndAmortisationExpense": 100.8,
+"ProfitBeforeExceptionalItemsAndTax": 664.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-27T20:24:21",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453586_27052025082421_WEB.xml",
+"revenue": 4910.6,
+"other_income": 236.8,
+"ebitda": 646.9000000000001,
+"facts": {
+"RevenueFromOperations": 4910.6,
+"OtherIncome": 236.8,
+"FinanceCosts": 6.1,
+"DepreciationDepletionAndAmortisationExpense": 99.2,
+"ProfitBeforeExceptionalItemsAndTax": 778.4,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-04T20:01:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1502201_04082025080123_WEB.xml",
+"revenue": 4788.6,
+"other_income": 288.0,
+"ebitda": 639.3,
+"facts": {
+"RevenueFromOperations": 4788.6,
+"OtherIncome": 288.0,
+"FinanceCosts": 4.5,
+"DepreciationDepletionAndAmortisationExpense": 85.0,
+"ProfitBeforeExceptionalItemsAndTax": 837.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-12T15:26:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1572105_12112025032650_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-06T19:13:26",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1620552_06022026071326_WEB.xml",
+"revenue": 4885.6,
+"other_income": 199.9,
+"ebitda": 612.4,
+"facts": {
+"RevenueFromOperations": 4885.6,
+"OtherIncome": 199.9,
+"FinanceCosts": 4.3,
+"DepreciationDepletionAndAmortisationExpense": 98.7,
+"ProfitBeforeExceptionalItemsAndTax": 709.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-20T17:50:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670023_20052026055021_WEB.xml",
+"revenue": 5565.7,
+"other_income": 156.3,
+"ebitda": 781.5999999999999,
+"facts": {
+"RevenueFromOperations": 5565.7,
+"OtherIncome": 156.3,
+"FinanceCosts": 13.7,
+"DepreciationDepletionAndAmortisationExpense": 115.8,
+"ProfitBeforeExceptionalItemsAndTax": 808.4,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-10T18:41:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1711235_10082026064100_WEB.xml",
+"revenue": 5841.9,
+"other_income": 225.7,
+"ebitda": 821.0999999999999,
+"facts": {
+"RevenueFromOperations": 5841.9,
+"OtherIncome": 225.7,
+"FinanceCosts": 6.1,
+"DepreciationDepletionAndAmortisationExpense": 98.9,
+"ProfitBeforeExceptionalItemsAndTax": 941.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+},
+{
+"symbol": "BOSCHLTD",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-06T14:54:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1754607_06112026025523_WEB.xml",
+"revenue": 7655.1,
+"other_income": 96.6,
+"ebitda": 1037.1000000000001,
+"facts": {
+"RevenueFromOperations": 7655.1,
+"OtherIncome": 96.6,
+"FinanceCosts": 7.7,
+"DepreciationDepletionAndAmortisationExpense": 134.4,
+"ProfitBeforeExceptionalItemsAndTax": 991.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.5
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

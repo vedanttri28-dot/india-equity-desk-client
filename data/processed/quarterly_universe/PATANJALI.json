@@ -1,0 +1,230 @@
+{
+"fetched_at": "2026-12-19",
+"symbol": "PATANJALI",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "PATANJALI",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-19T18:51:54",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109168_1195768_19072024065154.xml",
+"basis": "consolidated",
+"revenue": 7173.0597,
+"other_income": 29.299,
+"ebitda": 405.6004,
+"facts": {
+"RevenueFromOperations": 7173.0597,
+"OtherIncome": 29.299,
+"FinanceCosts": 18.9591,
+"DepreciationDepletionAndAmortisationExpense": 56.9622,
+"ProfitBeforeExceptionalItemsAndTax": 358.9781,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 72.3837
+}
+},
+{
+"symbol": "PATANJALI",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-24T19:37:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113244_1287618_24102024073749.xml",
+"basis": "consolidated",
+"revenue": 8154.187,
+"other_income": 44.338,
+"ebitda": 449.131,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 8154.187,
+"OtherIncome": 44.338,
+"FinanceCosts": 20.1289,
+"DepreciationDepletionAndAmortisationExpense": 56.4525,
+"ProfitBeforeExceptionalItemsAndTax": 416.8876,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 72.3837
+}
+},
+{
+"symbol": "PATANJALI",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-10T20:12:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_119472_1377226_10022025081205.xml",
+"basis": "consolidated",
+"revenue": 9103.1311,
+"other_income": 40.6508,
+"ebitda": 540.5367,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 9103.1311,
+"OtherIncome": 40.6508,
+"FinanceCosts": 20.2858,
+"DepreciationDepletionAndAmortisationExpense": 69.7059,
+"ProfitBeforeExceptionalItemsAndTax": 491.1958,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 72.3837
+}
+},
+{
+"symbol": "PATANJALI",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-15T20:44:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1440485_15052025084448_WEB.xml",
+"basis": "consolidated",
+"revenue": 9692.2096,
+"other_income": 52.5262,
+"ebitda": 516.3328,
+"facts": {
+"RevenueFromOperations": 9692.2096,
+"OtherIncome": 52.5262,
+"FinanceCosts": 25.1193,
+"DepreciationDepletionAndAmortisationExpense": 85.2721,
+"ProfitBeforeExceptionalItemsAndTax": 458.4676,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 72.4202
+}
+},
+{
+"symbol": "PATANJALI",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-14T17:38:43",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1513095_14082025053843_WEB.xml",
+"basis": "consolidated",
+"revenue": 8899.7053,
+"other_income": 12.9906,
+"ebitda": 321.15469999999993,
+"facts": {
+"RevenueFromOperations": 8899.7053,
+"OtherIncome": 12.9906,
+"FinanceCosts": 23.7518,
+"DepreciationDepletionAndAmortisationExpense": 61.8284,
+"ProfitBeforeExceptionalItemsAndTax": 248.5651,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 72.486
+}
+},
+{
+"symbol": "PATANJALI",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-31T17:26:38",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1562674_31102025052638_WEB.xml",
+"basis": "consolidated",
+"revenue": 9798.8355,
+"other_income": 51.2333,
+"ebitda": 552.0856000000001,
+"facts": {
+"RevenueFromOperations": 9798.8355,
+"OtherIncome": 51.2333,
+"FinanceCosts": 35.3241,
+"DepreciationDepletionAndAmortisationExpense": 62.902,
+"ProfitBeforeExceptionalItemsAndTax": 505.0928,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 217.5199
+}
+},
+{
+"symbol": "PATANJALI",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-11T19:27:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1623624_11022026072716_WEB.xml",
+"basis": "consolidated",
+"revenue": 10483.7104,
+"other_income": 57.4116,
+"ebitda": 434.3365,
+"facts": {
+"RevenueFromOperations": 10483.7104,
+"OtherIncome": 57.4116,
+"FinanceCosts": 35.2234,
+"DepreciationDepletionAndAmortisationExpense": 62.1042,
+"ProfitBeforeExceptionalItemsAndTax": 394.4205,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 217.5199
+}
+},
+{
+"symbol": "PATANJALI",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-30T18:32:25",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677697_30052026063237_WEB.xml",
+"basis": "consolidated",
+"revenue": 11155.6031,
+"other_income": 56.5692,
+"ebitda": 445.34839999999997,
+"facts": {
+"RevenueFromOperations": 11155.6031,
+"OtherIncome": 56.5692,
+"FinanceCosts": 35.8845,
+"DepreciationDepletionAndAmortisationExpense": 61.571,
+"ProfitBeforeExceptionalItemsAndTax": 404.4621,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 217.5751
+}
+},
+{
+"symbol": "PATANJALI",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-14T20:41:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1715101_14082026084119_WEB.xml",
+"basis": "consolidated",
+"revenue": 11337.4512,
+"other_income": 4.4396,
+"ebitda": 543.2742,
+"facts": {
+"RevenueFromOperations": 11337.4512,
+"OtherIncome": 4.4396,
+"FinanceCosts": 41.2472,
+"DepreciationDepletionAndAmortisationExpense": 53.2457,
+"ProfitBeforeExceptionalItemsAndTax": 453.2209,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 217.5759
+}
+},
+{
+"symbol": "PATANJALI",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-14T14:09:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1758229_14112026020925_WEB.xml",
+"basis": "consolidated",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 217.5759
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

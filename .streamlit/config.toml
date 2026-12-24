@@ -1,0 +1,12 @@
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+[browser]
+gatherUsageStats = false
+[server]
+headless = true
+[theme]
+base = "light"
+primaryColor = "#0E5446"
+backgroundColor = "#F6F3EC"
+textColor = "#1F1B16"

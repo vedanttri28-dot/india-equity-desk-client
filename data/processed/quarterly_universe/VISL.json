@@ -1,0 +1,52 @@
+{
+"fetched_at": "2026-12-21",
+"symbol": "VISL",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "VISL",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-29T17:03:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1704080_29072026050401_WEB.xml",
+"basis": "consolidated",
+"revenue": 3662.0,
+"other_income": 89.0,
+"ebitda": 508.0,
+"facts": {
+"RevenueFromOperations": 3662.0,
+"OtherIncome": 89.0,
+"FinanceCosts": 207.0,
+"DepreciationDepletionAndAmortisationExpense": 225.0,
+"ProfitBeforeExceptionalItemsAndTax": 165.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 391.0
+}
+},
+{
+"symbol": "VISL",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-27T23:39:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1747312_27102026113921_WEB.xml",
+"basis": "consolidated",
+"revenue": 2788.0,
+"other_income": 58.0,
+"ebitda": 48.0,
+"facts": {
+"RevenueFromOperations": 2788.0,
+"OtherIncome": 58.0,
+"FinanceCosts": 171.0,
+"DepreciationDepletionAndAmortisationExpense": 218.0,
+"ProfitBeforeExceptionalItemsAndTax": -283.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 391.0
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

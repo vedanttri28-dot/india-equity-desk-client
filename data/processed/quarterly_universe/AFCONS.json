@@ -1,0 +1,199 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "AFCONS",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "AFCONS",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-23T18:55:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117011_1318789_23112024065509.xml",
+"revenue": 2959.69,
+"other_income": 129.89,
+"ebitda": 344.4,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2959.69,
+"OtherIncome": 129.89,
+"FinanceCosts": 163.84,
+"DepreciationDepletionAndAmortisationExpense": 119.77,
+"ProfitBeforeExceptionalItemsAndTax": 190.68,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 340.74
+}
+},
+{
+"symbol": "AFCONS",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-14T13:27:30",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_120487_1383624_14022025012729.xml",
+"revenue": 3211.1,
+"other_income": 121.17,
+"ebitda": 364.45,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3211.1,
+"OtherIncome": 121.17,
+"FinanceCosts": 168.72,
+"DepreciationDepletionAndAmortisationExpense": 117.07,
+"ProfitBeforeExceptionalItemsAndTax": 199.83,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 367.78
+}
+},
+{
+"symbol": "AFCONS",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-23T21:11:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1449536_23052025091153_WEB.xml",
+"revenue": 3223.27,
+"other_income": 164.18,
+"ebitda": 293.62999999999994,
+"facts": {
+"RevenueFromOperations": 3223.27,
+"OtherIncome": 164.18,
+"FinanceCosts": 149.73,
+"DepreciationDepletionAndAmortisationExpense": 124.03,
+"ProfitBeforeExceptionalItemsAndTax": 184.05,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 367.78
+}
+},
+{
+"symbol": "AFCONS",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-08T18:04:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1507037_08082025060412_WEB.xml",
+"revenue": 3370.38,
+"other_income": 48.67,
+"ebitda": 435.28999999999996,
+"facts": {
+"RevenueFromOperations": 3370.38,
+"OtherIncome": 48.67,
+"FinanceCosts": 161.77,
+"DepreciationDepletionAndAmortisationExpense": 138.81,
+"ProfitBeforeExceptionalItemsAndTax": 183.38,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 367.78
+}
+},
+{
+"symbol": "AFCONS",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-12T20:51:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1572943_12112025085127_WEB.xml",
+"revenue": 2988.39,
+"other_income": 112.54,
+"ebitda": 328.61999999999995,
+"facts": {
+"RevenueFromOperations": 2988.39,
+"OtherIncome": 112.54,
+"FinanceCosts": 169.78,
+"DepreciationDepletionAndAmortisationExpense": 122.14,
+"ProfitBeforeExceptionalItemsAndTax": 149.24,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 367.78
+}
+},
+{
+"symbol": "AFCONS",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-10T20:39:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1622916_10022026083917_WEB.xml",
+"revenue": 2975.77,
+"other_income": 49.69,
+"ebitda": 410.28000000000003,
+"facts": {
+"RevenueFromOperations": 2975.77,
+"OtherIncome": 49.69,
+"FinanceCosts": 167.02,
+"DepreciationDepletionAndAmortisationExpense": 93.4,
+"ProfitBeforeExceptionalItemsAndTax": 199.55,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 367.78
+}
+},
+{
+"symbol": "AFCONS",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-19T08:07:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669048_19052026080712_WEB.xml",
+"revenue": 2613.84,
+"other_income": 162.82,
+"ebitda": 42.91999999999999,
+"facts": {
+"RevenueFromOperations": 2613.84,
+"OtherIncome": 162.82,
+"FinanceCosts": 175.04,
+"DepreciationDepletionAndAmortisationExpense": 99.57,
+"ProfitBeforeExceptionalItemsAndTax": -68.87,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 367.78
+}
+},
+{
+"symbol": "AFCONS",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-07T17:58:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1709955_07082026055820_WEB.xml",
+"revenue": 2671.0,
+"other_income": 55.68,
+"ebitda": 251.48000000000002,
+"facts": {
+"RevenueFromOperations": 2671.0,
+"OtherIncome": 55.68,
+"FinanceCosts": 173.05,
+"DepreciationDepletionAndAmortisationExpense": 83.52,
+"ProfitBeforeExceptionalItemsAndTax": 50.59,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 367.78
+}
+},
+{
+"symbol": "AFCONS",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-04T20:32:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1753156_04112026083311_WEB.xml",
+"revenue": 2635.25,
+"other_income": 271.03,
+"ebitda": 91.68000000000006,
+"facts": {
+"RevenueFromOperations": 2635.25,
+"OtherIncome": 271.03,
+"FinanceCosts": 182.34,
+"DepreciationDepletionAndAmortisationExpense": 97.99,
+"ProfitBeforeExceptionalItemsAndTax": 82.38,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 367.78
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

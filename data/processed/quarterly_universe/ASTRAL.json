@@ -1,0 +1,393 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ASTRAL",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ASTRAL",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-13T15:21:01",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_661963_3127_13082022152101_WEB.xml",
+"revenue": 1212.9,
+"other_income": 11.4,
+"ebitda": 171.70000000000002,
+"facts": {
+"RevenueFromOperations": 1212.9,
+"OtherIncome": 11.4,
+"FinanceCosts": 14.4,
+"DepreciationDepletionAndAmortisationExpense": 43.3,
+"ProfitBeforeExceptionalItemsAndTax": 125.4,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-12T14:24:56",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_864525_5466_12112022142456_WEB.xml",
+"revenue": 1171.6,
+"other_income": 13.5,
+"ebitda": 144.0,
+"facts": {
+"RevenueFromOperations": 1171.6,
+"OtherIncome": 13.5,
+"FinanceCosts": 14.0,
+"DepreciationDepletionAndAmortisationExpense": 44.8,
+"ProfitBeforeExceptionalItemsAndTax": 98.7,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-08T14:23:32",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88952_788462_08022023022332.xml",
+"revenue": 1267.8,
+"other_income": -2.0,
+"ebitda": 186.4,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1267.8,
+"OtherIncome": -2.0,
+"FinanceCosts": 9.4,
+"DepreciationDepletionAndAmortisationExpense": 45.5,
+"ProfitBeforeExceptionalItemsAndTax": 129.5,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-16T17:20:54",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91786_843774_16052023052053.xml",
+"revenue": 1506.2,
+"other_income": 6.6,
+"ebitda": 308.9,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1506.2,
+"OtherIncome": 6.6,
+"FinanceCosts": 3.3,
+"DepreciationDepletionAndAmortisationExpense": 44.5,
+"ProfitBeforeExceptionalItemsAndTax": 267.7,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-11T20:45:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_96763_916386_11082023084534.xml",
+"revenue": 1283.1,
+"other_income": 12.1,
+"ebitda": 201.6,
+"facts": {
+"RevenueFromOperations": 1283.1,
+"OtherIncome": 12.1,
+"FinanceCosts": 5.8,
+"DepreciationDepletionAndAmortisationExpense": 46.3,
+"ProfitBeforeExceptionalItemsAndTax": 161.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-19T14:59:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_97687_960013_19102023025923.xml",
+"revenue": 1363.0,
+"other_income": 13.4,
+"ebitda": 220.1,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1363.0,
+"OtherIncome": 13.4,
+"FinanceCosts": 8.0,
+"DepreciationDepletionAndAmortisationExpense": 48.7,
+"ProfitBeforeExceptionalItemsAndTax": 176.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-31T15:09:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101846_1040056_31012024030950.xml",
+"revenue": 1370.2,
+"other_income": 6.4,
+"ebitda": 205.1,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1370.2,
+"OtherIncome": 6.4,
+"FinanceCosts": 7.5,
+"DepreciationDepletionAndAmortisationExpense": 50.1,
+"ProfitBeforeExceptionalItemsAndTax": 153.9,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-17T20:32:01",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_106288_1128966_17052024083200.xml",
+"revenue": 1625.1,
+"other_income": 10.2,
+"ebitda": 291.50000000000006,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1625.1,
+"OtherIncome": 10.2,
+"FinanceCosts": 7.8,
+"DepreciationDepletionAndAmortisationExpense": 52.5,
+"ProfitBeforeExceptionalItemsAndTax": 241.4,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-08T17:49:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110832_1217256_08082024054903.xml",
+"revenue": 1383.6,
+"other_income": 11.9,
+"ebitda": 214.39999999999998,
+"facts": {
+"RevenueFromOperations": 1383.6,
+"OtherIncome": 11.9,
+"FinanceCosts": 7.6,
+"DepreciationDepletionAndAmortisationExpense": 55.6,
+"ProfitBeforeExceptionalItemsAndTax": 163.1,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-07T20:40:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_114434_1300617_07112024084011.xml",
+"revenue": 1370.4,
+"other_income": 8.8,
+"ebitda": 210.1,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1370.4,
+"OtherIncome": 8.8,
+"FinanceCosts": 10.2,
+"DepreciationDepletionAndAmortisationExpense": 59.9,
+"ProfitBeforeExceptionalItemsAndTax": 148.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-30T19:34:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118211_1366565_30012025073415.xml",
+"revenue": 1397.0,
+"other_income": 11.8,
+"ebitda": 219.5,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1397.0,
+"OtherIncome": 11.8,
+"FinanceCosts": 13.9,
+"DepreciationDepletionAndAmortisationExpense": 63.1,
+"ProfitBeforeExceptionalItemsAndTax": 154.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-22T16:47:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447036_22052025044741_WEB.xml",
+"revenue": 1681.4,
+"other_income": 8.8,
+"ebitda": 301.9,
+"facts": {
+"RevenueFromOperations": 1681.4,
+"OtherIncome": 8.8,
+"FinanceCosts": 9.6,
+"DepreciationDepletionAndAmortisationExpense": 64.8,
+"ProfitBeforeExceptionalItemsAndTax": 236.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-11T18:42:54",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1508710_11082025064254_WEB.xml",
+"revenue": 1361.2,
+"other_income": 9.1,
+"ebitda": 184.9,
+"facts": {
+"RevenueFromOperations": 1361.2,
+"OtherIncome": 9.1,
+"FinanceCosts": 12.3,
+"DepreciationDepletionAndAmortisationExpense": 71.9,
+"ProfitBeforeExceptionalItemsAndTax": 109.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-05T20:21:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1566191_05112025082105_WEB.xml",
+"revenue": 1577.4,
+"other_income": 11.4,
+"ebitda": 256.8,
+"facts": {
+"RevenueFromOperations": 1577.4,
+"OtherIncome": 11.4,
+"FinanceCosts": 16.0,
+"DepreciationDepletionAndAmortisationExpense": 72.3,
+"ProfitBeforeExceptionalItemsAndTax": 179.9,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-05T19:54:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1619564_05022026075421_WEB.xml",
+"revenue": 1541.5,
+"other_income": 9.5,
+"ebitda": 237.3,
+"facts": {
+"RevenueFromOperations": 1541.5,
+"OtherIncome": 9.5,
+"FinanceCosts": 12.6,
+"DepreciationDepletionAndAmortisationExpense": 73.4,
+"ProfitBeforeExceptionalItemsAndTax": 160.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-18T20:47:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668969_18052026084804_WEB.xml",
+"revenue": 2088.5,
+"other_income": 17.3,
+"ebitda": 382.9,
+"facts": {
+"RevenueFromOperations": 2088.5,
+"OtherIncome": 17.3,
+"FinanceCosts": 23.5,
+"DepreciationDepletionAndAmortisationExpense": 74.0,
+"ProfitBeforeExceptionalItemsAndTax": 302.7,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-12T19:08:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1712963_12082026070826_WEB.xml",
+"revenue": 1578.0,
+"other_income": 12.8,
+"ebitda": 231.20000000000002,
+"facts": {
+"RevenueFromOperations": 1578.0,
+"OtherIncome": 12.8,
+"FinanceCosts": 5.8,
+"DepreciationDepletionAndAmortisationExpense": 75.4,
+"ProfitBeforeExceptionalItemsAndTax": 162.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+},
+{
+"symbol": "ASTRAL",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-05T22:21:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1754338_05112026102124_WEB.xml",
+"revenue": 1988.3,
+"other_income": 11.8,
+"ebitda": 260.5,
+"facts": {
+"RevenueFromOperations": 1988.3,
+"OtherIncome": 11.8,
+"FinanceCosts": 12.2,
+"DepreciationDepletionAndAmortisationExpense": 78.7,
+"ProfitBeforeExceptionalItemsAndTax": 181.4,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 26.9
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

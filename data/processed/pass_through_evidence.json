@@ -1,0 +1,104 @@
+{
+ "note": "Share of an input-cost change a company says it passes on to customers (what it keeps is 1 minus this). Hand-read 2026-12-19 from 68 candidate sentences on 2,363 pages. Analyst questions, incentives and tax cuts were left out (TVSMOTOR 30% is an analyst's recollection). None concerns a driver and sector that has a projection, so none changes one.",
+ "rows": [
+  {
+   "symbol": "CROMPTON",
+   "passed_on": 0.8,
+   "input": "input costs generally",
+   "said_by": "management",
+   "quote": "About 80% of the cost increases have been passed on.",
+   "page": 6,
+   "announced_at": "2026-10-24T17:19:00+05:30",
+   "doc_id": "BSE_CROMPTON_Oct_2026_d6490f6c",
+   "url": "https://nsearchives.nseindia.in/corporate/Crompton123_24102026171847_TranscriptofEarningCall.pdf",
+   "verification": "verified quote; the figure is management's own statement"
+  },
+  {
+   "symbol": "POLYCAB",
+   "passed_on": [
+    0.75,
+    0.8
+   ],
+   "input": "commodities, mainly copper; the rest planned for the next quarter",
+   "said_by": "management",
+   "quote": "we've passed on almost 75% to 80% of the commodity inflation, which was there during the quarter already within the quarter",
+   "page": 10,
+   "announced_at": "2026-01-22T19:37:03+05:30",
+   "doc_id": "BSE_POLYCAB_Jan_2026_2ad68464",
+   "url": "https://nsearchives.nseindia.in/corporate/POLYCAB_22012026193636_Intimation_of_Earnings_Call_Transcript.pdf",
+   "verification": "verified quote; the figure is management's own statement"
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "passed_on": 1.0,
+   "input": "steel",
+   "said_by": "management",
+   "quote": "whatever steel price movement is there it is like 100% pass-through",
+   "page": 13,
+   "announced_at": "2025-11-01T15:24:03+05:30",
+   "doc_id": "BSE_APLAPOLLO_Nov_2025_6c9f0b0c",
+   "url": "https://nsearchives.nseindia.in/corporate/APLAPOLLO_01112025152245_Concall-Transcript_29-09-2025.pdf",
+   "verification": "verified quote; the figure is management's own statement"
+  },
+  {
+   "symbol": "PIDILITIND",
+   "passed_on": 0.75,
+   "input": "input inflation; a stated intention, not a result",
+   "said_by": "management",
+   "quote": "we will pass on to the extent of 75% of the inflation",
+   "page": 9,
+   "announced_at": "2025-01-29T11:59:26+05:30",
+   "doc_id": "BSE_PIDILITIND_Feb_2025_1dfcf37e",
+   "url": "https://nsearchives.nseindia.in/corporate/Nisha_29012025115707_SEIntimationTranscript.pdf",
+   "verification": "verified quote; the figure is management's own statement"
+  },
+  {
+   "symbol": "PATANJALI",
+   "passed_on": 1.0,
+   "input": "edible oil",
+   "said_by": "management",
+   "quote": "it's almost 100% pass-through that we go through",
+   "page": 12,
+   "announced_at": "2026-06-05T18:42:05+05:30",
+   "doc_id": "BSE_PATANJALI_Jun_2026_fa1e7703",
+   "url": "https://nsearchives.nseindia.in/corporate/RUCHI_05062026184138_LetterTranscript.pdf",
+   "verification": "verified quote; the figure is management's own statement"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "passed_on": 1.0,
+   "input": "coal, for the 24 GW under construction",
+   "said_by": "management",
+   "quote": "fuel charges are 100% pass-through",
+   "page": 10,
+   "announced_at": "2026-02-04T17:17:02+05:30",
+   "doc_id": "BSE_ADANIPOWER_Feb_2026_258b73bb",
+   "url": "https://nsearchives.nseindia.in/corporate/ADANIPOWER_04022026171645_APLtranscript04022026.pdf",
+   "verification": "verified quote; the figure is management's own statement"
+  },
+  {
+   "symbol": "BAJAJ-AUTO",
+   "passed_on": 0.3,
+   "input": "steel and copper, first round of price rises",
+   "said_by": "management",
+   "quote": "we have taken about 30% of that cost cover in the first week of October",
+   "page": 17,
+   "announced_at": "2026-11-02T16:52:50+05:30",
+   "doc_id": "BSE_BAJAJ-AUTO_Nov_2026_34d32a64",
+   "url": "https://nsearchives.nseindia.in/corporate/lkwalimbe_bajajauto_co_in_02112026165236_Transcript_of_Earning_Conference_Call_Q2_FY27.pdf",
+   "verification": "verified quote; the figure is management's own statement"
+  },
+  {
+   "symbol": "AZAD",
+   "passed_on": null,
+   "input": "raw materials, beyond a 5% band",
+   "said_by": "annual report",
+   "quote": "Raw material cost is contractually passed through to customers, with the Company absorbing price movement within a ±5% band.",
+   "page": 34,
+   "announced_at": "2026-09-07T21:26:55+05:30",
+   "doc_id": "AR_AZAD_FY2026",
+   "url": "https://nsearchives.nseindia.in/annual_reports/AR_31803_AZAD_2025_2026_A_5826219_07092026212653.pdf",
+   "verification": "verified quote from a filing"
+  }
+ ]
+}

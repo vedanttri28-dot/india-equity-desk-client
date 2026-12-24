@@ -1,0 +1,392 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "APOLLOTYRE",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-13T12:17:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_660881_2528_13082022121709_WEB.xml",
+"revenue": 5942.002,
+"other_income": 10.604,
+"ebitda": 689.809,
+"facts": {
+"RevenueFromOperations": 5942.002,
+"OtherIncome": 10.604,
+"FinanceCosts": 118.246,
+"DepreciationDepletionAndAmortisationExpense": 343.738,
+"ProfitBeforeExceptionalItemsAndTax": 238.429,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-15T13:36:58",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_875465_4869_15112022133658_WEB.xml",
+"revenue": 5956.047,
+"other_income": 6.851,
+"ebitda": 712.019,
+"facts": {
+"RevenueFromOperations": 5956.047,
+"OtherIncome": 6.851,
+"FinanceCosts": 132.0,
+"DepreciationDepletionAndAmortisationExpense": 348.534,
+"ProfitBeforeExceptionalItemsAndTax": 238.336,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-03T11:28:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88438_784439_03022023112823_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-10T14:51:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91457_840066_10052023025122.xml",
+"revenue": 6247.33,
+"other_income": 16.906,
+"ebitda": 998.456,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 6247.33,
+"OtherIncome": 16.906,
+"FinanceCosts": 139.03,
+"DepreciationDepletionAndAmortisationExpense": 372.433,
+"ProfitBeforeExceptionalItemsAndTax": 503.899,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-11T10:10:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_96277_914110_11082023101036.xml",
+"revenue": 6244.58,
+"other_income": 35.543,
+"ebitda": 1051.451,
+"facts": {
+"RevenueFromOperations": 6244.58,
+"OtherIncome": 35.543,
+"FinanceCosts": 135.464,
+"DepreciationDepletionAndAmortisationExpense": 361.974,
+"ProfitBeforeExceptionalItemsAndTax": 589.556,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-07T19:12:32",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_99254_979499_07112023071231.xml",
+"revenue": 6279.565,
+"other_income": 25.321,
+"ebitda": 1159.803,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 6279.565,
+"OtherIncome": 25.321,
+"FinanceCosts": 132.797,
+"DepreciationDepletionAndAmortisationExpense": 360.255,
+"ProfitBeforeExceptionalItemsAndTax": 692.072,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-08T13:01:33",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_102713_1047873_08022024010133.xml",
+"revenue": 6595.369,
+"other_income": 18.39,
+"ebitda": 1208.1009999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 6595.369,
+"OtherIncome": 18.39,
+"FinanceCosts": 123.04,
+"DepreciationDepletionAndAmortisationExpense": 367.619,
+"ProfitBeforeExceptionalItemsAndTax": 735.832,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-15T12:42:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105920_1124637_15052024124250.xml",
+"revenue": 6258.201,
+"other_income": 74.319,
+"ebitda": 1027.99,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 6258.201,
+"OtherIncome": 74.319,
+"FinanceCosts": 114.64,
+"DepreciationDepletionAndAmortisationExpense": 387.982,
+"ProfitBeforeExceptionalItemsAndTax": 599.687,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-08T12:39:32",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110723_1216466_08082024123932.xml",
+"revenue": 6334.851,
+"other_income": 30.836,
+"ebitda": 909.258,
+"facts": {
+"RevenueFromOperations": 6334.851,
+"OtherIncome": 30.836,
+"FinanceCosts": 106.958,
+"DepreciationDepletionAndAmortisationExpense": 369.504,
+"ProfitBeforeExceptionalItemsAndTax": 463.632,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-14T15:23:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_116034_1311147_14112024032324.xml",
+"revenue": 6437.025,
+"other_income": 21.67,
+"ebitda": 877.881,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 6437.025,
+"OtherIncome": 21.67,
+"FinanceCosts": 119.739,
+"DepreciationDepletionAndAmortisationExpense": 375.862,
+"ProfitBeforeExceptionalItemsAndTax": 403.95,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-07T15:07:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_119036_1374286_07022025030711.xml",
+"revenue": 6927.954,
+"other_income": 8.058,
+"ebitda": 947.0139999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 6927.954,
+"OtherIncome": 8.058,
+"FinanceCosts": 110.522,
+"DepreciationDepletionAndAmortisationExpense": 375.941,
+"ProfitBeforeExceptionalItemsAndTax": 468.609,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-14T20:31:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1439044_14052025083100_WEB.xml",
+"revenue": 6423.587,
+"other_income": 27.536,
+"ebitda": 837.3779999999999,
+"facts": {
+"RevenueFromOperations": 6423.587,
+"OtherIncome": 27.536,
+"FinanceCosts": 109.398,
+"DepreciationDepletionAndAmortisationExpense": 377.065,
+"ProfitBeforeExceptionalItemsAndTax": 378.451,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-07T18:13:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1505579_07082025061302_WEB.xml",
+"revenue": 6560.759,
+"other_income": 18.894,
+"ebitda": 867.746,
+"facts": {
+"RevenueFromOperations": 6560.759,
+"OtherIncome": 18.894,
+"FinanceCosts": 100.586,
+"DepreciationDepletionAndAmortisationExpense": 377.553,
+"ProfitBeforeExceptionalItemsAndTax": 408.501,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-13T18:49:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1573946_13112025064922_WEB.xml",
+"revenue": 6831.09,
+"other_income": 29.739,
+"ebitda": 1020.7439999999999,
+"facts": {
+"RevenueFromOperations": 6831.09,
+"OtherIncome": 29.739,
+"FinanceCosts": 101.046,
+"DepreciationDepletionAndAmortisationExpense": 383.402,
+"ProfitBeforeExceptionalItemsAndTax": 566.035,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-04T19:03:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1618464_04022026070314_WEB.xml",
+"revenue": 7743.077,
+"other_income": 49.551,
+"ebitda": 1185.939,
+"facts": {
+"RevenueFromOperations": 7743.077,
+"OtherIncome": 49.551,
+"FinanceCosts": 100.094,
+"DepreciationDepletionAndAmortisationExpense": 385.34,
+"ProfitBeforeExceptionalItemsAndTax": 750.056,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-14T17:16:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667093_14052026051627_WEB.xml",
+"revenue": 7335.674,
+"other_income": 35.221,
+"ebitda": 1068.804,
+"facts": {
+"RevenueFromOperations": 7335.674,
+"OtherIncome": 35.221,
+"FinanceCosts": 89.772,
+"DepreciationDepletionAndAmortisationExpense": 396.72,
+"ProfitBeforeExceptionalItemsAndTax": 617.533,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-06T18:27:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1709215_06082026062719_WEB.xml",
+"revenue": 7397.79,
+"other_income": 58.331,
+"ebitda": 867.969,
+"facts": {
+"RevenueFromOperations": 7397.79,
+"OtherIncome": 58.331,
+"FinanceCosts": 91.47,
+"DepreciationDepletionAndAmortisationExpense": 390.735,
+"ProfitBeforeExceptionalItemsAndTax": 444.095,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+},
+{
+"symbol": "APOLLOTYRE",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-04T16:43:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1752659_04112026044438_WEB.xml",
+"revenue": 7968.15,
+"other_income": 42.358,
+"ebitda": 855.35,
+"facts": {
+"RevenueFromOperations": 7968.15,
+"OtherIncome": 42.358,
+"FinanceCosts": 94.239,
+"DepreciationDepletionAndAmortisationExpense": 380.616,
+"ProfitBeforeExceptionalItemsAndTax": 422.853,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 63.51
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

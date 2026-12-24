@@ -1,0 +1,96 @@
+{
+"fetched_at": "2026-12-17",
+"symbol": "BHARATCOAL",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BHARATCOAL",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-03T15:54:39",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1617069_03022026035439_WEB.xml",
+"basis": "standalone",
+"revenue": 2782.8,
+"other_income": 70.44,
+"ebitda": 33.72000000000001,
+"facts": {
+"RevenueFromOperations": 2782.8,
+"OtherIncome": 70.44,
+"FinanceCosts": 46.36,
+"DepreciationDepletionAndAmortisationExpense": 126.9,
+"ProfitBeforeExceptionalItemsAndTax": -69.1,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4657.0
+}
+},
+{
+"symbol": "BHARATCOAL",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-22T22:33:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1657452_22042026103312_WEB.xml",
+"basis": "standalone",
+"revenue": 3282.95,
+"other_income": 556.55,
+"ebitda": -335.25999999999993,
+"facts": {
+"RevenueFromOperations": 3282.95,
+"OtherIncome": 556.55,
+"FinanceCosts": 52.23,
+"DepreciationDepletionAndAmortisationExpense": 150.12,
+"ProfitBeforeExceptionalItemsAndTax": 18.94,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4657.0
+}
+},
+{
+"symbol": "BHARATCOAL",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-22T11:01:52",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1699014_22072026110152_WEB.xml",
+"basis": "standalone",
+"revenue": 3587.27,
+"other_income": 135.97,
+"ebitda": -64.47,
+"facts": {
+"RevenueFromOperations": 3587.27,
+"OtherIncome": 135.97,
+"FinanceCosts": 48.33,
+"DepreciationDepletionAndAmortisationExpense": 126.24,
+"ProfitBeforeExceptionalItemsAndTax": -103.07,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4657.0
+}
+},
+{
+"symbol": "BHARATCOAL",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-25T14:54:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1745497_25102026025451_WEB.xml",
+"basis": "standalone",
+"revenue": 4412.58,
+"other_income": 158.57,
+"ebitda": 200.3,
+"facts": {
+"RevenueFromOperations": 4412.58,
+"OtherIncome": 158.57,
+"FinanceCosts": 48.74,
+"DepreciationDepletionAndAmortisationExpense": 124.35,
+"ProfitBeforeExceptionalItemsAndTax": 185.78,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4657.0
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

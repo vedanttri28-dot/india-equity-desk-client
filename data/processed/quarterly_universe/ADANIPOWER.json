@@ -1,0 +1,393 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ADANIPOWER",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-03T17:00:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_625194_3282_03082022170013_WEB.xml",
+"revenue": 13723.06,
+"other_income": 1785.94,
+"ebitda": 5719.74,
+"facts": {
+"RevenueFromOperations": 13723.06,
+"OtherIncome": 1785.94,
+"FinanceCosts": 823.43,
+"DepreciationDepletionAndAmortisationExpense": 816.05,
+"ProfitBeforeExceptionalItemsAndTax": 5866.2,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-11T17:47:59",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_861214_5621_11112022174759_WEB.xml",
+"revenue": 7043.77,
+"other_income": 1402.22,
+"ebitda": 947.78,
+"facts": {
+"RevenueFromOperations": 7043.77,
+"OtherIncome": 1402.22,
+"FinanceCosts": 818.09,
+"DepreciationDepletionAndAmortisationExpense": 833.03,
+"ProfitBeforeExceptionalItemsAndTax": 698.88,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-08T19:03:55",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_89036_788992_08022023070354.xml",
+"revenue": 7764.41,
+"other_income": 525.8,
+"ebitda": 1469.7300000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 7764.41,
+"OtherIncome": 525.8,
+"FinanceCosts": 945.98,
+"DepreciationDepletionAndAmortisationExpense": 837.65,
+"ProfitBeforeExceptionalItemsAndTax": 211.9,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-06T12:23:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91282_838312_06052023122335.xml",
+"revenue": 10242.06,
+"other_income": 553.26,
+"ebitda": 1907.41,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 10242.06,
+"OtherIncome": 553.26,
+"FinanceCosts": 746.0,
+"DepreciationDepletionAndAmortisationExpense": 816.95,
+"ProfitBeforeExceptionalItemsAndTax": 897.72,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-04T12:16:43",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95291_907840_04082023121643.xml",
+"revenue": 11005.54,
+"other_income": 7103.47,
+"ebitda": 3514.2300000000005,
+"facts": {
+"RevenueFromOperations": 11005.54,
+"OtherIncome": 7103.47,
+"FinanceCosts": 883.49,
+"DepreciationDepletionAndAmortisationExpense": 934.59,
+"ProfitBeforeExceptionalItemsAndTax": 8799.62,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-02T17:15:47",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_98565_974703_02112023051547.xml",
+"revenue": 12990.58,
+"other_income": 1945.1,
+"ebitda": 5171.389999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 12990.58,
+"OtherIncome": 1945.1,
+"FinanceCosts": 888.44,
+"DepreciationDepletionAndAmortisationExpense": 1004.48,
+"ProfitBeforeExceptionalItemsAndTax": 5223.57,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-25T18:24:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101557_1036465_25012024062449.xml",
+"revenue": 12991.44,
+"other_income": 363.83,
+"ebitda": 4645.34,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 12991.44,
+"OtherIncome": 363.83,
+"FinanceCosts": 796.56,
+"DepreciationDepletionAndAmortisationExpense": 1002.23,
+"ProfitBeforeExceptionalItemsAndTax": 3210.38,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-02T10:51:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105130_1113385_02052024105116.xml",
+"revenue": 13363.69,
+"other_income": 517.83,
+"ebitda": 4849.74,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 13363.69,
+"OtherIncome": 517.83,
+"FinanceCosts": 819.6,
+"DepreciationDepletionAndAmortisationExpense": 990.03,
+"ProfitBeforeExceptionalItemsAndTax": 3557.94,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-31T16:29:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109938_1207859_31072024042934.xml",
+"revenue": 14955.63,
+"other_income": 518.32,
+"ebitda": 6194.31,
+"facts": {
+"RevenueFromOperations": 14955.63,
+"OtherIncome": 518.32,
+"FinanceCosts": 811.49,
+"DepreciationDepletionAndAmortisationExpense": 995.63,
+"ProfitBeforeExceptionalItemsAndTax": 4905.51,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-28T18:56:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113675_1291302_28102024065615.xml",
+"revenue": 13338.88,
+"other_income": 723.96,
+"ebitda": 5275.58,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 13338.88,
+"OtherIncome": 723.96,
+"FinanceCosts": 806.87,
+"DepreciationDepletionAndAmortisationExpense": 1058.59,
+"ProfitBeforeExceptionalItemsAndTax": 4134.08,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-29T17:33:56",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118034_1364816_29012025053355.xml",
+"revenue": 13671.18,
+"other_income": 1162.26,
+"ebitda": 5022.92,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 13671.18,
+"OtherIncome": 1162.26,
+"FinanceCosts": 956.53,
+"DepreciationDepletionAndAmortisationExpense": 1170.01,
+"ProfitBeforeExceptionalItemsAndTax": 4058.64,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-04-30T20:22:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1429779_30042025082251_WEB.xml",
+"revenue": 14237.4,
+"other_income": 298.2,
+"ebitda": 4812.63,
+"facts": {
+"RevenueFromOperations": 14237.4,
+"OtherIncome": 298.2,
+"FinanceCosts": 764.9,
+"DepreciationDepletionAndAmortisationExpense": 1084.65,
+"ProfitBeforeExceptionalItemsAndTax": 3261.28,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-01T17:57:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1500424_01082025055708_WEB.xml",
+"revenue": 14109.15,
+"other_income": 464.55,
+"ebitda": 5685.280000000001,
+"facts": {
+"RevenueFromOperations": 14109.15,
+"OtherIncome": 464.55,
+"FinanceCosts": 856.93,
+"DepreciationDepletionAndAmortisationExpense": 1088.59,
+"ProfitBeforeExceptionalItemsAndTax": 4204.31,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-30T18:00:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1561728_30102025060019_WEB.xml",
+"revenue": 13456.84,
+"other_income": 850.95,
+"ebitda": 5150.29,
+"facts": {
+"RevenueFromOperations": 13456.84,
+"OtherIncome": 850.95,
+"FinanceCosts": 841.63,
+"DepreciationDepletionAndAmortisationExpense": 1193.41,
+"ProfitBeforeExceptionalItemsAndTax": 3966.2,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-29T14:15:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1612718_29012026021516_WEB.xml",
+"revenue": 12451.44,
+"other_income": 543.26,
+"ebitda": 4238.07,
+"facts": {
+"RevenueFromOperations": 12451.44,
+"OtherIncome": 543.26,
+"FinanceCosts": 701.01,
+"DepreciationDepletionAndAmortisationExpense": 1135.3,
+"ProfitBeforeExceptionalItemsAndTax": 2945.02,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-29T20:00:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1661512_29042026080224_WEB.xml",
+"revenue": 14223.09,
+"other_income": 1766.0,
+"ebitda": 4732.469999999999,
+"facts": {
+"RevenueFromOperations": 14223.09,
+"OtherIncome": 1766.0,
+"FinanceCosts": 967.26,
+"DepreciationDepletionAndAmortisationExpense": 1147.23,
+"ProfitBeforeExceptionalItemsAndTax": 4383.98,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-22T21:02:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1699655_22072026090355_WEB.xml",
+"revenue": 18901.89,
+"other_income": 420.41,
+"ebitda": 7948.68,
+"facts": {
+"RevenueFromOperations": 18901.89,
+"OtherIncome": 420.41,
+"FinanceCosts": 901.37,
+"DepreciationDepletionAndAmortisationExpense": 1167.23,
+"ProfitBeforeExceptionalItemsAndTax": 6300.49,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+},
+{
+"symbol": "ADANIPOWER",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-23T18:19:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1744865_23102026062013_WEB.xml",
+"revenue": 19438.68,
+"other_income": 511.92,
+"ebitda": 8231.3,
+"facts": {
+"RevenueFromOperations": 19438.68,
+"OtherIncome": 511.92,
+"FinanceCosts": 760.23,
+"DepreciationDepletionAndAmortisationExpense": 1191.23,
+"ProfitBeforeExceptionalItemsAndTax": 6791.76,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 3856.94
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

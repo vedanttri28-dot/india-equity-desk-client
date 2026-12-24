@@ -1,0 +1,372 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "AMBUJACEM",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-10-22T12:56:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_790051_4966_22102022125650_WEB.xml",
+"revenue": 7143.17,
+"other_income": 101.61,
+"ebitda": 334.45,
+"facts": {
+"RevenueFromOperations": 7143.17,
+"OtherIncome": 101.61,
+"FinanceCosts": 40.51,
+"DepreciationDepletionAndAmortisationExpense": 330.67,
+"ProfitBeforeExceptionalItemsAndTax": 64.88,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 397.13
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-08T12:52:52",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88935_788377_08022023125252.xml",
+"revenue": 7906.74,
+"other_income": 131.86,
+"ebitda": 1008.2799999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 7906.74,
+"OtherIncome": 131.86,
+"FinanceCosts": 45.18,
+"DepreciationDepletionAndAmortisationExpense": 337.39,
+"ProfitBeforeExceptionalItemsAndTax": 757.57,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 397.13
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-04T12:32:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91162_837068_04052023123235.xml",
+"revenue": 7965.98,
+"other_income": 284.47,
+"ebitda": 1239.03,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 7965.98,
+"OtherIncome": 284.47,
+"FinanceCosts": 39.43,
+"DepreciationDepletionAndAmortisationExpense": 352.33,
+"ProfitBeforeExceptionalItemsAndTax": 1131.74,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 397.13
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-02T11:32:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95059_905850_02082023113244.xml",
+"revenue": 8712.9,
+"other_income": 263.24,
+"ebitda": 1666.95,
+"facts": {
+"RevenueFromOperations": 8712.9,
+"OtherIncome": 263.24,
+"FinanceCosts": 52.07,
+"DepreciationDepletionAndAmortisationExpense": 371.72,
+"ProfitBeforeExceptionalItemsAndTax": 1506.4,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 397.13
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-01T17:07:20",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_98429_973497_01112023050720.xml",
+"revenue": 7423.95,
+"other_income": 476.04,
+"ebitda": 1301.8200000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 7423.95,
+"OtherIncome": 476.04,
+"FinanceCosts": 61.25,
+"DepreciationDepletionAndAmortisationExpense": 380.9,
+"ProfitBeforeExceptionalItemsAndTax": 1335.71,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 397.13
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-31T18:03:55",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101893_1040562_31012024060355.xml",
+"revenue": 8128.8,
+"other_income": 193.65,
+"ebitda": 1732.1000000000001,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 8128.8,
+"OtherIncome": 193.65,
+"FinanceCosts": 70.14,
+"DepreciationDepletionAndAmortisationExpense": 417.7,
+"ProfitBeforeExceptionalItemsAndTax": 1437.91,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 397.13
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-02T12:12:46",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105134_1113424_02052024121246.xml",
+"revenue": 8893.989,
+"other_income": 233.461,
+"ebitda": 1698.6380000000001,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 8893.989,
+"OtherIncome": 233.461,
+"FinanceCosts": 92.914,
+"DepreciationDepletionAndAmortisationExpense": 453.064,
+"ProfitBeforeExceptionalItemsAndTax": 1386.121,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 439.54
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-31T16:29:29",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109937_1207858_31072024042929.xml",
+"revenue": 8311.483,
+"other_income": 354.724,
+"ebitda": 1279.8110000000001,
+"facts": {
+"RevenueFromOperations": 8311.483,
+"OtherIncome": 354.724,
+"FinanceCosts": 67.809,
+"DepreciationDepletionAndAmortisationExpense": 467.432,
+"ProfitBeforeExceptionalItemsAndTax": 1099.294,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 492.62
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-29T10:55:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113744_1291798_29102024105516.xml",
+"revenue": 7516.11,
+"other_income": 374.03,
+"ebitda": 1111.421,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 7516.11,
+"OtherIncome": 374.03,
+"FinanceCosts": 66.846,
+"DepreciationDepletionAndAmortisationExpense": 551.96,
+"ProfitBeforeExceptionalItemsAndTax": 866.645,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 492.62
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-29T17:05:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118017_1364685_29012025050507.xml",
+"revenue": 9328.56,
+"other_income": 1352.24,
+"ebitda": 1711.8499999999997,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 9328.56,
+"OtherIncome": 1352.24,
+"FinanceCosts": 66.99,
+"DepreciationDepletionAndAmortisationExpense": 663.98,
+"ProfitBeforeExceptionalItemsAndTax": 2333.12,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 492.62
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-04-29T19:50:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1428362_29042025075000_WEB.xml",
+"revenue": 9888.61,
+"other_income": 573.26,
+"ebitda": 1867.55,
+"facts": {
+"RevenueFromOperations": 9888.61,
+"OtherIncome": 573.26,
+"FinanceCosts": 14.29,
+"DepreciationDepletionAndAmortisationExpense": 786.35,
+"ProfitBeforeExceptionalItemsAndTax": 1640.17,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 492.62
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-31T16:32:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1499120_31072025043243_WEB.xml",
+"revenue": 10289.07,
+"other_income": 256.09,
+"ebitda": 1961.0900000000004,
+"facts": {
+"RevenueFromOperations": 10289.07,
+"OtherIncome": 256.09,
+"FinanceCosts": 67.14,
+"DepreciationDepletionAndAmortisationExpense": 861.57,
+"ProfitBeforeExceptionalItemsAndTax": 1288.47,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 492.62
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-03T18:25:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1564005_03112025062549_WEB.xml",
+"revenue": 9174.49,
+"other_income": 257.04,
+"ebitda": 1760.87,
+"facts": {
+"RevenueFromOperations": 9174.49,
+"OtherIncome": 257.04,
+"FinanceCosts": 76.82,
+"DepreciationDepletionAndAmortisationExpense": 885.15,
+"ProfitBeforeExceptionalItemsAndTax": 1055.94,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 494.36
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-30T18:35:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1615000_30012026063517_WEB.xml",
+"revenue": 10276.65,
+"other_income": 87.32,
+"ebitda": 1353.07,
+"facts": {
+"RevenueFromOperations": 10276.65,
+"OtherIncome": 87.32,
+"FinanceCosts": 58.85,
+"DepreciationDepletionAndAmortisationExpense": 959.03,
+"ProfitBeforeExceptionalItemsAndTax": 422.51,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 494.36
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-04T20:11:48",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663430_04052026081157_WEB.xml",
+"revenue": 10915.47,
+"other_income": 233.89,
+"ebitda": 1463.9099999999999,
+"facts": {
+"RevenueFromOperations": 10915.47,
+"OtherIncome": 233.89,
+"FinanceCosts": 20.8,
+"DepreciationDepletionAndAmortisationExpense": 1052.73,
+"ProfitBeforeExceptionalItemsAndTax": 624.27,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 494.36
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-28T18:17:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1703286_28072026061911_WEB.xml",
+"revenue": 9500.0,
+"other_income": 169.0,
+"ebitda": 1589.0,
+"facts": {
+"RevenueFromOperations": 9500.0,
+"OtherIncome": 169.0,
+"FinanceCosts": 57.0,
+"DepreciationDepletionAndAmortisationExpense": 834.0,
+"ProfitBeforeExceptionalItemsAndTax": 867.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 497.0
+}
+},
+{
+"symbol": "AMBUJACEM",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-29T18:04:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1749092_29102026060450_WEB.xml",
+"revenue": 9197.0,
+"other_income": 58.0,
+"ebitda": 1271.0,
+"facts": {
+"RevenueFromOperations": 9197.0,
+"OtherIncome": 58.0,
+"FinanceCosts": 74.0,
+"DepreciationDepletionAndAmortisationExpense": 877.0,
+"ProfitBeforeExceptionalItemsAndTax": 378.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 497.0
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

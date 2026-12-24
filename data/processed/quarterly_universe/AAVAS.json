@@ -1,0 +1,180 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "AAVAS",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "AAVAS",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-07-28T18:00:36",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_611257_3886_28072022180036_WEB.xml",
+"revenue": 352.8603,
+"other_income": 0.0935,
+"ebitda": 255.2473,
+"facts": {
+"RevenueFromOperations": 352.8603,
+"OtherIncome": 0.0935,
+"FinanceCosts": 134.6757,
+"DepreciationDepletionAndAmortisationExpense": 6.228,
+"ProfitBeforeExceptionalItemsAndTax": 114.4371,
+"InterestEarned": 314.9193,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 78.9608
+}
+},
+{
+"symbol": "AAVAS",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-10-20T17:56:39",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_781867_6338_20102022175639_WEB.xml",
+"revenue": 394.8509,
+"other_income": 0.3323,
+"ebitda": 285.15810000000005,
+"facts": {
+"RevenueFromOperations": 394.8509,
+"OtherIncome": 0.3323,
+"FinanceCosts": 141.0175,
+"DepreciationDepletionAndAmortisationExpense": 6.9162,
+"ProfitBeforeExceptionalItemsAndTax": 137.5567,
+"InterestEarned": 328.7701,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 79.0264
+}
+},
+{
+"symbol": "AAVAS",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-02T17:34:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_88381_784032_02022023053439_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 79.0394
+}
+},
+{
+"symbol": "AAVAS",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-04T12:41:38",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_91164_837075_04052023124137.xml",
+"revenue": 449.687,
+"other_income": 0.7123,
+"ebitda": 331.63509999999997,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 449.687,
+"OtherIncome": 0.7123,
+"FinanceCosts": 165.0023,
+"DepreciationDepletionAndAmortisationExpense": 8.6809,
+"ProfitBeforeExceptionalItemsAndTax": 158.6642,
+"InterestEarned": 386.3279,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 79.0569
+}
+},
+{
+"symbol": "AAVAS",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-03T18:05:01",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_95243_907438_03082023060500.xml",
+"revenue": 466.9732,
+"other_income": 0.043,
+"ebitda": 334.70379999999994,
+"facts": {
+"RevenueFromOperations": 466.9732,
+"OtherIncome": 0.043,
+"FinanceCosts": 186.6342,
+"DepreciationDepletionAndAmortisationExpense": 7.2766,
+"ProfitBeforeExceptionalItemsAndTax": 140.836,
+"InterestEarned": 412.9776,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 79.0857
+}
+},
+{
+"symbol": "AAVAS",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-26T18:42:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_97964_968223_26102023064157.xml",
+"revenue": 496.837,
+"other_income": 0.7823,
+"ebitda": 367.80999999999995,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 496.837,
+"OtherIncome": 0.7823,
+"FinanceCosts": 203.5982,
+"DepreciationDepletionAndAmortisationExpense": 7.6305,
+"ProfitBeforeExceptionalItemsAndTax": 157.3636,
+"InterestEarned": 426.0491,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 79.1243
+}
+},
+{
+"symbol": "AAVAS",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-01T18:45:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_102026_1041915_01022024064536.xml",
+"revenue": 508.0651,
+"other_income": 1.1908,
+"ebitda": 373.84389999999996,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 508.0651,
+"OtherIncome": 1.1908,
+"FinanceCosts": 216.5652,
+"DepreciationDepletionAndAmortisationExpense": 8.6547,
+"ProfitBeforeExceptionalItemsAndTax": 149.8148,
+"InterestEarned": 437.4027,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 79.1364
+}
+},
+{
+"symbol": "AAVAS",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-04-25T16:52:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_104701_1108056_25042024045229.xml",
+"revenue": 546.0199,
+"other_income": 0.7822,
+"ebitda": 407.2385,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 546.0199,
+"OtherIncome": 0.7822,
+"FinanceCosts": 221.563,
+"DepreciationDepletionAndAmortisationExpense": 9.098,
+"ProfitBeforeExceptionalItemsAndTax": 177.3597,
+"InterestEarned": 458.618,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 79.1397
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

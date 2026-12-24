@@ -1,0 +1,96 @@
+{
+"fetched_at": "2026-12-17",
+"symbol": "CLEANMAX",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "CLEANMAX",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-03-17T22:03:22",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1636871_17032026100322_WEB.xml",
+"basis": "consolidated",
+"revenue": 422.457,
+"other_income": 43.825,
+"ebitda": 263.138,
+"facts": {
+"RevenueFromOperations": 422.457,
+"OtherIncome": 43.825,
+"FinanceCosts": 189.669,
+"DepreciationDepletionAndAmortisationExpense": 110.975,
+"ProfitBeforeExceptionalItemsAndTax": 6.319,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 10.283
+}
+},
+{
+"symbol": "CLEANMAX",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-12T23:11:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666272_12052026111118_WEB.xml",
+"basis": "consolidated",
+"revenue": 557.463,
+"other_income": 82.124,
+"ebitda": 267.61800000000005,
+"facts": {
+"RevenueFromOperations": 557.463,
+"OtherIncome": 82.124,
+"FinanceCosts": 180.178,
+"DepreciationDepletionAndAmortisationExpense": 96.68,
+"ProfitBeforeExceptionalItemsAndTax": 72.884,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 11.708
+}
+},
+{
+"symbol": "CLEANMAX",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-31T21:00:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1706392_31072026090402_WEB.xml",
+"basis": "consolidated",
+"revenue": 832.156,
+"other_income": 41.946,
+"ebitda": 420.91600000000005,
+"facts": {
+"RevenueFromOperations": 832.156,
+"OtherIncome": 41.946,
+"FinanceCosts": 254.711,
+"DepreciationDepletionAndAmortisationExpense": 114.634,
+"ProfitBeforeExceptionalItemsAndTax": 93.517,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 11.722
+}
+},
+{
+"symbol": "CLEANMAX",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-04T00:02:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1752370_04112026120356_WEB.xml",
+"basis": "consolidated",
+"revenue": 727.654,
+"other_income": 23.229,
+"ebitda": 524.4979999999999,
+"facts": {
+"RevenueFromOperations": 727.654,
+"OtherIncome": 23.229,
+"FinanceCosts": 289.296,
+"DepreciationDepletionAndAmortisationExpense": 139.32,
+"ProfitBeforeExceptionalItemsAndTax": 119.111,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 11.755
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

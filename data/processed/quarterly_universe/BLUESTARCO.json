@@ -1,0 +1,392 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "BLUESTARCO",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-04T18:40:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_629827_2810_04082022184044_WEB.xml",
+"revenue": 1970.32,
+"other_income": 10.51,
+"ebitda": 123.30999999999999,
+"facts": {
+"RevenueFromOperations": 1970.32,
+"OtherIncome": 10.51,
+"FinanceCosts": 10.62,
+"DepreciationDepletionAndAmortisationExpense": 22.04,
+"ProfitBeforeExceptionalItemsAndTax": 101.16,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.26
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-05T17:20:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_840888_5151_05112022172004_WEB.xml",
+"revenue": 1576.24,
+"other_income": 8.55,
+"ebitda": 85.59,
+"facts": {
+"RevenueFromOperations": 1576.24,
+"OtherIncome": 8.55,
+"FinanceCosts": 12.09,
+"DepreciationDepletionAndAmortisationExpense": 24.47,
+"ProfitBeforeExceptionalItemsAndTax": 57.58,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.26
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-01-31T18:28:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88186_782169_31012023062817_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.26
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-04T18:59:47",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91200_837460_04052023065947.xml",
+"revenue": 2623.83,
+"other_income": 6.65,
+"ebitda": 179.17,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2623.83,
+"OtherIncome": 6.65,
+"FinanceCosts": 18.07,
+"DepreciationDepletionAndAmortisationExpense": 22.72,
+"ProfitBeforeExceptionalItemsAndTax": 145.03,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.26
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-03T18:36:56",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95258_907525_03082023063656.xml",
+"revenue": 2226.0,
+"other_income": 9.4,
+"ebitda": 145.0,
+"facts": {
+"RevenueFromOperations": 2226.0,
+"OtherIncome": 9.4,
+"FinanceCosts": 18.0,
+"DepreciationDepletionAndAmortisationExpense": 22.79,
+"ProfitBeforeExceptionalItemsAndTax": 113.61,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 38.52
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-30T17:27:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_98217_971125_30102023052707.xml",
+"revenue": 1890.4,
+"other_income": 12.96,
+"ebitda": 122.68999999999997,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1890.4,
+"OtherIncome": 12.96,
+"FinanceCosts": 17.65,
+"DepreciationDepletionAndAmortisationExpense": 23.01,
+"ProfitBeforeExceptionalItemsAndTax": 94.99,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-30T19:04:46",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101790_1039493_30012024070446.xml",
+"revenue": 2241.19,
+"other_income": 12.67,
+"ebitda": 155.35000000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2241.19,
+"OtherIncome": 12.67,
+"FinanceCosts": 10.24,
+"DepreciationDepletionAndAmortisationExpense": 23.49,
+"ProfitBeforeExceptionalItemsAndTax": 134.29,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-02T17:45:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105159_1113825_02052024054518.xml",
+"revenue": 3327.77,
+"other_income": 12.39,
+"ebitda": 241.89999999999998,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3327.77,
+"OtherIncome": 12.39,
+"FinanceCosts": 12.19,
+"DepreciationDepletionAndAmortisationExpense": 28.32,
+"ProfitBeforeExceptionalItemsAndTax": 213.78,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-06T19:02:30",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110529_1214480_06082024070230.xml",
+"revenue": 2865.37,
+"other_income": 23.77,
+"ebitda": 237.82999999999996,
+"facts": {
+"RevenueFromOperations": 2865.37,
+"OtherIncome": 23.77,
+"FinanceCosts": 7.64,
+"DepreciationDepletionAndAmortisationExpense": 28.02,
+"ProfitBeforeExceptionalItemsAndTax": 225.94,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-06T16:21:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_114248_1298602_06112024042103.xml",
+"revenue": 2275.96,
+"other_income": 18.51,
+"ebitda": 149.30999999999997,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2275.96,
+"OtherIncome": 18.51,
+"FinanceCosts": 6.48,
+"DepreciationDepletionAndAmortisationExpense": 29.95,
+"ProfitBeforeExceptionalItemsAndTax": 131.39,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-29T16:27:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118005_1364561_29012025042748.xml",
+"revenue": 2807.36,
+"other_income": 8.73,
+"ebitda": 209.38,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2807.36,
+"OtherIncome": 8.73,
+"FinanceCosts": 15.93,
+"DepreciationDepletionAndAmortisationExpense": 34.98,
+"ProfitBeforeExceptionalItemsAndTax": 167.2,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-07T18:57:46",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433266_07052025065746_WEB.xml",
+"revenue": 4018.96,
+"other_income": 23.99,
+"ebitda": 279.40000000000003,
+"facts": {
+"RevenueFromOperations": 4018.96,
+"OtherIncome": 23.99,
+"FinanceCosts": 18.75,
+"DepreciationDepletionAndAmortisationExpense": 35.42,
+"ProfitBeforeExceptionalItemsAndTax": 249.22,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-06T19:14:47",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1504421_06082025071447_WEB.xml",
+"revenue": 2982.25,
+"other_income": 16.07,
+"ebitda": 199.98999999999998,
+"facts": {
+"RevenueFromOperations": 2982.25,
+"OtherIncome": 16.07,
+"FinanceCosts": 10.07,
+"DepreciationDepletionAndAmortisationExpense": 41.35,
+"ProfitBeforeExceptionalItemsAndTax": 164.64,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-05T17:14:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1565860_05112025051404_WEB.xml",
+"revenue": 2422.37,
+"other_income": 10.01,
+"ebitda": 183.42,
+"facts": {
+"RevenueFromOperations": 2422.37,
+"OtherIncome": 10.01,
+"FinanceCosts": 16.92,
+"DepreciationDepletionAndAmortisationExpense": 43.35,
+"ProfitBeforeExceptionalItemsAndTax": 133.16,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-29T17:09:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1614532_30012026041523_WEB.xml",
+"revenue": 2925.31,
+"other_income": 11.88,
+"ebitda": 220.73000000000002,
+"facts": {
+"RevenueFromOperations": 2925.31,
+"OtherIncome": 11.88,
+"FinanceCosts": 22.09,
+"DepreciationDepletionAndAmortisationExpense": 45.86,
+"ProfitBeforeExceptionalItemsAndTax": 164.66,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-06T18:51:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664148_06052026065117_WEB.xml",
+"revenue": 4072.06,
+"other_income": 23.95,
+"ebitda": 326.26000000000005,
+"facts": {
+"RevenueFromOperations": 4072.06,
+"OtherIncome": 23.95,
+"FinanceCosts": 23.06,
+"DepreciationDepletionAndAmortisationExpense": 48.23,
+"ProfitBeforeExceptionalItemsAndTax": 278.92,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-06T19:46:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1709364_06082026074913_WEB.xml",
+"revenue": 3377.92,
+"other_income": 20.76,
+"ebitda": 174.95000000000002,
+"facts": {
+"RevenueFromOperations": 3377.92,
+"OtherIncome": 20.76,
+"FinanceCosts": 13.47,
+"DepreciationDepletionAndAmortisationExpense": 56.62,
+"ProfitBeforeExceptionalItemsAndTax": 125.62,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+},
+{
+"symbol": "BLUESTARCO",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-29T17:42:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1749053_29102026054251_WEB.xml",
+"revenue": 2930.95,
+"other_income": 15.79,
+"ebitda": 202.57000000000002,
+"facts": {
+"RevenueFromOperations": 2930.95,
+"OtherIncome": 15.79,
+"FinanceCosts": 16.85,
+"DepreciationDepletionAndAmortisationExpense": 67.9,
+"ProfitBeforeExceptionalItemsAndTax": 133.61,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.12
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

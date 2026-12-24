@@ -1,0 +1,372 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ADANIENSOL",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-05T10:41:45",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_839665_5934_05112022104145_WEB.xml",
+"revenue": 3251.48,
+"other_income": 125.09,
+"ebitda": 1163.6200000000001,
+"facts": {
+"RevenueFromOperations": 3251.48,
+"OtherIncome": 125.09,
+"FinanceCosts": 713.91,
+"DepreciationDepletionAndAmortisationExpense": 397.84,
+"ProfitBeforeExceptionalItemsAndTax": 176.96,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1115.49
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-07T15:44:29",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88810_787540_07022023034428.xml",
+"revenue": 3551.7,
+"other_income": 167.61,
+"ebitda": 1477.54,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3551.7,
+"OtherIncome": 167.61,
+"FinanceCosts": 697.09,
+"DepreciationDepletionAndAmortisationExpense": 410.37,
+"ProfitBeforeExceptionalItemsAndTax": 537.69,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1115.49
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-30T17:54:21",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_93604_858407_30052023055420.xml",
+"revenue": 3357.66,
+"other_income": 137.18,
+"ebitda": 1203.1999999999998,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3357.66,
+"OtherIncome": 137.18,
+"FinanceCosts": 630.49,
+"DepreciationDepletionAndAmortisationExpense": 415.55,
+"ProfitBeforeExceptionalItemsAndTax": 294.34,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1115.49
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-01T11:39:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_94992_904900_01082023113953.xml",
+"revenue": 3663.91,
+"other_income": 108.34,
+"ebitda": 1573.7700000000002,
+"facts": {
+"RevenueFromOperations": 3663.91,
+"OtherIncome": 108.34,
+"FinanceCosts": 615.67,
+"DepreciationDepletionAndAmortisationExpense": 418.88,
+"ProfitBeforeExceptionalItemsAndTax": 647.56,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1115.49
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-07T14:42:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_99098_978591_07112023024250.xml",
+"revenue": 3673.87,
+"other_income": 92.59,
+"ebitda": 1504.57,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3673.87,
+"OtherIncome": 92.59,
+"FinanceCosts": 640.81,
+"DepreciationDepletionAndAmortisationExpense": 432.05,
+"ProfitBeforeExceptionalItemsAndTax": 524.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1115.49
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-29T18:07:32",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101652_1037958_29012024060732.xml",
+"revenue": 4562.73,
+"other_income": 261.69,
+"ebitda": 1527.35,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4562.73,
+"OtherIncome": 261.69,
+"FinanceCosts": 760.04,
+"DepreciationDepletionAndAmortisationExpense": 457.64,
+"ProfitBeforeExceptionalItemsAndTax": 571.36,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1115.49
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-01T19:38:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105126_1113307_01052024073759.xml",
+"revenue": 4706.85,
+"other_income": 148.33,
+"ebitda": 1565.5200000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 4706.85,
+"OtherIncome": 148.33,
+"FinanceCosts": 749.99,
+"DepreciationDepletionAndAmortisationExpense": 467.51,
+"ProfitBeforeExceptionalItemsAndTax": 496.35,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1115.49
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-29T14:30:22",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109690_1204989_29072024023022.xml",
+"revenue": 5378.55,
+"other_income": 111.42,
+"ebitda": 2244.33,
+"facts": {
+"RevenueFromOperations": 5378.55,
+"OtherIncome": 111.42,
+"FinanceCosts": 810.93,
+"DepreciationDepletionAndAmortisationExpense": 497.85,
+"ProfitBeforeExceptionalItemsAndTax": 1046.97,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1115.49
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-23T14:25:59",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113076_1285748_23102024022558.xml",
+"revenue": 6183.7,
+"other_income": 176.1,
+"ebitda": 1786.8300000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 6183.7,
+"OtherIncome": 176.1,
+"FinanceCosts": 812.94,
+"DepreciationDepletionAndAmortisationExpense": 484.07,
+"ProfitBeforeExceptionalItemsAndTax": 665.92,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1201.28
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-24T15:05:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117606_1360184_24012025030552.xml",
+"revenue": 5830.26,
+"other_income": 170.13,
+"ebitda": 2125.31,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 5830.26,
+"OtherIncome": 170.13,
+"FinanceCosts": 809.12,
+"DepreciationDepletionAndAmortisationExpense": 462.38,
+"ProfitBeforeExceptionalItemsAndTax": 1023.94,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1201.28
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-06T14:57:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1432205_06052025025742_WEB.xml",
+"revenue": 6374.58,
+"other_income": 221.81,
+"ebitda": 2250.8,
+"facts": {
+"RevenueFromOperations": 6374.58,
+"OtherIncome": 221.81,
+"FinanceCosts": 826.17,
+"DepreciationDepletionAndAmortisationExpense": 461.65,
+"ProfitBeforeExceptionalItemsAndTax": 1184.79,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1201.28
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-24T18:34:30",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1492682_24072025063429_WEB.xml",
+"revenue": 6819.28,
+"other_income": 206.21,
+"ebitda": 2314.5800000000004,
+"facts": {
+"RevenueFromOperations": 6819.28,
+"OtherIncome": 206.21,
+"FinanceCosts": 894.03,
+"DepreciationDepletionAndAmortisationExpense": 464.82,
+"ProfitBeforeExceptionalItemsAndTax": 1161.94,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1201.28
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-27T19:17:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1558019_27102025071717_WEB.xml",
+"revenue": 6595.83,
+"other_income": 171.32,
+"ebitda": 2289.0699999999997,
+"facts": {
+"RevenueFromOperations": 6595.83,
+"OtherIncome": 171.32,
+"FinanceCosts": 871.66,
+"DepreciationDepletionAndAmortisationExpense": 509.41,
+"ProfitBeforeExceptionalItemsAndTax": 1079.32,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1201.28
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-22T18:41:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1608579_22012026064116_WEB.xml",
+"revenue": 6729.65,
+"other_income": 214.79,
+"ebitda": 2335.7400000000002,
+"facts": {
+"RevenueFromOperations": 6729.65,
+"OtherIncome": 214.79,
+"FinanceCosts": 912.95,
+"DepreciationDepletionAndAmortisationExpense": 496.19,
+"ProfitBeforeExceptionalItemsAndTax": 1141.39,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1201.28
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-23T17:52:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1657886_23042026055249_WEB.xml",
+"revenue": 7443.27,
+"other_income": 144.81,
+"ebitda": 2145.01,
+"facts": {
+"RevenueFromOperations": 7443.27,
+"OtherIncome": 144.81,
+"FinanceCosts": 954.26,
+"DepreciationDepletionAndAmortisationExpense": 507.81,
+"ProfitBeforeExceptionalItemsAndTax": 827.75,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1201.28
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-21T20:14:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1698890_21072026081419_WEB.xml",
+"revenue": 9711.08,
+"other_income": 141.12,
+"ebitda": 3008.4500000000003,
+"facts": {
+"RevenueFromOperations": 9711.08,
+"OtherIncome": 141.12,
+"FinanceCosts": 1151.73,
+"DepreciationDepletionAndAmortisationExpense": 585.35,
+"ProfitBeforeExceptionalItemsAndTax": 1412.49,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1201.28
+}
+},
+{
+"symbol": "ADANIENSOL",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-22T17:11:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1744019_22102026051209_WEB.xml",
+"revenue": 10075.54,
+"other_income": 163.79,
+"ebitda": 3100.72,
+"facts": {
+"RevenueFromOperations": 10075.54,
+"OtherIncome": 163.79,
+"FinanceCosts": 1180.33,
+"DepreciationDepletionAndAmortisationExpense": 600.58,
+"ProfitBeforeExceptionalItemsAndTax": 1483.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1222.95
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

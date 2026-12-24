@@ -1,0 +1,230 @@
+{
+"fetched_at": "2026-12-17",
+"symbol": "EMCURE",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "EMCURE",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-13T22:12:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_111948_1224543_13082024101216.xml",
+"basis": "consolidated",
+"revenue": 1815.138,
+"other_income": 23.441,
+"ebitda": 336.31500000000005,
+"facts": {
+"RevenueFromOperations": 1815.138,
+"OtherIncome": 23.441,
+"FinanceCosts": 58.76,
+"DepreciationDepletionAndAmortisationExpense": 93.589,
+"ProfitBeforeExceptionalItemsAndTax": 207.407,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 181.152
+}
+},
+{
+"symbol": "EMCURE",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-08T14:05:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_114507_1301164_08112024020502.xml",
+"basis": "consolidated",
+"revenue": 2001.984,
+"other_income": 35.654,
+"ebitda": 380.87300000000005,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2001.984,
+"OtherIncome": 35.654,
+"FinanceCosts": 46.221,
+"DepreciationDepletionAndAmortisationExpense": 96.896,
+"ProfitBeforeExceptionalItemsAndTax": 273.41,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 189.098
+}
+},
+{
+"symbol": "EMCURE",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-06T15:34:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118846_1372723_06022025033359.xml",
+"basis": "consolidated",
+"revenue": 1962.63,
+"other_income": 3.896,
+"ebitda": 354.60699999999997,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1962.63,
+"OtherIncome": 3.896,
+"FinanceCosts": 31.778,
+"DepreciationDepletionAndAmortisationExpense": 96.806,
+"ProfitBeforeExceptionalItemsAndTax": 229.919,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 189.432
+}
+},
+{
+"symbol": "EMCURE",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-22T21:11:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447905_22052025091113_WEB.xml",
+"basis": "consolidated",
+"revenue": 2116.245,
+"other_income": 4.453,
+"ebitda": 402.4,
+"facts": {
+"RevenueFromOperations": 2116.245,
+"OtherIncome": 4.453,
+"FinanceCosts": 39.025,
+"DepreciationDepletionAndAmortisationExpense": 96.837,
+"ProfitBeforeExceptionalItemsAndTax": 270.991,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 189.483
+}
+},
+{
+"symbol": "EMCURE",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-07T13:51:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1504876_07082025015118_WEB.xml",
+"basis": "consolidated",
+"revenue": 2100.537,
+"other_income": 3.696,
+"ebitda": 416.77299999999997,
+"facts": {
+"RevenueFromOperations": 2100.537,
+"OtherIncome": 3.696,
+"FinanceCosts": 26.755,
+"DepreciationDepletionAndAmortisationExpense": 99.456,
+"ProfitBeforeExceptionalItemsAndTax": 294.258,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 189.508
+}
+},
+{
+"symbol": "EMCURE",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-11T16:28:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1571105_11112025042805_WEB.xml",
+"basis": "consolidated",
+"revenue": 2269.822,
+"other_income": 3.123,
+"ebitda": 475.479,
+"facts": {
+"RevenueFromOperations": 2269.822,
+"OtherIncome": 3.123,
+"FinanceCosts": 32.542,
+"DepreciationDepletionAndAmortisationExpense": 104.643,
+"ProfitBeforeExceptionalItemsAndTax": 341.417,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 189.565
+}
+},
+{
+"symbol": "EMCURE",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-04T14:46:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1617872_04022026024609_WEB.xml",
+"basis": "consolidated",
+"revenue": 2363.478,
+"other_income": 1.853,
+"ebitda": 492.744,
+"facts": {
+"RevenueFromOperations": 2363.478,
+"OtherIncome": 1.853,
+"FinanceCosts": 37.975,
+"DepreciationDepletionAndAmortisationExpense": 104.68,
+"ProfitBeforeExceptionalItemsAndTax": 351.942,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 189.573
+}
+},
+{
+"symbol": "EMCURE",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-05T19:42:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663827_05052026074218_WEB.xml",
+"basis": "consolidated",
+"revenue": 2469.703,
+"other_income": 3.992,
+"ebitda": 479.551,
+"facts": {
+"RevenueFromOperations": 2469.703,
+"OtherIncome": 3.992,
+"FinanceCosts": 46.401,
+"DepreciationDepletionAndAmortisationExpense": 106.267,
+"ProfitBeforeExceptionalItemsAndTax": 330.875,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 189.59
+}
+},
+{
+"symbol": "EMCURE",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-06T14:57:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1708917_06082026025706_WEB.xml",
+"basis": "consolidated",
+"revenue": 2580.447,
+"other_income": 2.071,
+"ebitda": 532.496,
+"facts": {
+"RevenueFromOperations": 2580.447,
+"OtherIncome": 2.071,
+"FinanceCosts": 31.536,
+"DepreciationDepletionAndAmortisationExpense": 109.505,
+"ProfitBeforeExceptionalItemsAndTax": 393.526,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 189.682
+}
+},
+{
+"symbol": "EMCURE",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-03T18:29:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1752041_03112026062935_WEB.xml",
+"basis": "consolidated",
+"revenue": 2820.471,
+"other_income": 3.254,
+"ebitda": 587.837,
+"facts": {
+"RevenueFromOperations": 2820.471,
+"OtherIncome": 3.254,
+"FinanceCosts": 35.576,
+"DepreciationDepletionAndAmortisationExpense": 109.663,
+"ProfitBeforeExceptionalItemsAndTax": 445.852,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 189.711
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

@@ -1,0 +1,13 @@
+{
+ "updated": "2026-12-19",
+ "note": "Assumptions for the dashboard's conditional projections (dashboard/explore.py). Chosen, not estimated. Shown on every projection. Origin: set by Claude on 2026-12-19 when the projections were built, with no study behind them. Reviewed the same day (tests #55 and #57, outputs/projection_assumption_review_2026-12-19.json): no evidence good enough to replace either.",
+ "pass_through": 0.7,
+ "pass_through_means": "share of the driver's move that reaches the company's costs or revenue",
+ "price_response_5d": 0.25,
+ "price_response_means": "share of the yearly profit change that shows up in the share price within 5 trading days",
+ "w_filings": 0.5,
+ "w_history": 0.5,
+ "min_cases": 8,
+ "min_coverage": 0.5,
+ "min_margin": 0.05
+}

@@ -1,0 +1,131 @@
+{
+ "built": "2026-12-24T17:52:49+05:30",
+ "stamp": 1700000000,
+ "rows": {
+  "entity": 502,
+  "entity_alias": 634,
+  "macro_series": 40333,
+  "price_daily": 910553,
+  "transmission_rule": 99,
+  "company_financials": 22958,
+  "exposure_registry": 15,
+  "exposure_estimate": 1022,
+  "universe_tier": 1004,
+  "mechanical_event": 5118,
+  "event": 13367,
+  "event_reaction": 63904,
+  "concall": 75,
+  "concall_text_metric": 0,
+  "disclosure_gap": 1168,
+  "audio_prosody_metric": 1040,
+  "news_item": 35163,
+  "vendor_fundamentals_snapshot": 318376,
+  "company_classification": 502,
+  "sector_member": 445,
+  "company_document": 34870,
+  "index_daily": 213366,
+  "news_link": 3154,
+  "forward_prediction": 1977,
+  "market_snapshot": 24325,
+  "text_metric": 25172,
+  "text_flag": 576,
+  "audio_baseline": 232,
+  "sector_link": 20,
+  "large_deal": 1660,
+  "analog_summary": 7283,
+  "call_alignment": 2222,
+  "exposure_disclosure": 166,
+  "estimate_basis": 325,
+  "selective_long_screen": 3,
+  "paper_long": 6,
+  "shadow_avoid": 10,
+  "policy_state": 5,
+  "catalyst_calendar": 40,
+  "paper_attribution": 26,
+  "gap_identity": 1164,
+  "thesis": 27,
+  "thesis_check": 248,
+  "pledge_snapshot": 371,
+  "factor_summary": 80,
+  "factor_leg": 128436,
+  "exploratory_screen": 4,
+  "exploratory_log": 3,
+  "exploratory_outcome": 3,
+  "one_step_away": 4,
+  "fund_manager_holding": 692462,
+  "fund_benchmark_weight": 30113,
+  "fund_manager_performance": 10260,
+  "fund_manager_disclosure_log": 1606,
+  "fund_scheme_month": 10763,
+  "fund_position": 612468,
+  "fund_position_file": 1050,
+  "fund_nav": 41242,
+  "amfi_cap_rank": 21054,
+  "valuation_snapshot": 501,
+  "fund_nav_scheme": 678,
+  "scheme_official": 1632,
+  "scheme_benchmark": 951,
+  "index_weight": 125115,
+  "fund_manager_role": 2605,
+  "broker_view": 568,
+  "holder_trade": 9656,
+  "fund_mandate": 788,
+  "fund_hedge_q": 571,
+  "fund_hedge_q_score": 0
+ },
+ "files": {
+  "data/research.db": {
+   "bytes": 990679040,
+   "parts": [
+    "data__research.db.00.xz",
+    "data__research.db.01.xz",
+    "data__research.db.02.xz",
+    "data__research.db.03.xz",
+    "data__research.db.04.xz",
+    "data__research.db.05.xz",
+    "data__research.db.06.xz",
+    "data__research.db.07.xz",
+    "data__research.db.08.xz",
+    "data__research.db.09.xz",
+    "data__research.db.10.xz",
+    "data__research.db.11.xz",
+    "data__research.db.12.xz",
+    "data__research.db.13.xz",
+    "data__research.db.14.xz",
+    "data__research.db.15.xz",
+    "data__research.db.16.xz",
+    "data__research.db.17.xz",
+    "data__research.db.18.xz",
+    "data__research.db.19.xz",
+    "data__research.db.20.xz"
+   ]
+  },
+  "data/ohlc.db": {
+   "bytes": 139382784,
+   "parts": [
+    "data__ohlc.db.00.xz",
+    "data__ohlc.db.01.xz",
+    "data__ohlc.db.02.xz"
+   ]
+  },
+  "data/statements.db": {
+   "bytes": 4378624,
+   "parts": [
+    "data__statements.db.00.xz"
+   ]
+  },
+  "data/cache/boat.pkl": {
+   "bytes": 54757787,
+   "parts": [
+    "data__cache__boat.pkl.00.xz",
+    "data__cache__boat.pkl.01.xz"
+   ]
+  },
+  "data/cache/desk.pkl": {
+   "bytes": 7715368,
+   "parts": [
+    "data__cache__desk.pkl.00.xz"
+   ]
+  }
+ }
+}

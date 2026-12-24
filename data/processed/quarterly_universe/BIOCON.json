@@ -1,0 +1,393 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "BIOCON",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BIOCON",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-07-27T20:13:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_608798_2887_27072022201351_WEB.xml",
+"revenue": 2139.5,
+"other_income": 77.9,
+"ebitda": 399.4,
+"facts": {
+"RevenueFromOperations": 2139.5,
+"OtherIncome": 77.9,
+"FinanceCosts": 19.9,
+"DepreciationDepletionAndAmortisationExpense": 217.5,
+"ProfitBeforeExceptionalItemsAndTax": 239.9,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 600.3
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-15T15:21:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_876561_5228_15112022152109_WEB.xml",
+"revenue": 2319.7,
+"other_income": 64.5,
+"ebitda": 470.70000000000005,
+"facts": {
+"RevenueFromOperations": 2319.7,
+"OtherIncome": 64.5,
+"FinanceCosts": 30.0,
+"DepreciationDepletionAndAmortisationExpense": 230.8,
+"ProfitBeforeExceptionalItemsAndTax": 274.4,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 600.3
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-15T17:40:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_90598_796242_15022023054002.xml",
+"revenue": 2941.1,
+"other_income": 78.6,
+"ebitda": 644.3000000000001,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2941.1,
+"OtherIncome": 78.6,
+"FinanceCosts": 120.3,
+"DepreciationDepletionAndAmortisationExpense": 301.1,
+"ProfitBeforeExceptionalItemsAndTax": 301.5,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 600.3
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-24T19:23:41",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_92537_851244_24052023072341.xml",
+"revenue": 3773.9,
+"other_income": 154.9,
+"ebitda": 997.3000000000001,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3773.9,
+"OtherIncome": 154.9,
+"FinanceCosts": 248.8,
+"DepreciationDepletionAndAmortisationExpense": 363.7,
+"ProfitBeforeExceptionalItemsAndTax": 539.7,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 600.3
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-11T16:33:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_96525_915200_11082023043328.xml",
+"revenue": 3422.6,
+"other_income": 93.5,
+"ebitda": 714.4,
+"facts": {
+"RevenueFromOperations": 3422.6,
+"OtherIncome": 93.5,
+"FinanceCosts": 233.0,
+"DepreciationDepletionAndAmortisationExpense": 358.0,
+"ProfitBeforeExceptionalItemsAndTax": 216.9,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 600.3
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-11T15:10:26",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_100662_987030_11112023031026.xml",
+"revenue": 3462.3,
+"other_income": 157.9,
+"ebitda": 741.6,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3462.3,
+"OtherIncome": 157.9,
+"FinanceCosts": 247.7,
+"DepreciationDepletionAndAmortisationExpense": 389.3,
+"ProfitBeforeExceptionalItemsAndTax": 262.5,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 600.3
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-09T17:53:25",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_103121_1050158_09022024055325.xml",
+"revenue": 3953.7,
+"other_income": 565.5,
+"ebitda": 926.8,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3953.7,
+"OtherIncome": 565.5,
+"FinanceCosts": 266.7,
+"DepreciationDepletionAndAmortisationExpense": 414.5,
+"ProfitBeforeExceptionalItemsAndTax": 811.1,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 600.3
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-16T23:49:58",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_106172_1127534_16052024114958.xml",
+"revenue": 3917.1,
+"other_income": 48.6,
+"ebitda": 915.9,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3917.1,
+"OtherIncome": 48.6,
+"FinanceCosts": 227.0,
+"DepreciationDepletionAndAmortisationExpense": 407.0,
+"ProfitBeforeExceptionalItemsAndTax": 330.5,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 600.3
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-09T11:30:55",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110923_1218021_09082024113054.xml",
+"revenue": 3432.9,
+"other_income": 1134.5,
+"ebitda": 620.4000000000001,
+"facts": {
+"RevenueFromOperations": 3432.9,
+"OtherIncome": 1134.5,
+"FinanceCosts": 236.0,
+"DepreciationDepletionAndAmortisationExpense": 405.4,
+"ProfitBeforeExceptionalItemsAndTax": 1113.5,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 600.3
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-30T22:53:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_114064_1294976_30102024105344.xml",
+"revenue": 3590.4,
+"other_income": 32.5,
+"ebitda": 685.4,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3590.4,
+"OtherIncome": 32.5,
+"FinanceCosts": 225.6,
+"DepreciationDepletionAndAmortisationExpense": 419.9,
+"ProfitBeforeExceptionalItemsAndTax": 72.4,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 600.3
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-31T12:57:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118257_1366980_31012025125716.xml",
+"revenue": 3821.4,
+"other_income": 34.8,
+"ebitda": 751.8000000000001,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3821.4,
+"OtherIncome": 34.8,
+"FinanceCosts": 223.4,
+"DepreciationDepletionAndAmortisationExpense": 425.4,
+"ProfitBeforeExceptionalItemsAndTax": 137.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 600.3
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-08T22:46:57",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1434463_08052025104657_WEB.xml",
+"revenue": 4417.0,
+"other_income": 36.9,
+"ebitda": 1078.1999999999998,
+"facts": {
+"RevenueFromOperations": 4417.0,
+"OtherIncome": 36.9,
+"FinanceCosts": 212.4,
+"DepreciationDepletionAndAmortisationExpense": 436.3,
+"ProfitBeforeExceptionalItemsAndTax": 466.4,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 600.3
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-07T21:35:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1506233_07082025093518_WEB.xml",
+"revenue": 3941.9,
+"other_income": 79.7,
+"ebitda": 748.9,
+"facts": {
+"RevenueFromOperations": 3941.9,
+"OtherIncome": 79.7,
+"FinanceCosts": 276.7,
+"DepreciationDepletionAndAmortisationExpense": 455.0,
+"ProfitBeforeExceptionalItemsAndTax": 96.9,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 668.5
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-11T21:14:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1571775_11112025091404_WEB.xml",
+"revenue": 4295.5,
+"other_income": 93.0,
+"ebitda": 835.4,
+"facts": {
+"RevenueFromOperations": 4295.5,
+"OtherIncome": 93.0,
+"FinanceCosts": 272.2,
+"DepreciationDepletionAndAmortisationExpense": 473.0,
+"ProfitBeforeExceptionalItemsAndTax": 183.2,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 668.5
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-12T19:51:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1624578_12022026075114_WEB.xml",
+"revenue": 4173.0,
+"other_income": 117.3,
+"ebitda": 833.5,
+"facts": {
+"RevenueFromOperations": 4173.0,
+"OtherIncome": 117.3,
+"FinanceCosts": 209.9,
+"DepreciationDepletionAndAmortisationExpense": 515.3,
+"ProfitBeforeExceptionalItemsAndTax": 225.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 668.5
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-08T00:16:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664765_08052026121904_WEB.xml",
+"revenue": 4516.6,
+"other_income": 52.5,
+"ebitda": 1020.3,
+"facts": {
+"RevenueFromOperations": 4516.6,
+"OtherIncome": 52.5,
+"FinanceCosts": 231.5,
+"DepreciationDepletionAndAmortisationExpense": 513.4,
+"ProfitBeforeExceptionalItemsAndTax": 327.9,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 810.5
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-05T17:21:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1708397_05082026052121_WEB.xml",
+"revenue": 4336.0,
+"other_income": 54.5,
+"ebitda": 847.1999999999999,
+"facts": {
+"RevenueFromOperations": 4336.0,
+"OtherIncome": 54.5,
+"FinanceCosts": 213.2,
+"DepreciationDepletionAndAmortisationExpense": 547.4,
+"ProfitBeforeExceptionalItemsAndTax": 141.1,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 814.8
+}
+},
+{
+"symbol": "BIOCON",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-04T19:06:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1753001_04112026070703_WEB.xml",
+"revenue": 4388.9,
+"other_income": 34.5,
+"ebitda": 830.9,
+"facts": {
+"RevenueFromOperations": 4388.9,
+"OtherIncome": 34.5,
+"FinanceCosts": 240.1,
+"DepreciationDepletionAndAmortisationExpense": 563.8,
+"ProfitBeforeExceptionalItemsAndTax": 61.5,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 814.8
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

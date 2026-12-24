@@ -1,0 +1,253 @@
+{
+"fetched_at": "2026-12-17",
+"symbol": "BHARTIHEXA",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BHARTIHEXA",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-14T22:44:38",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105903_1124376_14052024104438.xml",
+"basis": "standalone",
+"revenue": 1868.0,
+"other_income": 48.7,
+"ebitda": 877.8,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1868.0,
+"OtherIncome": 48.7,
+"FinanceCosts": 165.7,
+"DepreciationDepletionAndAmortisationExpense": 459.8,
+"ProfitBeforeExceptionalItemsAndTax": 301.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 250.0
+}
+},
+{
+"symbol": "BHARTIHEXA",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-05T20:11:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110412_1213243_05082024081153.xml",
+"basis": "standalone",
+"revenue": 1910.6,
+"other_income": 39.9,
+"ebitda": 875.8000000000001,
+"facts": {
+"RevenueFromOperations": 1910.6,
+"OtherIncome": 39.9,
+"FinanceCosts": 161.5,
+"DepreciationDepletionAndAmortisationExpense": 495.7,
+"ProfitBeforeExceptionalItemsAndTax": 258.5,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 250.0021
+}
+},
+{
+"symbol": "BHARTIHEXA",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-28T22:18:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113726_1291646_28102024101834.xml",
+"basis": "standalone",
+"revenue": 2097.6,
+"other_income": 49.1,
+"ebitda": 1001.9,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2097.6,
+"OtherIncome": 49.1,
+"FinanceCosts": 175.4,
+"DepreciationDepletionAndAmortisationExpense": 536.1,
+"ProfitBeforeExceptionalItemsAndTax": 339.5,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 250.0
+}
+},
+{
+"symbol": "BHARTIHEXA",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-07T12:40:52",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118998_1374023_07022025124052.xml",
+"basis": "standalone",
+"revenue": 2250.7,
+"other_income": 45.0,
+"ebitda": 1151.7,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2250.7,
+"OtherIncome": 45.0,
+"FinanceCosts": 180.2,
+"DepreciationDepletionAndAmortisationExpense": 531.5,
+"ProfitBeforeExceptionalItemsAndTax": 485.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 250.0
+}
+},
+{
+"symbol": "BHARTIHEXA",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-13T19:14:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1437679_13052025071359_WEB.xml",
+"basis": "standalone",
+"revenue": 2289.0,
+"other_income": 47.8,
+"ebitda": 1167.8000000000002,
+"facts": {
+"RevenueFromOperations": 2289.0,
+"OtherIncome": 47.8,
+"FinanceCosts": 171.2,
+"DepreciationDepletionAndAmortisationExpense": 531.2,
+"ProfitBeforeExceptionalItemsAndTax": 513.2,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 250.0
+}
+},
+{
+"symbol": "BHARTIHEXA",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-05T19:33:36",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1503308_05082025073336_WEB.xml",
+"basis": "standalone",
+"revenue": 2263.0,
+"other_income": 47.5,
+"ebitda": 1160.6999999999998,
+"facts": {
+"RevenueFromOperations": 2263.0,
+"OtherIncome": 47.5,
+"FinanceCosts": 154.1,
+"DepreciationDepletionAndAmortisationExpense": 527.3,
+"ProfitBeforeExceptionalItemsAndTax": 526.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 250.0
+}
+},
+{
+"symbol": "BHARTIHEXA",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-03T17:32:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1563874_03112025053250_WEB.xml",
+"basis": "standalone",
+"revenue": 2317.3,
+"other_income": 61.2,
+"ebitda": 1208.1,
+"facts": {
+"RevenueFromOperations": 2317.3,
+"OtherIncome": 61.2,
+"FinanceCosts": 150.9,
+"DepreciationDepletionAndAmortisationExpense": 554.3,
+"ProfitBeforeExceptionalItemsAndTax": 564.1,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 250.0
+}
+},
+{
+"symbol": "BHARTIHEXA",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-05T16:50:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1619119_05022026045014_WEB.xml",
+"basis": "standalone",
+"revenue": 2359.8,
+"other_income": 37.5,
+"ebitda": 1254.4,
+"facts": {
+"RevenueFromOperations": 2359.8,
+"OtherIncome": 37.5,
+"FinanceCosts": 147.0,
+"DepreciationDepletionAndAmortisationExpense": 566.8,
+"ProfitBeforeExceptionalItemsAndTax": 578.1,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 250.0
+}
+},
+{
+"symbol": "BHARTIHEXA",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-13T20:02:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666677_13052026080211_WEB.xml",
+"basis": "standalone",
+"revenue": 2413.7,
+"other_income": 77.6,
+"ebitda": 1267.2,
+"facts": {
+"RevenueFromOperations": 2413.7,
+"OtherIncome": 77.6,
+"FinanceCosts": 149.2,
+"DepreciationDepletionAndAmortisationExpense": 564.8,
+"ProfitBeforeExceptionalItemsAndTax": 630.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 250.0
+}
+},
+{
+"symbol": "BHARTIHEXA",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-04T18:20:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707810_04082026062014_WEB.xml",
+"basis": "standalone",
+"revenue": 2509.9,
+"other_income": 72.1,
+"ebitda": 1322.2,
+"facts": {
+"RevenueFromOperations": 2509.9,
+"OtherIncome": 72.1,
+"FinanceCosts": 148.8,
+"DepreciationDepletionAndAmortisationExpense": 592.5,
+"ProfitBeforeExceptionalItemsAndTax": 653.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 250.0
+}
+},
+{
+"symbol": "BHARTIHEXA",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-05T19:16:27",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1754051_05112026071817_WEB.xml",
+"basis": "standalone",
+"revenue": 2581.8,
+"other_income": 63.9,
+"ebitda": 1377.1,
+"facts": {
+"RevenueFromOperations": 2581.8,
+"OtherIncome": 63.9,
+"FinanceCosts": 139.6,
+"DepreciationDepletionAndAmortisationExpense": 600.3,
+"ProfitBeforeExceptionalItemsAndTax": 701.1,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 250.0
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

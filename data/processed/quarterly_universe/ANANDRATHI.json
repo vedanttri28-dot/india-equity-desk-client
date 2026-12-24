@@ -1,0 +1,371 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ANANDRATHI",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-10-14T15:00:46",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_763251_6562_14102022150046_WEB.xml",
+"revenue": 136.0631,
+"other_income": 2.027,
+"ebitda": 60.407900000000005,
+"facts": {
+"RevenueFromOperations": 136.0631,
+"OtherIncome": 2.027,
+"FinanceCosts": 0.8207,
+"DepreciationDepletionAndAmortisationExpense": 4.0805,
+"ProfitBeforeExceptionalItemsAndTax": 57.5337,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.8441
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-01-13T13:53:55",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_87422_765238_13012023015355_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.8441
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-04-13T16:57:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_90705_817818_13042023045702.xml",
+"revenue": 142.9596,
+"other_income": 3.8498,
+"ebitda": 60.84469999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 142.9596,
+"OtherIncome": 3.8498,
+"FinanceCosts": 1.0779,
+"DepreciationDepletionAndAmortisationExpense": 4.3106,
+"ProfitBeforeExceptionalItemsAndTax": 59.306,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.8441
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-13T11:53:46",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_94161_882385_13072023115346.xml",
+"revenue": 175.0259,
+"other_income": 3.4107,
+"ebitda": 73.3556,
+"facts": {
+"RevenueFromOperations": 175.0259,
+"OtherIncome": 3.4107,
+"FinanceCosts": 1.3656,
+"DepreciationDepletionAndAmortisationExpense": 4.5123,
+"ProfitBeforeExceptionalItemsAndTax": 70.8884,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.8441
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-13T00:16:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_97556_950109_13102023121606.xml",
+"revenue": 182.581,
+"other_income": 6.4895,
+"ebitda": 77.4676,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 182.581,
+"OtherIncome": 6.4895,
+"FinanceCosts": 1.6226,
+"DepreciationDepletionAndAmortisationExpense": 4.6133,
+"ProfitBeforeExceptionalItemsAndTax": 77.7212,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.8701
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-12T19:20:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101028_1019553_12012024072008.xml",
+"revenue": 182.4314,
+"other_income": 4.8326,
+"ebitda": 79.8295,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 182.4314,
+"OtherIncome": 4.8326,
+"FinanceCosts": 1.6378,
+"DepreciationDepletionAndAmortisationExpense": 5.0202,
+"ProfitBeforeExceptionalItemsAndTax": 78.0041,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.8701
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-04-12T20:19:57",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_104548_1090491_12042024081957.xml",
+"revenue": 184.2842,
+"other_income": 12.9111,
+"ebitda": 73.1377,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 184.2842,
+"OtherIncome": 12.9111,
+"FinanceCosts": 1.841,
+"DepreciationDepletionAndAmortisationExpense": 5.2117,
+"ProfitBeforeExceptionalItemsAndTax": 78.9961,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.9141
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-11T18:26:32",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_108957_1180850_11072024062631.xml",
+"revenue": 237.6137,
+"other_income": 7.8071,
+"ebitda": 98.2333,
+"facts": {
+"RevenueFromOperations": 237.6137,
+"OtherIncome": 7.8071,
+"FinanceCosts": 1.3822,
+"DepreciationDepletionAndAmortisationExpense": 5.6663,
+"ProfitBeforeExceptionalItemsAndTax": 98.9919,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.7291
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-10T20:00:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_112736_1265470_10102024080044.xml",
+"revenue": 242.4813,
+"other_income": 7.151,
+"ebitda": 104.119,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 242.4813,
+"OtherIncome": 7.151,
+"FinanceCosts": 2.9517,
+"DepreciationDepletionAndAmortisationExpense": 6.1308,
+"ProfitBeforeExceptionalItemsAndTax": 102.1875,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.7552
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-14T15:36:45",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117219_1344926_14012025033644.xml",
+"revenue": 237.0399,
+"other_income": 7.1676,
+"ebitda": 107.0626,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 237.0399,
+"OtherIncome": 7.1676,
+"FinanceCosts": 3.5359,
+"DepreciationDepletionAndAmortisationExpense": 6.5268,
+"ProfitBeforeExceptionalItemsAndTax": 104.1675,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.7552
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-04-11T12:25:59",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1412254_11042025122559_WEB.xml",
+"revenue": 221.9597,
+"other_income": 19.4306,
+"ebitda": 90.8314,
+"facts": {
+"RevenueFromOperations": 221.9597,
+"OtherIncome": 19.4306,
+"FinanceCosts": 3.6725,
+"DepreciationDepletionAndAmortisationExpense": 7.1265,
+"ProfitBeforeExceptionalItemsAndTax": 99.463,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.5103
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-10T17:53:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1480294_10072025055308_WEB.xml",
+"revenue": 274.0165,
+"other_income": 10.2441,
+"ebitda": 127.7781,
+"facts": {
+"RevenueFromOperations": 274.0165,
+"OtherIncome": 10.2441,
+"FinanceCosts": 3.9926,
+"DepreciationDepletionAndAmortisationExpense": 7.6756,
+"ProfitBeforeExceptionalItemsAndTax": 126.354,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.5103
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-13T18:56:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1546655_13102025065640_WEB.xml",
+"revenue": 297.3664,
+"other_income": 9.8139,
+"ebitda": 137.473,
+"facts": {
+"RevenueFromOperations": 297.3664,
+"OtherIncome": 9.8139,
+"FinanceCosts": 4.8332,
+"DepreciationDepletionAndAmortisationExpense": 8.3036,
+"ProfitBeforeExceptionalItemsAndTax": 134.1501,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.5103
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-12T19:35:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1599174_12012026073516_WEB.xml",
+"revenue": 289.6239,
+"other_income": 16.1066,
+"ebitda": 131.42899999999997,
+"facts": {
+"RevenueFromOperations": 289.6239,
+"OtherIncome": 16.1066,
+"FinanceCosts": 3.5707,
+"DepreciationDepletionAndAmortisationExpense": 8.6375,
+"ProfitBeforeExceptionalItemsAndTax": 135.3274,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.5103
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-09T16:24:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1648044_09042026042420_WEB.xml",
+"revenue": 287.8182,
+"other_income": 68.3964,
+"ebitda": 84.7926,
+"facts": {
+"RevenueFromOperations": 287.8182,
+"OtherIncome": 68.3964,
+"FinanceCosts": 3.3986,
+"DepreciationDepletionAndAmortisationExpense": 9.5226,
+"ProfitBeforeExceptionalItemsAndTax": 140.2678,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 41.5103
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-09T20:05:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1690063_09072026080515_WEB.xml",
+"revenue": 321.985,
+"other_income": 110.2779,
+"ebitda": 108.65039999999998,
+"facts": {
+"RevenueFromOperations": 321.985,
+"OtherIncome": 110.2779,
+"FinanceCosts": 3.5775,
+"DepreciationDepletionAndAmortisationExpense": 9.1495,
+"ProfitBeforeExceptionalItemsAndTax": 206.2013,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 83.0206
+}
+},
+{
+"symbol": "ANANDRATHI",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-09T18:24:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1735140_09102026062425_WEB.xml",
+"revenue": 343.9898,
+"other_income": 12.6066,
+"ebitda": 116.85459999999999,
+"facts": {
+"RevenueFromOperations": 343.9898,
+"OtherIncome": 12.6066,
+"FinanceCosts": 3.2016,
+"DepreciationDepletionAndAmortisationExpense": 9.3259,
+"ProfitBeforeExceptionalItemsAndTax": 116.9337,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 83.0206
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

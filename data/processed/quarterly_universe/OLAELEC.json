@@ -1,0 +1,230 @@
+{
+"fetched_at": "2026-12-19",
+"symbol": "OLAELEC",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "OLAELEC",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-14T23:42:58",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_112491_1227616_14082024114258.xml",
+"basis": "consolidated",
+"revenue": 1643.86,
+"other_income": 74.0,
+"ebitda": -205.22000000000003,
+"facts": {
+"RevenueFromOperations": 1643.86,
+"OtherIncome": 74.0,
+"FinanceCosts": 67.0,
+"DepreciationDepletionAndAmortisationExpense": 125.77,
+"ProfitBeforeExceptionalItemsAndTax": -323.99,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 2391.87
+}
+},
+{
+"symbol": "OLAELEC",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-08T22:50:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_114683_1302510_08112024105006.xml",
+"basis": "consolidated",
+"revenue": 1214.0,
+"other_income": 100.0,
+"ebitda": -379.0,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1214.0,
+"OtherIncome": 100.0,
+"FinanceCosts": 84.0,
+"DepreciationDepletionAndAmortisationExpense": 132.0,
+"ProfitBeforeExceptionalItemsAndTax": -495.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4411.0
+}
+},
+{
+"symbol": "OLAELEC",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-08T07:17:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_119201_1375322_08022025071706.xml",
+"basis": "consolidated",
+"revenue": 1045.0,
+"other_income": 127.0,
+"ebitda": -460.0,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1045.0,
+"OtherIncome": 127.0,
+"FinanceCosts": 93.0,
+"DepreciationDepletionAndAmortisationExpense": 138.0,
+"ProfitBeforeExceptionalItemsAndTax": -564.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4411.0
+}
+},
+{
+"symbol": "OLAELEC",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-29T23:13:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458438_29052025111307_WEB.xml",
+"basis": "consolidated",
+"revenue": 611.0,
+"other_income": 117.0,
+"ebitda": -695.0,
+"facts": {
+"RevenueFromOperations": 611.0,
+"OtherIncome": 117.0,
+"FinanceCosts": 122.0,
+"DepreciationDepletionAndAmortisationExpense": 170.0,
+"ProfitBeforeExceptionalItemsAndTax": -870.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4411.0
+}
+},
+{
+"symbol": "OLAELEC",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-15T14:29:27",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1482956_15072025022927_WEB.xml",
+"basis": "consolidated",
+"revenue": 828.0,
+"other_income": 68.0,
+"ebitda": -237.0,
+"facts": {
+"RevenueFromOperations": 828.0,
+"OtherIncome": 68.0,
+"FinanceCosts": 94.0,
+"DepreciationDepletionAndAmortisationExpense": 165.0,
+"ProfitBeforeExceptionalItemsAndTax": -428.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4411.0
+}
+},
+{
+"symbol": "OLAELEC",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-06T21:42:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1567467_06112025094207_WEB.xml",
+"basis": "consolidated",
+"revenue": 690.0,
+"other_income": 66.0,
+"ebitda": -203.0,
+"facts": {
+"RevenueFromOperations": 690.0,
+"OtherIncome": 66.0,
+"FinanceCosts": 109.0,
+"DepreciationDepletionAndAmortisationExpense": 172.0,
+"ProfitBeforeExceptionalItemsAndTax": -418.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4411.0
+}
+},
+{
+"symbol": "OLAELEC",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-14T10:06:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1625842_14022026100616_WEB.xml",
+"basis": "consolidated",
+"revenue": 470.0,
+"other_income": 34.0,
+"ebitda": -271.0,
+"facts": {
+"RevenueFromOperations": 470.0,
+"OtherIncome": 34.0,
+"FinanceCosts": 80.0,
+"DepreciationDepletionAndAmortisationExpense": 170.0,
+"ProfitBeforeExceptionalItemsAndTax": -487.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4411.0
+}
+},
+{
+"symbol": "OLAELEC",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-20T18:06:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670052_20052026060636_WEB.xml",
+"basis": "consolidated",
+"revenue": 265.0,
+"other_income": 39.0,
+"ebitda": -281.0,
+"facts": {
+"RevenueFromOperations": 265.0,
+"OtherIncome": 39.0,
+"FinanceCosts": 77.0,
+"DepreciationDepletionAndAmortisationExpense": 177.0,
+"ProfitBeforeExceptionalItemsAndTax": -496.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4411.0
+}
+},
+{
+"symbol": "OLAELEC",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-08T12:15:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1710321_08082026121515_WEB.xml",
+"basis": "consolidated",
+"revenue": 455.0,
+"other_income": 29.0,
+"ebitda": -165.0,
+"facts": {
+"RevenueFromOperations": 455.0,
+"OtherIncome": 29.0,
+"FinanceCosts": 73.0,
+"DepreciationDepletionAndAmortisationExpense": 127.0,
+"ProfitBeforeExceptionalItemsAndTax": -336.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4628.0
+}
+},
+{
+"symbol": "OLAELEC",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-12T19:52:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1756932_12112026075230_WEB.xml",
+"basis": "consolidated",
+"revenue": 420.0,
+"other_income": 27.0,
+"ebitda": -218.0,
+"facts": {
+"RevenueFromOperations": 420.0,
+"OtherIncome": 27.0,
+"FinanceCosts": 63.0,
+"DepreciationDepletionAndAmortisationExpense": 108.0,
+"ProfitBeforeExceptionalItemsAndTax": -362.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4628.0
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

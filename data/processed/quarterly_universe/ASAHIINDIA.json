@@ -1,0 +1,371 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ASAHIINDIA",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-01T14:33:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_826301_5092_01112022143315_WEB.xml",
+"revenue": 1014.43,
+"other_income": 4.96,
+"ebitda": 215.23,
+"facts": {
+"RevenueFromOperations": 1014.43,
+"OtherIncome": 4.96,
+"FinanceCosts": 26.06,
+"DepreciationDepletionAndAmortisationExpense": 39.59,
+"ProfitBeforeExceptionalItemsAndTax": 154.54,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 24.31
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-01-25T18:42:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_87910_779152_25012023064205_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 24.31
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-16T14:01:56",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91760_843469_16052023020155.xml",
+"revenue": 1072.37,
+"other_income": 4.89,
+"ebitda": 170.46000000000004,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1072.37,
+"OtherIncome": 4.89,
+"FinanceCosts": 25.89,
+"DepreciationDepletionAndAmortisationExpense": 40.8,
+"ProfitBeforeExceptionalItemsAndTax": 108.66,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 24.31
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-01T14:23:29",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95008_905115_01082023022328.xml",
+"revenue": 1088.62,
+"other_income": 2.07,
+"ebitda": 208.75000000000003,
+"facts": {
+"RevenueFromOperations": 1088.62,
+"OtherIncome": 2.07,
+"FinanceCosts": 34.34,
+"DepreciationDepletionAndAmortisationExpense": 40.71,
+"ProfitBeforeExceptionalItemsAndTax": 135.77,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 24.31
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-03T14:55:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_98660_975519_03112023025536.xml",
+"revenue": 1119.51,
+"other_income": 3.07,
+"ebitda": 185.56,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1119.51,
+"OtherIncome": 3.07,
+"FinanceCosts": 34.39,
+"DepreciationDepletionAndAmortisationExpense": 42.95,
+"ProfitBeforeExceptionalItemsAndTax": 111.29,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 24.31
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-25T19:12:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101564_1036613_25012024071204.xml",
+"revenue": 1043.58,
+"other_income": 1.6,
+"ebitda": 163.35000000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1043.58,
+"OtherIncome": 1.6,
+"FinanceCosts": 34.32,
+"DepreciationDepletionAndAmortisationExpense": 45.59,
+"ProfitBeforeExceptionalItemsAndTax": 85.04,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 24.31
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-15T20:56:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_106023_1125913_15052024085650.xml",
+"revenue": 1105.01,
+"other_income": 2.4,
+"ebitda": 180.42000000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1105.01,
+"OtherIncome": 2.4,
+"FinanceCosts": 32.84,
+"DepreciationDepletionAndAmortisationExpense": 47.59,
+"ProfitBeforeExceptionalItemsAndTax": 102.39,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 24.31
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-01T13:36:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110028_1208836_01082024013641.xml",
+"revenue": 1132.66,
+"other_income": 3.17,
+"ebitda": 181.41000000000003,
+"facts": {
+"RevenueFromOperations": 1132.66,
+"OtherIncome": 3.17,
+"FinanceCosts": 32.29,
+"DepreciationDepletionAndAmortisationExpense": 46.71,
+"ProfitBeforeExceptionalItemsAndTax": 105.58,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 24.31
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-30T13:16:29",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113945_1293780_30102024011629.xml",
+"revenue": 1157.68,
+"other_income": 5.63,
+"ebitda": 212.53000000000003,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1157.68,
+"OtherIncome": 5.63,
+"FinanceCosts": 31.17,
+"DepreciationDepletionAndAmortisationExpense": 47.56,
+"ProfitBeforeExceptionalItemsAndTax": 139.43,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 24.31
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-30T12:59:55",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118108_1365574_30012025125954.xml",
+"revenue": 1124.3,
+"other_income": 14.4,
+"ebitda": 175.41,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1124.3,
+"OtherIncome": 14.4,
+"FinanceCosts": 32.05,
+"DepreciationDepletionAndAmortisationExpense": 48.68,
+"ProfitBeforeExceptionalItemsAndTax": 109.08,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 24.31
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-14T22:47:43",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1439283_14052025104743_WEB.xml",
+"revenue": 1179.85,
+"other_income": 8.79,
+"ebitda": 196.79,
+"facts": {
+"RevenueFromOperations": 1179.85,
+"OtherIncome": 8.79,
+"FinanceCosts": 32.79,
+"DepreciationDepletionAndAmortisationExpense": 48.57,
+"ProfitBeforeExceptionalItemsAndTax": 124.22,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 24.31
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-30T17:29:33",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1498042_30072025052933_WEB.xml",
+"revenue": 1228.74,
+"other_income": 10.77,
+"ebitda": 192.33,
+"facts": {
+"RevenueFromOperations": 1228.74,
+"OtherIncome": 10.77,
+"FinanceCosts": 59.32,
+"DepreciationDepletionAndAmortisationExpense": 67.95,
+"ProfitBeforeExceptionalItemsAndTax": 75.83,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 24.31
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-05T19:29:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1566119_05112025072940_WEB.xml",
+"revenue": 1151.22,
+"other_income": 10.93,
+"ebitda": 188.26,
+"facts": {
+"RevenueFromOperations": 1151.22,
+"OtherIncome": 10.93,
+"FinanceCosts": 59.44,
+"DepreciationDepletionAndAmortisationExpense": 68.98,
+"ProfitBeforeExceptionalItemsAndTax": 70.77,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.49
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-30T17:55:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1614848_30012026055530_WEB.xml",
+"revenue": 1255.91,
+"other_income": 10.48,
+"ebitda": 250.6,
+"facts": {
+"RevenueFromOperations": 1255.91,
+"OtherIncome": 10.48,
+"FinanceCosts": 43.25,
+"DepreciationDepletionAndAmortisationExpense": 72.91,
+"ProfitBeforeExceptionalItemsAndTax": 144.92,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.49
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-27T19:11:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674309_27052026071118_WEB.xml",
+"revenue": 1354.06,
+"other_income": 8.92,
+"ebitda": 286.74999999999994,
+"facts": {
+"RevenueFromOperations": 1354.06,
+"OtherIncome": 8.92,
+"FinanceCosts": 41.84,
+"DepreciationDepletionAndAmortisationExpense": 74.82,
+"ProfitBeforeExceptionalItemsAndTax": 179.01,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.49
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-05T15:57:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1708278_05082026035708_WEB.xml",
+"revenue": 1413.39,
+"other_income": 5.75,
+"ebitda": 324.78,
+"facts": {
+"RevenueFromOperations": 1413.39,
+"OtherIncome": 5.75,
+"FinanceCosts": 46.73,
+"DepreciationDepletionAndAmortisationExpense": 80.92,
+"ProfitBeforeExceptionalItemsAndTax": 202.88,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.49
+}
+},
+{
+"symbol": "ASAHIINDIA",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-03T21:41:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1752312_03112026094116_WEB.xml",
+"revenue": 1585.8,
+"other_income": 5.19,
+"ebitda": 346.22999999999996,
+"facts": {
+"RevenueFromOperations": 1585.8,
+"OtherIncome": 5.19,
+"FinanceCosts": 44.63,
+"DepreciationDepletionAndAmortisationExpense": 80.35,
+"ProfitBeforeExceptionalItemsAndTax": 226.44,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 25.49
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

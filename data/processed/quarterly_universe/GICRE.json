@@ -1,0 +1,162 @@
+{
+"fetched_at": "2026-12-17",
+"symbol": "GICRE",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "GICRE",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-26T22:10:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GI_1451983_26052025101002_WEB.xml",
+"basis": "consolidated",
+"revenue": null,
+"other_income": 35.04,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 35.04,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+},
+{
+"symbol": "GICRE",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-07T20:38:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GI_1506142_07082025083817_WEB.xml",
+"basis": "consolidated",
+"revenue": null,
+"other_income": 1.72,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 1.72,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+},
+{
+"symbol": "GICRE",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-12T21:28:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GI_1573010_12112025092835_WEB.xml",
+"basis": "consolidated",
+"revenue": null,
+"other_income": 362.43,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 362.43,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+},
+{
+"symbol": "GICRE",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-07T20:38:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GI_1621245_07022026083818_WEB.xml",
+"basis": "consolidated",
+"revenue": null,
+"other_income": 95.65,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 95.65,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+},
+{
+"symbol": "GICRE",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-26T22:15:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GI_1673626_26052026101517_WEB.xml",
+"basis": "consolidated",
+"revenue": null,
+"other_income": 446.62,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 446.62,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+},
+{
+"symbol": "GICRE",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-13T15:45:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GI_1713415_13082026034923_WEB.xml",
+"basis": "consolidated",
+"revenue": null,
+"other_income": 75.84,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 75.84,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+},
+{
+"symbol": "GICRE",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-30T20:24:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_GI_1750476_30102026082433_WEB.xml",
+"basis": "consolidated",
+"revenue": null,
+"other_income": 93.48,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": 93.48,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": null
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

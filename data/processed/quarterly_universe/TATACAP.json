@@ -1,0 +1,118 @@
+{
+"fetched_at": "2026-12-20",
+"symbol": "TATACAP",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "TATACAP",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-28T18:27:20",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1559060_28102025062720_WEB.xml",
+"basis": "consolidated",
+"revenue": 7737.18,
+"other_income": 12.47,
+"ebitda": 5601.82,
+"facts": {
+"RevenueFromOperations": 7737.18,
+"OtherIncome": 12.47,
+"FinanceCosts": 3975.58,
+"DepreciationDepletionAndAmortisationExpense": 135.21,
+"ProfitBeforeExceptionalItemsAndTax": 1503.5,
+"InterestEarned": 6979.54,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4006.52
+}
+},
+{
+"symbol": "TATACAP",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-19T18:04:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1604607_19012026060416_WEB.xml",
+"basis": "consolidated",
+"revenue": 7975.44,
+"other_income": 3.41,
+"ebitda": 5803.69,
+"facts": {
+"RevenueFromOperations": 7975.44,
+"OtherIncome": 3.41,
+"FinanceCosts": 3927.59,
+"DepreciationDepletionAndAmortisationExpense": 141.69,
+"ProfitBeforeExceptionalItemsAndTax": 1737.82,
+"InterestEarned": 7242.39,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4216.68
+}
+},
+{
+"symbol": "TATACAP",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-23T18:20:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1657921_23042026062014_WEB.xml",
+"basis": "consolidated",
+"revenue": 8160.1,
+"other_income": 2.21,
+"ebitda": 6134.38,
+"facts": {
+"RevenueFromOperations": 8160.1,
+"OtherIncome": 2.21,
+"FinanceCosts": 4016.52,
+"DepreciationDepletionAndAmortisationExpense": 142.57,
+"ProfitBeforeExceptionalItemsAndTax": 1977.5,
+"InterestEarned": 7493.97,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4216.69
+}
+},
+{
+"symbol": "TATACAP",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-28T16:35:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1703050_28072026043535_WEB.xml",
+"basis": "consolidated",
+"revenue": 8821.93,
+"other_income": 3.45,
+"ebitda": 6679.3,
+"facts": {
+"RevenueFromOperations": 8821.93,
+"OtherIncome": 3.45,
+"FinanceCosts": 4369.91,
+"DepreciationDepletionAndAmortisationExpense": 154.33,
+"ProfitBeforeExceptionalItemsAndTax": 2158.51,
+"InterestEarned": 7940.86,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4217.1
+}
+},
+{
+"symbol": "TATACAP",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-27T17:57:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1746970_27102026055732_WEB.xml",
+"basis": "consolidated",
+"revenue": 9341.81,
+"other_income": 14.3,
+"ebitda": 7211.52,
+"facts": {
+"RevenueFromOperations": 9341.81,
+"OtherIncome": 14.3,
+"FinanceCosts": 4680.01,
+"DepreciationDepletionAndAmortisationExpense": 165.43,
+"ProfitBeforeExceptionalItemsAndTax": 2380.38,
+"InterestEarned": 8376.12,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 4217.89
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

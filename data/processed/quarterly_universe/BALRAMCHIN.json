@@ -1,0 +1,393 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "BALRAMCHIN",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-05T13:31:47",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_631581_2383_05082022133147_WEB.xml",
+"revenue": 1080.0821,
+"other_income": 14.5064,
+"ebitda": 44.415000000000006,
+"facts": {
+"RevenueFromOperations": 1080.0821,
+"OtherIncome": 14.5064,
+"FinanceCosts": 13.8443,
+"DepreciationDepletionAndAmortisationExpense": 28.2161,
+"ProfitBeforeExceptionalItemsAndTax": 16.861,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.404
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-10T19:06:01",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_855942_4724_10112022190601_WEB.xml",
+"revenue": 1113.0976,
+"other_income": 11.7323,
+"ebitda": -15.933799999999996,
+"facts": {
+"RevenueFromOperations": 1113.0976,
+"OtherIncome": 11.7323,
+"FinanceCosts": 7.7715,
+"DepreciationDepletionAndAmortisationExpense": 28.348,
+"ProfitBeforeExceptionalItemsAndTax": -40.321,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.404
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-11T17:21:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_89725_792265_11022023052142.xml",
+"revenue": 981.1553,
+"other_income": 20.2443,
+"ebitda": 79.6709,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 981.1553,
+"OtherIncome": 20.2443,
+"FinanceCosts": 5.8882,
+"DepreciationDepletionAndAmortisationExpense": 32.7645,
+"ProfitBeforeExceptionalItemsAndTax": 61.2625,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.3975
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-12T14:17:57",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91575_841237_12052023021756.xml",
+"revenue": 1491.5267,
+"other_income": 16.3084,
+"ebitda": 403.8877,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1491.5267,
+"OtherIncome": 16.3084,
+"FinanceCosts": 21.1428,
+"DepreciationDepletionAndAmortisationExpense": 40.1744,
+"ProfitBeforeExceptionalItemsAndTax": 358.8789,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1749
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-05T16:51:41",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95469_909299_05082023045140.xml",
+"revenue": 1389.6221,
+"other_income": 12.1947,
+"ebitda": 163.1796,
+"facts": {
+"RevenueFromOperations": 1389.6221,
+"OtherIncome": 12.1947,
+"FinanceCosts": 33.5253,
+"DepreciationDepletionAndAmortisationExpense": 40.574,
+"ProfitBeforeExceptionalItemsAndTax": 101.275,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1749
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-08T14:27:52",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_99385_980221_08112023022752.xml",
+"revenue": 1539.4727,
+"other_income": 109.4969,
+"ebitda": 164.8865,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1539.4727,
+"OtherIncome": 109.4969,
+"FinanceCosts": 17.1971,
+"DepreciationDepletionAndAmortisationExpense": 41.2391,
+"ProfitBeforeExceptionalItemsAndTax": 215.9472,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1749
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-08T18:51:43",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_102858_1048736_08022024065143.xml",
+"revenue": 1230.3877,
+"other_income": 53.9306,
+"ebitda": 113.38559999999998,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1230.3877,
+"OtherIncome": 53.9306,
+"FinanceCosts": 7.9182,
+"DepreciationDepletionAndAmortisationExpense": 41.97,
+"ProfitBeforeExceptionalItemsAndTax": 117.428,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1749
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-18T15:59:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_106349_1129524_18052024035940.xml",
+"revenue": 1434.2576,
+"other_income": 4.3041,
+"ebitda": 344.7188,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1434.2576,
+"OtherIncome": 4.3041,
+"FinanceCosts": 24.9856,
+"DepreciationDepletionAndAmortisationExpense": 42.5772,
+"ProfitBeforeExceptionalItemsAndTax": 281.4601,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1749
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-12T20:10:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_111541_1222003_12082024081033.xml",
+"revenue": 1421.5995,
+"other_income": 7.6778,
+"ebitda": 166.13260000000002,
+"facts": {
+"RevenueFromOperations": 1421.5995,
+"OtherIncome": 7.6778,
+"FinanceCosts": 36.0335,
+"DepreciationDepletionAndAmortisationExpense": 42.5969,
+"ProfitBeforeExceptionalItemsAndTax": 95.18,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1749
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-12T14:34:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_115051_1305460_12112024023449.xml",
+"revenue": 1297.9472,
+"other_income": 64.8909,
+"ebitda": 49.08399999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1297.9472,
+"OtherIncome": 64.8909,
+"FinanceCosts": 20.0291,
+"DepreciationDepletionAndAmortisationExpense": 43.1928,
+"ProfitBeforeExceptionalItemsAndTax": 50.753,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1749
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-08T13:17:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_119226_1375471_08022025011734.xml",
+"revenue": 1192.1471,
+"other_income": 6.7744,
+"ebitda": 123.78169999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1192.1471,
+"OtherIncome": 6.7744,
+"FinanceCosts": 6.9434,
+"DepreciationDepletionAndAmortisationExpense": 43.6223,
+"ProfitBeforeExceptionalItemsAndTax": 79.9904,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1902
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-15T23:51:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1440729_15052025115115_WEB.xml",
+"revenue": 1503.6845,
+"other_income": 9.4756,
+"ebitda": 365.2452,
+"facts": {
+"RevenueFromOperations": 1503.6845,
+"OtherIncome": 9.4756,
+"FinanceCosts": 30.4549,
+"DepreciationDepletionAndAmortisationExpense": 43.1313,
+"ProfitBeforeExceptionalItemsAndTax": 301.1346,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1902
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-12T20:54:56",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1510533_12082025085456_WEB.xml",
+"revenue": 1542.2745,
+"other_income": 6.304,
+"ebitda": 134.249,
+"facts": {
+"RevenueFromOperations": 1542.2745,
+"OtherIncome": 6.304,
+"FinanceCosts": 33.6682,
+"DepreciationDepletionAndAmortisationExpense": 43.705,
+"ProfitBeforeExceptionalItemsAndTax": 63.1798,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1902
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-11T22:42:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1571843_11112025104212_WEB.xml",
+"revenue": 1670.7634,
+"other_income": 8.7341,
+"ebitda": 120.4012,
+"facts": {
+"RevenueFromOperations": 1670.7634,
+"OtherIncome": 8.7341,
+"FinanceCosts": 14.2311,
+"DepreciationDepletionAndAmortisationExpense": 44.3161,
+"ProfitBeforeExceptionalItemsAndTax": 70.5881,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.1944
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-10T19:36:22",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1622855_10022026073624_WEB.xml",
+"revenue": 1454.118,
+"other_income": 9.5316,
+"ebitda": 201.84240000000003,
+"facts": {
+"RevenueFromOperations": 1454.118,
+"OtherIncome": 9.5316,
+"FinanceCosts": 3.7605,
+"DepreciationDepletionAndAmortisationExpense": 44.4532,
+"ProfitBeforeExceptionalItemsAndTax": 163.1603,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.195
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-15T22:28:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668151_15052026102824_WEB.xml",
+"revenue": 1603.9906,
+"other_income": 12.2429,
+"ebitda": 284.786,
+"facts": {
+"RevenueFromOperations": 1603.9906,
+"OtherIncome": 12.2429,
+"FinanceCosts": 25.5647,
+"DepreciationDepletionAndAmortisationExpense": 44.6976,
+"ProfitBeforeExceptionalItemsAndTax": 226.7666,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 20.195
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-11T19:24:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1712100_11082026072414_WEB.xml",
+"revenue": 1636.793,
+"other_income": 14.91,
+"ebitda": 113.9272,
+"facts": {
+"RevenueFromOperations": 1636.793,
+"OtherIncome": 14.91,
+"FinanceCosts": 32.484,
+"DepreciationDepletionAndAmortisationExpense": 44.31,
+"ProfitBeforeExceptionalItemsAndTax": 52.0432,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 21.1267
+}
+},
+{
+"symbol": "BALRAMCHIN",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-04T22:13:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1753263_04112026101336_WEB.xml",
+"revenue": 1876.2811,
+"other_income": 33.5671,
+"ebitda": 171.4003,
+"facts": {
+"RevenueFromOperations": 1876.2811,
+"OtherIncome": 33.5671,
+"FinanceCosts": 15.9071,
+"DepreciationDepletionAndAmortisationExpense": 44.9307,
+"ProfitBeforeExceptionalItemsAndTax": 144.1296,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 21.1597
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

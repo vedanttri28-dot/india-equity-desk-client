@@ -1,0 +1,118 @@
+{
+"fetched_at": "2026-12-19",
+"symbol": "LGEINDIA",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "LGEINDIA",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-13T19:53:52",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1574177_13112025075352_WEB.xml",
+"basis": "standalone",
+"revenue": 6174.028,
+"other_income": 79.779,
+"ebitda": 547.5630000000001,
+"facts": {
+"RevenueFromOperations": 6174.028,
+"OtherIncome": 79.779,
+"FinanceCosts": 8.993,
+"DepreciationDepletionAndAmortisationExpense": 93.494,
+"ProfitBeforeExceptionalItemsAndTax": 524.855,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 678.772
+}
+},
+{
+"symbol": "LGEINDIA",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-11T19:51:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1623646_11022026075106_WEB.xml",
+"basis": "standalone",
+"revenue": 4114.394,
+"other_income": 75.651,
+"ebitda": 196.087,
+"facts": {
+"RevenueFromOperations": 4114.394,
+"OtherIncome": 75.651,
+"FinanceCosts": 9.317,
+"DepreciationDepletionAndAmortisationExpense": 110.736,
+"ProfitBeforeExceptionalItemsAndTax": 151.685,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 678.772
+}
+},
+{
+"symbol": "LGEINDIA",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-21T20:21:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670935_21052026082108_WEB.xml",
+"basis": "standalone",
+"revenue": 8053.552,
+"other_income": 101.066,
+"ebitda": 945.357,
+"facts": {
+"RevenueFromOperations": 8053.552,
+"OtherIncome": 101.066,
+"FinanceCosts": 13.771,
+"DepreciationDepletionAndAmortisationExpense": 101.636,
+"ProfitBeforeExceptionalItemsAndTax": 931.016,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 678.772
+}
+},
+{
+"symbol": "LGEINDIA",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-13T18:27:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1713795_13082026062700_WEB.xml",
+"basis": "standalone",
+"revenue": 7233.35,
+"other_income": 94.735,
+"ebitda": 904.28,
+"facts": {
+"RevenueFromOperations": 7233.35,
+"OtherIncome": 94.735,
+"FinanceCosts": 9.136,
+"DepreciationDepletionAndAmortisationExpense": 111.807,
+"ProfitBeforeExceptionalItemsAndTax": 878.072,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 678.772
+}
+},
+{
+"symbol": "LGEINDIA",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-05T15:28:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1753494_05112026032810_WEB.xml",
+"basis": "standalone",
+"revenue": 7380.045,
+"other_income": 85.555,
+"ebitda": 700.865,
+"facts": {
+"RevenueFromOperations": 7380.045,
+"OtherIncome": 85.555,
+"FinanceCosts": 9.033,
+"DepreciationDepletionAndAmortisationExpense": 122.719,
+"ProfitBeforeExceptionalItemsAndTax": 654.668,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 678.772
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

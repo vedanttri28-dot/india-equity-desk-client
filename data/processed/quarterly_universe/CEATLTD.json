@@ -1,0 +1,371 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "CEATLTD",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "CEATLTD",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-08T12:25:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_845531_5560_08112022122531_WEB.xml",
+"revenue": 2894.48,
+"other_income": 9.77,
+"ebitda": 203.14,
+"facts": {
+"RevenueFromOperations": 2894.48,
+"OtherIncome": 9.77,
+"FinanceCosts": 57.72,
+"DepreciationDepletionAndAmortisationExpense": 115.12,
+"ProfitBeforeExceptionalItemsAndTax": 40.07,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-01-25T18:55:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_87919_779187_25012023065537_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-04T21:57:46",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91206_837552_04052023095746.xml",
+"revenue": 2874.82,
+"other_income": 2.39,
+"ebitda": 367.81,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2874.82,
+"OtherIncome": 2.39,
+"FinanceCosts": 66.57,
+"DepreciationDepletionAndAmortisationExpense": 125.3,
+"ProfitBeforeExceptionalItemsAndTax": 178.33,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-25T19:38:52",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_94521_900086_25072023073851.xml",
+"revenue": 2935.17,
+"other_income": 3.25,
+"ebitda": 387.09999999999997,
+"facts": {
+"RevenueFromOperations": 2935.17,
+"OtherIncome": 3.25,
+"FinanceCosts": 70.13,
+"DepreciationDepletionAndAmortisationExpense": 120.94,
+"ProfitBeforeExceptionalItemsAndTax": 199.28,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-16T20:21:22",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_97601_954608_16102023082122.xml",
+"revenue": 3053.32,
+"other_income": 10.47,
+"ebitda": 456.12,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3053.32,
+"OtherIncome": 10.47,
+"FinanceCosts": 71.72,
+"DepreciationDepletionAndAmortisationExpense": 124.49,
+"ProfitBeforeExceptionalItemsAndTax": 270.38,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 0.0
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-24T19:59:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101468_1035399_24012024075942.xml",
+"revenue": 2963.14,
+"other_income": 2.94,
+"ebitda": 417.50000000000006,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2963.14,
+"OtherIncome": 2.94,
+"FinanceCosts": 65.55,
+"DepreciationDepletionAndAmortisationExpense": 127.34,
+"ProfitBeforeExceptionalItemsAndTax": 227.55,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-03T17:35:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105237_1114819_03052024053523.xml",
+"revenue": 2991.85,
+"other_income": 3.07,
+"ebitda": 391.51,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2991.85,
+"OtherIncome": 3.07,
+"FinanceCosts": 61.66,
+"DepreciationDepletionAndAmortisationExpense": 136.06,
+"ProfitBeforeExceptionalItemsAndTax": 196.86,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-18T19:33:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109107_1192926_18072024073350.xml",
+"revenue": 3192.82,
+"other_income": 6.15,
+"ebitda": 382.88,
+"facts": {
+"RevenueFromOperations": 3192.82,
+"OtherIncome": 6.15,
+"FinanceCosts": 61.85,
+"DepreciationDepletionAndAmortisationExpense": 131.77,
+"ProfitBeforeExceptionalItemsAndTax": 195.41,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-18T17:27:22",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_112887_1278228_18102024052722.xml",
+"revenue": 3304.53,
+"other_income": 3.45,
+"ebitda": 362.28000000000003,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3304.53,
+"OtherIncome": 3.45,
+"FinanceCosts": 66.45,
+"DepreciationDepletionAndAmortisationExpense": 137.11,
+"ProfitBeforeExceptionalItemsAndTax": 162.17,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-16T15:03:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117267_1347251_16012025030302.xml",
+"revenue": 3299.9,
+"other_income": 3.43,
+"ebitda": 340.90000000000003,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3299.9,
+"OtherIncome": 3.43,
+"FinanceCosts": 75.09,
+"DepreciationDepletionAndAmortisationExpense": 141.49,
+"ProfitBeforeExceptionalItemsAndTax": 127.75,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-04-29T22:08:20",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1428465_29042025100820_WEB.xml",
+"revenue": 3420.62,
+"other_income": 4.52,
+"ebitda": 388.08000000000004,
+"facts": {
+"RevenueFromOperations": 3420.62,
+"OtherIncome": 4.52,
+"FinanceCosts": 74.4,
+"DepreciationDepletionAndAmortisationExpense": 152.32,
+"ProfitBeforeExceptionalItemsAndTax": 165.88,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-17T19:53:00",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1485923_17072025075300_WEB.xml",
+"revenue": 3529.41,
+"other_income": 4.73,
+"ebitda": 387.72999999999996,
+"facts": {
+"RevenueFromOperations": 3529.41,
+"OtherIncome": 4.73,
+"FinanceCosts": 82.05,
+"DepreciationDepletionAndAmortisationExpense": 151.37,
+"ProfitBeforeExceptionalItemsAndTax": 159.04,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-17T19:50:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1552846_17102025075049_WEB.xml",
+"revenue": 3772.65,
+"other_income": 3.86,
+"ebitda": 503.38,
+"facts": {
+"RevenueFromOperations": 3772.65,
+"OtherIncome": 3.86,
+"FinanceCosts": 86.96,
+"DepreciationDepletionAndAmortisationExpense": 173.85,
+"ProfitBeforeExceptionalItemsAndTax": 246.43,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-19T18:37:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1604714_19012026063704_WEB.xml",
+"revenue": 4157.05,
+"other_income": 6.05,
+"ebitda": 563.35,
+"facts": {
+"RevenueFromOperations": 4157.05,
+"OtherIncome": 6.05,
+"FinanceCosts": 104.96,
+"DepreciationDepletionAndAmortisationExpense": 188.14,
+"ProfitBeforeExceptionalItemsAndTax": 276.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-28T22:28:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1660712_28042026102831_WEB.xml",
+"revenue": 4218.89,
+"other_income": 25.74,
+"ebitda": 592.74,
+"facts": {
+"RevenueFromOperations": 4218.89,
+"OtherIncome": 25.74,
+"FinanceCosts": 84.65,
+"DepreciationDepletionAndAmortisationExpense": 184.07,
+"ProfitBeforeExceptionalItemsAndTax": 349.76,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.45
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-16T19:58:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1694656_16072026075812_WEB.xml",
+"revenue": 4318.0,
+"other_income": 6.0,
+"ebitda": 365.0,
+"facts": {
+"RevenueFromOperations": 4318.0,
+"OtherIncome": 6.0,
+"FinanceCosts": 146.0,
+"DepreciationDepletionAndAmortisationExpense": 186.0,
+"ProfitBeforeExceptionalItemsAndTax": 39.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.0
+}
+},
+{
+"symbol": "CEATLTD",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-14T20:37:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1738174_14102026083714_WEB.xml",
+"revenue": 4762.0,
+"other_income": 5.0,
+"ebitda": 457.0,
+"facts": {
+"RevenueFromOperations": 4762.0,
+"OtherIncome": 5.0,
+"FinanceCosts": 87.0,
+"DepreciationDepletionAndAmortisationExpense": 193.0,
+"ProfitBeforeExceptionalItemsAndTax": 182.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 40.0
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

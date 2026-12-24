@@ -1,0 +1,392 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "CGPOWER",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "CGPOWER",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-07-28T13:07:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_609915_2631_28072022130711_WEB.xml",
+"revenue": 1665.24,
+"other_income": 9.26,
+"ebitda": 192.15,
+"facts": {
+"RevenueFromOperations": 1665.24,
+"OtherIncome": 9.26,
+"FinanceCosts": 5.46,
+"DepreciationDepletionAndAmortisationExpense": 24.19,
+"ProfitBeforeExceptionalItemsAndTax": 171.76,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.42
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-10-20T12:36:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_778728_4972_20102022123624_WEB.xml",
+"revenue": 1696.27,
+"other_income": 10.73,
+"ebitda": 259.71,
+"facts": {
+"RevenueFromOperations": 1696.27,
+"OtherIncome": 10.73,
+"FinanceCosts": 4.88,
+"DepreciationDepletionAndAmortisationExpense": 24.75,
+"ProfitBeforeExceptionalItemsAndTax": 240.81,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.42
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-01-25T11:21:43",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_87776_778283_25012023112142_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.42
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-09T11:30:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91371_839253_09052023113003.xml",
+"revenue": 1902.79,
+"other_income": 14.26,
+"ebitda": 275.34000000000003,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1902.79,
+"OtherIncome": 14.26,
+"FinanceCosts": 2.48,
+"DepreciationDepletionAndAmortisationExpense": 24.7,
+"ProfitBeforeExceptionalItemsAndTax": 262.42,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.43
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-27T17:30:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_94689_901691_27072023053011.xml",
+"revenue": 1874.0,
+"other_income": 22.15,
+"ebitda": 265.39000000000004,
+"facts": {
+"RevenueFromOperations": 1874.0,
+"OtherIncome": 22.15,
+"FinanceCosts": 0.72,
+"DepreciationDepletionAndAmortisationExpense": 24.26,
+"ProfitBeforeExceptionalItemsAndTax": 262.56,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.45
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-20T16:34:56",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_97757_963140_20102023043456.xml",
+"revenue": 2001.51,
+"other_income": 17.45,
+"ebitda": 308.62000000000006,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2001.51,
+"OtherIncome": 17.45,
+"FinanceCosts": 0.36,
+"DepreciationDepletionAndAmortisationExpense": 22.86,
+"ProfitBeforeExceptionalItemsAndTax": 302.85,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.45
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-23T16:26:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101318_1033827_23012024042640.xml",
+"revenue": 1978.75,
+"other_income": 28.04,
+"ebitda": 260.73999999999995,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1978.75,
+"OtherIncome": 28.04,
+"FinanceCosts": 0.6,
+"DepreciationDepletionAndAmortisationExpense": 23.72,
+"ProfitBeforeExceptionalItemsAndTax": 264.46,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.46
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-06T16:53:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105320_1116047_06052024045313.xml",
+"revenue": 2191.72,
+"other_income": 48.11,
+"ebitda": 283.83,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2191.72,
+"OtherIncome": 48.11,
+"FinanceCosts": 0.86,
+"DepreciationDepletionAndAmortisationExpense": 24.05,
+"ProfitBeforeExceptionalItemsAndTax": 307.03,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.47
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-24T18:17:21",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109383_1201456_24072024061720.xml",
+"revenue": 2227.52,
+"other_income": 33.15,
+"ebitda": 327.09000000000003,
+"facts": {
+"RevenueFromOperations": 2227.52,
+"OtherIncome": 33.15,
+"FinanceCosts": 0.55,
+"DepreciationDepletionAndAmortisationExpense": 24.02,
+"ProfitBeforeExceptionalItemsAndTax": 335.67,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.58
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-21T17:20:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_112955_1283005_21102024052034.xml",
+"revenue": 2412.69,
+"other_income": 29.1,
+"ebitda": 294.68,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2412.69,
+"OtherIncome": 29.1,
+"FinanceCosts": 2.41,
+"DepreciationDepletionAndAmortisationExpense": 27.57,
+"ProfitBeforeExceptionalItemsAndTax": 293.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.7
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-29T13:04:22",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117955_1364192_29012025010421.xml",
+"revenue": 2515.68,
+"other_income": 33.6,
+"ebitda": 331.03999999999996,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2515.68,
+"OtherIncome": 33.6,
+"FinanceCosts": 1.38,
+"DepreciationDepletionAndAmortisationExpense": 28.4,
+"ProfitBeforeExceptionalItemsAndTax": 334.86,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.75
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-06T19:56:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1432624_06052025075605_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.78
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-24T16:24:55",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1492315_24072025042454_WEB.xml",
+"revenue": 2878.05,
+"other_income": 28.25,
+"ebitda": 381.21999999999997,
+"facts": {
+"RevenueFromOperations": 2878.05,
+"OtherIncome": 28.25,
+"FinanceCosts": 2.19,
+"DepreciationDepletionAndAmortisationExpense": 43.5,
+"ProfitBeforeExceptionalItemsAndTax": 363.78,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 305.82
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-29T23:12:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1560819_29102025111244_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 314.95
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-27T16:55:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1610601_27012026045510_WEB.xml",
+"revenue": 3175.35,
+"other_income": 76.41,
+"ebitda": 397.32000000000005,
+"facts": {
+"RevenueFromOperations": 3175.35,
+"OtherIncome": 76.41,
+"FinanceCosts": 3.52,
+"DepreciationDepletionAndAmortisationExpense": 50.67,
+"ProfitBeforeExceptionalItemsAndTax": 419.54,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 314.98
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-06T22:00:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664267_06052026100014_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 314.99
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-25T09:05:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1701362_25072026090516_WEB.xml",
+"revenue": 3280.81,
+"other_income": 83.58,
+"ebitda": 397.28000000000003,
+"facts": {
+"RevenueFromOperations": 3280.81,
+"OtherIncome": 83.58,
+"FinanceCosts": 3.51,
+"DepreciationDepletionAndAmortisationExpense": 54.47,
+"ProfitBeforeExceptionalItemsAndTax": 422.88,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 315.0
+}
+},
+{
+"symbol": "CGPOWER",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-23T19:10:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1744976_23102026071034_WEB.xml",
+"revenue": 3801.54,
+"other_income": 81.71,
+"ebitda": 539.58,
+"facts": {
+"RevenueFromOperations": 3801.54,
+"OtherIncome": 81.71,
+"FinanceCosts": 4.34,
+"DepreciationDepletionAndAmortisationExpense": 57.73,
+"ProfitBeforeExceptionalItemsAndTax": 559.22,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 315.1
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

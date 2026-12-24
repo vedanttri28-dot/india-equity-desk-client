@@ -1,0 +1,393 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "BATAINDIA",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-12T13:14:58",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_655485_2351_12082022131458_WEB.xml",
+"revenue": 943.018,
+"other_income": 9.291,
+"ebitda": 244.67200000000003,
+"facts": {
+"RevenueFromOperations": 943.018,
+"OtherIncome": 9.291,
+"FinanceCosts": 24.904,
+"DepreciationDepletionAndAmortisationExpense": 69.33,
+"ProfitBeforeExceptionalItemsAndTax": 159.729,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-11T17:52:47",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_861282_4692_11112022175247_WEB.xml",
+"revenue": 829.755,
+"other_income": 11.864,
+"ebitda": 160.93280000000001,
+"facts": {
+"RevenueFromOperations": 829.755,
+"OtherIncome": 11.864,
+"FinanceCosts": 27.167,
+"DepreciationDepletionAndAmortisationExpense": 73.5746,
+"ProfitBeforeExceptionalItemsAndTax": 72.0552,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-14T20:45:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_90341_795161_14022023084514.xml",
+"revenue": 900.21,
+"other_income": 7.594,
+"ebitda": 206.122,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 900.21,
+"OtherIncome": 7.594,
+"FinanceCosts": 28.576,
+"DepreciationDepletionAndAmortisationExpense": 75.384,
+"ProfitBeforeExceptionalItemsAndTax": 109.756,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-19T16:49:58",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_92099_846919_19052023044958.xml",
+"revenue": 778.585,
+"other_income": 9.937,
+"ebitda": 182.06,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 778.585,
+"OtherIncome": 9.937,
+"FinanceCosts": 27.205,
+"DepreciationDepletionAndAmortisationExpense": 76.495,
+"ProfitBeforeExceptionalItemsAndTax": 88.297,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-09T20:14:22",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95959_912463_09082023081422.xml",
+"revenue": 958.149,
+"other_income": 13.272,
+"ebitda": 239.516,
+"facts": {
+"RevenueFromOperations": 958.149,
+"OtherIncome": 13.272,
+"FinanceCosts": 28.136,
+"DepreciationDepletionAndAmortisationExpense": 81.088,
+"ProfitBeforeExceptionalItemsAndTax": 143.564,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-09T15:31:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_99817_982570_09112023033134.xml",
+"revenue": 819.118,
+"other_income": 15.499,
+"ebitda": 181.65200000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 819.118,
+"OtherIncome": 15.499,
+"FinanceCosts": 28.441,
+"DepreciationDepletionAndAmortisationExpense": 81.706,
+"ProfitBeforeExceptionalItemsAndTax": 87.004,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-01T21:51:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_102050_1042137_01022024095108.xml",
+"revenue": 903.472,
+"other_income": 11.051,
+"ebitda": 182.442,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 903.472,
+"OtherIncome": 11.051,
+"FinanceCosts": 29.464,
+"DepreciationDepletionAndAmortisationExpense": 85.994,
+"ProfitBeforeExceptionalItemsAndTax": 78.035,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-30T18:39:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_108319_1148495_30052024063915.xml",
+"revenue": 797.871,
+"other_income": 21.895,
+"ebitda": 182.291,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 797.871,
+"OtherIncome": 21.895,
+"FinanceCosts": 30.964,
+"DepreciationDepletionAndAmortisationExpense": 90.293,
+"ProfitBeforeExceptionalItemsAndTax": 82.929,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-07T16:06:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110627_1215372_07082024040609.xml",
+"revenue": 944.634,
+"other_income": 16.235,
+"ebitda": 184.94799999999998,
+"facts": {
+"RevenueFromOperations": 944.634,
+"OtherIncome": 16.235,
+"FinanceCosts": 30.81,
+"DepreciationDepletionAndAmortisationExpense": 87.207,
+"ProfitBeforeExceptionalItemsAndTax": 83.166,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-05T16:07:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_114145_1297177_05112024040737.xml",
+"revenue": 837.144,
+"other_income": 17.185,
+"ebitda": 174.596,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 837.144,
+"OtherIncome": 17.185,
+"FinanceCosts": 31.792,
+"DepreciationDepletionAndAmortisationExpense": 90.214,
+"ProfitBeforeExceptionalItemsAndTax": 69.775,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-10T21:19:54",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_119489_1377326_10022025091953.xml",
+"revenue": 918.794,
+"other_income": 9.864,
+"ebitda": 199.518,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 918.794,
+"OtherIncome": 9.864,
+"FinanceCosts": 31.114,
+"DepreciationDepletionAndAmortisationExpense": 90.179,
+"ProfitBeforeExceptionalItemsAndTax": 88.089,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-29T01:09:21",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456068_29052025010921_WEB.xml",
+"revenue": 788.214,
+"other_income": 22.295,
+"ebitda": 178.344,
+"facts": {
+"RevenueFromOperations": 788.214,
+"OtherIncome": 22.295,
+"FinanceCosts": 34.759,
+"DepreciationDepletionAndAmortisationExpense": 103.701,
+"ProfitBeforeExceptionalItemsAndTax": 62.179,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-11T21:29:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1509024_11082025092914_WEB.xml",
+"revenue": 941.854,
+"other_income": 16.985,
+"ebitda": 198.81900000000002,
+"facts": {
+"RevenueFromOperations": 941.854,
+"OtherIncome": 16.985,
+"FinanceCosts": 34.867,
+"DepreciationDepletionAndAmortisationExpense": 106.09,
+"ProfitBeforeExceptionalItemsAndTax": 74.847,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-27T23:31:33",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1558167_27102025113133_WEB.xml",
+"revenue": 801.334,
+"other_income": 21.426,
+"ebitda": 144.94100000000003,
+"facts": {
+"RevenueFromOperations": 801.334,
+"OtherIncome": 21.426,
+"FinanceCosts": 33.828,
+"DepreciationDepletionAndAmortisationExpense": 104.977,
+"ProfitBeforeExceptionalItemsAndTax": 27.562,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-09T22:30:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1622111_09022026103001_WEB.xml",
+"revenue": 944.681,
+"other_income": 21.042,
+"ebitda": 212.044,
+"facts": {
+"RevenueFromOperations": 944.681,
+"OtherIncome": 21.042,
+"FinanceCosts": 32.289,
+"DepreciationDepletionAndAmortisationExpense": 104.0,
+"ProfitBeforeExceptionalItemsAndTax": 96.797,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-27T23:39:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674638_27052026113910_WEB.xml",
+"revenue": 827.626,
+"other_income": 19.754,
+"ebitda": 150.737,
+"facts": {
+"RevenueFromOperations": 827.626,
+"OtherIncome": 19.754,
+"FinanceCosts": 33.625,
+"DepreciationDepletionAndAmortisationExpense": 105.001,
+"ProfitBeforeExceptionalItemsAndTax": 31.865,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-11T21:32:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1712241_11082026093430_WEB.xml",
+"revenue": 978.947,
+"other_income": 18.033,
+"ebitda": 203.96699999999998,
+"facts": {
+"RevenueFromOperations": 978.947,
+"OtherIncome": 18.033,
+"FinanceCosts": 32.711,
+"DepreciationDepletionAndAmortisationExpense": 103.394,
+"ProfitBeforeExceptionalItemsAndTax": 85.895,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+},
+{
+"symbol": "BATAINDIA",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-03T21:37:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1752308_03112026093720_WEB.xml",
+"revenue": 861.782,
+"other_income": 18.055,
+"ebitda": 143.851,
+"facts": {
+"RevenueFromOperations": 861.782,
+"OtherIncome": 18.055,
+"FinanceCosts": 32.424,
+"DepreciationDepletionAndAmortisationExpense": 104.786,
+"ProfitBeforeExceptionalItemsAndTax": 24.696,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 64.264
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

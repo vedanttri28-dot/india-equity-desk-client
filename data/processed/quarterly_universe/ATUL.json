@@ -1,0 +1,328 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ATUL",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ATUL",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-07-26T15:48:32",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_605009_2325_26072022154832_WEB.xml",
+"revenue": 1476.85,
+"other_income": 35.94,
+"ebitda": 232.95,
+"facts": {
+"RevenueFromOperations": 1476.85,
+"OtherIncome": 35.94,
+"FinanceCosts": 1.57,
+"DepreciationDepletionAndAmortisationExpense": 47.29,
+"ProfitBeforeExceptionalItemsAndTax": 220.03,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.51
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-10-22T08:44:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_789354_4666_22102022084451_WEB.xml",
+"revenue": 1487.27,
+"other_income": 31.86,
+"ebitda": 220.27999999999997,
+"facts": {
+"RevenueFromOperations": 1487.27,
+"OtherIncome": 31.86,
+"FinanceCosts": 1.94,
+"DepreciationDepletionAndAmortisationExpense": 49.07,
+"ProfitBeforeExceptionalItemsAndTax": 201.13,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.51
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-04-28T16:34:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_90962_834549_28042023043449.xml",
+"revenue": 1195.15,
+"other_income": 24.21,
+"ebitda": 149.36999999999998,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1195.15,
+"OtherIncome": 24.21,
+"FinanceCosts": 2.19,
+"DepreciationDepletionAndAmortisationExpense": 51.07,
+"ProfitBeforeExceptionalItemsAndTax": 120.32,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.51
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-20T16:20:59",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_97755_963038_20102023042059.xml",
+"revenue": 1193.71,
+"other_income": 22.13,
+"ebitda": 155.19,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1193.71,
+"OtherIncome": 22.13,
+"FinanceCosts": 1.86,
+"DepreciationDepletionAndAmortisationExpense": 53.99,
+"ProfitBeforeExceptionalItemsAndTax": 121.47,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.51
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-01-19T16:00:30",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101186_1029349_19012024040030.xml",
+"revenue": 1137.8,
+"other_income": 15.0,
+"ebitda": 151.68,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1137.8,
+"OtherIncome": 15.0,
+"FinanceCosts": 2.12,
+"DepreciationDepletionAndAmortisationExpense": 61.21,
+"ProfitBeforeExceptionalItemsAndTax": 103.35,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.44
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-19T15:41:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109134_1194401_19072024034115.xml",
+"revenue": 1322.05,
+"other_income": 13.04,
+"ebitda": 223.23,
+"facts": {
+"RevenueFromOperations": 1322.05,
+"OtherIncome": 13.04,
+"FinanceCosts": 5.38,
+"DepreciationDepletionAndAmortisationExpense": 76.58,
+"ProfitBeforeExceptionalItemsAndTax": 154.31,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.44
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-25T15:13:58",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113313_1288244_25102024031358.xml",
+"revenue": 1392.83,
+"other_income": 31.52,
+"ebitda": 242.74000000000004,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1392.83,
+"OtherIncome": 31.52,
+"FinanceCosts": 8.89,
+"DepreciationDepletionAndAmortisationExpense": 77.54,
+"ProfitBeforeExceptionalItemsAndTax": 187.83,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.44
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-25T14:01:45",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117707_1361174_25012025020145.xml",
+"revenue": 1416.83,
+"other_income": 15.77,
+"ebitda": 224.05999999999997,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1416.83,
+"OtherIncome": 15.77,
+"FinanceCosts": 4.29,
+"DepreciationDepletionAndAmortisationExpense": 80.99,
+"ProfitBeforeExceptionalItemsAndTax": 154.55,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.44
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-04-25T15:21:48",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1424665_25042025032147_WEB.xml",
+"revenue": 1451.64,
+"other_income": 48.7,
+"ebitda": 222.93,
+"facts": {
+"RevenueFromOperations": 1451.64,
+"OtherIncome": 48.7,
+"FinanceCosts": 5.42,
+"DepreciationDepletionAndAmortisationExpense": 81.71,
+"ProfitBeforeExceptionalItemsAndTax": 184.5,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.44
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-18T15:03:45",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1486438_18072025030345_WEB.xml",
+"revenue": 1478.0,
+"other_income": 26.24,
+"ebitda": 235.5,
+"facts": {
+"RevenueFromOperations": 1478.0,
+"OtherIncome": 26.24,
+"FinanceCosts": 4.54,
+"DepreciationDepletionAndAmortisationExpense": 82.04,
+"ProfitBeforeExceptionalItemsAndTax": 175.16,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.44
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-17T15:57:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1551863_17102025035733_WEB.xml",
+"revenue": 1551.85,
+"other_income": 48.5,
+"ebitda": 267.49,
+"facts": {
+"RevenueFromOperations": 1551.85,
+"OtherIncome": 48.5,
+"FinanceCosts": 4.89,
+"DepreciationDepletionAndAmortisationExpense": 81.0,
+"ProfitBeforeExceptionalItemsAndTax": 230.1,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.44
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-23T15:13:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1609032_23012026031306_WEB.xml",
+"revenue": 1573.62,
+"other_income": 38.59,
+"ebitda": 247.05999999999997,
+"facts": {
+"RevenueFromOperations": 1573.62,
+"OtherIncome": 38.59,
+"FinanceCosts": 3.7,
+"DepreciationDepletionAndAmortisationExpense": 79.8,
+"ProfitBeforeExceptionalItemsAndTax": 202.15,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.44
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-24T17:20:18",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1658542_24042026052020_WEB.xml",
+"revenue": 1670.07,
+"other_income": 89.57,
+"ebitda": 280.74000000000007,
+"facts": {
+"RevenueFromOperations": 1670.07,
+"OtherIncome": 89.57,
+"FinanceCosts": 4.3,
+"DepreciationDepletionAndAmortisationExpense": 79.29,
+"ProfitBeforeExceptionalItemsAndTax": 286.72,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.44
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-25T12:24:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1701413_25072026122404_WEB.xml",
+"revenue": 1847.95,
+"other_income": 33.31,
+"ebitda": 393.54,
+"facts": {
+"RevenueFromOperations": 1847.95,
+"OtherIncome": 33.31,
+"FinanceCosts": 4.02,
+"DepreciationDepletionAndAmortisationExpense": 78.09,
+"ProfitBeforeExceptionalItemsAndTax": 344.74,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.44
+}
+},
+{
+"symbol": "ATUL",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-23T18:55:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1744960_23102026065526_WEB.xml",
+"revenue": 1877.04,
+"other_income": 48.4,
+"ebitda": 246.64000000000001,
+"facts": {
+"RevenueFromOperations": 1877.04,
+"OtherIncome": 48.4,
+"FinanceCosts": 3.99,
+"DepreciationDepletionAndAmortisationExpense": 78.14,
+"ProfitBeforeExceptionalItemsAndTax": 212.91,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 29.44
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

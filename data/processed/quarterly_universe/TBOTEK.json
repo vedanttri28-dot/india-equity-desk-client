@@ -1,0 +1,253 @@
+{
+"fetched_at": "2026-12-20",
+"symbol": "TBOTEK",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "TBOTEK",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-31T14:37:51",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_108510_1150176_31052024023750.xml",
+"basis": "consolidated",
+"revenue": 369.066,
+"other_income": 6.846,
+"ebitda": 65.57,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 369.066,
+"OtherIncome": 6.846,
+"FinanceCosts": 4.115,
+"DepreciationDepletionAndAmortisationExpense": 15.013,
+"ProfitBeforeExceptionalItemsAndTax": 53.288,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 271.762,
+"paid_up_capital": 10.424
+}
+},
+{
+"symbol": "TBOTEK",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-13T19:39:43",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_111905_1224282_13082024073942.xml",
+"basis": "consolidated",
+"revenue": 418.464,
+"other_income": 15.453,
+"ebitda": 78.64,
+"facts": {
+"RevenueFromOperations": 418.464,
+"OtherIncome": 15.453,
+"FinanceCosts": 6.218,
+"DepreciationDepletionAndAmortisationExpense": 12.36,
+"ProfitBeforeExceptionalItemsAndTax": 75.515,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 320.656,
+"paid_up_capital": 10.859
+}
+},
+{
+"symbol": "TBOTEK",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-13T13:02:54",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_115474_1307840_13112024010253.xml",
+"basis": "consolidated",
+"revenue": 450.692,
+"other_income": 7.029,
+"ebitda": 82.905,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 450.692,
+"OtherIncome": 7.029,
+"FinanceCosts": 5.953,
+"DepreciationDepletionAndAmortisationExpense": 12.707,
+"ProfitBeforeExceptionalItemsAndTax": 71.274,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 357.104,
+"paid_up_capital": 10.859
+}
+},
+{
+"symbol": "TBOTEK",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-13T11:45:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_120116_1381093_13022025114503.xml",
+"basis": "consolidated",
+"revenue": 422.188,
+"other_income": 16.574,
+"ebitda": 55.29100000000001,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 422.188,
+"OtherIncome": 16.574,
+"FinanceCosts": 5.712,
+"DepreciationDepletionAndAmortisationExpense": 12.927,
+"ProfitBeforeExceptionalItemsAndTax": 53.226,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 337.447,
+"paid_up_capital": 10.859
+}
+},
+{
+"symbol": "TBOTEK",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-22T21:56:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448016_22052025095640_WEB.xml",
+"basis": "consolidated",
+"revenue": 446.129,
+"other_income": 16.407,
+"ebitda": 64.72000000000001,
+"facts": {
+"RevenueFromOperations": 446.129,
+"OtherIncome": 16.407,
+"FinanceCosts": 5.394,
+"DepreciationDepletionAndAmortisationExpense": 13.888,
+"ProfitBeforeExceptionalItemsAndTax": 61.845,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 356.427,
+"paid_up_capital": 10.859
+}
+},
+{
+"symbol": "TBOTEK",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-04T17:30:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1501869_04082025053003_WEB.xml",
+"basis": "consolidated",
+"revenue": 511.278,
+"other_income": 12.727,
+"ebitda": 74.073,
+"facts": {
+"RevenueFromOperations": 511.278,
+"OtherIncome": 12.727,
+"FinanceCosts": 5.264,
+"DepreciationDepletionAndAmortisationExpense": 13.964,
+"ProfitBeforeExceptionalItemsAndTax": 67.572,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 422.643,
+"paid_up_capital": 10.859
+}
+},
+{
+"symbol": "TBOTEK",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-03T22:49:33",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1564292_03112025104933_WEB.xml",
+"basis": "consolidated",
+"revenue": 567.51,
+"other_income": 15.188,
+"ebitda": 88.059,
+"facts": {
+"RevenueFromOperations": 567.51,
+"OtherIncome": 15.188,
+"FinanceCosts": 8.872,
+"DepreciationDepletionAndAmortisationExpense": 16.149,
+"ProfitBeforeExceptionalItemsAndTax": 78.226,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 479.458,
+"paid_up_capital": 10.859
+}
+},
+{
+"symbol": "TBOTEK",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-11T18:49:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1623553_11022026064924_WEB.xml",
+"basis": "consolidated",
+"revenue": 784.332,
+"other_income": 12.343,
+"ebitda": 100.37899999999999,
+"facts": {
+"RevenueFromOperations": 784.332,
+"OtherIncome": 12.343,
+"FinanceCosts": 14.893,
+"DepreciationDepletionAndAmortisationExpense": 26.41,
+"ProfitBeforeExceptionalItemsAndTax": 71.419,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 661.431,
+"paid_up_capital": 10.859
+}
+},
+{
+"symbol": "TBOTEK",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-28T20:05:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675326_28052026080508_WEB.xml",
+"basis": "consolidated",
+"revenue": 814.36,
+"other_income": 12.787,
+"ebitda": 105.342,
+"facts": {
+"RevenueFromOperations": 814.36,
+"OtherIncome": 12.787,
+"FinanceCosts": 14.55,
+"DepreciationDepletionAndAmortisationExpense": 29.905,
+"ProfitBeforeExceptionalItemsAndTax": 73.674,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 675.707,
+"paid_up_capital": 10.859
+}
+},
+{
+"symbol": "TBOTEK",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-29T19:15:45",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1704439_29072026071545_WEB.xml",
+"basis": "consolidated",
+"revenue": 925.78,
+"other_income": 12.897,
+"ebitda": 138.01300000000003,
+"facts": {
+"RevenueFromOperations": 925.78,
+"OtherIncome": 12.897,
+"FinanceCosts": 14.578,
+"DepreciationDepletionAndAmortisationExpense": 33.039,
+"ProfitBeforeExceptionalItemsAndTax": 103.293,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 799.736,
+"paid_up_capital": 10.859
+}
+},
+{
+"symbol": "TBOTEK",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-02T22:39:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1751559_02112026103924_WEB.xml",
+"basis": "consolidated",
+"revenue": 865.626,
+"other_income": 14.763,
+"ebitda": 135.714,
+"facts": {
+"RevenueFromOperations": 865.626,
+"OtherIncome": 14.763,
+"FinanceCosts": 16.962,
+"DepreciationDepletionAndAmortisationExpense": 33.837,
+"ProfitBeforeExceptionalItemsAndTax": 99.678,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 745.264,
+"paid_up_capital": 10.859
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

@@ -1,0 +1,392 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "CARBORUNIV",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-02T12:51:47",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_621161_2354_02082022125147_WEB.xml",
+"revenue": 1139.83,
+"other_income": 24.87,
+"ebitda": 127.46999999999997,
+"facts": {
+"RevenueFromOperations": 1139.83,
+"OtherIncome": 24.87,
+"FinanceCosts": 4.46,
+"DepreciationDepletionAndAmortisationExpense": 42.83,
+"ProfitBeforeExceptionalItemsAndTax": 105.05,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 18.99
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-10-29T13:56:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_810550_4695_29102022135644_WEB.xml",
+"revenue": 1127.77,
+"other_income": 8.04,
+"ebitda": 163.03,
+"facts": {
+"RevenueFromOperations": 1127.77,
+"OtherIncome": 8.04,
+"FinanceCosts": 5.05,
+"DepreciationDepletionAndAmortisationExpense": 44.5,
+"ProfitBeforeExceptionalItemsAndTax": 121.52,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 18.99
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-01T13:39:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88244_782631_01022023013917_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 18.99
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-09T16:18:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91399_839480_09052023041806.xml",
+"revenue": 1199.62,
+"other_income": 19.81,
+"ebitda": 190.32999999999998,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1199.62,
+"OtherIncome": 19.81,
+"FinanceCosts": 7.2,
+"DepreciationDepletionAndAmortisationExpense": 52.69,
+"ProfitBeforeExceptionalItemsAndTax": 150.25,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 18.99
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-03T13:07:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95181_906907_03082023010707.xml",
+"revenue": 1203.22,
+"other_income": 30.91,
+"ebitda": 169.41,
+"facts": {
+"RevenueFromOperations": 1203.22,
+"OtherIncome": 30.91,
+"FinanceCosts": 5.16,
+"DepreciationDepletionAndAmortisationExpense": 45.74,
+"ProfitBeforeExceptionalItemsAndTax": 149.42,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 18.99
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-10-27T21:58:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_98100_969676_27102023095848.xml",
+"revenue": 1146.34,
+"other_income": 19.64,
+"ebitda": 167.52000000000004,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1146.34,
+"OtherIncome": 19.64,
+"FinanceCosts": 4.87,
+"DepreciationDepletionAndAmortisationExpense": 45.86,
+"ProfitBeforeExceptionalItemsAndTax": 136.43,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.0
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-01T12:21:48",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_101953_1041138_01022024122147.xml",
+"revenue": 1151.44,
+"other_income": 13.56,
+"ebitda": 192.47,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1151.44,
+"OtherIncome": 13.56,
+"FinanceCosts": 4.72,
+"DepreciationDepletionAndAmortisationExpense": 48.16,
+"ProfitBeforeExceptionalItemsAndTax": 153.15,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.01
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-04T14:07:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105275_1115344_04052024020705.xml",
+"revenue": 1201.19,
+"other_income": 12.54,
+"ebitda": 209.43,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1201.19,
+"OtherIncome": 12.54,
+"FinanceCosts": 3.59,
+"DepreciationDepletionAndAmortisationExpense": 50.99,
+"ProfitBeforeExceptionalItemsAndTax": 167.39,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.03
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-07-31T12:23:43",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_109889_1207436_31072024122343.xml",
+"revenue": 1197.54,
+"other_income": 7.02,
+"ebitda": 193.57,
+"facts": {
+"RevenueFromOperations": 1197.54,
+"OtherIncome": 7.02,
+"FinanceCosts": 3.31,
+"DepreciationDepletionAndAmortisationExpense": 51.41,
+"ProfitBeforeExceptionalItemsAndTax": 145.87,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.03
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-30T21:12:36",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_114060_1294919_30102024091235.xml",
+"revenue": 1224.12,
+"other_income": 11.33,
+"ebitda": 194.95,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1224.12,
+"OtherIncome": 11.33,
+"FinanceCosts": 3.68,
+"DepreciationDepletionAndAmortisationExpense": 51.96,
+"ProfitBeforeExceptionalItemsAndTax": 150.64,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.03
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-14T15:03:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_120511_1383806_14022025030324.xml",
+"revenue": 1255.45,
+"other_income": 16.38,
+"ebitda": 176.98999999999998,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1255.45,
+"OtherIncome": 16.38,
+"FinanceCosts": 3.85,
+"DepreciationDepletionAndAmortisationExpense": 52.6,
+"ProfitBeforeExceptionalItemsAndTax": 136.92,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.04
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-12T23:17:45",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436839_12052025111745_WEB.xml",
+"revenue": 1217.12,
+"other_income": 6.26,
+"ebitda": 146.29000000000002,
+"facts": {
+"RevenueFromOperations": 1217.12,
+"OtherIncome": 6.26,
+"FinanceCosts": 3.13,
+"DepreciationDepletionAndAmortisationExpense": 56.06,
+"ProfitBeforeExceptionalItemsAndTax": 93.36,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.04
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-07T16:31:39",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1505173_07082025043139_WEB.xml",
+"revenue": 1219.02,
+"other_income": 18.73,
+"ebitda": 121.24999999999999,
+"facts": {
+"RevenueFromOperations": 1219.02,
+"OtherIncome": 18.73,
+"FinanceCosts": 3.49,
+"DepreciationDepletionAndAmortisationExpense": 58.89,
+"ProfitBeforeExceptionalItemsAndTax": 77.6,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.04
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-30T18:29:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1561834_30102025062950_WEB.xml",
+"revenue": 1298.08,
+"other_income": 16.89,
+"ebitda": 156.40999999999997,
+"facts": {
+"RevenueFromOperations": 1298.08,
+"OtherIncome": 16.89,
+"FinanceCosts": 4.43,
+"DepreciationDepletionAndAmortisationExpense": 62.23,
+"ProfitBeforeExceptionalItemsAndTax": 106.64,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.04
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-29T19:29:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1613658_29012026072917_WEB.xml",
+"revenue": 1290.86,
+"other_income": 13.3,
+"ebitda": 157.1,
+"facts": {
+"RevenueFromOperations": 1290.86,
+"OtherIncome": 13.3,
+"FinanceCosts": 4.59,
+"DepreciationDepletionAndAmortisationExpense": 61.14,
+"ProfitBeforeExceptionalItemsAndTax": 104.67,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.05
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-14T21:23:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667404_14052026092308_WEB.xml",
+"revenue": 1398.35,
+"other_income": 22.73,
+"ebitda": 144.17000000000002,
+"facts": {
+"RevenueFromOperations": 1398.35,
+"OtherIncome": 22.73,
+"FinanceCosts": 6.25,
+"DepreciationDepletionAndAmortisationExpense": 64.53,
+"ProfitBeforeExceptionalItemsAndTax": 96.12,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.05
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-07T17:35:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1709909_07082026053525_WEB.xml",
+"revenue": 1426.63,
+"other_income": 44.7,
+"ebitda": 135.10000000000002,
+"facts": {
+"RevenueFromOperations": 1426.63,
+"OtherIncome": 44.7,
+"FinanceCosts": 5.8,
+"DepreciationDepletionAndAmortisationExpense": 65.51,
+"ProfitBeforeExceptionalItemsAndTax": 108.49,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.05
+}
+},
+{
+"symbol": "CARBORUNIV",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-02T20:29:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1751480_02112026082949_WEB.xml",
+"revenue": 1469.05,
+"other_income": 18.38,
+"ebitda": 184.14,
+"facts": {
+"RevenueFromOperations": 1469.05,
+"OtherIncome": 18.38,
+"FinanceCosts": 6.57,
+"DepreciationDepletionAndAmortisationExpense": 64.33,
+"ProfitBeforeExceptionalItemsAndTax": 131.62,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 19.05
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

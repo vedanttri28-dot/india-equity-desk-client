@@ -1,0 +1,155 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "AEGISVOPAK",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "AEGISVOPAK",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-06-19T20:22:22",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1468699_19062025082222_WEB.xml",
+"revenue": 156.9012,
+"other_income": 14.2607,
+"ebitda": 116.3009,
+"facts": {
+"RevenueFromOperations": 156.9012,
+"OtherIncome": 14.2607,
+"FinanceCosts": 47.8971,
+"DepreciationDepletionAndAmortisationExpense": 31.6412,
+"ProfitBeforeExceptionalItemsAndTax": 51.0233,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 988.8426
+}
+},
+{
+"symbol": "AEGISVOPAK",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-07T16:59:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1505258_07082025045913_WEB.xml",
+"revenue": 164.011,
+"other_income": 9.3341,
+"ebitda": 119.9039,
+"facts": {
+"RevenueFromOperations": 164.011,
+"OtherIncome": 9.3341,
+"FinanceCosts": 30.0853,
+"DepreciationDepletionAndAmortisationExpense": 36.3448,
+"ProfitBeforeExceptionalItemsAndTax": 62.8079,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1107.9915
+}
+},
+{
+"symbol": "AEGISVOPAK",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-06T19:09:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1567257_06112025070950_WEB.xml",
+"revenue": 187.629,
+"other_income": 1.4539,
+"ebitda": 137.4471,
+"facts": {
+"RevenueFromOperations": 187.629,
+"OtherIncome": 1.4539,
+"FinanceCosts": 18.3677,
+"DepreciationDepletionAndAmortisationExpense": 49.5222,
+"ProfitBeforeExceptionalItemsAndTax": 71.0111,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1107.9915
+}
+},
+{
+"symbol": "AEGISVOPAK",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-29T19:37:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1613680_29012026073702_WEB.xml",
+"revenue": 197.4892,
+"other_income": 2.9267,
+"ebitda": 145.9039,
+"facts": {
+"RevenueFromOperations": 197.4892,
+"OtherIncome": 2.9267,
+"FinanceCosts": 19.5238,
+"DepreciationDepletionAndAmortisationExpense": 50.2072,
+"ProfitBeforeExceptionalItemsAndTax": 79.0996,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1107.9915
+}
+},
+{
+"symbol": "AEGISVOPAK",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-28T19:29:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675248_28052026072908_WEB.xml",
+"revenue": 243.4517,
+"other_income": 4.3502,
+"ebitda": 179.16629999999998,
+"facts": {
+"RevenueFromOperations": 243.4517,
+"OtherIncome": 4.3502,
+"FinanceCosts": 41.0567,
+"DepreciationDepletionAndAmortisationExpense": 55.361,
+"ProfitBeforeExceptionalItemsAndTax": 87.0988,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1107.9915
+}
+},
+{
+"symbol": "AEGISVOPAK",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-05T16:39:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1708331_05082026043923_WEB.xml",
+"revenue": 233.774,
+"other_income": 4.3599,
+"ebitda": 179.4332,
+"facts": {
+"RevenueFromOperations": 233.774,
+"OtherIncome": 4.3599,
+"FinanceCosts": 39.3396,
+"DepreciationDepletionAndAmortisationExpense": 55.4711,
+"ProfitBeforeExceptionalItemsAndTax": 88.9824,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1107.9915
+}
+},
+{
+"symbol": "AEGISVOPAK",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-26T17:00:48",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1745934_26102026050048_WEB.xml",
+"revenue": 270.8381,
+"other_income": 5.6734,
+"ebitda": 212.38850000000002,
+"facts": {
+"RevenueFromOperations": 270.8381,
+"OtherIncome": 5.6734,
+"FinanceCosts": 40.3436,
+"DepreciationDepletionAndAmortisationExpense": 58.1576,
+"ProfitBeforeExceptionalItemsAndTax": 119.5607,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 1107.9915
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

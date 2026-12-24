@@ -1,0 +1,119 @@
+{
+"fetched_at": "2026-12-20",
+"symbol": "RAILTEL",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "RAILTEL",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-10T18:42:16",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_649088_3987_10082022184216_WEB.xml",
+"basis": "consolidated",
+"revenue": 376.85,
+"other_income": 8.24,
+"ebitda": 66.95,
+"facts": {
+"RevenueFromOperations": 376.85,
+"OtherIncome": 8.24,
+"FinanceCosts": 1.09,
+"DepreciationDepletionAndAmortisationExpense": 39.58,
+"ProfitBeforeExceptionalItemsAndTax": 34.52,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 320.94
+}
+},
+{
+"symbol": "RAILTEL",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-11T10:12:55",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_856816_6469_11112022101255_WEB.xml",
+"basis": "consolidated",
+"revenue": 428.71,
+"other_income": 11.38,
+"ebitda": 100.37000000000002,
+"facts": {
+"RevenueFromOperations": 428.71,
+"OtherIncome": 11.38,
+"FinanceCosts": 1.15,
+"DepreciationDepletionAndAmortisationExpense": 36.56,
+"ProfitBeforeExceptionalItemsAndTax": 74.04,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 320.94
+}
+},
+{
+"symbol": "RAILTEL",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-01-31T19:18:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_88198_782264_31012023071807_WEB.xml",
+"basis": "consolidated",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 320.94
+}
+},
+{
+"symbol": "RAILTEL",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-17T18:45:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_91909_844950_17052023064522.xml",
+"basis": "consolidated",
+"revenue": 703.63,
+"other_income": 11.21,
+"ebitda": 98.19999999999999,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 703.63,
+"OtherIncome": 11.21,
+"FinanceCosts": 1.65,
+"DepreciationDepletionAndAmortisationExpense": 41.21,
+"ProfitBeforeExceptionalItemsAndTax": 66.55,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 320.94
+}
+},
+{
+"symbol": "RAILTEL",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-07-27T18:28:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_94713_901835_27072023062828.xml",
+"basis": "consolidated",
+"revenue": 467.61,
+"other_income": 15.12,
+"ebitda": 74.14999999999999,
+"facts": {
+"RevenueFromOperations": 467.61,
+"OtherIncome": 15.12,
+"FinanceCosts": 1.12,
+"DepreciationDepletionAndAmortisationExpense": 36.69,
+"ProfitBeforeExceptionalItemsAndTax": 51.46,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 320.94
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

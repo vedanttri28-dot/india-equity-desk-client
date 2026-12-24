@@ -1,0 +1,393 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "BRIGADE",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "BRIGADE",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-03T11:02:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_623584_3211_03082022110253_WEB.xml",
+"revenue": 902.49,
+"other_income": 17.79,
+"ebitda": 232.65,
+"facts": {
+"RevenueFromOperations": 902.49,
+"OtherIncome": 17.79,
+"FinanceCosts": 106.09,
+"DepreciationDepletionAndAmortisationExpense": 75.08,
+"ProfitBeforeExceptionalItemsAndTax": 69.27,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 90.66,
+"paid_up_capital": 230.42
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-12T19:57:47",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_866678_5550_12112022195747_WEB.xml",
+"revenue": 879.24,
+"other_income": 32.95,
+"ebitda": 216.45999999999998,
+"facts": {
+"RevenueFromOperations": 879.24,
+"OtherIncome": 32.95,
+"FinanceCosts": 109.63,
+"DepreciationDepletionAndAmortisationExpense": 77.99,
+"ProfitBeforeExceptionalItemsAndTax": 61.79,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 91.72,
+"paid_up_capital": 230.57
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-09T19:48:38",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_89254_790149_09022023074837.xml",
+"revenue": 820.31,
+"other_income": 38.32,
+"ebitda": 207.92000000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 820.31,
+"OtherIncome": 38.32,
+"FinanceCosts": 118.43,
+"DepreciationDepletionAndAmortisationExpense": 78.13,
+"ProfitBeforeExceptionalItemsAndTax": 49.68,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 101.45,
+"paid_up_capital": 230.66
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-24T19:57:47",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_92547_851310_24052023075746.xml",
+"revenue": 842.57,
+"other_income": 29.54,
+"ebitda": 201.98,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 842.57,
+"OtherIncome": 29.54,
+"FinanceCosts": 100.0,
+"DepreciationDepletionAndAmortisationExpense": 83.38,
+"ProfitBeforeExceptionalItemsAndTax": 48.14,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 110.13,
+"paid_up_capital": 230.73
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-08T18:02:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_95727_911189_08082023060242.xml",
+"revenue": 653.97,
+"other_income": 31.46,
+"ebitda": 174.80999999999997,
+"facts": {
+"RevenueFromOperations": 653.97,
+"OtherIncome": 31.46,
+"FinanceCosts": 108.12,
+"DepreciationDepletionAndAmortisationExpense": 68.11,
+"ProfitBeforeExceptionalItemsAndTax": 30.04,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 105.58,
+"paid_up_capital": 230.79
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-08T20:56:44",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_99623_981625_08112023085644.xml",
+"revenue": 1366.58,
+"other_income": 41.34,
+"ebitda": 324.77,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1366.58,
+"OtherIncome": 41.34,
+"FinanceCosts": 110.03,
+"DepreciationDepletionAndAmortisationExpense": 75.73,
+"ProfitBeforeExceptionalItemsAndTax": 180.35,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 110.0,
+"paid_up_capital": 230.85
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-06T19:53:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_102498_1046274_06022024075304.xml",
+"revenue": 1173.77,
+"other_income": 34.41,
+"ebitda": 262.03999999999996,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1173.77,
+"OtherIncome": 34.41,
+"FinanceCosts": 134.91,
+"DepreciationDepletionAndAmortisationExpense": 82.08,
+"ProfitBeforeExceptionalItemsAndTax": 79.46,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 122.87,
+"paid_up_capital": 230.93
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-28T22:10:32",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_107644_1143070_28052024101031.xml",
+"revenue": 1702.37,
+"other_income": 60.25,
+"ebitda": 432.72999999999996,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1702.37,
+"OtherIncome": 60.25,
+"FinanceCosts": 137.98,
+"DepreciationDepletionAndAmortisationExpense": 76.17,
+"ProfitBeforeExceptionalItemsAndTax": 278.83,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 129.62,
+"paid_up_capital": 231.1
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-05T19:34:32",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110410_1213200_05082024073432.xml",
+"revenue": 1077.72,
+"other_income": 35.72,
+"ebitda": 292.58000000000004,
+"facts": {
+"RevenueFromOperations": 1077.72,
+"OtherIncome": 35.72,
+"FinanceCosts": 151.94,
+"DepreciationDepletionAndAmortisationExpense": 67.92,
+"ProfitBeforeExceptionalItemsAndTax": 108.44,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 118.03,
+"paid_up_capital": 231.14
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-14T12:17:54",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_115904_1310436_14112024121754.xml",
+"revenue": 1072.16,
+"other_income": 65.97,
+"ebitda": 291.94000000000005,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1072.16,
+"OtherIncome": 65.97,
+"FinanceCosts": 122.63,
+"DepreciationDepletionAndAmortisationExpense": 68.93,
+"ProfitBeforeExceptionalItemsAndTax": 166.35,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 124.7,
+"paid_up_capital": 244.22
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-29T19:02:53",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118062_1365067_29012025070253.xml",
+"revenue": 1463.94,
+"other_income": 65.74,
+"ebitda": 413.71999999999997,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1463.94,
+"OtherIncome": 65.74,
+"FinanceCosts": 114.32,
+"DepreciationDepletionAndAmortisationExpense": 76.3,
+"ProfitBeforeExceptionalItemsAndTax": 288.84,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 142.76,
+"paid_up_capital": 244.25
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-14T23:29:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1439352_14052025112935_WEB.xml",
+"revenue": 1460.39,
+"other_income": 71.9,
+"ebitda": 415.98,
+"facts": {
+"RevenueFromOperations": 1460.39,
+"OtherIncome": 71.9,
+"FinanceCosts": 106.6,
+"DepreciationDepletionAndAmortisationExpense": 75.63,
+"ProfitBeforeExceptionalItemsAndTax": 305.65,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 153.28,
+"paid_up_capital": 244.37
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-13T20:52:45",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1512253_13082025085245_WEB.xml",
+"revenue": 1281.14,
+"other_income": 51.72,
+"ebitda": 323.65,
+"facts": {
+"RevenueFromOperations": 1281.14,
+"OtherIncome": 51.72,
+"FinanceCosts": 105.63,
+"DepreciationDepletionAndAmortisationExpense": 75.61,
+"ProfitBeforeExceptionalItemsAndTax": 194.13,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 140.25,
+"paid_up_capital": 244.43
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-29T22:54:48",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1560790_29102025105448_WEB.xml",
+"revenue": 1383.37,
+"other_income": 46.49,
+"ebitda": 328.05,
+"facts": {
+"RevenueFromOperations": 1383.37,
+"OtherIncome": 46.49,
+"FinanceCosts": 102.26,
+"DepreciationDepletionAndAmortisationExpense": 76.48,
+"ProfitBeforeExceptionalItemsAndTax": 195.8,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 141.33,
+"paid_up_capital": 244.48
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-30T15:14:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1614345_30012026031412_WEB.xml",
+"revenue": 1575.11,
+"other_income": 48.07,
+"ebitda": 410.91,
+"facts": {
+"RevenueFromOperations": 1575.11,
+"OtherIncome": 48.07,
+"FinanceCosts": 89.86,
+"DepreciationDepletionAndAmortisationExpense": 80.1,
+"ProfitBeforeExceptionalItemsAndTax": 289.02,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 158.95,
+"paid_up_capital": 244.5
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-06T20:23:24",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664224_06052026082330_WEB.xml",
+"revenue": 1457.6,
+"other_income": 65.51,
+"ebitda": 364.72,
+"facts": {
+"RevenueFromOperations": 1457.6,
+"OtherIncome": 65.51,
+"FinanceCosts": 111.69,
+"DepreciationDepletionAndAmortisationExpense": 80.18,
+"ProfitBeforeExceptionalItemsAndTax": 238.36,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 155.08,
+"paid_up_capital": 244.59
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-13T20:10:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1714055_13082026081012_WEB.xml",
+"revenue": 1115.55,
+"other_income": 63.67,
+"ebitda": 361.42,
+"facts": {
+"RevenueFromOperations": 1115.55,
+"OtherIncome": 63.67,
+"FinanceCosts": 109.15,
+"DepreciationDepletionAndAmortisationExpense": 73.23,
+"ProfitBeforeExceptionalItemsAndTax": 242.71,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 144.67,
+"paid_up_capital": 326.16
+}
+},
+{
+"symbol": "BRIGADE",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-29T20:40:05",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1749418_29102026084017_WEB.xml",
+"revenue": 1196.36,
+"other_income": 53.63,
+"ebitda": 424.51000000000005,
+"facts": {
+"RevenueFromOperations": 1196.36,
+"OtherIncome": 53.63,
+"FinanceCosts": 110.53,
+"DepreciationDepletionAndAmortisationExpense": 79.93,
+"ProfitBeforeExceptionalItemsAndTax": 287.68,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": 154.62,
+"paid_up_capital": 326.26
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

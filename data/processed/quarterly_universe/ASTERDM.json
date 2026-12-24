@@ -1,0 +1,393 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "ASTERDM",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "ASTERDM",
+"quarter_end": "2022-06-30",
+"filed_at_ist": "2022-08-12T13:18:48",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_655530_3834_12082022131848_WEB.xml",
+"revenue": 2662.12,
+"other_income": 37.27,
+"ebitda": 292.1,
+"facts": {
+"RevenueFromOperations": 2662.12,
+"OtherIncome": 37.27,
+"FinanceCosts": 68.8,
+"DepreciationDepletionAndAmortisationExpense": 174.96,
+"ProfitBeforeExceptionalItemsAndTax": 85.61,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 497.27
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-11T13:13:57",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_858037_6249_11112022131357_WEB.xml",
+"revenue": 2816.3,
+"other_income": 18.42,
+"ebitda": 318.90999999999997,
+"facts": {
+"RevenueFromOperations": 2816.3,
+"OtherIncome": 18.42,
+"FinanceCosts": 77.21,
+"DepreciationDepletionAndAmortisationExpense": 189.37,
+"ProfitBeforeExceptionalItemsAndTax": 70.75,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 497.28
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-14T23:13:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_90352_795214_14022023111303.xml",
+"revenue": 3192.14,
+"other_income": 8.53,
+"ebitda": 448.67,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3192.14,
+"OtherIncome": 8.53,
+"FinanceCosts": 87.24,
+"DepreciationDepletionAndAmortisationExpense": 197.51,
+"ProfitBeforeExceptionalItemsAndTax": 172.45,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 499.52
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-26T14:36:27",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_92809_853053_26052023023627.xml",
+"revenue": 3262.32,
+"other_income": 14.03,
+"ebitda": 505.59000000000003,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3262.32,
+"OtherIncome": 14.03,
+"FinanceCosts": 95.97,
+"DepreciationDepletionAndAmortisationExpense": 218.6,
+"ProfitBeforeExceptionalItemsAndTax": 205.05,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 499.52
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-14T19:50:59",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_97352_919140_14082023075059.xml",
+"revenue": 3215.37,
+"other_income": 9.2,
+"ebitda": 387.71,
+"facts": {
+"RevenueFromOperations": 3215.37,
+"OtherIncome": 9.2,
+"FinanceCosts": 98.89,
+"DepreciationDepletionAndAmortisationExpense": 217.46,
+"ProfitBeforeExceptionalItemsAndTax": 80.56,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 499.52
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-15T14:07:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_100883_988667_15112023020712.xml",
+"revenue": 3316.63,
+"other_income": 8.59,
+"ebitda": 377.27000000000004,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3316.63,
+"OtherIncome": 8.59,
+"FinanceCosts": 101.94,
+"DepreciationDepletionAndAmortisationExpense": 227.16,
+"ProfitBeforeExceptionalItemsAndTax": 56.76,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 499.52
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-08T20:22:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_102886_1048890_08022024082234.xml",
+"revenue": 3710.61,
+"other_income": 7.95,
+"ebitda": 564.14,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3710.61,
+"OtherIncome": 7.95,
+"FinanceCosts": 98.64,
+"DepreciationDepletionAndAmortisationExpense": 231.54,
+"ProfitBeforeExceptionalItemsAndTax": 241.91,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 499.52
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-29T13:39:56",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_107712_1143623_29052024013956.xml",
+"revenue": 973.59,
+"other_income": 4.08,
+"ebitda": 159.34,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 973.59,
+"OtherIncome": 4.08,
+"FinanceCosts": 29.88,
+"DepreciationDepletionAndAmortisationExpense": 58.36,
+"ProfitBeforeExceptionalItemsAndTax": 75.18,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 499.52
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-01T13:26:57",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110027_1208827_01082024012656.xml",
+"revenue": 1001.87,
+"other_income": 48.72,
+"ebitda": 163.54,
+"facts": {
+"RevenueFromOperations": 1001.87,
+"OtherIncome": 48.72,
+"FinanceCosts": 29.15,
+"DepreciationDepletionAndAmortisationExpense": 60.41,
+"ProfitBeforeExceptionalItemsAndTax": 122.7,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 499.52
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-10-24T14:58:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_113176_1286922_24102024025808.xml",
+"revenue": 1086.44,
+"other_income": 35.24,
+"ebitda": 219.74,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1086.44,
+"OtherIncome": 35.24,
+"FinanceCosts": 31.46,
+"DepreciationDepletionAndAmortisationExpense": 62.27,
+"ProfitBeforeExceptionalItemsAndTax": 161.25,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 499.52
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-31T19:34:35",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118374_1367900_31012025073435.xml",
+"revenue": 1049.81,
+"other_income": 32.99,
+"ebitda": 189.18,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1049.81,
+"OtherIncome": 32.99,
+"FinanceCosts": 30.77,
+"DepreciationDepletionAndAmortisationExpense": 62.21,
+"ProfitBeforeExceptionalItemsAndTax": 129.19,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 499.52
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-21T17:33:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1445824_21052025053311_WEB.xml",
+"revenue": 1000.34,
+"other_income": 31.28,
+"ebitda": 192.07000000000002,
+"facts": {
+"RevenueFromOperations": 1000.34,
+"OtherIncome": 31.28,
+"FinanceCosts": 32.43,
+"DepreciationDepletionAndAmortisationExpense": 63.95,
+"ProfitBeforeExceptionalItemsAndTax": 126.97,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 499.52
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-30T19:11:26",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1498421_30072025071126_WEB.xml",
+"revenue": 1077.87,
+"other_income": 33.18,
+"ebitda": 207.36,
+"facts": {
+"RevenueFromOperations": 1077.87,
+"OtherIncome": 33.18,
+"FinanceCosts": 30.77,
+"DepreciationDepletionAndAmortisationExpense": 63.22,
+"ProfitBeforeExceptionalItemsAndTax": 146.55,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 518.13
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-06T18:04:04",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1567086_06112025060403_WEB.xml",
+"revenue": 1197.21,
+"other_income": 28.25,
+"ebitda": 249.84000000000003,
+"facts": {
+"RevenueFromOperations": 1197.21,
+"OtherIncome": 28.25,
+"FinanceCosts": 30.76,
+"DepreciationDepletionAndAmortisationExpense": 66.12,
+"ProfitBeforeExceptionalItemsAndTax": 181.21,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 518.13
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-30T21:05:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1615329_30012026090512_WEB.xml",
+"revenue": 1185.76,
+"other_income": 27.97,
+"ebitda": 211.25000000000003,
+"facts": {
+"RevenueFromOperations": 1185.76,
+"OtherIncome": 27.97,
+"FinanceCosts": 31.46,
+"DepreciationDepletionAndAmortisationExpense": 67.67,
+"ProfitBeforeExceptionalItemsAndTax": 140.09,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 518.13
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-04-30T17:15:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662208_30042026051752_WEB.xml",
+"revenue": 1182.38,
+"other_income": 36.2,
+"ebitda": 232.58000000000004,
+"facts": {
+"RevenueFromOperations": 1182.38,
+"OtherIncome": 36.2,
+"FinanceCosts": 29.99,
+"DepreciationDepletionAndAmortisationExpense": 67.24,
+"ProfitBeforeExceptionalItemsAndTax": 171.55,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 518.13
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-05T19:11:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1708586_05082026071114_WEB.xml",
+"revenue": 1310.68,
+"other_income": 37.03,
+"ebitda": 264.32000000000005,
+"facts": {
+"RevenueFromOperations": 1310.68,
+"OtherIncome": 37.03,
+"FinanceCosts": 31.21,
+"DepreciationDepletionAndAmortisationExpense": 69.29,
+"ProfitBeforeExceptionalItemsAndTax": 200.85,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 518.13
+}
+},
+{
+"symbol": "ASTERDM",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-06T19:17:21",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1755067_06112026071834_WEB.xml",
+"revenue": 2829.2,
+"other_income": 51.53,
+"ebitda": 663.41,
+"facts": {
+"RevenueFromOperations": 2829.2,
+"OtherIncome": 51.53,
+"FinanceCosts": 118.98,
+"DepreciationDepletionAndAmortisationExpense": 149.66,
+"ProfitBeforeExceptionalItemsAndTax": 446.3,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 871.68
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

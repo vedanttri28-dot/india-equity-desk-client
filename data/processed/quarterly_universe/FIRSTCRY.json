@@ -1,0 +1,230 @@
+{
+"fetched_at": "2026-12-17",
+"symbol": "FIRSTCRY",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "FIRSTCRY",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-31T16:25:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_112619_1235655_31082024042530.xml",
+"basis": "consolidated",
+"revenue": 1652.073,
+"other_income": 26.797,
+"ebitda": 49.168000000000006,
+"facts": {
+"RevenueFromOperations": 1652.073,
+"OtherIncome": 26.797,
+"FinanceCosts": 37.973,
+"DepreciationDepletionAndAmortisationExpense": 95.493,
+"ProfitBeforeExceptionalItemsAndTax": -57.501,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 81.4711
+}
+},
+{
+"symbol": "FIRSTCRY",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-15T12:02:25",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_116484_1313935_15112024120225.xml",
+"basis": "consolidated",
+"revenue": 1904.917,
+"other_income": 30.934,
+"ebitda": 57.037000000000006,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 1904.917,
+"OtherIncome": 30.934,
+"FinanceCosts": 40.54,
+"DepreciationDepletionAndAmortisationExpense": 97.965,
+"ProfitBeforeExceptionalItemsAndTax": -50.534,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 95.7421
+}
+},
+{
+"symbol": "FIRSTCRY",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-08T21:16:56",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_119312_1375941_08022025091656.xml",
+"basis": "consolidated",
+"revenue": 2172.309,
+"other_income": 44.278,
+"ebitda": 107.886,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 2172.309,
+"OtherIncome": 44.278,
+"FinanceCosts": 42.178,
+"DepreciationDepletionAndAmortisationExpense": 103.571,
+"ProfitBeforeExceptionalItemsAndTax": 6.415,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 95.7421
+}
+},
+{
+"symbol": "FIRSTCRY",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-26T19:43:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451544_26052025074316_WEB.xml",
+"basis": "consolidated",
+"revenue": 1930.315,
+"other_income": 48.468,
+"ebitda": 15.882999999999996,
+"facts": {
+"RevenueFromOperations": 1930.315,
+"OtherIncome": 48.468,
+"FinanceCosts": 37.635,
+"DepreciationDepletionAndAmortisationExpense": 107.538,
+"ProfitBeforeExceptionalItemsAndTax": -80.822,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 96.493
+}
+},
+{
+"symbol": "FIRSTCRY",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-08-13T20:20:09",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1512178_13082025082008_WEB.xml",
+"basis": "consolidated",
+"revenue": 1862.564,
+"other_income": 48.408,
+"ebitda": 33.123000000000005,
+"facts": {
+"RevenueFromOperations": 1862.564,
+"OtherIncome": 48.408,
+"FinanceCosts": 40.296,
+"DepreciationDepletionAndAmortisationExpense": 101.063,
+"ProfitBeforeExceptionalItemsAndTax": -59.828,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 96.591
+}
+},
+{
+"symbol": "FIRSTCRY",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-11-15T16:07:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1576625_15112025040723_WEB.xml",
+"basis": "consolidated",
+"revenue": 2099.081,
+"other_income": 38.248,
+"ebitda": 62.15,
+"facts": {
+"RevenueFromOperations": 2099.081,
+"OtherIncome": 38.248,
+"FinanceCosts": 39.768,
+"DepreciationDepletionAndAmortisationExpense": 98.483,
+"ProfitBeforeExceptionalItemsAndTax": -37.853,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 96.608
+}
+},
+{
+"symbol": "FIRSTCRY",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-13T19:53:19",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1625616_13022026075325_WEB.xml",
+"basis": "consolidated",
+"revenue": 2423.631,
+"other_income": 56.837,
+"ebitda": 96.996,
+"facts": {
+"RevenueFromOperations": 2423.631,
+"OtherIncome": 56.837,
+"FinanceCosts": 39.192,
+"DepreciationDepletionAndAmortisationExpense": 103.521,
+"ProfitBeforeExceptionalItemsAndTax": 11.12,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 96.628
+}
+},
+{
+"symbol": "FIRSTCRY",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-26T22:37:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673640_26052026103716_WEB.xml",
+"basis": "consolidated",
+"revenue": 2162.668,
+"other_income": 40.816,
+"ebitda": 70.09299999999999,
+"facts": {
+"RevenueFromOperations": 2162.668,
+"OtherIncome": 40.816,
+"FinanceCosts": 36.439,
+"DepreciationDepletionAndAmortisationExpense": 104.127,
+"ProfitBeforeExceptionalItemsAndTax": -29.657,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 97.103
+}
+},
+{
+"symbol": "FIRSTCRY",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-13T20:12:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1714058_13082026081208_WEB.xml",
+"basis": "consolidated",
+"revenue": 2106.229,
+"other_income": 46.903,
+"ebitda": 59.66500000000001,
+"facts": {
+"RevenueFromOperations": 2106.229,
+"OtherIncome": 46.903,
+"FinanceCosts": 36.584,
+"DepreciationDepletionAndAmortisationExpense": 94.343,
+"ProfitBeforeExceptionalItemsAndTax": -24.359,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 97.135
+}
+},
+{
+"symbol": "FIRSTCRY",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-14T19:17:17",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1758588_14112026071801_WEB.xml",
+"basis": "consolidated",
+"revenue": 2395.827,
+"other_income": 41.787,
+"ebitda": 92.65199999999999,
+"facts": {
+"RevenueFromOperations": 2395.827,
+"OtherIncome": 41.787,
+"FinanceCosts": 38.953,
+"DepreciationDepletionAndAmortisationExpense": 97.115,
+"ProfitBeforeExceptionalItemsAndTax": -1.629,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 97.158
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

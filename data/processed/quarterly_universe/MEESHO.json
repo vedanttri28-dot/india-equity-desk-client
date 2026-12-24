@@ -1,0 +1,96 @@
+{
+"fetched_at": "2026-12-19",
+"symbol": "MEESHO",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "MEESHO",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-30T21:54:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1615355_30012026095440_WEB.xml",
+"basis": "consolidated",
+"revenue": 3517.598,
+"other_income": 78.816,
+"ebitda": -538.891,
+"facts": {
+"RevenueFromOperations": 3517.598,
+"OtherIncome": 78.816,
+"FinanceCosts": 3.892,
+"DepreciationDepletionAndAmortisationExpense": 10.916,
+"ProfitBeforeExceptionalItemsAndTax": -474.883,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 451.313
+}
+},
+{
+"symbol": "MEESHO",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-06T21:09:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664243_06052026090910_WEB.xml",
+"basis": "consolidated",
+"revenue": 3531.212,
+"other_income": 115.77,
+"ebitda": -254.844,
+"facts": {
+"RevenueFromOperations": 3531.212,
+"OtherIncome": 115.77,
+"FinanceCosts": 2.378,
+"DepreciationDepletionAndAmortisationExpense": 18.633,
+"ProfitBeforeExceptionalItemsAndTax": -160.085,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 456.406
+}
+},
+{
+"symbol": "MEESHO",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-23T20:28:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1700386_23072026082816_WEB.xml",
+"basis": "consolidated",
+"revenue": 3712.811,
+"other_income": 113.592,
+"ebitda": -224.64499999999998,
+"facts": {
+"RevenueFromOperations": 3712.811,
+"OtherIncome": 113.592,
+"FinanceCosts": 2.126,
+"DepreciationDepletionAndAmortisationExpense": 19.656,
+"ProfitBeforeExceptionalItemsAndTax": -132.835,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 460.866
+}
+},
+{
+"symbol": "MEESHO",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-28T20:57:28",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1748287_28102026085746_WEB.xml",
+"basis": "consolidated",
+"revenue": 4131.582,
+"other_income": 127.42,
+"ebitda": -229.162,
+"facts": {
+"RevenueFromOperations": 4131.582,
+"OtherIncome": 127.42,
+"FinanceCosts": 1.378,
+"DepreciationDepletionAndAmortisationExpense": 20.145,
+"ProfitBeforeExceptionalItemsAndTax": -123.265,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 462.853
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

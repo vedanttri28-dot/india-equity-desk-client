@@ -1,0 +1,208 @@
+{
+"fetched_at": "2026-12-20",
+"symbol": "SWIGGY",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "SWIGGY",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-12-04T13:11:37",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_117069_1322795_04122024011137.xml",
+"basis": "consolidated",
+"revenue": 3601.45,
+"other_income": 84.815,
+"ebitda": -554.165,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3601.45,
+"OtherIncome": 84.815,
+"FinanceCosts": 23.052,
+"DepreciationDepletionAndAmortisationExpense": 130.878,
+"ProfitBeforeExceptionalItemsAndTax": -623.28,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 9.976
+}
+},
+{
+"symbol": "SWIGGY",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-02-05T17:51:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_118754_1371841_05022025055110.xml",
+"basis": "consolidated",
+"revenue": 3993.069,
+"other_income": 102.767,
+"ebitda": -725.6570000000002,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 3993.069,
+"OtherIncome": 102.767,
+"FinanceCosts": 25.555,
+"DepreciationDepletionAndAmortisationExpense": 153.995,
+"ProfitBeforeExceptionalItemsAndTax": -802.44,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 223.845
+}
+},
+{
+"symbol": "SWIGGY",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-10T17:19:46",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1435735_10052025051946_WEB.xml",
+"basis": "consolidated",
+"revenue": 4410.019,
+"other_income": 120.694,
+"ebitda": -961.768,
+"facts": {
+"RevenueFromOperations": 4410.019,
+"OtherIncome": 120.694,
+"FinanceCosts": 32.153,
+"DepreciationDepletionAndAmortisationExpense": 205.73,
+"ProfitBeforeExceptionalItemsAndTax": -1078.957,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 228.648
+}
+},
+{
+"symbol": "SWIGGY",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-31T16:23:34",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1499092_31072025042334_WEB.xml",
+"basis": "consolidated",
+"revenue": 4961.0,
+"other_income": 87.0,
+"ebitda": -954.0,
+"facts": {
+"RevenueFromOperations": 4961.0,
+"OtherIncome": 87.0,
+"FinanceCosts": 41.0,
+"DepreciationDepletionAndAmortisationExpense": 288.0,
+"ProfitBeforeExceptionalItemsAndTax": -1196.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 230.0
+}
+},
+{
+"symbol": "SWIGGY",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-30T18:35:23",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1561845_30102025063523_WEB.xml",
+"basis": "consolidated",
+"revenue": 5561.0,
+"other_income": 59.0,
+"ebitda": -798.0,
+"facts": {
+"RevenueFromOperations": 5561.0,
+"OtherIncome": 59.0,
+"FinanceCosts": 48.0,
+"DepreciationDepletionAndAmortisationExpense": 304.0,
+"ProfitBeforeExceptionalItemsAndTax": -1091.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 232.0
+}
+},
+{
+"symbol": "SWIGGY",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-01-29T16:49:20",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1614509_30012026041337_WEB.xml",
+"basis": "consolidated",
+"revenue": 6148.0,
+"other_income": 96.0,
+"ebitda": -782.0,
+"facts": {
+"RevenueFromOperations": 6148.0,
+"OtherIncome": 96.0,
+"FinanceCosts": 55.0,
+"DepreciationDepletionAndAmortisationExpense": 313.0,
+"ProfitBeforeExceptionalItemsAndTax": -1054.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 260.0
+}
+},
+{
+"symbol": "SWIGGY",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-09T12:09:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665215_09052026120912_WEB.xml",
+"basis": "consolidated",
+"revenue": 6383.0,
+"other_income": 266.0,
+"ebitda": -697.0,
+"facts": {
+"RevenueFromOperations": 6383.0,
+"OtherIncome": 266.0,
+"FinanceCosts": 56.0,
+"DepreciationDepletionAndAmortisationExpense": 312.0,
+"ProfitBeforeExceptionalItemsAndTax": -799.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 261.0
+}
+},
+{
+"symbol": "SWIGGY",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-30T17:03:49",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1705250_30072026050348_WEB.xml",
+"basis": "consolidated",
+"revenue": 6812.0,
+"other_income": 211.0,
+"ebitda": -650.0,
+"facts": {
+"RevenueFromOperations": 6812.0,
+"OtherIncome": 211.0,
+"FinanceCosts": 53.0,
+"DepreciationDepletionAndAmortisationExpense": 298.0,
+"ProfitBeforeExceptionalItemsAndTax": -790.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 262.0
+}
+},
+{
+"symbol": "SWIGGY",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-22T18:41:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1744176_22102026064114_WEB.xml",
+"basis": "consolidated",
+"revenue": 7571.0,
+"other_income": 212.0,
+"ebitda": -770.0,
+"facts": {
+"RevenueFromOperations": 7571.0,
+"OtherIncome": 212.0,
+"FinanceCosts": 54.0,
+"DepreciationDepletionAndAmortisationExpense": 308.0,
+"ProfitBeforeExceptionalItemsAndTax": -920.0,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 262.0
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}

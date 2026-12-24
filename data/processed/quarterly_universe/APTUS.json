@@ -1,0 +1,371 @@
+{
+"fetched_at": "2026-12-16",
+"symbol": "APTUS",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "APTUS",
+"quarter_end": "2022-09-30",
+"filed_at_ist": "2022-11-09T15:16:50",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_848984_6536_09112022151650_WEB.xml",
+"revenue": 268.2397,
+"other_income": 8.8137,
+"ebitda": 216.9161,
+"facts": {
+"RevenueFromOperations": 268.2397,
+"OtherIncome": 8.8137,
+"FinanceCosts": 66.8311,
+"DepreciationDepletionAndAmortisationExpense": 2.30712,
+"ProfitBeforeExceptionalItemsAndTax": 156.59158,
+"InterestEarned": 257.4693,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 99.5986
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2022-12-31",
+"filed_at_ist": "2023-02-02T19:34:02",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_88417_784290_02022023073350_WEB.xml",
+"revenue": null,
+"other_income": null,
+"ebitda": null,
+"facts": {
+"RevenueFromOperations": null,
+"OtherIncome": null,
+"FinanceCosts": null,
+"DepreciationDepletionAndAmortisationExpense": null,
+"ProfitBeforeExceptionalItemsAndTax": null,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 99.5986
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2023-03-31",
+"filed_at_ist": "2023-05-05T14:50:56",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_91224_837752_05052023025054.xml",
+"revenue": 298.5056,
+"other_income": 9.8721,
+"ebitda": 245.6665,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 298.5056,
+"OtherIncome": 9.8721,
+"FinanceCosts": 77.6567,
+"DepreciationDepletionAndAmortisationExpense": 1.5059,
+"ProfitBeforeExceptionalItemsAndTax": 176.376,
+"InterestEarned": 290.6077,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 99.6061
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2023-06-30",
+"filed_at_ist": "2023-08-01T17:42:31",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_95036_905445_01082023054230.xml",
+"revenue": 305.6312,
+"other_income": 9.2349,
+"ebitda": 260.87420000000003,
+"facts": {
+"RevenueFromOperations": 305.6312,
+"OtherIncome": 9.2349,
+"FinanceCosts": 84.737,
+"DepreciationDepletionAndAmortisationExpense": 1.9475,
+"ProfitBeforeExceptionalItemsAndTax": 183.4246,
+"InterestEarned": 296.8073,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 99.6136
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2023-09-30",
+"filed_at_ist": "2023-11-03T14:10:03",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_98655_975483_03112023021002.xml",
+"revenue": 333.5819,
+"other_income": 10.8799,
+"ebitda": 277.459,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 333.5819,
+"OtherIncome": 10.8799,
+"FinanceCosts": 96.1428,
+"DepreciationDepletionAndAmortisationExpense": 2.6349,
+"ProfitBeforeExceptionalItemsAndTax": 189.5612,
+"InterestEarned": 324.6346,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 99.7373
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2023-12-31",
+"filed_at_ist": "2024-02-02T11:41:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_102054_1042228_02022024114108.xml",
+"revenue": 351.4202,
+"other_income": 11.2264,
+"ebitda": 294.7686,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 351.4202,
+"OtherIncome": 11.2264,
+"FinanceCosts": 98.4527,
+"DepreciationDepletionAndAmortisationExpense": 2.4,
+"ProfitBeforeExceptionalItemsAndTax": 205.1423,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 99.7848
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2024-03-31",
+"filed_at_ist": "2024-05-04T14:00:07",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_105273_1115333_04052024020007.xml",
+"revenue": 374.5446,
+"other_income": 16.6107,
+"ebitda": 309.26809999999995,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 374.5446,
+"OtherIncome": 16.6107,
+"FinanceCosts": 108.524,
+"DepreciationDepletionAndAmortisationExpense": 2.3275,
+"ProfitBeforeExceptionalItemsAndTax": 215.0273,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 99.7848
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2024-06-30",
+"filed_at_ist": "2024-08-01T18:32:58",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INDAS_110116_1209667_01082024063258.xml",
+"revenue": 394.9366,
+"other_income": 9.6931,
+"ebitda": 334.40319999999997,
+"facts": {
+"RevenueFromOperations": 394.9366,
+"OtherIncome": 9.6931,
+"FinanceCosts": 119.8723,
+"DepreciationDepletionAndAmortisationExpense": 2.6049,
+"ProfitBeforeExceptionalItemsAndTax": 221.6191,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 99.7948
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2024-09-30",
+"filed_at_ist": "2024-11-06T13:22:48",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_114225_1298275_06112024012247.xml",
+"revenue": 421.3901,
+"other_income": 14.1554,
+"ebitda": 353.35690000000005,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 421.3901,
+"OtherIncome": 14.1554,
+"FinanceCosts": 127.9446,
+"DepreciationDepletionAndAmortisationExpense": 2.8414,
+"ProfitBeforeExceptionalItemsAndTax": 236.7263,
+"InterestEarned": 405.1759,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 99.9461
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2024-12-31",
+"filed_at_ist": "2025-01-31T18:58:42",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/NBFC_INDAS_118353_1367786_31012025065836.xml",
+"revenue": 450.0451,
+"other_income": 14.6367,
+"ebitda": 377.0897,
+"facts": {
+"_disambiguated": true,
+"RevenueFromOperations": 450.0451,
+"OtherIncome": 14.6367,
+"FinanceCosts": 142.9133,
+"DepreciationDepletionAndAmortisationExpense": 3.2805,
+"ProfitBeforeExceptionalItemsAndTax": 245.5326,
+"InterestEarned": 433.4775,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 99.9628
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2025-03-31",
+"filed_at_ist": "2025-05-06T19:44:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1432612_06052025074406_WEB.xml",
+"revenue": 484.0369,
+"other_income": 15.2029,
+"ebitda": 408.87799999999993,
+"facts": {
+"RevenueFromOperations": 484.0369,
+"OtherIncome": 15.2029,
+"FinanceCosts": 149.7843,
+"DepreciationDepletionAndAmortisationExpense": 3.3357,
+"ProfitBeforeExceptionalItemsAndTax": 270.9609,
+"InterestEarned": 449.9609,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 99.9628
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2025-06-30",
+"filed_at_ist": "2025-07-31T17:53:06",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1499323_31072025055306_WEB.xml",
+"revenue": 520.2604,
+"other_income": 9.8824,
+"ebitda": 439.22339999999997,
+"facts": {
+"RevenueFromOperations": 520.2604,
+"OtherIncome": 9.8824,
+"FinanceCosts": 160.4329,
+"DepreciationDepletionAndAmortisationExpense": 3.1262,
+"ProfitBeforeExceptionalItemsAndTax": 285.5467,
+"InterestEarned": 469.5341,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 99.9817
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2025-09-30",
+"filed_at_ist": "2025-10-31T16:55:40",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1562601_31102025045540_WEB.xml",
+"revenue": 544.0403,
+"other_income": 9.6451,
+"ebitda": 452.82439999999997,
+"facts": {
+"RevenueFromOperations": 544.0403,
+"OtherIncome": 9.6451,
+"FinanceCosts": 165.0074,
+"DepreciationDepletionAndAmortisationExpense": 3.2004,
+"ProfitBeforeExceptionalItemsAndTax": 294.2617,
+"InterestEarned": 472.7143,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 100.132
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-04T15:19:10",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1617913_04022026031913_WEB.xml",
+"revenue": 568.5348,
+"other_income": 0.0,
+"ebitda": 469.66060000000004,
+"facts": {
+"RevenueFromOperations": 568.5348,
+"OtherIncome": 0.0,
+"FinanceCosts": 162.4926,
+"DepreciationDepletionAndAmortisationExpense": 3.384,
+"ProfitBeforeExceptionalItemsAndTax": 303.784,
+"InterestEarned": 488.4801,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 100.132
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-06T23:22:15",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1664296_06052026112216_WEB.xml",
+"revenue": 593.1188,
+"other_income": 0.0,
+"ebitda": 491.64449999999994,
+"facts": {
+"RevenueFromOperations": 593.1188,
+"OtherIncome": 0.0,
+"FinanceCosts": 160.5121,
+"DepreciationDepletionAndAmortisationExpense": 3.5687,
+"ProfitBeforeExceptionalItemsAndTax": 327.5637,
+"InterestEarned": 513.0726,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 100.1485
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-07-31T17:36:11",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1706132_31072026053619_WEB.xml",
+"revenue": 600.2855,
+"other_income": 10.3685,
+"ebitda": 491.8905,
+"facts": {
+"RevenueFromOperations": 600.2855,
+"OtherIncome": 10.3685,
+"FinanceCosts": 169.6751,
+"DepreciationDepletionAndAmortisationExpense": 3.4896,
+"ProfitBeforeExceptionalItemsAndTax": 329.0943,
+"InterestEarned": 529.1591,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 100.1585
+}
+},
+{
+"symbol": "APTUS",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-11-04T19:04:14",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1752989_04112026070448_WEB.xml",
+"revenue": 623.5803,
+"other_income": 11.0886,
+"ebitda": 504.5747999999999,
+"facts": {
+"RevenueFromOperations": 623.5803,
+"OtherIncome": 11.0886,
+"FinanceCosts": 171.4521,
+"DepreciationDepletionAndAmortisationExpense": 3.9164,
+"ProfitBeforeExceptionalItemsAndTax": 340.2949,
+"InterestEarned": 550.7635,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 100.166
+}
+}
+],
+"source": "NSE XBRL, consolidated, earliest original"
+}

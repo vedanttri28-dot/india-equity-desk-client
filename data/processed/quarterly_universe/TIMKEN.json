@@ -1,0 +1,96 @@
+{
+"fetched_at": "2026-12-20",
+"symbol": "TIMKEN",
+"unit": "INR crore",
+"rows": [
+{
+"symbol": "TIMKEN",
+"quarter_end": "2025-12-31",
+"filed_at_ist": "2026-02-04T20:34:13",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1618597_04022026083414_WEB.xml",
+"basis": "consolidated",
+"revenue": 779.669,
+"other_income": 7.153,
+"ebitda": 100.773,
+"facts": {
+"RevenueFromOperations": 779.669,
+"OtherIncome": 7.153,
+"FinanceCosts": 0.797,
+"DepreciationDepletionAndAmortisationExpense": 28.885,
+"ProfitBeforeExceptionalItemsAndTax": 78.244,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 75.219
+}
+},
+{
+"symbol": "TIMKEN",
+"quarter_end": "2026-03-31",
+"filed_at_ist": "2026-05-18T21:41:08",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668997_18052026094110_WEB.xml",
+"basis": "consolidated",
+"revenue": 1089.826,
+"other_income": 0.816,
+"ebitda": 241.778,
+"facts": {
+"RevenueFromOperations": 1089.826,
+"OtherIncome": 0.816,
+"FinanceCosts": 0.964,
+"DepreciationDepletionAndAmortisationExpense": 29.602,
+"ProfitBeforeExceptionalItemsAndTax": 212.028,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 75.219
+}
+},
+{
+"symbol": "TIMKEN",
+"quarter_end": "2026-06-30",
+"filed_at_ist": "2026-08-04T20:16:01",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707987_04082026081855_WEB.xml",
+"basis": "consolidated",
+"revenue": 943.32,
+"other_income": 10.733,
+"ebitda": 177.62199999999999,
+"facts": {
+"RevenueFromOperations": 943.32,
+"OtherIncome": 10.733,
+"FinanceCosts": 0.759,
+"DepreciationDepletionAndAmortisationExpense": 31.351,
+"ProfitBeforeExceptionalItemsAndTax": 156.245,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 75.219
+}
+},
+{
+"symbol": "TIMKEN",
+"quarter_end": "2026-09-30",
+"filed_at_ist": "2026-10-29T20:01:12",
+"xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1749355_29102026080313_WEB.xml",
+"basis": "consolidated",
+"revenue": 986.04,
+"other_income": 8.564,
+"ebitda": 184.21599999999998,
+"facts": {
+"RevenueFromOperations": 986.04,
+"OtherIncome": 8.564,
+"FinanceCosts": 0.987,
+"DepreciationDepletionAndAmortisationExpense": 28.92,
+"ProfitBeforeExceptionalItemsAndTax": 162.873,
+"InterestEarned": null,
+"InterestExpended": null,
+"OperatingProfitBeforeProvisionAndContingencies": null,
+"hotel_segment_revenue": null,
+"paid_up_capital": 75.219
+}
+}
+],
+"source": "NSE XBRL, consolidated (standalone only if no consolidated filing exists), earliest original"
+}
