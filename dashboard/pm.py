@@ -284,9 +284,10 @@ def daily(con):
     return mem("pm_daily", build)
 
 
-def since(con, w, b, p):
-    """What the last published portfolio and its benchmark have done from that month end to the newest close, if nothing was traded since."""
-    px, d0 = daily(con), B.month_end(con, p)
+def since(con, w, b, p, on=None):
+    """What the last published portfolio and its benchmark have done from that month end to the newest close, if nothing was traded since. A typed list starts at the last close on or before the day it was typed."""
+    px = daily(con)
+    d0 = max((d for d in px.index if d <= on), default=None) if on else B.month_end(con, p)
     if d0 not in px.index or px.index[-1] <= d0:
         return None
     r = (px.iloc[-1] / px.loc[d0] - 1).dropna()
@@ -338,7 +339,7 @@ def standing(con, k):
 
 
 def share(con, i, f, lst, extra):
-    return {"isin": i if f.get(i, {}).get("ours") else None, "symbol": f[i]["symbol"] if i in f else i, "name": f[i]["name"] if i in f else i, "sector": f[i]["sector"] if i in f else "Not classified", "tag": B.tag(lst, i), **extra}
+    return {"isin": i if f.get(i, {}).get("ours") else None, "id": i, "symbol": f[i]["symbol"] if i in f else i, "name": f[i]["name"] if i in f else i, "sector": f[i]["sector"] if i in f else "Not classified", "tag": B.tag(lst, i), **extra}
 
 
 def fund(con, key, picks=None):
@@ -355,7 +356,7 @@ def fund(con, key, picks=None):
         f, lst, fl = B.facts(con), S.lists(con), B.flows(con)
         w, b = u["w"], u["b"]
         a = {i: w.get(i, 0) - b.get(i, 0) for i in set(w) | set(b)}
-        te, now = te_split(con, w, b), since(con, w, b, u["month"])
+        te, now = te_split(con, w, b), since(con, w, b, u["month"], u.get("typed"))
         ret = now["_r"] if now else {}
         crore = lambda i: u["val"].get(i)
         mv = {}
@@ -401,7 +402,7 @@ def fund(con, key, picks=None):
             bits.append(f"expect it to stray about {te['te']:.1f} points a year from the benchmark")
         if now:
             bits.append(f"since {now['from']} it is {'ahead' if now['gap'] > 0 else 'behind'} by {abs(now['gap']):.2f} points if nothing was traded")
-        out = {"found": True, "held": True, "key": key, "name": u["name"], "house": u["house"], "category": CAT(u["bench"]["category"]), "size": u["size"], "cash": u["cash"], "month": T.month(u["month"]), "bench": u["bench"]["name"], "kind": u["bench"]["kind"], "note": u["bench"]["note"],
+        out = {"found": True, "held": True, "key": key, "name": u["name"], "house": u["house"], "category": CAT(u["bench"]["category"]), "size": u["size"], "cash": u["cash"], "month": T.month(u["month"]), "typed": u.get("typed") and T.day(u["typed"]), "bench": u["bench"]["name"], "kind": u["bench"]["kind"], "note": u["bench"]["note"],
                "who": who(con, u["ks"]), "funds": [{"key": k, "name": B.base(con)["schemes"][k]["name"], "size": round(size_of(B.base(con)["schemes"][k]))} for k in u["ks"]] if len(u["ks"]) > 1 else [],
                "head": ". ".join(x[0].upper() + x[1:] for x in bits) + "." if bits else "", "active": r1(act), "n": sum(x > 0 for x in w.values()), "bn": len(b), "top10": r1(top10), "biggest": {"symbol": f[big]["symbol"], "w": r1(w[big])},
                "te": te and {k: te[k] for k in ("te", "beta", "vol", "bvol", "covered")}, "now": now and {k: v for k, v in now.items() if k[0] != "_"}, "record": rec and {k: rec[k] for k in ("months", "from", "to", "te", "ir", "beta", "fall", "beat", "pa", "bpa", "line")} | {"near": near[:2]}, "standing": st0,
@@ -410,6 +411,8 @@ def fund(con, key, picks=None):
                "notes": ["Weights are shares of the money in listed shares, so cash and bonds do not blur the comparison." + (f" Outside listed shares: {u['cash']}% of the fund." if u["cash"] else ""),
                          "Straying from the benchmark (tracking error) uses the last year of daily prices and today's gaps. It is an estimate of size, not of direction.",
                          "Days to sell assumes one fund can trade a fifth of a normal day's delivery without moving the price. That share is our judgement.", B.cover(con)]}
+        if u.get("typed"):
+            out["notes"] = ["This is the list you typed, not the published portfolio. It stays in your browser." + (f" {u['lost']} of its companies are not in our files and count as cash." if u["lost"] else "")] + out["notes"]
         T.assert_plain(out, skip=SKIP)
         return out
     return build() if key == "me" or picks else mem(("pm_fund", key), build)
@@ -438,6 +441,10 @@ def rules(con, u, f):
 def changed(con, u, picks):
     """The fund with some weights set by hand. Money that is freed or needed goes to or comes from cash, and cash below zero is shown as it is."""
     f = B.facts(con)
+    if isinstance(picks, T.Whole):                                             # the full list as its manager typed it, in percent of the whole fund
+        w = {i: x for i, x in picks.items() if i in f and x > 0}
+        size = picks.crore or u["size"] or 0
+        return {**u, "w": B.norm100(w), "cash": r1(100 - sum(w.values())), "size": size or None, "val": {i: x * size / 100 for i, x in w.items()} if size else {}, "typed": picks.on, "lost": len(picks) - len(w)} if w else None
     share_, each = 1 - (u["cash"] or 0) / 100, sum(u["val"].values()) / 100
     w = {**u["w"], **{i: float(x) for i, x in picks.items() if i in f}}
     w = {i: x for i, x in w.items() if x > 0}

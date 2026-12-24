@@ -267,7 +267,7 @@ def lib_search(qs):
     return 200, [dict(zip(cols, r)) for r in rows]
 
 
-OWN = {"books", "hedge", "homes", "numbers", "peers", "owners", "results", "season", "fnews", "houses", "skill", "sides", "bets", "screen"}      # company.py and mine.py
+OWN = {"books", "hedge", "homes", "numbers", "peers", "owners", "results", "season", "fnews", "houses", "skill", "sides", "bets", "screen", "shares"}      # company.py and mine.py
 SYNC = ROOT / "data/raw/fund_managers_source/_sync.json"
 
 
@@ -292,6 +292,8 @@ def fund_desk(con, name, one):
         return 200, factors.grid(con)
     if name in ("houses", "skill"):
         return 200, getattr(mine, name)(con)
+    if name == "shares":                                                       # every listed share in the fund files, so a typed list can hold small companies too
+        return 200, [[i, x["symbol"], x["name"], x["sector"]] for i, x in boat.facts(con).items()]
     if name == "screen":
         r = [x for x in company.universe(con).values() if x["price"]]
         cols = [c for c in r[0] if c not in ("vend", "buy", "sell", "above")] if r else []
@@ -493,7 +495,7 @@ def waiting(confirm=None, queue=None, now=None):
 
 PLAIN = markets.NAMES | OWN | {"sync", "desks", "fund", "ship", "next", "trade", "versus", "outcome", "tech", "factors", "ffactors", "fgrid", "brokers", "supply", "boats", "tape", "fundstock", "boat", "xray", "combine", "portfolio", "alerts", "brief", "manager", "ideas", "crowd", "compliance", "starter", "saved", "smart", "overlap", "map", "candor", "longterm", "page", "names", "ask", "stock", "sector", "graduation", "drivers", "driver", "sectors", "flow", "method", "blockers"}
 HOSTS = re.compile(r"(127\.0\.0\.1|localhost|\[::1\]|[a-z0-9-]+\.[a-z0-9-]+\.ts\.net)(:\d+)?$", re.I)      # this PC, and its private Tailscale name
-ASSETS = {"app.js": "text/javascript", "deep.js": "text/javascript", "deep.css": "text/css", "desk.js": "text/javascript", "desk.css": "text/css", "term.js": "text/javascript", "supply.js": "text/javascript", "pm.js": "text/javascript", "own.js": "text/javascript", "home.js": "text/javascript", "books.js": "text/javascript", "pm.css": "text/css", "term.css": "text/css", "calm.css": "text/css", "phone.css": "text/css"}
+ASSETS = {"app.js": "text/javascript", "deep.js": "text/javascript", "deep.css": "text/css", "desk.js": "text/javascript", "desk.css": "text/css", "term.js": "text/javascript", "supply.js": "text/javascript", "pm.js": "text/javascript", "update.js": "text/javascript", "own.js": "text/javascript", "home.js": "text/javascript", "books.js": "text/javascript", "pm.css": "text/css", "term.css": "text/css", "calm.css": "text/css", "phone.css": "text/css"}
 FONTS = ("fraunces", "plus-jakarta-sans", "ibm-plex-mono-400", "ibm-plex-mono-500", "ibm-plex-sans")
 VENDOR = {"alpine-3.14.9.min.js": "text/javascript", "app.webmanifest": "application/manifest+json", **{f"icon-{s}.png": "image/png" for s in (180, 192, 512)}, **{f"{n}-{s}.woff2": "font/woff2" for n in FONTS for s in ("latin", "latin-ext")}}   # nothing else is served from disk
 
@@ -669,7 +671,7 @@ LIVE = {"board", "chart", "find", "wire", "talk", "lookup", "comove", "world", "
 def plain_hot(name, query):
     """The same question again gets the last answer at once; when it is no longer new, a fresh one is worked out behind it. Nothing older than ten minutes is shown."""
     ttl = AGE.get(name, 120)
-    if not ttl or name in LIVE or len(query) > 1500:
+    if not ttl or name in LIVE or len(query) > 8000:
         return plain(name, parse_qs(query))
     k, now = (name, query), time.time()
     hit = HOT.get(k)

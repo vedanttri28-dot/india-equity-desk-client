@@ -5,6 +5,8 @@
 /data/*.new
 /data/cache/*.from
 /data/cache/*.new
+/db/side.zip*
+/next/
 __pycache__/
 *.pyc
 .streamlit/secrets.toml

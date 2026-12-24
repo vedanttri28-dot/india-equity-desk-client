@@ -215,5 +215,5 @@ document.addEventListener("alpine:init", () => Alpine.data("app", () => Object.d
     this.found = r; this.busy = false;
     if (r.hits?.length) { this.past_q = [q, ...this.past_q.filter(p => p !== q)].slice(0, 6); localStorage.setItem("searches", JSON.stringify(this.past_q)); }
   },
-}, {...Object.getOwnPropertyDescriptors(deskPart(get)), ...Object.getOwnPropertyDescriptors(termPart(get)), ...Object.getOwnPropertyDescriptors(supplyPart(get)), ...Object.getOwnPropertyDescriptors(pmPart(get)), ...Object.getOwnPropertyDescriptors(ownPart(get)), ...Object.getOwnPropertyDescriptors(homePart(get)), ...Object.getOwnPropertyDescriptors(booksPart(get))})));
+}, {...Object.getOwnPropertyDescriptors(deskPart(get)), ...Object.getOwnPropertyDescriptors(termPart(get)), ...Object.getOwnPropertyDescriptors(supplyPart(get)), ...Object.getOwnPropertyDescriptors(pmPart(get)), ...Object.getOwnPropertyDescriptors(upPart(get)), ...Object.getOwnPropertyDescriptors(ownPart(get)), ...Object.getOwnPropertyDescriptors(homePart(get)), ...Object.getOwnPropertyDescriptors(booksPart(get))})));
 }

@@ -40,6 +40,7 @@ window.homePart = get => ({
     return {
       fund: [
         ["Am I ahead of my benchmark?", f?.now?.gap != null ? `${one(f.now.gap)} points since ${f.now.from}: fund ${one(f.now.fund)}%, benchmark ${one(f.now.bench)}%.` : f?.head || "Every holding beside its benchmark weight.", go("fund")],
+        ...this.dk?.key?.startsWith("s-") ? [["I have traded since. Can the desk use my holdings?", this.up ? `Yes. Every page uses your list of ${this.dayf(this.up.on)}. Change it any time.` : "Type or paste them once. Every page, limit and alert then follows your list.", go("fund", "edit")]] : [],
         ["Show me my fund as a map", "Every holding sized by its weight and coloured by its move.", go("fund")],
         ["Does anything need me now?", this.al ? A.length ? `${hi} high and ${md} medium alerts are open.` : "No open alerts." : "Filings, price jumps and limits on your holdings.", go("alerts")],
         ["Where is my risk, and can I protect it for a quarter?", risk ? `${risk.symbol} causes ${Math.round(risk.part)}% of the likely straying.${fut ? ` A tenth of the fund hedged for a quarter saved ${Math.abs(fut.down - h.base.down).toFixed(1)} points in falling ones and cost ${Math.abs(h.base.up - fut.up).toFixed(1)} in rising ones.` : ""}` : "The bets that cause it, and hedges a fund can hold for months.", go("fund", "risk")],

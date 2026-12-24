@@ -13,10 +13,13 @@ import json
 import lzma
 import os
 import re
+import shutil
 import sys
 import threading
 import time
 import traceback
+import urllib.request
+import zipfile
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
@@ -26,6 +29,7 @@ from streamlit.components.v1 import declare_component
 
 HERE = Path(__file__).resolve().parent
 DAYS = 14                                                                      # how long one sign-in lasts in a browser
+EVERY = 900                                                                    # seconds between two looks for newer figures
 SHORT = 10                                                                     # a code shorter than this is not accepted as set up
 OWNER = {"sync", "method", "graduation", "blockers", "compliance"}                       # pages that are not in this copy
 st.set_page_config(page_title="Fund desk", page_icon=str(HERE / "web/vendor/icon-192.png"), layout="wide", initial_sidebar_state="collapsed")
@@ -33,34 +37,115 @@ st.set_page_config(page_title="Fund desk", page_icon=str(HERE / "web/vendor/icon
 
 @st.cache_resource(show_spinner=False)
 def shelf():
-    return {"lock": threading.Lock(), "built": None, "tries": {}}
+    return {"lock": threading.Lock(), "built": None, "repo": None, "ready": None, "looking": False, "looked": 0, "tries": {}}
 
 
 def desk():
-    """The open desk, shared by every visitor. A newer upload of the figures replaces it while the app keeps running."""
+    """The open desk, shared by every visitor. Newer figures replace it while the app keeps running: from a new upload of the project, or from its release page every night."""
     H, man = shelf(), json.loads((HERE / "db/manifest.json").read_text(encoding="utf-8"))
-    if H["built"] != man["built"]:
+    if H["repo"] != man["built"]:                                              # the first visit after a start, or a new version of the project
         with st.spinner("Opening the desk. The first visit takes a minute or two."), H["lock"]:
-            if H["built"] != man["built"]:
-                if H["built"]:                                                 # let go of the old figures and code first, so the two are never in memory together
-                    H.pop("pool").shutdown(wait=True)
-                    H.pop("answer")
-                    for k, m in list(sys.modules.items()):
-                        if str(getattr(m, "__file__", None) or "").startswith((str(HERE / "dashboard"), str(HERE / "scripts"))):
-                            del sys.modules[k]
-                            m.__dict__.clear()                                 # idle threads still point at the old code; without this every update kept 280 MB
-                    gc.collect()
-                H.update(answer=opened(man), pool=ThreadPoolExecutor(4), built=man["built"])
+            if H["repo"] != man["built"]:
+                H.update(ready=None, looked=time.time())
+                take(H, look(man), man)
+                H["repo"] = man["built"]
+    elif H["ready"]:
+        with st.spinner("Loading tonight's figures. This takes a few seconds."), H["lock"]:
+            if H["ready"]:
+                new, H["ready"] = H["ready"], None
+                take(H, new, man)
+    elif time.time() - H["looked"] > EVERY and not H["looking"]:
+        H.update(looking=True, looked=time.time())
+
+        def later(now=H["man"], repo=man["built"]):
+            try:
+                new = look(now)
+                if new and H["repo"] == repo:
+                    H["ready"] = new
+            finally:
+                H.update(looking=False, looked=time.time())
+        threading.Thread(target=later, daemon=True).start()
     return H
 
 
+def take(H, new, man):
+    """Open the newer figures; if they do not open, go back to the ones that came with the project."""
+    if new:
+        try:
+            return swap(H, new)
+        except Exception:
+            traceback.print_exc()
+    swap(H, man)
+
+
+def swap(H, man):
+    if H.get("pool"):                                                             # let go of the old figures and code first, so the two are never in memory together
+        H.pop("pool").shutdown(wait=True)
+        H.pop("answer", None)
+        for k, m in list(sys.modules.items()):
+            if str(getattr(m, "__file__", None) or "").startswith((str(HERE / "dashboard"), str(HERE / "scripts"))):
+                del sys.modules[k]
+                m.__dict__.clear()                                             # idle threads still point at the old code; without this every update kept 280 MB
+        gc.collect()
+    H.update(answer=opened(man), pool=ThreadPoolExecutor(4), built=man["built"], man=man)
+
+
+def there(man, rel):
+    """Is this very file already unpacked?"""
+    dst = HERE / rel
+    mark = dst.with_name(dst.name + ".from")
+    return dst.exists() and dst.stat().st_size == man["files"][rel]["bytes"] and mark.exists() and mark.read_text() == man["built"]
+
+
+def look(man):
+    """Newer figures from the project's release page, downloaded, checked and unpacked beside the ones in use. None when there are none, when they
+    belong to another version of the pages, or when anything about them is wrong: the desk then stays with what it has."""
+    box = HERE / "next"
+    try:
+        def get(name):
+            with urllib.request.urlopen(urllib.request.Request(man["from"] + name, headers={"User-Agent": "fund-desk"}), timeout=60) as r:
+                return r.read()
+        new = json.loads(get("manifest.json"))
+        if new["code"] != man["code"] or new["built"] <= man["built"]:
+            return None
+        if all(there(new, rel) for rel in new["files"]):
+            return new
+        shutil.rmtree(box, ignore_errors=True)
+        for rel, f in new["files"].items():
+            dst = box / rel
+            if box.resolve() not in dst.resolve().parents:
+                raise ValueError(f"{rel} points outside the app")
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            with dst.open("wb") as out:
+                for p in f["parts"]:
+                    b = get(new["tag"] + p)
+                    if hashlib.sha256(b).hexdigest() != new["sha"][p]:
+                        raise ValueError(f"{p} did not arrive whole")
+                    out.write(lzma.decompress(b) if p.endswith(".xz") else b)
+            if dst.stat().st_size != f["bytes"]:
+                raise ValueError(f"{rel} has the wrong size")
+        return new
+    except Exception as e:                                                     # no connection, or an upload is under way: the next look settles it
+        print("newer figures not taken:", type(e).__name__, str(e)[:200], flush=True)
+        shutil.rmtree(box, ignore_errors=True)
+        return None
+
+
 def opened(man):
-    """Unpack the figures once, load the pages' own code, and switch off what only makes sense on the owner's PC."""
+    """Put the figures in place, load the pages' own code, and switch off what only makes sense on the owner's PC."""
     for rel, f in man["files"].items():
-        dst = HERE / rel
+        dst, came = HERE / rel, HERE / "next" / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         mark = dst.with_name(dst.name + ".from")
-        if dst.exists() and dst.stat().st_size == f["bytes"] and mark.exists() and mark.read_text() == man["built"]:
+        if there(man, rel):
+            continue
+        if man.get("tag"):                                                     # from the release page: unpacked already
+            mark.unlink(missing_ok=True)
+            came.replace(dst)
+            if rel.endswith(".zip"):
+                with zipfile.ZipFile(dst) as z:
+                    z.extractall(HERE)
+            mark.write_text(man["built"])
             continue
         tmp = dst.with_name(dst.name + ".new")
         with tmp.open("wb") as out:

@@ -167,3 +167,11 @@ td.es.es.es,th.es.es.es{padding-inline:10px}.bkt th.es{background:color-mix(in s
 .mdg{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px 36px;padding:8px 0 6px;line-height:1.5}.mdg .mh:not(:first-child){margin-top:14px}.mdv{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}.mdv li{padding:7px 0;border-bottom:1px solid var(--line)}.mdv .s2{display:block}
 .mdg .mh{padding-left:0}
 @media (max-width:900px){.mdg{grid-template-columns:1fr}.mdv{max-height:none}}
+
+
+.bnd>div{margin-right:auto}.hme .bnd>div{margin-right:0}.bnd{column-gap:10px}
+.dkb .upl{display:inline-flex;align-items:center;text-decoration:none;background:none;color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.6)}.hme .upl{color:var(--info)!important;box-shadow:none;padding:0!important;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+.ubt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ubt label.act{position:relative;cursor:pointer}.ubt:not(:has(>:not([style*="none"]))){display:none}
+.uadd{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end;margin-bottom:10px}.uadd label{display:grid;gap:4px;font-size:13px;color:var(--soft)}.uadd input{width:100%;min-height:40px;padding:0 11px;background:var(--bg);border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:15px}
+.upt tr.gone b{text-decoration:line-through;color:var(--dim)}.pb textarea#uptx{height:150px;margin-top:8px;font-family:var(--mono);font-size:13.5px;white-space:pre;overflow:auto}
+@media (max-width:620px){.wrap .upl{display:none!important}.uadd{grid-template-columns:1fr 1fr}.uadd .pk{grid-column:1/-1}.uadd input{min-height:44px;font-size:16px}.upt th:nth-child(4),.upt td:nth-child(4){display:none}.pb table.t.upt{width:100%!important;min-width:0!important;table-layout:fixed}.upt th:nth-child(1){width:auto}.upt th:nth-child(2){width:74px}.upt th:nth-child(3){width:98px}.upt th:nth-child(5){width:46px}.upt th,.upt td{padding-left:3px!important;padding-right:3px!important;white-space:normal!important}.upt td b{overflow-wrap:anywhere}.upt input.w{width:88px;height:44px;font-size:16px}.pb textarea#uptx{font-size:16px}.ubt .act{min-height:44px}}

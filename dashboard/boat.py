@@ -500,6 +500,9 @@ def boat(con, key, picks=None, peers="manager"):
     if not me:
         return {"found": False}
     f, b, fl = facts(con), base(con), flows(con)
+    if isinstance(picks, T.Whole) and key.startswith("s-"):                      # the scheme, with the list its manager typed instead of the published one
+        w = {i: x for i, x in picks.items() if i in f and x > 0}
+        me = {**me, "w": norm100(w), "cash": round(100 - sum(w.values()), 1), "size": picks.crore or me["size"]} if w else me
     want = {"manager": "Manager", "scheme": "Scheme", "house": "Fund house"}[peers]
     sm, rm = shape(con, me["w"]), record(con, me)
     mine = set(me["members"])

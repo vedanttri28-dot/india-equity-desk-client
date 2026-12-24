@@ -107,6 +107,12 @@ def money(cr):
     return None if not cr else f"₹{cr / 1e5:.2f} lakh crore" if cr >= 1e5 else f"₹{cr:,.0f} crore"
 
 
+class Whole(dict):
+    """A fund's full list as its manager typed it: {isin: percent of the whole fund}, with the fund's size in crore and the day it was typed.
+    It comes with the question from the reader's own browser and is never stored here."""
+    crore, on = None, None
+
+
 def day(iso, year=True):
     d = date.fromisoformat(iso[:10])
     return f"{d.day} {d:%b}" + (f" {d.year}" if year else "")

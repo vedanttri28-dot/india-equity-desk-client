@@ -16,7 +16,7 @@ import overlap as O                                                            #
 import smart as S                                                              # noqa: E402
 import today as T                                                              # noqa: E402
 
-MAXN, DAYS, MIN_DAYS = 40, 250, 200
+MAXN, DAYS, MIN_DAYS, LISTN = 100, 250, 200, 300
 SECTOR = {"IN0101": "Chemicals", "IN0102": "Construction materials", "IN0103": "Metals and mining", "IN0201": "Automobiles", "IN0202": "Consumer durables", "IN0203": "Textiles", "IN0204": "Media", "IN0205": "Realty",
           "IN0206": "Consumer services", "IN0301": "Oil, gas and coal", "IN0401": "Consumer goods", "IN0501": "Financials", "IN0601": "Healthcare", "IN0701": "Construction", "IN0702": "Capital goods", "IN0801": "Information technology",
           "IN0901": "Services", "IN1001": "Telecom", "IN1101": "Power", "IN1201": "Diversified"}      # NSE's sector level
@@ -783,14 +783,25 @@ def brief(con, kind="daily", extra=(), u=None):
 
 
 def parse(s):
-    """'INE...:3,INE...:2.5' -> {isin: weight}; raises ValueError on anything else."""
-    out = {}
+    """'INE...:3,INE...:2.5' -> {isin: weight}; raises ValueError on anything else.
+    With 'all:9300:2026-12-24' in front it is a fund's full list (today.Whole): percent of the whole fund, its size in crore and the day it was typed."""
+    out, head, rest = {}, *s.partition(",")[::2]
+    m = re.fullmatch(r"all:(\d{1,7}):(20\d\d-\d\d-\d\d)", head)
+    if m:
+        try:
+            out, s = T.Whole(), rest
+            out.crore, out.on = int(m[1]) or None, date.fromisoformat(m[2]).isoformat()
+        except ValueError:
+            raise ValueError("The day of this list is not valid.") from None
     for x in [x for x in s.split(",") if x]:
         m = re.fullmatch(r"(IN[A-Z0-9]{10}):(\d{1,3}(?:\.\d{1,2})?)", x)
         if not m:
             raise ValueError("Each holding is a company and a weight.")
         out[m[1]] = float(m[2])
-    if len(out) > MAXN or sum(out.values()) > 100.001:
+    if m0 := isinstance(out, T.Whole):
+        if not 1 <= len(out) <= LISTN or not 0 < sum(out.values()) <= 150:
+            raise ValueError(f"A list needs one to {LISTN} companies, and weights that add to 150% at most.")
+    if not m0 and (len(out) > MAXN or sum(out.values()) > 100.001):
         raise ValueError(f"Up to {MAXN} companies, and the weights may not add to more than 100%.")
     return out
 
@@ -798,7 +809,9 @@ def parse(s):
 def _selftest(con=None):
     import pandas as pd
     assert parse("INE009A01021:3,INE467B01029:2.5") == {"INE009A01021": 3.0, "INE467B01029": 2.5} and parse("") == {}
-    for bad in ("INE009A01021", "x:1", "INE009A01021:-3", "INE009A01021:60,INE467B01029:60", "INE009A01021:1e5"):
+    a = parse("all:9300:2026-12-24,INE009A01021:3.25,INE467B01029:101")
+    assert isinstance(a, T.Whole) and dict(a) == {"INE009A01021": 3.25, "INE467B01029": 101.0} and (a.crore, a.on) == (9300, "2026-12-24") and parse("all:0:2026-12-24,INE009A01021:3").crore is None
+    for bad in ("all:9300:2026-12-24", "all:9300:2026-13-40,INE009A01021:3", "all:9300:2026-12-24,INE009A01021:99,INE467B01029:99", "INE009A01021", "x:1", "INE009A01021:-3", "INE009A01021:60,INE467B01029:60", "INE009A01021:1e5"):
         try:
             parse(bad)
         except ValueError:

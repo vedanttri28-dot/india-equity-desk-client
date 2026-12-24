@@ -117,22 +117,22 @@ window.pmPart = get => ({
     catch (e) { if (n === this.pn[slot]) { this.pe[slot] = e.message || "This did not load."; this.pk[slot] = ""; } return null; }
   },
   prime() {                                  // once the page is quiet, ask for the fund's other tabs: the server then has them ready and a click shows them at once
-    const k = this.dk.key, n = k + (k === "me" ? this.bp : ""); if (this._pr === n || (k === "me" && !this.bp)) return; this._pr = n; clearTimeout(this._pt);
+    const k = this.dk.key, n = k + (this.fp.p || ""); if (this._pr === n || (k === "me" && !this.bp)) return; this._pr = n; clearTimeout(this._pt);
     this._pt = setTimeout(async () => { for (const name of ["fund", "hedge", "ffactors", "ship", "season", "fnews", "next", "portfolio"]) { if (this.dk.key !== k || document.hidden) return; await fetch(`/api/plain/${name}?${new URLSearchParams(this.fp)}`, {priority: "low"}).then(r => r.arrayBuffer()).catch(() => 0); } }, 2500);
   },
-  get fp() { const k = this.dk?.key; return k === "me" ? {key: k, p: this.bp} : {key: k}; },
+  get fp() { const k = this.dk?.key; return k === "me" ? {key: k, p: this.bp} : this.up ? {key: k, p: this.whole(this.up.w, this.up)} : {key: k}; },
   async openPm(t, a) {
     if (t === "home" || t === "today" || DESK.includes(t)) { if (!await this.loadDesks()) return; } else return;
     if (this.dk.key === "me" && !this.bp && t !== "file") { this.pe.fund = this.pe.next = this.pe.ff = this.pe.ship = EMPTY; this.pg = {...this.pg, fund: null, next: null, ff: null, ship: null}; if (t !== "trade") return t === "home" && this.names(); }
     this.prime(); if (t === "home") return this.openHome();
     if (t === "today") { this.pull("fund", "fund", this.fp).then(f => f?.held && this.pull("next", "next", this.fp)); return; }
     if (t === "fund") {
-      this.ht || this.loadHeat();
+      this.ht || this.loadHeat(); if (a === "edit") { this.names(); this.openUp(); }
       const f = await this.pull("fund", "fund", this.fp); if (f && !f.held) return;
       const v = SAME[a] ?? a;
       if (v === "ship") this.pull("ship", "ship", {key: this.dk.key});
       if (v === "risk") { this.pull("hg", "hedge", this.fp); this.pull("fp", "portfolio", {...this.fp, ...this.shock}); const r = await this.pull("ff", "ffactors", this.fp); if (r?.rows && !r.rows.some(x => x.key === this.fdrv)) this.fdrv = r.rows[0]?.key || ""; }
-      if (v === "try") { this.names(); this.pull("fp", "portfolio", {...this.fp, ...this.shock}); this.loadTry(); }
+      if (v === "try") { this.names(); this.openUp(); this.pull("fp", "portfolio", {...this.fp, ...this.shock}); this.loadTry(); }
     }
     if (t === "next") this.pull("next", "next", this.fp);
     if (t === "trade") { this.names(); if (a === "versus") this.loadVs(); else if (a === "journal") this.loadJo(); else { if (/^IN[A-Z0-9]{10}$/.test(a)) { this.tq.isin = a; if (["buy", "sell"].includes(this.sub)) this.tq.side = this.sub; } this.loadTr(); if (!this.tq.isin) this.pull("next", "next", this.fp); } }
@@ -148,7 +148,8 @@ window.pmPart = get => ({
   },
   clearTry() { const t = {...this.tries}; delete t[this.dk.key]; this.tries = t; ls.set("tries", t); this.loadTry(); },
   loadTry() {
-    const p = Object.entries(this.tries0).map(([i, w]) => `${i}:${w}`).join(","); if (!p) { this.pg.tf = this.pg.tp = null; this.pk.tf = this.pk.tp = ""; return; }
+    let p = Object.entries(this.tries0).map(([i, w]) => `${i}:${w}`).join(","); if (p && this.up) { const c = 1 - (this.pg.fund?.cash || 0) / 100; p = this.whole({...this.up.w, ...Object.fromEntries(Object.entries(this.tries0).map(([i, w]) => [i, w * c]))}, this.up); }      // on top of your own list, in its units
+    if (!p) { this.pg.tf = this.pg.tp = null; this.pk.tf = this.pk.tp = ""; return; }
     const keep = [this.pg.tf, this.pg.tp], q = {key: this.dk.key, p}; this.pull("tf", "fund", q); this.pull("tp", "portfolio", q); [this.pg.tf, this.pg.tp] = [this.pg.tf || keep[0], this.pg.tp || keep[1]];      // the last answer stays up until the new one is in
   },
   get tryrows() {
@@ -173,7 +174,7 @@ window.pmPart = get => ({
     const f = this.pg.fund; if (!f?.held) return []; const t = f.te || {}, n = f.now;
     return [["Fund size", f.size ? this.cro(f.size) : "Not set", f.cash != null ? `${f.cash}% not in listed shares` : ""], ["Differs from benchmark", `${f.active}%`, f.active < 40 ? "of its shares: close to the index" : f.active > 65 ? "of its shares: a stock picker's book" : "of the money in shares", "Active share: the part of the portfolio that sits differently from the benchmark. Under 40% usually means close to the index."],
       ["Likely to stray", t.te == null ? "Not known" : `${t.te} points`, "a year, up or down", "Expected tracking error, from a year of daily prices and today's gaps"], ["If the index moves 1%", t.beta == null ? "Not known" : `${t.beta}%`, "is the fund's usual move", "Beta against the fund's own benchmark"],
-      ["Since " + (n?.from || "month end"), n?.gap == null ? "Not known" : `${sg(n.gap)}${Math.abs(n.gap)} points`, n ? `fund ${this.s1(n.fund)}%, benchmark ${this.s1(n.bench)}%` : "", "If nothing was traded after the last published portfolio", n?.gap],
+      [f.typed ? "Since your update" : "Since " + (n?.from || "month end"), n?.gap == null ? (f.typed ? "Not yet" : "Not known") : `${sg(n.gap)}${Math.abs(n.gap)} points`, n ? `fund ${this.s1(n.fund)}%, benchmark ${this.s1(n.bench)}%` : "" || (f.typed ? "starts with the next close" : ""), f.typed ? "Your list from the day you last changed it" : "If nothing was traded after the last published portfolio", n?.gap],
       ["Companies", String(f.n), `${f.bn} in the benchmark; top ten ${Math.round(f.top10)}%`]];
   },
   get bets() {
@@ -245,7 +246,7 @@ window.pmPart = get => ({
     const m = Math.max(...all.flatMap(x => [Math.abs(x.down || 0), Math.abs(x.up || 0)])) || 1, w = v => Math.abs(v || 0) / m * 100, s = v => v == null ? "–" : this.pc1(v), neg = (r.up ?? 0) < 0, pos = (r.down ?? 0) > 0;
     return `<span class="qb"><b class="${pos ? "pos" : "neg"}">${s(r.down)}</b><i><u class="${pos ? "g" : ""}" style="width:${w(r.down)}%"></u></i><i class="r"><u class="${neg ? "" : "g"}" style="width:${w(r.up)}%"></u></i><b class="${neg ? "neg" : "pos"}">${s(r.up)}</b></span>`; },
   get band1() { return [this.dk?.key === "me" ? "" : this.dkhouse?.name, ...this.pills1].filter(Boolean); },
-  get pills1() { const f = this.pg.fund; if (!f) return []; const w = this.who1(f); return [f.held && f.house && this.dk.key !== "me" ? "Benchmark: " + f.bench : f.bench, w.length < 90 ? w : (f.who || []).length + " managers", f.month ? "Portfolio of " + f.month : ""].filter(Boolean); },
+  get pills1() { const f = this.pg.fund; if (!f) return []; const w = this.who1(f); return [f.held && f.house && this.dk.key !== "me" ? "Benchmark: " + f.bench : f.bench, w.length < 90 ? w : (f.who || []).length + " managers", f.typed ? "Your own list, " + f.typed : f.month ? "Portfolio of " + f.month : ""].filter(Boolean); },
   get mine1() { return this.pg.fund?.rows?.find(r => r.isin === this.arg) || null; },
   get candle() {
     const t = this.pg.tech; if (!t?.chart) return null;

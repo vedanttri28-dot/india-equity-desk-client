@@ -87,10 +87,10 @@ const HOUSE = {"360 ONE Mutual Fund":["#1A1A1A","#1A1A1A","#8C6E4D"],
 /* search-as-you-type: src "funds" (every scheme, manager team and house) or "stocks" */
 document.addEventListener("alpine:init", () => Alpine.data("picker", (src, onpick) => ({
   w: "", i: 0, shown: false, uid: "pk" + Math.random().toString(36).slice(2, 8),
-  init() { src === "funds" ? this.loadBoats() : src === "stocks" && this.names(); },
+  init() { src === "funds" ? this.loadBoats() : src === "stocks" ? this.names() : src === "shares" && this.loadShares(); },
   get hits() {
     const s = this.w.trim().toLowerCase().split(/\s+/).filter(Boolean); if (!s.length) return [];
-    const all = src === "desks" ? this.deskAll : src === "funds" ? this.boats.map(b => ({id: b.key, t: b.name, s: b.type === "Fund house" ? "Fund house" : [b.type, b.house].filter(Boolean).join(", ")})) : this.list.map(n => ({id: n.isin, t: n.name, s: `${n.symbol} · ${n.sector}`}));
+    const all = src === "desks" ? this.deskAll : src === "funds" ? this.boats.map(b => ({id: b.key, t: b.name, s: b.type === "Fund house" ? "Fund house" : [b.type, b.house].filter(Boolean).join(", ")})) : (src === "shares" ? this.shl : this.list).map(n => ({id: n.isin, t: n.name, s: `${n.symbol} · ${n.sector}`}));
     const hay = h => `${h.t} ${h.s}`.toLowerCase();
     return all.filter(h => s.every(x => hay(h).includes(x))).map(h => [src === "stocks" && h.s.toLowerCase().startsWith(s[0] + " ") ? 0 : h.t.toLowerCase().startsWith(s[0]) ? 1 : 2, h]).sort((a, b) => a[0] - b[0]).slice(0, 9).map(h => h[1]);
   },
@@ -204,7 +204,7 @@ window.deskPart = get => ({
     const n = ++this.btn; if (!this.arg) { await Promise.all([this.loadBoats(), this.loadDesks()]); if (n !== this.btn) return; }
     const D = this.dk, own = D && (this.boats.find(b => b.key === D.key.replace(/^p-/, "m-")) || this.boats.find(b => b.type === "Manager" && b.name === D.name)), key = this.arg || own?.key || (this.bp ? "me" : "l-watch"); this.bte = "";      // starts from the fund on the desk if (this.bt?.key !== key) this.bt = null;
     if (key === "me" && !this.bp) { this.bte = "Your portfolio is empty. Add companies on the Portfolio page first."; return; }
-    try { const r = await get("boat", {key, peers: this.peers, p: this.bp}); if (n !== this.btn) return; r.found ? this.bt = r : this.bte = r.error || "This portfolio is not in the newest files."; } catch (e) { if (n === this.btn) this.bte = e.message; }
+    try { const r = await get("boat", {key, peers: this.peers, p: key === D?.key && this.up ? this.fp.p : this.bp}); if (n !== this.btn) return; r.found ? this.bt = r : this.bte = r.error || "This portfolio is not in the newest files."; } catch (e) { if (n === this.btn) this.bte = e.message; }
   },
   get mixk() { return this.sub.split(",").filter(Boolean); },
   mixGo(ks) { this.to("boat", "mix", ks.join(",")); },
