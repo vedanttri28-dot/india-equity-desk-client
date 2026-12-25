@@ -198,38 +198,44 @@ def setup(r):
     busy = v[-1] / u if u else 1
     much = f"{busy:.0f}" if busy >= 3 else f"{busy:.1f}"
     hi55 = h[-56:-1].max() if n > 56 else None
-    add = lambda name, tone, text: out.append({"name": name, "tone": tone, "text": text})
+    add = lambda name, tone, text, lab=None: out.append({"name": name, "tone": tone, "text": text, "lab": lab})      # lab: the same rule in the chart lab, where every past case is counted
     if hi55 and c[-1] > hi55:
-        add("Broke out", "good", f"Closed above the highest price of the last 55 sessions ({hi55:,.0f})" + (f" on {much} times its usual volume." if busy >= 1.5 else ", but without extra volume, which makes it easier to fail."))
+        add("It closed at its highest price in eleven weeks", "good", f"The last close beat the previous high of {hi55:,.0f}, set in the 55 sessions before" + (f", and {much} times the usual number of shares changed hands." if busy >= 1.5 else ". No more shares than usual changed hands, so few buyers have yet backed the new price."), "high")
     if n > 56 and c[-1] < l[-56:-1].min():
-        add("Broke down", "bad", f"Closed below the lowest price of the last 55 sessions ({l[-56:-1].min():,.0f}).")
+        add("It closed at its lowest price in eleven weeks", "bad", f"The last close is under {l[-56:-1].min():,.0f}, the lowest price of the 55 sessions before. Everyone who bought in that time and kept the share is now losing money on it.", "low")
     if n > 200 and c[-1] > m[200][-1] and m[50][-1] > m[200][-1] and abs(c[-1] / m[50][-1] - 1) < .02 and c[-1] < h[-20:].max() * .97:
-        add("Pullback in an uptrend", "good", "Back at its 50-day average after a rise, with the long trend still up. Chart readers watch whether it holds here.")
+        add("It has come back to its 50-day average after a rise", "good", f"The price is within 2% of the average of the last 50 sessions ({m[50][-1]:,.0f}) while both averages still point up. A close well under that line would say the rise is over.")
     w = [(np.std(c[i - 19:i + 1]) / np.mean(c[i - 19:i + 1])) for i in range(max(20, n - 126), n)]
     if len(w) > 60 and w[-1] <= sorted(w)[len(w) // 10]:
-        add("Very quiet", "mid", "The daily range is the narrowest in about six months. A larger move often follows a quiet spell, in either direction.")
+        add("Its price has hardly moved for a month", "mid", f"Over the last 20 sessions the closes stayed within {100 * (c[-20:].max() / c[-20:].min() - 1):.1f}% of each other, among the narrowest spells of the last six months. Buyers and sellers agree on the price for now; it says nothing about which way it goes next.", "quiet")
     if n > 221:
         x = m[50] - m[200]
         k = next((i for i in range(1, 21) if (x[-i] > 0) != (x[-i - 1] > 0)), None)
         if k:
-            add("Golden cross" if x[-1] > 0 else "Death cross", "good" if x[-1] > 0 else "bad", f"The 50-day average moved {'above' if x[-1] > 0 else 'below'} the 200-day average {k} session{'s' if k > 1 else ''} ago. A slow signal: most of the move is usually already in the price.")
+            add(f"Its 50-day average has crossed {'above' if x[-1] > 0 else 'below'} its 200-day average", "good" if x[-1] > 0 else "bad", f"It happened {k} session{'s' if k > 1 else ''} ago: the average price of the last ten weeks is now {'higher' if x[-1] > 0 else 'lower'} than that of the last ten months. The averages follow the price, so most of the move is already behind it.", "gold" if x[-1] > 0 else "dead")
     q = r["rsi"][-1]
     if q >= 72:
-        add("Overheated", "mid", f"RSI is {q:.0f}. The share has risen fast; strong shares can stay this way for weeks, but new buyers often get a better price later.")
+        add("It has risen on most days of the last three weeks", "hot", f"Its RSI, which compares the size of rises with the size of falls over 14 sessions, is {q:.0f} out of 100. The share is up {100 * (c[-1] / c[-15] - 1):+.0f}% in that time.", "rsi75")
     if q <= 28:
-        add("Washed out", "mid", f"RSI is {q:.0f}. The share has fallen fast. In a downtrend this can last; a bounce alone does not change the trend.")
+        add("It has fallen on most days of the last three weeks", "mid", f"Its RSI, which compares the size of rises with the size of falls over 14 sessions, is {q:.0f} out of 100. The share has moved {100 * (c[-1] / c[-15] - 1):+.0f}% in that time.", "rsi25")
     dv = r["rsi"]
     if n > 80:
         a, b = int(np.argmax(c[-60:-15])) + n - 60, n - 1 - int(np.argmax(c[-10:][::-1]))
         if c[b] > c[a] * 1.01 and dv[b] < dv[a] - 5 and dv[a] > 60:
-            add("Tiring", "mid", "The price made a new high but momentum did not. The rise is losing force.")
+            add("Its newest high came with smaller rises than the one before", "hot", f"The price reached {c[b]:,.0f}, above the earlier peak of {c[a]:,.0f}, but the RSI only reached {dv[b]:.0f} against {dv[a]:.0f} then: each step up has been getting smaller.")
     if busy >= 3:
-        add("Unusual volume", "mid", f"On {T.day(r['d'][-1])} the volume was {much} times its usual. Look for news before reading the chart.")
+        add(f"{much} times the usual number of shares changed hands", "mid", f"On {T.day(r['d'][-1])}, {v[-1] / 1e5:,.1f} lakh shares traded; on a usual day of the last 60 it is {u / 1e5:,.1f} lakh. Somebody large bought or sold. The price moved {100 * (c[-1] / c[-2] - 1):+.1f}% that day.", "vol3")
     return out
 
 
 def tidy(p):
     return f"₹{p:,.0f}" if p >= 200 else f"₹{p:,.1f}"
+
+
+def called(isin, con):
+    """The name people use, the same on every page: 'Tata Motors trucks' and 'Tata Motors cars' are two companies. Imported late because notes.py reads this module's neighbours."""
+    import notes
+    return notes.person(isin, con)
 
 
 def tech(con, isin):
@@ -283,7 +289,7 @@ def tech(con, isin):
         ("Volume, last 5 days", f"{r['vb'][5] / v20:.1f} times" if v20 else "Not known", "Against its 20-day average"), ("Volume, 20 days", f"{v20 / r['vb'][50]:.1f} times" if r["vb"][50] else "Not known", "Against its 50-day average"),
         ("Delivery a day", f"₹{f['delivery']:,.0f} crore" if f.get("delivery") else "Not known", "Shares really changing hands, average"), ("Money flow (OBV)", "Rising" if r["obv"][-1] > r["obv"][-21] else "Falling", "Volume added on up days, taken off on down days, over 20 sessions")]
     line, up, c = float(line), up and float(up), float(c)
-    out = {"found": True, "isin": isin, "symbol": f["symbol"], "name": f["name"], "sector": f["sector"], "on": T.day(r["d"][-1]), "price": round(c, 2), "score": sc, "parts": part, "stage": title, "tone": {"up": "good", "down": "bad"}.get(k, "mid"),
+    out = {"found": True, "isin": isin, "symbol": f["symbol"], "name": called(isin, con) or f["name"], "sector": f["sector"], "on": T.day(r["d"][-1]), "price": round(c, 2), "score": sc, "parts": part, "stage": title, "tone": {"up": "good", "down": "bad"}.get(k, "mid"),
            "word": "Strong chart" if sc >= 70 else "Good chart" if sc >= 55 else "Mixed chart" if sc >= 40 else "Weak chart", "say": say, "setups": setup(r), "buy": {"word": timing[0], "text": timing[1]}, "sell": {"word": sell[0], "text": sell[1]},
            "wrong": {"price": round(line, 1), "far": round(100 * (line / c - 1), 1)}, "target": {"price": round(up, 1), "far": round(100 * (up / c - 1), 1)} if up else None, "ratio": round((up - c) / (c - line), 1) if up and c > line else None,
            "support": lv(sup), "resist": lv(res), "figures": [{"name": x, "value": y, "text": z} for x, y, z in figures],

@@ -28,7 +28,7 @@ CASH = [("cash-flow", "Cash from Operating Activity", "Cash from operations"), (
 PCT = {"OPM %", "ROCE %", "Dividend Payout %"}
 
 
-ARM = {"M&M": "a lender, Mahindra Finance", "LT": "a lender, L&T Finance", "TVSMOTOR": "a lender, TVS Credit", "ASHOKLEY": "a lender, Hinduja Leyland Finance", "GRASIM": "a lender, Aditya Birla Capital"}      # groups that consolidate a lending company
+ARM = {"M&M": "a lender, Mahindra Finance", "LT": "a lender, L&T Finance", "TVSMOTOR": "a lender, TVS Credit", "BAJAJ-AUTO": "a lender, Bajaj Auto Credit", "ASHOKLEY": "a lender, Hinduja Leyland Finance", "GRASIM": "a lender, Aditya Birla Capital"}      # groups that consolidate a lending company
 
 
 def span_of(label):
@@ -67,6 +67,11 @@ def pages(con, isin):
         order[s][p] = span_of(p)
         basis = b
     return out, {s: sorted(o, key=lambda p: o[p]) for s, o in order.items()}, d, basis
+
+
+def year_before(label):
+    """'Sep 2026' -> 'Sep 2025'. Counting back five quarters is wrong when a quarter is missing: on 25 Dec 2026 Ather's sales read as up 127% for a true 63%."""
+    return f"{label[:4]}{int(label[4:8]) - 1}"
 
 
 def grow(a, b, n=1):
@@ -263,7 +268,8 @@ def fund_view(con, isin, n=60):
         if not w and bw < .3:
             continue
         m = (B.moves(con, k) or {}).get(isin) if s["last"] == B.base(con)["newest"] else None
-        out.append({"key": k, "name": s["name"], "house": s["house_name"], "who": s["team"], "w": r2(w), "b": r2(bw), "a": r2(w - bw), "cr": round(x[1]) if x else 0, "what": m[0] if m else "", "net": round(m[2]) if m else None})
+        n, dn = B.counts(con, [k]).get(isin, (0, 0))
+        out.append({"key": k, "n": n, "dn": dn, "name": s["name"], "house": s["house_name"], "who": s["team"], "w": r2(w), "b": r2(bw), "a": r2(w - bw), "cr": round(x[1]) if x else 0, "what": m[0] if m else "", "net": round(m[2]) if m else None})
     out.sort(key=lambda r: -abs(r["a"]))
     return out
 

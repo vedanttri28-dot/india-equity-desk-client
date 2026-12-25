@@ -137,6 +137,7 @@ def rival_rows(con, key, isin):
             while B.back(run) in v or (B.back(run) not in s["months"] and B.back(run, 2) in v):
                 run = B.back(run) if B.back(run) in v else B.back(run, 2)
             first = run
+        n, dn = B.counts(con, [k]).get(isin, (0, 0))
         rel = None
         if first and first < s["last"]:
             x = y = 1.0
@@ -148,7 +149,7 @@ def rival_rows(con, key, isin):
                 p = B.back(p, -1)
             rel = r1(100 * (x / y - 1))
         o = t["official"].get(k) or {}
-        out.append({"key": k, "name": s["name"], "house": s["house_name"], "who": ", ".join(x["name"] for x in t["who"].get(k, [])[:2]), "what": what, "w": r2(now[1]) if now else 0, "since": T.month(first) if first else None, "start": first == min(s["months"]) if first else False, "rel": rel,
+        out.append({"key": k, "n": n, "dn": dn, "name": s["name"], "house": s["house_name"], "who": ", ".join(x["name"] for x in t["who"].get(k, [])[:2]), "what": what, "w": r2(now[1]) if now else 0, "since": T.month(first) if first else None, "start": first == min(s["months"]) if first else False, "rel": rel,
                     "y1": r1(o.get("direct_1y")), "gap": r1(o["direct_1y"] - o["bench_1y"]) if o.get("direct_1y") is not None and o.get("bench_1y") is not None else None, "common": m})
     return out
 
@@ -298,7 +299,7 @@ def _chart_part(con, isin):
     for x in C.setup(r):
         if x["tone"] == "good":
             pro.append((1, x["name"], x["text"]))
-        elif x["tone"] == "bad" or x["name"] in ("Overheated", "Tiring"):
+        elif x["tone"] == "bad" or x["tone"] == "hot":
             con_.append((1, x["name"], x["text"]))
     return (sc, 1), pro, con_, {"score": sc, "stage": title}
 

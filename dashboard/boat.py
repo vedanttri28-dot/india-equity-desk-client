@@ -432,6 +432,25 @@ def _moves(con, k, s, p1):
     return out
 
 
+def counts(con, ks):
+    """Shares held by these schemes together and shares traded since the month before, on today's count: isin -> (held, traded). None where a file prints no count or there is no file to compare with."""
+    def build(k):
+        s = base(con)["schemes"][k]
+        p1, p0 = s["last"], back(s["last"])
+        b, a = pos_of(con, k, p1), pos_of(con, k, p0) if p0 in s["months"] else None
+        f, out = split_factor(con, p0, p1) if a is not None else {}, {}
+        for i in set(a or ()) | set(b):
+            q1 = b[i][2] or None if i in b else 0
+            q0 = None if a is None else (a[i][2] * f.get(i, 1) or None) if i in a else 0
+            out[i] = (None if q1 is None else round(q1), None if q0 is None or q1 is None else round(q1 - q0))
+        return out
+    each = [mem(("counts", k), lambda k=k: build(k)) for k in ks]
+    if len(each) == 1:
+        return each[0]
+    add = lambda v: None if None in v else sum(v)
+    return {i: tuple(add([x[i][j] for x in each if i in x]) for j in (0, 1)) for i in set().union(*each)}
+
+
 def flows(con):
     """Every active equity scheme, newest month against the month before, by share count. isin -> buyers, sellers, new, exits, net Rs crore."""
     def build():
@@ -493,8 +512,8 @@ def cover(con):
             f"share count matches our own month-end prices). Fund returns are AMFI's published NAVs, direct plan. Portfolios become public with a lag of up to ten days, so everything here is already old when you read it.")
 
 
-def boat(con, key, picks=None, peers="manager"):
-    """The same-boat page for one manager, house, scheme or the reader's portfolio."""
+def boat(con, key, picks=None, peers="manager", only=None):
+    """The same-boat page for one manager, house, scheme or the reader's portfolio. only: compare with these schemes and no others."""
     fresh(con)
     me = entity(con, key, picks)
     if not me:
@@ -508,7 +527,7 @@ def boat(con, key, picks=None, peers="manager"):
     mine = set(me["members"])
     rows = []
     for k, e in b["ent"].items():
-        if e["type"] != want or k == key or set(e["members"]) & mine or e["kind"] != "Equity" or (want == "Scheme" and b["schemes"][k]["passive"]):
+        if only is not None and k not in only or e["type"] != want or k == key or set(e["members"]) & mine or e["kind"] != "Equity" or (want == "Scheme" and b["schemes"][k]["passive"]):
             continue
         x = entity(con, k)
         if len(x["w"]) < 10:
@@ -742,7 +761,11 @@ def xray(con, key, picks=None):
             a = now_m.setdefault(i, [0, set()])
             a[0] += cr; a[1].add(what)
     lastw = book(con, e["members"], 1)["w"]
-    act = lambda i: {"isin": i if f[i]["ours"] else None, "symbol": f[i]["symbol"], "sector": f[i]["sector"], "w": round(e["w"].get(i, 0), 2), "was": round(lastw.get(i, 0), 2), "cr": round(now_m[i][0]) if i in now_m else 0,
+    cn, held_in = counts(con, e["members"]), {}
+    for i in e["w"]:
+        if i in f:
+            held_in[f[i]["sector"]] = held_in.get(f[i]["sector"], 0) + 1
+    act = lambda i: {"n": cn.get(i, (0, 0))[0], "dn": cn.get(i, (0, 0))[1], "isin": i if f[i]["ours"] else None, "symbol": f[i]["symbol"], "sector": f[i]["sector"], "w": round(e["w"].get(i, 0), 2), "was": round(lastw.get(i, 0), 2), "cr": round(now_m[i][0]) if i in now_m else 0,
                      "what": "New" if i in now_m and i not in lastw else "Exited" if i in lastw and i not in e["w"] else "Added" if i in now_m and now_m[i][0] > 0 else "Trimmed" if i in now_m and now_m[i][0] < 0 else "Held", "index": round(ix.get(i, 0), 2), "list": tag(lst, i), "held": round(100 * flows(con)["own"].get(i, 0) / flows(con)["schemes"])}
     ids = [i for i in e["w"] if i in f]
     ch = sorted((i for i in now_m if i in f and abs(now_m[i][0]) >= 1), key=lambda i: -now_m[i][0])
@@ -770,7 +793,7 @@ def xray(con, key, picks=None):
     out = {"found": True, "key": key, "name": e["name"], "house": e["house"], "type": e["type"], "month": T.month(e["month"]), "size": e["size"], "cash": e["cash"], "crowd": crowding(con, e["w"]), "active": round(100 - meet(e["w"], yl)) if yl else None, "yard": yard.replace("NIFTY", "Nifty").replace("S&P BSE", "BSE"),
            "schemes": [{"key": s["key"], "name": s["name"], "kind": s["kind"], "size": round(s["months"][s["last"]]["aum"] or 0), "month": T.month(s["last"]), "names": s["months"][s["last"]]["lines"], "cash": round(100 - s["months"][s["last"]]["listed"], 1), "team": s["team"] or "Not named in the files"} for s in sorted(sch, key=lambda s: -(s["months"][s["last"]]["aum"] or 0))],
            "n": s0["n"], "top5": round(s0["top5"], 1), "top10": round(s0["top10"], 1), "top20": round(s0["top20"], 1), "names": round(s0["names"]), "thin": round(s0["thin"]), "sizes": [{"name": k, "mine": round(v), "index": round(shape(con, ix)["size"][k]) if ix else None} for k, v in s0["size"].items()],
-           "sectors": sorted([{"name": s, "mine": round(s0["sectors"].get(s, 0), 1), "index": round(ys.get(s, 0), 1), "by": round(s0["sectors"].get(s, 0) - ys.get(s, 0), 1)} for s in set(s0["sectors"]) | set(ys) if max(s0["sectors"].get(s, 0), ys.get(s, 0)) >= 1], key=lambda r: -r["by"]),
+           "sectors": sorted([{"name": s, "n": held_in.get(s, 0), "mine": round(s0["sectors"].get(s, 0), 1), "index": round(ys.get(s, 0), 1), "by": round(s0["sectors"].get(s, 0) - ys.get(s, 0), 1)} for s in set(s0["sectors"]) | set(ys) if max(s0["sectors"].get(s, 0), ys.get(s, 0)) >= 1], key=lambda r: -r["by"]),
            "top": [act(i) for i in sorted(ids, key=lambda i: -e["w"][i])[:15]], "bought": [act(i) for i in ch[:12] if now_m[i][0] > 0], "sold": [act(i) for i in ch[::-1][:12] if now_m[i][0] < 0], "ours": [act(i) for i in ids if i in lst and not lst[i].startswith("capped")],
            "record": rec and {k: v for k, v in rec.items() if k != "x"}, "style": style(con, e["w"]), "timeline": line[::-1], "turnover": round(12 * st.mean(t)) if len(t) >= 6 else None, "turn_n": len(t), "attribution": at,
            "hits": {"hit": hn, "n": hd, "chance": E.coin(hn, hd) if hd else None, "rows": sorted([{"name": k, "hit": v[0], "n": v[1]} for k, v in hits.items()], key=lambda r: -r["n"])} if hd >= 6 else None, "since": T.month(months[0]), "cover": cover(con),
@@ -829,7 +852,8 @@ def stock(con, isin):
             x = positions(con, s["last"]).get(k, {}).get(isin)
             m = (moves(con, k) or {}).get(isin) if s["last"] == b["newest"] else None
             if x or (m and m[0] == "Exited"):
-                who.append({"key": k, "name": s["name"], "team": s["team"], "w": round(x[0], 2) if x else 0, "value": round(x[1]) if x else 0, "what": m[0] if m else "No month before", "cr": round(m[2]) if m else None})
+                n, dn = counts(con, [k]).get(isin, (0, 0))
+                who.append({"key": k, "n": n, "dn": dn, "name": s["name"], "team": s["team"], "w": round(x[0], 2) if x else 0, "value": round(x[1]) if x else 0, "what": m[0] if m else "No month before", "cr": round(m[2]) if m else None})
     who.sort(key=lambda x: -x["value"])
     d = f[isin]["delivery"]
     out = {"found": True, "month": T.month(fl["month"]), "own": fl["own"].get(isin, 0), "schemes": fl["schemes"], "value": round(fl["val"].get(isin, 0)), "days": round(fl["val"].get(isin, 0) / d) if d else None, "buy": r["buy"], "sell": r["sell"], "new": r["new"], "gone": r["gone"], "net": round(r["net"]), "who": who[:40], "history": hist[-20:]}
@@ -927,6 +951,10 @@ def _selftest(con=None):
     assert c["found"] and c["matrix"][0][1] == c["matrix"][1][0] and c["matrix"][0][0] == 100
     a = xray(con, "h-ppfas")
     assert a["found"] and a["record"] and a["attribution"] and abs(sum(x["sum"] for x in a["attribution"]["rows"]) - a["attribution"]["total"]) < 0.2
+    k = b["ent"]["h-ppfas"]["members"][0]
+    n, m = counts(con, [k]), moves(con, k) or {}
+    assert all(d is None or (d > 0) == (m[i][0] in ("New", "Added") or m[i][0] == "Held" and m[i][1] > 0) for i, (q, d) in n.items() if i in m and d), "shares traded must agree with the trade's own word"
+    assert counts(con, [k, k])[next(iter(n))][0] == 2 * n[next(iter(n))][0]
     ix = {p: index_list(con, p) for p in (back(b["newest"], n) for n in range(2, 8))}
     z = brinson(con, ix)
     assert abs(z["total"]) < 0.01 and abs(z["alloc"]) < 0.01 and abs(z["pick"]) < 0.01, "the index held against itself must show no effect"

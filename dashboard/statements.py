@@ -611,6 +611,10 @@ def ahead(con, isin, sym, f):
     pl = f["pl"]["y"] if f else {"cols": [], "rows": []}
     last = lambda n: next((r["v"][-1] for r in pl["rows"] if r["name"] == n and r["v"]), None)
     s0, p0, e0 = last("Sales"), last("Net profit"), last("Profit a share, ₹")
+    if e0 and v and v[0] and v[2] and v[2] > 0:                                # a split or bonus since the year was filed: put its profit a share on today's share count
+        m = con.execute("SELECT value FROM vendor_fundamentals_snapshot WHERE isin = ? AND statement = 'profit-loss' AND line_item = 'EPS in Rs' AND period_label LIKE 'TTM%' ORDER BY snapshot_date DESC LIMIT 1", (isin,)).fetchone()
+        k = v[0] / v[2] / m[0] if m and m[0] and m[0] > 0 else 1
+        e0 = round(e0 * k, 2) if not .8 < k < 1.25 else e0
     ye, yr = (E1.get("0y") or {}).get("yearAgoEps"), (R1.get("0y") or {}).get("yearAgoRevenue")
     near = lambda a, b, w: bool(a and b) and abs(a / b - 1) < w
     same = near(yr and yr / 1e7, s0, .15) or near(ye, e0, .25)                 # the vendor's 'this year' follows the last year the company filed

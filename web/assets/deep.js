@@ -12,7 +12,7 @@ async function getJson(url) {
     let r;
     try { r = await fetch(url); } catch (e) { if (!wait) throw new Error("the dashboard server is not answering"); await new Promise(f => setTimeout(f, wait)); continue; }
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || `the server answered ${r.status}`);
+    if (!r.ok) throw new Error(/^\w*(Error|Exception|Iteration):/.test(j.error || "") ? "the desk hit a fault on this page. It is written down in the log" : j.error || `the server answered ${r.status}`);
     return j;
   }
 }

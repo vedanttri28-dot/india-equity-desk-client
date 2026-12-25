@@ -3,7 +3,7 @@
    The chosen fund and the journal stay in this browser. */
 "use strict";
 {
-const NOHOLD = "We hold no readable portfolio here, so there is nothing to measure. Pick another fund above.", EMPTY = "This model portfolio is empty. Pick a fund above, or type your own list.";
+const NOHOLD = "We hold no readable portfolio here, so there is nothing to measure. Pick another fund above.", EMPTY = "This draft is empty. Pick a fund above, or start a draft from the fund you run.";
 const {ls, esc, save, cell} = kit;
 const sg = v => v > 0 ? "+" : v < 0 ? "−" : "";
 const inr = v => (Math.abs(v) >= 1000 ? Math.round(v) : +v.toFixed(Math.abs(v) < 100 ? 2 : 1)).toLocaleString("en-IN");
@@ -56,7 +56,7 @@ document.addEventListener("alpine:init", () => Alpine.directive("candle", (el, {
   effect(() => ev(o => { el._o = o ? Alpine.raw(o) : null; was = ""; o ? requestAnimationFrame(go) : el.innerHTML = ""; })); cleanup(() => ro.disconnect());
 }));
 
-const INS = ["moved", "read", "gaps", "charts", "rivals", "drivers", "library", "sources"], DESK = ["home", "today", "fund", "next", "trade", "file", "screen", "stuck", "alerts", ...INS];      // pages that follow the fund chosen at the top
+const INS = ["times", "mirror", "lab", "ahead", "hedging", "ideas", "houses", "money", "moved", "read", "gaps", "charts", "rivals", "drivers", "library", "sources"], DESK = ["home", "today", "fund", "next", "trade", "file", "screen", "stuck", "alerts", ...INS];      // pages that follow the fund chosen at the top
 const UNDER = {stuck: "next"}, SAME = {time: "ship", moves: "risk", season: "ahead", news: "ahead", rules: ""}, PART = {peers: "numbers", results: "numbers", brokers: "owners"};      // old addresses still open the page that took them in
 /* ---------- the light that follows the cursor: moved with transforms only, asleep when the cursor rests ---------- */
 let on = false, due = 0, at = null, spots = [], found = -1e9;
@@ -97,7 +97,7 @@ window.pmPart = get => ({
   get dkfunds() { const p = this.dkperson, all = this.dks?.schemes || []; return p ? p.funds.map(k => all.find(s => s.key === k)).filter(Boolean) : all.filter(s => s.house === this.dk?.house); },
   get dkhouse() { return this.dk?.key === "me" ? null : this.dks?.houses.find(h => h.key === this.dk?.house) || null; },
   setDesk(key, who) {
-    const D = this.dks; if (!D || !key) return; let d; if (key === "me" && this.dk?.key && this.dk.key !== "me") ls.set("fundwas", this.dk.key);      // a model portfolio has no rivals of its own: the rival pages keep the last fund
+    const D = this.dks; if (!D || !key) return; let d; if (key === "me" && this.dk?.key && this.dk.key !== "me") ls.set("fundwas", this.dk.key);      // a draft has no rivals of its own: the rival pages keep the last fund
     if (key === "me") d = {house: "me", who: "", key, name: this.bn || "My own portfolio"};
     else if (key.startsWith("p-")) { const p = D.people.find(p => p.key === key); if (!p) return this.say("This manager has no fund on file."); d = {house: p.house, who: key, key: p.funds.length > 1 ? key : p.funds[0], name: p.name}; }
     else if (key.startsWith("h-")) { const h = D.houses.find(h => "h-" + h.key === key); if (!h) return this.say("This fund house is not on file."); d = {house: h.key, who: "", key, name: h.name}; }
@@ -125,7 +125,7 @@ window.pmPart = get => ({
     if (DESK.includes(t)) { if (!await this.loadDesks()) return; } else return;
     if (this.dk.key === "me" && !this.bp && t !== "file" && !INS.includes(t)) { this.pe.fund = this.pe.next = this.pe.ff = this.pe.ship = EMPTY; this.pg = {...this.pg, fund: null, next: null, ff: null, ship: null}; if (t !== "trade") return t === "home" && this.names(); }
     this.prime(); if (t === "home") return this.openHome();
-    if (INS.includes(t)) return void this.pull("fund", "fund", this.fp);
+    if (INS.includes(t)) return void (this.pull("fund", "fund", this.fp), this.loadCat());
     if (t === "today") { this.pull("fund", "fund", this.fp).then(f => f?.held && a === "board" && this.pull("next", "next", this.fp)); return; }
     if (t === "fund") {
       this.ht || this.loadHeat(); if (a === "edit") { this.names(); this.openUp(); }
@@ -154,9 +154,12 @@ window.pmPart = get => ({
     const keep = [this.pg.tf, this.pg.tp], q = {key: this.dk.key, p}; this.pull("tf", "fund", q); this.pull("tp", "portfolio", q); [this.pg.tf, this.pg.tp] = [this.pg.tf || keep[0], this.pg.tp || keep[1]];      // the last answer stays up until the new one is in
   },
   get tryrows() {
-    const a = this.pg.fund, b = this.pg.tf; if (!a?.held || !b?.held) return []; const P = this.p1, u = (v, x) => v == null ? "Not known" : v + x;
+    return this.vsrows(this.pg.fund, this.pg.tf, this.pg.fp, this.pg.tp);
+  },
+  vsrows(a, b, ra, rb) {
+    if (!a?.held || !b?.held) return []; const P = this.p1, u = (v, x) => v == null ? "Not known" : v + x;
     return [["Differs from the benchmark", u(a.active, "%"), u(b.active, "%")], ["Likely to stray, points a year", u(a.te?.te, ""), u(b.te?.te, "")], ["Moves when the benchmark moves 1%", u(a.te?.beta, "%"), u(b.te?.beta, "%")], ["Swings a year", u(a.te?.vol, "%"), u(b.te?.vol, "%")],
-      ["Not in listed shares", u(a.cash, "%"), u(b.cash, "%")], ["Companies", a.n, b.n], ["Ten largest", P(a.top10), P(b.top10)], ["A one-in-20 day loses", this.p2(this.pg.fp?.risk?.rows?.[0].v95), this.p2(this.pg.tp?.risk?.rows?.[0].v95)]];
+      ["Not in listed shares", u(a.cash, "%"), u(b.cash, "%")], ["Companies", a.n, b.n], ["Ten largest", P(a.top10), P(b.top10)], ...(ra || rb ? [["A one-in-20 day loses", this.p2(ra?.risk?.rows?.[0].v95), this.p2(rb?.risk?.rows?.[0].v95)]] : [])];
   },
   get trysay() {
     const a = this.pg.fund.te?.te, b = this.pg.tf.te?.te, bad = this.pg.tf.rules.filter(r => r.ok === false), c = this.pg.tf.cash, d = b - a;
@@ -236,7 +239,7 @@ window.pmPart = get => ({
   get jsum() { const r = this.journal.map(e => this.jout(e)?.net).filter(v => v != null); return r.length ? {n: r.length, ok: r.filter(v => v > 0).length, mid: [...r].sort((a, b) => a - b)[Math.floor(r.length / 2)]} : null; },
 
   // ---------- one file per share ----------
-  get fv() { const s = PART[this.sub] || this.sub; return ["chart", "numbers", "books", "owners", "factors", "papers"].includes(s) ? s : "why"; },
+  get fv() { const s = PART[this.sub] || this.sub; return ["proof", "screener", "chart", "numbers", "books", "owners", "factors", "papers"].includes(s) ? s : "why"; },
   fileGo(i, v) { this.to("file", i, v || (this.fv === "why" ? "" : this.fv)); },
   loadFile() {
     const isin = this.arg, v = this.fv; this.recentf = [isin, ...this.recentf.filter(x => x !== isin)].slice(0, 10); ls.set("files", this.recentf);

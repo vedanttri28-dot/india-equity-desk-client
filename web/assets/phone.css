@@ -14,7 +14,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tabs .wrap{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:0!important;padding:0 2px!important;overflow:visible!important}
 .tabs :is(.gl,.gh){display:block;height:58px;min-height:58px!important;padding:8px 0 0!important;text-align:center;font-size:11.5px!important;line-height:1.25!important;letter-spacing:-.01em;color:var(--soft)!important;font-weight:500;border-radius:0;border:0!important}
 .tabs .gl::before{display:none!important}.tabs .gh[aria-current],.tabs .grp.on>.gl{color:var(--si)!important;font-weight:650;box-shadow:inset 0 3px 0 var(--si)!important}
-.tabs .grp:is([data-c=rec],[data-c=day],[data-c=look]){display:none!important}
+.tabs .grp:is([data-c=rec],[data-c=day],[data-c=look],[data-c=time]){display:none!important}
 body:has(dialog[open]) .tabs{z-index:0}footer{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}main:has(~footer){padding-bottom:24px!important}
 .onph.onph{display:flex!important}
 

@@ -25,6 +25,8 @@ import why as W
 
 HERE = Path(__file__).resolve().parent
 NAMES = {"f_day", "f_ideas", "f_note", "f_rivals", "f_drivers", "f_driver", "f_chart", "f_what", "f_reading", "f_read", "f_sources", "f_news", "f_names", "f_market", "f_scan", "f_macro"}
+MORE = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener"}      # answered by more.py
+NAMES |= MORE
 LEAD = ["costs-turned", "ev-capacity", "indigo-fuel", "maruti-fire", "quick-commerce", "tyres", "tractors", "tankers", "ports-shift", "trucks", "magnets", "rules-slip"]
 
 
@@ -174,7 +176,7 @@ def funds_by_month(con, key, i):
     if n is None:
         return None
     return {"months": ms, "b": [v["b"].get(p, {}).get(n, 0) for p in ms], "r": [v["r"][p].get(n) for p in ms], "m": [v["bench"]["month"].get(p) for p in ms],
-            "funds": [{"name": f["name"], "me": f["me"], "w": [None if p not in v["w"][f["key"]] else v["w"][f["key"]][p].get(n, 0) for p in ms], "x": [(v["mv"][f["key"]].get(p) or {}).get("m", {}).get(n) for p in ms], "carried": sorted(f["carried"])} for f in v["funds"] if f["files"]],
+            "funds": [{"name": f["name"], "me": f["me"], "w": [None if p not in v["w"][f["key"]] else v["w"][f["key"]][p].get(n, 0) for p in ms], "n": [v["q"][f["key"]].get(p, {}).get(n) for p in ms], "x": [(v["mv"][f["key"]].get(p) or {}).get("m", {}).get(n) for p in ms], "carried": sorted(f["carried"])} for f in v["funds"] if f["files"]],
             "src": [["Weights and share counts", "Each fund house's own monthly portfolio file", None, "filed"], ["Benchmark weight", "Worked out by us from NSE's members, prices and free float", None, "ours"]]}
 
 
@@ -290,7 +292,7 @@ def _sources(con, key):
         ["Earned from a position", "Weight above or below the benchmark at the start of the month, times the share's return that month less the benchmark's return. In per cent of the fund.", "Month by month"],
         ["Bought, sold, added, cut", "The change in the number of shares, corrected for splits and bonuses. A weight that moved only because the price moved is not counted.", "Month by month"],
         ["Return over 1 month, 3 months, 1 year", "From the close on the same date that many months earlier (or the last session before it) to the latest close. Dividends are included for shares and left out for indices.", "Every page"],
-        ["Usual volume", "The middle value of the 60 sessions before. '3 times its usual volume' is the day's volume divided by that.", "What happened, Price"],
+        ["Usual volume", "The middle value of the 60 sessions before. '3 times the usual number of shares' is the day's count divided by that.", "What happened, Price"],
         ["A share's usual day", "The standard deviation of its daily moves over the 120 sessions before, so about two days in three are smaller.", "What moved, What happened"],
         ["A big move", "At least 2%, and at least 1.5 times the share's own usual day.", "What moved, What happened"],
         ["How a group moved on a day", "The middle move of its shares, the share itself included, among those that traded more than \u20b950 lakh.", "What moved, What happened"],
@@ -346,9 +348,13 @@ def route(con, name, one):
     fn = {"f_day": lambda: day_(con, key), "f_ideas": lambda: ideas(con, key), "f_note": lambda: note(con, key, one("id")), "f_rivals": lambda: R.versus(con, key), "f_drivers": lambda: D.board(con, key), "f_driver": lambda: D.one(con, key, one("id")),
           "f_chart": lambda: H.chart(con, i) if ok else {"found": False}, "f_what": lambda: what(con, key, i), "f_reading": lambda: X.table(con, key, bool(one("all"))), "f_read": lambda: X.one(con, key, i) if ok else {"found": False},
           "f_sources": lambda: sources(con, key), "f_news": lambda: news(con, one("q")), "f_scan": lambda: scan(con, key), "f_macro": lambda: page1(con, key, one("x")), "f_names": lambda: names(con, key),
-          "f_market": lambda: {"found": True, "rows": market(con, key), "on": T.day(last_day(con)), "src": [["Prices and volumes", "NSE closing prices", "https://www.nseindia.com/all-reports", "filed"], ["Reasons", "Company filings to the NSE; Economic Times and Mint headlines", None, "filed"]]}}[name]
-    r = fn()
-    return 200, {**r, "fund": b["schemes"][key]["name"], "asked": None if ask == key else a[0] if a else "your model portfolio", "nofile": bool(a and not a[1])}
+          "f_market": lambda: {"found": True, "rows": market(con, key), "on": T.day(last_day(con)), "src": [["Prices and volumes", "NSE closing prices", "https://www.nseindia.com/all-reports", "filed"], ["Reasons", "Company filings to the NSE; Economic Times and Mint headlines", None, "filed"]]}}
+    if name in MORE:
+        import more
+        r = more.route(con, name, key, one)
+    else:
+        r = fn[name]()
+    return 200, {**r, "fund": b["schemes"][key]["name"], "asked": None if ask == key else a[0] if a else "your draft portfolio", "nofile": bool(a and not a[1])}
 
 
 def warm(con):
@@ -364,10 +370,12 @@ def warm(con):
     page1(con, HOME, "")
     for i in universe(con, HOME):
         what(con, HOME, i)
+    import more
+    more.warm(con, HOME)
 
 
 B.EXTRA.append(warm)
-BAD = re.compile(r"\bun?hedg|\bhedg|House Q|House Q|House Q", re.I)
+BAD = re.compile(r"House Q|House Q|House Q", re.I)
 
 
 def _selftest(con=None):

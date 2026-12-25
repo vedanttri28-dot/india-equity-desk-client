@@ -50,9 +50,10 @@ def quarter(con, i):
     s, o, on, _ = C.pages(con, i)
     q = s.get("quarters", {}) if s else {}
     qs = (o or {}).get("quarters", [])
-    if len(qs) < 5:
+    if not qs or C.year_before(qs[-1]) not in qs:
         return {}
-    a, z = qs[-5], qs[-1]
+    a, z = C.year_before(qs[-1]), qs[-1]
+    qs = qs if qs.index(z) - qs.index(a) == 4 else []                          # the last four add up to a year only when none is missing
     g = lambda k, p: (q.get(k) or {}).get(p)
     k = "Operating Profit" if "Operating Profit" in q else "Financing Profit"
     m = "OPM %" if "OPM %" in q else "Financing Margin %"
@@ -89,6 +90,8 @@ def business(m, q):
         say.append(f"Debt is {m['de']:.1f} times what shareholders have in it.")
     if not say:
         return None, "We hold no accounts we can read for it."
+    if (m.get("years") or 9) < 3:
+        say.append(f"We hold only {'one full year' if m['years'] == 1 else 'two full years'} of group accounts for it, so longer comparisons are missing.")
     return (1 if good >= 3 and not bad or good >= 4 else -1 if bad >= 2 and good <= 1 or bad >= 3 else 0), " ".join(say)
 
 
@@ -102,7 +105,7 @@ def price(m, u):
     elif pe:
         say.append(f"It trades at {pe:.0f} times earnings" + (f", {'costlier than' if rel >= 1.15 else 'cheaper than' if rel <= .87 else 'level with'} its industry" if rel else "") + ".")
     else:
-        say.append("It has no yearly profit to divide the price by.")
+        say.append(f"It made a loss {m['np_when']}, so there is no price-to-earnings figure." if (m.get("np") or 0) < 0 else "We hold no price-to-earnings figure for it.")
     if rel:
         known += 1
         n += (rel <= .8) - (rel >= 1.3)
@@ -155,8 +158,10 @@ def day_read(e, m, q, name):
     w = e["why"][0] if e["why"] else None
     kinds, mv = {x.get("kind") for x in e["why"]}, e["move"]
     alone = not (e.get("note") or "").endswith("the group.")
-    if "split" in kinds:
-        c = next(x for x in e["why"] if x["kind"] == "split")
+    c = next((x for x in e["why"] if x.get("kind") == "split" or x.get("kind") == "press" and re.search(r"stock split|bonus (shares?|issue)|split, bonus", x["text"], re.I)), None)
+    if c and c["kind"] == "press":
+        return 0, c, "A split or bonus changes the number of shares, not what the business earns. The move came from trading, not from profit."
+    if c:
         return 0, c, f"{c['text'].split('. All prices')[0].rstrip('.')}. A split or bonus changes the number of shares, not what the business earns. The move came from trading, not from profit."
     if not w:
         return 0, None, (f"{e['note']} We found no filing or headline that explains it. Wait for the reason before acting on it." if alone else f"{e['note']} Look at what moved the group, not at {name}.") if e.get("note") else "We found no filing or headline that explains it. Wait for the reason before acting on it."
@@ -168,15 +173,23 @@ def day_read(e, m, q, name):
     if k == "order" and a and yr:
         s = 100 * a / yr
         return (1 if s >= 5 else 0), w, f"The order is worth about {s:.1f}% of a year's sales" + (", enough to matter." if s >= 5 else ", so it changes little.")
+    if k == "order":
+        return 0, w, "The filing's title gives no amount. Open it and set the order against a year's sales before reacting."
     if k == "legal":
         s = 100 * a / q["net"] if a and (q.get("net") or 0) > 0 else None
         return (-1 if s and s >= 10 else 0), w, f"The sum is about {s:.1f}% of a year's profit" + (", so it matters if it stands." if s >= 10 else ", so it is noise unless more follow.") if s else "Orders like this are common and often appealed. Set the sum against a year's profit before reacting."
+    if k == "deal" and re.search(r"joint venture", w["text"], re.I):
+        return (1 if mv > 0 else 0), w, "A joint venture shares the cost and the profit. Ask how much each side puts in and when sales start."
     if k == "deal":
         return (1 if mv > 0 else -1 if (m.get("de") or 0) > 1 else 0), w, "A purchase or stake sale brings debt or new shares first and profit later. " + (f"With debt at {m['de']:.1f} times shareholders' money, funding is the question to ask." if (m.get("de") or 0) > .7 else "It has little debt, so it can afford one; the price paid is the question to ask." if m.get("de") is not None else "Ask what was paid and how it is funded.")
     if k == "stop":
         return 0, w, "Lost output is usually a one-time cost. Ask how many days it lasts and whether customers wait or go elsewhere."
     if k == "sales":
         return (1 if mv > 0 else -1), w, f"Monthly sales are the first hard number of a quarter, and the market took these {'well' if mv > 0 else 'badly'}."
+    if k == "biz":
+        return (1 if mv > 0 else -1), w, f"An update like this comes a few weeks before the results, so it is the first look at the quarter. The market took it {'well' if mv > 0 else 'badly'}."
+    if k == "other" or (k == "press" and w.get("source") == "NSE filing"):
+        return 0, w, "The company filed this in the day before the move. No report we hold says it was the reason, so do not read the move as an answer to it."
     if k == "money":
         return (-1 if mv < 0 else 0), w, "New shares spread the same profit more thinly until the money earns something."
     if k == "people":
@@ -186,6 +199,15 @@ def day_read(e, m, q, name):
     if k == "rating":
         return (1 if mv > 0 else -1), w, "A credit rating changes what it pays to borrow, which matters most to lenders and firms with debt."
     return (1 if mv > 0 else -1), w, f"The market took it as {'good' if mv > 0 else 'bad'} news about this company alone" + (f": {e['note'][:1].lower() + e['note'][1:].split(':')[0].rstrip('.')}." if e.get("note") else ".")
+
+
+def told(x):
+    """One event as a sentence that names it: the day, what was filed or reported, what the share did, how to read it."""
+    if x["kind"] == "results":
+        return x["text"]
+    if x["kind"] in ("none", "split"):
+        return f"{x['on']}: {x['text']}"
+    return f"{x['on']}: {x['title'].rstrip('. ')}. The share {'rose' if x['move'] > 0 else 'fell'} {pc(x['move'], 1)} that day. {x['text']}"
 
 
 def news(con, i, m, q, p, name):
@@ -201,7 +223,7 @@ def news(con, i, m, q, p, name):
         v, w, text = day_read(e, m, q, name)
         if v is None:
             continue
-        out.append({"on": e["when"], "at": e["on"], "title": w["text"].split(". All prices")[0][:190] if w else ("Rose" if e["move"] > 0 else "Fell") + f" {pc(e['move'], 1)} with no reason published", "move": e["move"], "text": text, "v": v, "kind": (w or {}).get("kind") or "none", "url": (w or {}).get("url"), "source": (w or {}).get("source") or "NSE closing prices"})
+        out.append({"on": e["when"], "at": e["on"], "title": W.cut(w["text"].split(". All prices")[0], 190) if w else ("Rose" if e["move"] > 0 else "Fell") + f" {pc(e['move'], 1)} with no reason published", "move": e["move"], "text": text, "v": v, "kind": (w or {}).get("kind") or "none", "url": (w or {}).get("url"), "source": (w or {}).get("source") or "NSE closing prices"})
     # two neighbouring days about one split are one event
     keep = []
     for x in sorted(out, key=lambda x: x["at"], reverse=True):
@@ -218,7 +240,7 @@ def news(con, i, m, q, p, name):
     if not keep:
         return None, "Nothing of note in three months: no big day, and no results we can match to a price.", []
     lead = next((x for x in keep if x["v"]), r or keep[0])
-    return (1 if s > 0 else -1 if s < 0 else 0), (lead["text"] if lead["kind"] == "results" else f"{lead['on']}: {lead['text']}"), keep[:5]
+    return (1 if s > 0 else -1 if s < 0 else 0), told(lead), keep[:5]
 
 
 def went_up(g):
@@ -264,11 +286,11 @@ def chart(con, i, m):
     sc = TR.chart_part(con, i)
     stg = (sc[3] or {}).get("stage")
     over, off = m.get("over200"), m.get("offhi")
-    if not stg or stg == "Too young to call":
+    if not stg or stg == "Too young to call" or over is None:
         return None, "Fewer than 200 sessions of prices, so its long trend cannot be read yet."
     rise = m.get("rise200")
     where = f"The price is {pc(over)} {'above' if over >= 0 else 'below'} its 200-day average" if over is not None else "The price is near its long average"
-    tail = f" and {pc(off)} under its high of the year." if off is not None and off <= -3 else ", close to its high of the year." if off is not None else "."
+    tail = f". It is {pc(off)} under its high of the year." if off is not None and off <= -3 else ", close to its high of the year." if off is not None else "."
     if stg == "Uptrend":
         if (over or 0) >= 30:
             return 0, f"{where}, which is rising. Buyers are in control, but this is far for a share to run ahead of its average, and late buyers often get a better price."
@@ -521,7 +543,7 @@ def one(con, key, i):
     B.fresh(con)
     r = every(con).get(i)
     if not r:
-        return {"found": False}
+        return {"found": False, "why": "We give no reading here. The six questions need at least one full year of group accounts and a price, and we do not hold both for this company yet."}
     r = r | {"found": True, "on": T.day(last_day(con)), "me": None, "b": None, "rivals": None, "src": SRC}
     if key in B.base(con)["schemes"]:
         v = R.versus(con, key)
@@ -551,9 +573,9 @@ def _selftest(con=None):
     assert len(E) > 450 and t["n"] >= 45 and all(r["case"] in WORD and len(r["six"]) == 6 and len(r["ways"]) == 5 and 1 <= len(r["asks"]) <= 7 for r in E.values()), t.get("n")
     assert not any(r["case"] == "buy" and (r["model"] or {}).get("view") == "avoid" for r in E.values())          # the model's avoid list always stops a buy
     s = str(E) + str(t)
-    assert "nan" not in re.findall(r"\bnan\b", s) and not re.search(r"\bhedg|House Q|House Q", s, re.I) and "None%" not in s and "None " not in " ".join(x["text"] for r in E.values() for x in r["six"])
+    assert "nan" not in re.findall(r"\bnan\b", s) and not re.search(r"House Q|House Q", s, re.I) and "None%" not in s and "None " not in " ".join(x["text"] for r in E.values() for x in r["six"])
     o = one(con, HOME, "INE323A01026")
-    assert o["found"] and o["b"] > 0 and one(con, HOME, "nothing") == {"found": False}
+    assert o["found"] and o["b"] > 0 and not one(con, HOME, "nothing")["found"]
     return t
 
 

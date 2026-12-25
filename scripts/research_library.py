@@ -47,6 +47,11 @@ def documents(con_db):
         t, nse_url = filed.get(cid, (None, None))
         yield (cid, v["symbol"], isin.get(v["symbol"]), "call", v.get("month"), t, "NSE transcript filing time" if t else "undated: no NSE filing found",
                nse_url or url, p, v.get("sha256"))
+    p2 = ROOT / "data/raw/transcripts_category/manifest.json"          # smaller shares of the clients' fund category (fetch_category_calls.py)
+    for url, v in (json.loads(p2.read_text(encoding="utf-8")) if p2.exists() else {}).items():
+        if "path" in v:
+            p = ROOT / v["path"].replace("\\", "/")
+            yield (f"CAT_{v['symbol']}_{p.stem}", v["symbol"], v["isin"], "call", v.get("month"), None, "undated: exchange time not looked up", url, p, v["sha256"])
     man = json.loads((ROOT / "data/raw/transcripts/manifest.json").read_text(encoding="utf-8"))
     for rel, v in man.items():
         p = ROOT / rel

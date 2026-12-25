@@ -1,10 +1,10 @@
-/* Keeps what you type for good. Holdings, model portfolios, journal, screens, saved views and follows are written to this browser first and then to the
+/* Keeps what you type for good. Holdings, draft portfolios, journal, screens, saved views and follows are written to this browser first and then to the
    store (dashboard/ledger.py): a private file store online for the clients' app, a folder on this PC for the owner's desk. The page says "saved" only after
    the store has confirmed. Until then the save waits in this browser and is tried again, also after the page was closed. */
 "use strict";
 {
 const {ls, save, cell} = kit, BOX = "keeping", KEYS = {books: "books", follow: "follow", journal: "journal", screens: "scs", ideaViews: "idv", votes: "votes"};
-const NAMES = {books: "Model portfolios", follow: "Funds and managers you follow", journal: "Trade journal", screens: "Saved screens", ideaViews: "Saved views of the ideas list", votes: "How you voted, and why"};
+const NAMES = {books: "Draft portfolios", follow: "Funds and managers you follow", journal: "Trade journal", screens: "Saved screens", ideaViews: "Saved views of the ideas list", votes: "How you voted, and why"};
 const sorted = v => Array.isArray(v) ? v.map(sorted) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v;
 const sum = v => { let a = 5381, b = 52711; for (const c of JSON.stringify(sorted(v)) ?? "") { const k = c.codePointAt(0); a = Math.imul(a, 33) ^ k; b = Math.imul(b, 31) + k | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
 const none = v => v == null || (Array.isArray(v) ? !v.length : typeof v === "object" && !Object.keys(v).length);

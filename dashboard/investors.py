@@ -64,7 +64,7 @@ def measures(con, isin, U, est):
     s, o, _, basis = C.pages(con, isin)
     pl, bs, cf, ra, qt = (s.get(k, {}) for k in ("profit-loss", "balance-sheet", "cash-flow", "ratios", "quarters"))
     ys = [y for y in o.get("profit-loss", []) if re.match(r"[A-Z][a-z]{2} \d{4}$", y)]
-    if len(ys) < 3:
+    if not ys:                                                                 # one year is enough to start: every longer comparison below stays None. Until 25 Dec 2026 three were asked for, and Tata Motors' truck company had no reading
         return None
     u, f = U.get(isin) or {}, B.facts(con).get(isin) or {}
     arm = f.get("symbol") in C.ARM or "Consumer Finance" in str(u.get("industry"))
@@ -94,11 +94,13 @@ def measures(con, isin, U, est):
     M["sales5"], M["sales3"] = C.grow(sl[-6], sl[-1], 5) if len(sl) >= 6 else None, C.grow(sl[-4], sl[-1], 3) if len(sl) >= 4 else None
     M["opm"], M["opm5"] = pad(opm)[-1] if pad(opm) else None, st.mean(five(opm)) if five(opm) else None
     M["opm_hi"] = None if len(pad(opm)) < 6 else 100 * sum(x <= pad(opm)[-1] for x in pad(opm)) / len(pad(opm))
+    y12 = g(pl, "Net Profit", "TTM")
+    M["np"], M["np_when"] = (y12, "over the last four quarters") if y12 is not None else (np_[-1], f"in the year to {ys[-1]}")
     dep = g(pl, "Depreciation", ys[-1])
     M["ey"] = 100 * (1 - dep / op[-1]) / u["ev"] if u.get("ev") and op[-1] and op[-1] > 0 and dep is not None else None
     M["peg"] = u["pe"] / M["eps5"] if u.get("pe") and M["eps5"] and M["eps5"] > 0 else None
     qs = o.get("quarters", [])
-    qy = lambda k, j: C.grow(g(qt, k, qs[-5 - j]), g(qt, k, qs[-1 - j])) if len(qs) >= 5 + j else None
+    qy = lambda k, j: C.grow(g(qt, k, C.year_before(qs[-1 - j])), g(qt, k, qs[-1 - j])) if len(qs) > j else None
     M["q"], M["qeps"], M["qsales"], M["qsales1"] = qs[-1] if qs else None, qy("Net Profit", 0), qy("Sales", 0), qy("Sales", 1)
     # own P/E at each March since 2019, on today's share count
     ttm = g(pl, "EPS in Rs", "TTM")

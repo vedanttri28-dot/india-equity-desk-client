@@ -100,11 +100,12 @@ document.addEventListener("alpine:init", () => Alpine.data("picker", (src, onpic
 
 window.deskPart = get => ({
   groups: [["My day", [["today", "My day"], ["moved", "What moved"], ["alerts", "Alerts"]]],
-    ["My fund", [["fund", "Portfolio"], ["book", "Model portfolio"]]],
-    ["Decide", [["read", "Buy, wait or sell"], ["gaps", "Gaps and stories"], ["next", "What next"], ["trade", "Check a trade"]]],
-    ["Companies", [["file", "Company page"], ["charts", "Chart scan"], ["screen", "Screener"], ["ideas", "Ideas"], ["stocks", "All stocks"]]],
+    ["Timeline", [["times", "Hits and misses"], ["mirror", "Blind spots"]]],
+    ["My fund", [["fund", "Portfolio"], ["book", "Draft portfolio"]]],
+    ["Decide", [["read", "Buy, wait or sell"], ["trade", "Check a trade"], ["ideas", "Ideas with proof"], ["gaps", "Gaps and stories"], ["next", "What next"], ["lab", "Chart lab"], ["hedging", "Hedging"]]],
+    ["Companies", [["file", "Company page"], ["charts", "Chart scan"], ["screen", "Find companies"], ["stocks", "All stocks"]]],
     ["Rivals", [["rivals", "Month by month"], ["houses", "Fund houses"], ["money", "Smart money"], ["boat", "Same boat"]]],
-    ["Market", [["markets", "Markets"], ["drivers", "Outside forces"], ["sectors", "Sectors"], ["supply", "Supply chain"], ["links", "Transmission"], ["news", "News flow"]]],
+    ["Market", [["markets", "Markets"], ["ahead", "What if"], ["drivers", "Outside forces"], ["sectors", "Sectors"], ["supply", "Supply chain"], ["links", "Transmission"], ["news", "News flow"]]],
     ["Look up", [["library", "Library"], ["sources", "Sources"], ["excel", "Excel"]]],
     ...window.CLIENT ? [] : [["Records", [["score", "Scorecard"], ["method", "Methodology"], ["audit", "Audit"]]]]],
   pick1: false,
@@ -113,12 +114,14 @@ window.deskPart = get => ({
   theme: document.documentElement.dataset.theme || "light", sub: "", so: {}, gk: 0,
   books: ls.get("books", {}), bn: ls.get("book", ""), pf: null, pfn: 0, pfb: false, pfe: "", shock: {}, paste: "", bad: [], undo: null, saved: [],
   idl: null, idv: ls.get("ideaViews", {}), idf: {q: "", stage: "", sector: "", driver: "", days: "", flow: "", clear: false, liq: false},
-  boats: [], bt: null, bte: "", btn: 0, peers: "manager", mix: null, mixe: "", mixn: 0,
+  boats: [], bt: null, bte: "", btn: 0, peers: "mine", mix: null, mixe: "", mixn: 0,
   tp: null, tpe: "", tpv: "money", cr: null, xr: null, xre: "", xrn: 0,
   al: null, ale: "", alv: "open", alq: "", ack: ls.get("ack", {}), follow: ls.get("follow", []), co: null, coe: "",
 
   // ---------- small helpers ----------
   rec(r) { r.isin ? this.to("file", r.isin) : this.say(`${r.symbol} is outside the Nifty 500, so we keep no record of it.`); },
+  shn: v => v == null ? "count not printed" : `${v.toLocaleString("en-IN")} ${v === 1 ? "share" : "shares"}`,
+  sht: v => v ? `${v > 0 ? "bought" : "sold"} ${Math.abs(v).toLocaleString("en-IN")} ${Math.abs(v) === 1 ? "share" : "shares"}` : "",
   cro: v => v == null ? "Not known" : `₹${Math.round(v).toLocaleString("en-IN")} cr`,
   crs: v => v == null ? "Not known" : `${v > 0 ? "+" : v < 0 ? "−" : ""}₹${Math.abs(Math.round(v)).toLocaleString("en-IN")} cr`,
   p0: v => v == null ? "–" : `${Math.round(v)}%`, p1: v => v == null ? "–" : `${v.toFixed(1)}%`, p2: v => v == null ? "–" : `${v.toFixed(2)}%`,
@@ -159,7 +162,7 @@ window.deskPart = get => ({
       + ms.map(m => { const k = m.months + ":" + m.rate, j = seen[k] = (seen[k] ?? -1) + 1; return `<circle cx="${x(m.months) + (j % 2 ? -1 : 1) * Math.ceil(j / 2) * 11}" cy="${y(m.rate)}" r="5.5" fill="var(--info)" stroke="var(--bg)" stroke-width="2" data-tip="${esc(`${m.who} (${m.house}): ${m.hits} of ${m.months} months`)}"/>`; }).join("") + "</svg>";
   },
 
-  // ---------- model portfolios ----------
+  // ---------- draft portfolios ----------
   get bk() { return this.books[this.bn] || null; },
   get bp() { return this.bk ? Object.entries(this.bk.picks).filter(e => e[1] > 0).map(([i, w]) => `${i}:${w}`).join(",") : ""; },
   get bookNames() { return Object.keys(this.books); },
@@ -168,6 +171,13 @@ window.deskPart = get => ({
   rename(v) { v = v.trim().slice(0, 40); if (!v || v === this.bn) return; if (this.books[v]) return this.say("Another portfolio already has that name."); this.books[v] = this.books[this.bn]; delete this.books[this.bn]; this.bn = v; this.keep(); },
   dropBook() { this.undo = {name: this.bn, body: this.books[this.bn]}; delete this.books[this.bn]; this.bn = this.bookNames[0] || ""; this.pf = null; this.keep(); this.say("Removed. Undo is beside the portfolio name."); },
   putBack() { this.books[this.undo.name] = this.undo.body; this.bn = this.undo.name; this.undo = null; this.pf = null; this.keep(); },
+  get mineB() { return !!this.bt && (this.bt.key === "me" || this.bt.key === this.dk?.key); },
+  async fromFund() {                          // a draft starts as an exact copy of the fund, so every change can be read against it
+    if (!this.dks && !await this.loadDesks()) return; const key = this.dk.key; if (key === "me") return this.say("Choose the fund you run at the top of the page first."); const f = await this.pull("fund", "fund", this.fp); if (!f?.held) return this.say("We hold no portfolio file for this fund.");
+    const R = f.rows.filter(r => r.isin), P = Object.fromEntries(R.filter(r => r.w > 0).map(r => [r.isin, +r.w.toFixed(2)])); this.newBook(P, `Draft of ${this.dk.name}`.slice(0, 40)); Object.assign(this.bk, {fund: key, fname: this.dk.name, base: {...P}, bmk: Object.fromEntries(R.filter(r => r.b > 0).map(r => [r.isin, +r.b.toFixed(2)]))}); this.keep();
+  },
+  get dfchg() { const b = this.bk; if (!b?.base) return []; return [...new Set([...Object.keys(b.base), ...Object.keys(b.picks)])].map(i => ({isin: i, was: b.base[i] || 0, now: b.picks[i] || 0, b: b.bmk?.[i] || 0})).filter(r => Math.abs(r.now - r.was) >= .005).sort((x, y) => Math.abs(y.now - y.was) - Math.abs(x.now - x.was)); },
+  loadDf() { const b = this.bk; if (!b?.fund) { this.pg.dfa = this.pg.dfb = null; return; } this.pull("dfa", "fund", {key: b.fund}); const c = this.dfchg; if (!c.length) { this.pg.dfb = null; this.pk.dfb = ""; return; } this.pull("dfb", "fund", {key: b.fund, p: c.map(r => `${r.isin}:${r.now}`).join(",")}); },
   setW(i, v) { v = Math.round(Math.max(0, Math.min(100, +v || 0)) * 100) / 100; if (v) this.bk.picks[i] = v; else delete this.bk.picks[i]; this.keep(); },
   addStock(i, name) { if (!this.bk) { this.newBook({[i]: 1}); return; } if (this.bk.picks[i]) return this.say(`${name || "It"} is already there.`); this.bk.picks[i] = 1; this.keep(); this.say(`Added at 1%. Change the weight as you like.`); },
   async fromPaper() { const r = await get("starter"); r.length ? this.newBook(Object.fromEntries(r.map(x => [x.isin, x.w])), "Paper names") : this.say("There are no open paper names today."); },
@@ -180,7 +190,7 @@ window.deskPart = get => ({
     this.bad = bad; if (Object.keys(out).length) { this.newBook(out, "Pasted list"); if (!bad.length) this.paste = ""; } else if (!bad.length) this.say("Paste one company and weight on each line.");
   },
   async loadBook() {
-    const n = ++this.pfn; this.pfe = ""; if (!this.bp) { this.pf = null; this.pfb = false; return; }
+    const n = ++this.pfn; this.pfe = ""; this.loadDf(); if (!this.bp) { this.pf = null; this.pfb = false; return; }
     this.pfb = true;
     try { const r = await get("portfolio", {p: this.bp, crore: this.bk.crore || 0, ...this.shock}); if (n !== this.pfn) return; this.pf = r; } catch (e) { if (n === this.pfn) this.pfe = e.message; }
     if (n === this.pfn) this.pfb = false;
@@ -206,7 +216,7 @@ window.deskPart = get => ({
     const n = ++this.btn; if (!this.arg) { await Promise.all([this.loadBoats(), this.loadDesks()]); if (n !== this.btn) return; }
     const D = this.dk, own = D && (this.boats.find(b => b.key === D.key.replace(/^p-/, "m-")) || this.boats.find(b => b.type === "Manager" && b.name === D.name)), key = this.arg || own?.key || (this.bp ? "me" : "l-watch"); this.bte = "";      // starts from the fund on the desk if (this.bt?.key !== key) this.bt = null;
     if (key === "me" && !this.bp) { this.bte = "Your portfolio is empty. Add companies on the Portfolio page first."; return; }
-    try { const r = await get("boat", {key, peers: this.peers, p: key === D?.key && this.up ? this.fp.p : this.bp}); if (n !== this.btn) return; r.found ? this.bt = r : this.bte = r.error || "This portfolio is not in the newest files."; } catch (e) { if (n === this.btn) this.bte = e.message; }
+    try { const r = await get("boat", {key, peers: this.peers, f: this.insF || "", p: key === D?.key && this.up ? this.fp.p : this.bp}); if (n !== this.btn) return; r.found ? this.bt = r : this.bte = r.error || "This portfolio is not in the newest files."; } catch (e) { if (n === this.btn) this.bte = e.message; }
   },
   get mixk() { return this.sub.split(",").filter(Boolean); },
   mixGo(ks) { this.to("boat", "mix", ks.join(",")); },
@@ -261,7 +271,7 @@ window.deskPart = get => ({
   },
   get pal() {
     const s = this.q.trim().toLowerCase(); if (!s) return [];
-    const pages = [...this.tabs.map(t => [t[1], `#/${t[0]}`, "Page"]), ["Model portfolio: risk", "#/book/risk", "Page"], ["Model portfolio: stress tests", "#/book/stress", "Page"], ["Model portfolio: where returns came from", "#/book/source", "Page"], ["Model portfolio against funds", "#/boat/me", "Page"], ["Combine portfolios", "#/boat/mix", "Page"], ["Fund X-ray", "#/money/xray", "Page"], ["Hits and misses", "#/fund/ship", "Page"], ["Results season and news on my fund", "#/fund/ahead", "Page"], ["Bets over time", "#/fund/ship", "Page"], ["Try changes to my fund", "#/fund/try", "Page"], ["Skill map of every manager", "#/houses/skill", "Page"], ["Who owns a company, fund by fund", "#/houses/who", "Page"], ["Large trades by fund houses", "#/houses/log", "Page"], ["Risk and stress tests of my fund", "#/fund/risk", "Page"], ["Unusual finds", "#/gaps/finds", "Page"], ["Where every number comes from", "#/sources", "Page"], ["Buy or sell: compare two shares", "#/trade/versus", "Page"], ["Decision journal", "#/trade/journal", "Page"], ["Manager track records", "#/money/record", "Page"], ["Holdings against benchmark", "#/stocks/smart", "Page"], ["Long-term view", "#/stocks/longterm", "Page"], ["What calls reveal", "#/stocks/calls", "Page"], ["Morning brief", "#brief/daily", "Brief"], ["Weekly brief", "#brief/weekly", "Brief"], ["Monthly brief", "#brief/monthly", "Brief"]];
+    const pages = [...this.tabs.map(t => [t[1], `#/${t[0]}`, "Page"]), ["Draft portfolio: risk", "#/book/risk", "Page"], ["Draft portfolio: stress tests", "#/book/stress", "Page"], ["Draft portfolio: where returns came from", "#/book/source", "Page"], ["Draft portfolio against funds", "#/boat/me", "Page"], ["Timeline: hits and misses beside a rival", "#/times", "Page"], ["Blind spots in my own trades", "#/mirror", "Page"], ["What if oil or the rupee moves", "#/ahead", "Page"], ["Combine portfolios", "#/boat/mix", "Page"], ["Fund X-ray", "#/money/xray", "Page"], ["Hits and misses", "#/fund/ship", "Page"], ["Results season and news on my fund", "#/fund/ahead", "Page"], ["Bets over time", "#/fund/ship", "Page"], ["Try changes to my fund", "#/fund/try", "Page"], ["Skill map of every manager", "#/houses/skill", "Page"], ["Who owns a company, fund by fund", "#/houses/who", "Page"], ["Large trades by fund houses", "#/houses/log", "Page"], ["Risk and stress tests of my fund", "#/fund/risk", "Page"], ["Unusual finds", "#/gaps/finds", "Page"], ["Where every number comes from", "#/sources", "Page"], ["Buy or sell: compare two shares", "#/trade/versus", "Page"], ["Decision journal", "#/trade/journal", "Page"], ["Manager track records", "#/money/record", "Page"], ["Holdings against benchmark", "#/stocks/smart", "Page"], ["Long-term view", "#/stocks/longterm", "Page"], ["What calls reveal", "#/stocks/calls", "Page"], ["Morning brief", "#brief/daily", "Brief"], ["Weekly brief", "#brief/weekly", "Brief"], ["Monthly brief", "#brief/monthly", "Brief"]];
     const hit = (t, x = s) => t.toLowerCase().includes(x);
     return [...pages.filter(p => hit(p[0])).slice(0, 4), ...this.drivers.filter(k => s.length > 2 && hit(k.name)).slice(0, 2).map(k => [k.name, `#/drivers/${k.key}`, "Driver"]), ...(s.length > 2 ? this.boats.filter(b => s.split(/\s+/).every(x => hit(`${b.name} ${b.house}`, x))).slice(0, 5).map(b => [b.name, b.type === "List" ? `#/boat/${b.key}` : `#/money/xray/${b.key}`, b.type]) : [])];
   },

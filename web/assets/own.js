@@ -52,7 +52,7 @@ window.ownPart = get => ({
   ago(t) { if (!t) return "not yet"; const m = Math.round((Date.now() - Date.parse(t)) / 60000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; },
   get syOld() { return !this.sy?.checked || Date.now() - Date.parse(this.sy.checked) > 5.4e6; },
   get hero1() { return this.dk?.key === "me" || !this.dkhouse ? "background:linear-gradient(90deg,#0B1F3A,#2C4A73)" : this.paint(this.dkhouse.name).replace("120deg", "90deg"); },
-  get crumb1() { const h = this.dkhouse; return this.dk?.key === "me" ? "Model portfolio" : [h?.name, this.dkperson?.name].filter((x, i, l) => x && x !== this.dk?.name && l.indexOf(x) === i).join(" / ") || "Fund house"; },
+  get crumb1() { const h = this.dkhouse; return this.dk?.key === "me" ? "Draft portfolio" : [h?.name, this.dkperson?.name].filter((x, i, l) => x && x !== this.dk?.name && l.indexOf(x) === i).join(" / ") || "Fund house"; },
 
   // ---------- loading ----------
   openOwn(t, a) {
@@ -85,14 +85,14 @@ window.ownPart = get => ({
   openHouse(k, tab = "fund") { if (!this.dks) return this.loadDesks().then(ok => ok && this.openHouse(k, tab)); this.setHouse(k); this.to(tab); },
   openFund(k, a) { if (!this.dks) return this.loadDesks().then(ok => ok && this.openFund(k, a)); this.setDesk(k); this.to("fund", a); },
   get skillcat() { return [...new Set((this.pg.skill?.rows || []).map(r => r.category))].sort(); },
-  get skrows() { const s = this.skw.trim().toLowerCase(); return (this.pg.skill?.rows || []).filter(r => (!this.skc || r.category === this.skc) && (!s || `${r.name} ${r.who} ${r.house}`.toLowerCase().includes(s))); },
+  get skrows() { const s = this.skw.trim().toLowerCase(); return (this.pg.skill?.rows || []).filter(r => (!this.mineOnly || !this.cat || this.cat.keys.includes(r.key)) && (!this.skc || r.category === this.skc) && (!s || `${r.name} ${r.who} ${r.house}`.toLowerCase().includes(s))); },
   get skquad() {
     const S = this.pg.skill; if (!S) return null; const on = new Set(this.skrows.map(r => r.key)), mine = this.dkperson ? this.dkperson.funds : [this.dk?.key];
-    return {rows: S.rows.filter(r => on.has(r.key) || mine.includes(r.key)).map(r => ({x: r.x, y: r.y, n: r.name.replace(/ Fund$/, ""), k: r.key, me: mine.includes(r.key), t: `${r.name}, ${r.who || r.house}. ${r.x}% different, ${this.s1(r.y)} points a year against its benchmark over ${r.years} ${r.years > 1 ? "years" : "year"}`})),
+    return {rows: S.rows.filter(r => on.has(r.key) || !(this.mineOnly && this.cat) && mine.includes(r.key)).map(r => ({x: r.x, y: r.y, n: r.name.replace(/ Fund$/, ""), k: r.key, me: mine.includes(r.key), t: `${r.name}, ${r.who || r.house}. ${r.x}% different, ${this.s1(r.y)} points a year against its benchmark over ${r.years} ${r.years > 1 ? "years" : "year"}`})),
       sx: S.split, sy: 0, x: "How different from the benchmark, % of the money", y: "Points a year ahead", corner: ["Quiet winners", "Stars", "Passive and lagging", "Stubborn"], label: "Active funds by how different they are and how far ahead of their benchmark. The table beside it has the same figures.", go: k => this.openFund(k)};
   },
   whoGo(x) { this.to("houses", "who", x); },
-  get whorows() { const s = this.whoq.trim().toLowerCase(), l = (this.pg.who?.rows || []).filter(r => (!this.wside || (this.wside === "over" ? r.a > .05 : this.wside === "under" ? r.a < -.05 && r.w > 0 : !r.w)) && (!s || `${r.name} ${r.house} ${r.who}`.toLowerCase().includes(s))); return this.so.who ? this.sorted("who", l) : l; },
+  get whorows() { const s = this.whoq.trim().toLowerCase(), l = (this.pg.who?.rows || []).filter(r => (!this.mineOnly || !this.cat || this.cat.keys.includes(r.key)) && (!this.wside || (this.wside === "over" ? r.a > .05 : this.wside === "under" ? r.a < -.05 && r.w > 0 : !r.w)) && (!s || `${r.name} ${r.house} ${r.who}`.toLowerCase().includes(s))); return this.so.who ? this.sorted("who", l) : l; },
 
   // ---------- the screener ----------
   get scall() { const S = this.pg.screen; if (!S) return []; const raw = Alpine.raw(S); return raw._all ||= raw.rows.map(x => Object.fromEntries(raw.cols.map((c, i) => [c, x[i]]))); },

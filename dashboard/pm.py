@@ -364,11 +364,13 @@ def fund(con, key, picks=None):
         for k in u["ks"]:
             for i, (what, ch, cr) in (B.moves(con, k) or {}).items():
                 m = mv.setdefault(i, [0.0, set()]); m[0] += cr; m[1].add(what)
+        cn, own_ = B.counts(con, u["ks"]), set(u.get("tried") or ())
         def row(i):
             d = f.get(i, {}).get("delivery")
             m = mv.get(i)
+            n, dn = (None, None) if u.get("typed") or i in own_ else cn.get(i, (0, 0))          # a weight set by hand has no share count
             what = None if not m or m[1] <= {"Held"} else next(iter(m[1])) if len(m[1]) == 1 else "Bought" if m[0] > 0 else "Sold"
-            return share(con, i, f, lst, {"w": r2(w.get(i, 0)), "all": r2((u.get("file") or {}).get(i) or w.get(i, 0) * u.get("nav", 1)), "b": r2(b.get(i, 0)), "a": r2(a[i]), "part": r1(te["part"].get(i)) if te else None, "ret": r1(ret.get(i)), "add": r2(now["_c"].get(i)) if now else None,
+            return share(con, i, f, lst, {"n": n, "dn": dn, "w": r2(w.get(i, 0)), "all": r2((u.get("file") or {}).get(i) or w.get(i, 0) * u.get("nav", 1)), "b": r2(b.get(i, 0)), "a": r2(a[i]), "part": r1(te["part"].get(i)) if te else None, "ret": r1(ret.get(i)), "add": r2(now["_c"].get(i)) if now else None,
                     "crore": round(crore(i)) if crore(i) else None, "days": r1(crore(i) / (d * SPEED)) if crore(i) and d else None, "moved": what if what != "Held" else None, "cr": round(m[0]) if m and what and what != "Held" else None,
                     "own": round(100 * fl["own"].get(i, 0) / fl["schemes"]) if fl["schemes"] else None})
         rows = sorted((row(i) for i in a if w.get(i, 0) >= .005 or b.get(i, 0) >= .15), key=lambda r: -r["a"])
@@ -377,7 +379,8 @@ def fund(con, key, picks=None):
         tes = defaultdict(float)
         for i, x in (te["part"] if te else {}).items():
             tes[f[i]["sector"] if i in f else "Not classified"] += x
-        sect = [{"name": s, "w": r1(sw["sectors"].get(s, 0)), "b": r1(sb["sectors"].get(s, 0)) if sb else None, "a": r1(sw["sectors"].get(s, 0) - (sb["sectors"].get(s, 0) if sb else 0)), "part": r1(tes.get(s))} for s in secs]
+        num = lambda x, s: sum(1 for i in x if x[i] > 0 and (f[i]["sector"] if i in f else "Not classified") == s)
+        sect = [{"name": s, "n": num(w, s), "nb": num(b, s), "w": r1(sw["sectors"].get(s, 0)), "b": r1(sb["sectors"].get(s, 0)) if sb else None, "a": r1(sw["sectors"].get(s, 0) - (sb["sectors"].get(s, 0) if sb else 0)), "part": r1(tes.get(s))} for s in secs]
         sect = [s for s in sect if max(s["w"], s["b"] or 0) >= .3]
         act = 100 - B.meet(w, b) if b else None
         e = B.base(con)["ent"].get(key) or {"members": u["ks"], "w": w}

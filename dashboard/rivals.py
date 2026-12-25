@@ -93,6 +93,29 @@ def r3(x):
     return None if x is None else round(x, 3)
 
 
+SPUN = {"INE1TAE01010": ("INE155A01022", "2025-10", .389, "Tata Motors split its trucks into a separate company"), "INE2J8701016": ("INE640A01023", "2025-10", .548, "SKF India split off its industrial arm")}
+#        child: (parent, month of the split, the child's part of the old value, what happened). Shareholders were handed these shares: a new line in a fund's file, not a purchase.
+#        The part = the child's price beside the parent's in the first files after the split (Tata: 260.8 and 410.0), or the parent's fall on the ex-date (SKF: 5,008 to 2,266).
+
+
+def demerged(rows, start, months, W, moves):
+    """A demerger is not a purchase. Takes the new line out of the trades and, for a fund whose file left the company out until it was listed, puts in the value it already owned. -> {fund: {share: month}}"""
+    ix, ps, out = {r[3]: n for n, r in enumerate(rows)}, [start] + months, {}
+    for c, (d, m, part, _) in SPUN.items():
+        if c not in ix or d not in ix or m not in ps:
+            continue
+        for k, w in W.items():
+            seen = next((p for p in ps[ps.index(m):] if w.get(p, {}).get(ix[c])), None)
+            if not seen or ps.index(seen) - ps.index(m) > 2 or not any(w.get(p, {}).get(ix[d]) for p in ps[:ps.index(m) + 1]):
+                continue
+            (moves[k].get(seen) or {"m": {}})["m"].pop(ix[c], None)
+            for p in ps[ps.index(m):ps.index(seen)]:
+                if w.get(p, {}).get(ix[d]):
+                    w[p][ix[c]] = r3(w[p][ix[d]] * part / (1 - part))
+            out.setdefault(k, {})[str(ix[c])] = m
+    return out
+
+
 def versus(con, key):
     B.fresh(con)
     if key not in B.base(con)["schemes"]:
@@ -119,14 +142,15 @@ def _versus(con, key):
             idx[i] = len(rows)
             rows.append([f["symbol"], f["name"], sg.get(i, "Other"), i, f["size"]])
         return idx[i]
-    W, how, moves = {}, {}, {}
+    W, Q, how, moves = {}, {}, {}, {}
     for k in ks:
-        W[k], how[k], moves[k], prev = {}, {}, {}, None
+        W[k], Q[k], how[k], moves[k], prev = {}, {}, {}, {}, None
         for p in months:
             m = b[k]["months"].get(p)
             pos = B.pos_of(con, k, p) if m else None
             if pos:
                 W[k][p] = {at(i): r3(w) for i, (w, v, q) in pos.items() if w}
+                Q[k][p] = {at(i): round(q) for i, (w, v, q) in pos.items() if w and q}
                 if prev:
                     f, a, mv = B.split_factor(con, prev, p), B.pos_of(con, k, prev), {}
                     for i in set(a) | set(pos):
@@ -139,13 +163,14 @@ def _versus(con, key):
                             continue
                         what = "N" if not q0 else "X" if not q1 else "A" if ch > 0 else "T"
                         cr, aum = (q1 - q0) * px, m["aum"] or 0
-                        mv[at(i)] = [what, None if ch is None or not q1 else round(100 * ch, 1), round(cr, 2), round(1e4 * cr / aum, 1) if aum else None]
+                        mv[at(i)] = [what, None if ch is None or not q1 else round(100 * ch, 1), round(cr, 2), round(1e4 * cr / aum, 1) if aum else None, round(q1 - q0)]
                     moves[k][p] = {"from": prev, "m": mv}
                 prev = p
             elif prev:                                                         # no file this month: the last one is carried and marked
-                W[k][p] = W[k][months[months.index(p) - 1]]
+                W[k][p], Q[k][p] = (x[k][months[months.index(p) - 1]] for x in (W, Q))
                 how[k][p] = prev
     bench = {p: {at(i): r3(w) for i, w in P.bench_w(con, key, p).items()} for p in [B.back(first)] + months}
+    gift = demerged(rows, B.back(first), months, W, moves)
     R = {}
     for p in months:
         got = P.rets(con, B.back(p))
@@ -165,7 +190,7 @@ def _versus(con, key):
                   "ret": {str(y): o.get(f"direct_{y}y") for y in (1, 3, 5, 10)}, "months": sorted(m for m in s.get("months", {}) if k in W), "nav": {p: r3(100 * x) for p, x in (nav.get(k) or {}).items() if p >= first}, "carried": how.get(k) or {}})
     o = t["official"].get(key) or {}
     return {"found": True, "key": key, "rule": rule, "bench": {"name": ix, "ret": {str(y): o.get(f"bench_{y}y") for y in (1, 3, 5, 10)}, "month": {p: r3(100 * x) for p, x in lev.items() if p >= first}}, "ret_on": T.day(o["as_of"]) if o.get("as_of") else None,
-            "months": months, "start": B.back(first), "funds": F, "rows": rows, "w": W, "b": bench, "r": R, "mv": moves, "now": {"r": now, "bench": r3(ixnow), "from": T.day(B.month_end(con, newest)), "to": T.day(last) if last else None}, "flat": FLAT,
+            "months": months, "start": B.back(first), "funds": F, "rows": rows, "w": W, "q": Q, "b": bench, "r": R, "mv": moves, "gift": gift, "now": {"r": now, "bench": r3(ixnow), "from": T.day(B.month_end(con, newest)), "to": T.day(last) if last else None}, "flat": FLAT,
             "src": [["Holdings and share counts", "each fund house's own monthly portfolio file"], ["Benchmark weights", "NSE index files, worked out from today's members and free float"], ["Fund returns", "AMFI month-end NAV, direct plan, after costs"],
                     ["Share returns", "NSE closing prices, adjusted for splits and bonuses; for a few small shares, the price inside the fund files"]]}
 

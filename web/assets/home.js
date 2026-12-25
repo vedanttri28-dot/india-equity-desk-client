@@ -4,7 +4,7 @@
 "use strict";
 {
 const {ls} = kit, sg = v => v > 0 ? "+" : v < 0 ? "−" : "", one = v => `${sg(v)}${Math.abs(v)}`;
-const SEC = {"My day": "day", "Look up": "look", "My fund": "fund", Decide: "deal", Companies: "co", Rivals: "riv", Market: "mkt", Records: "rec"}, ICON = {"My day": "n_today", "Look up": "n_library", "My fund": "n_fund", Decide: "n_trade", Companies: "n_file", Rivals: "n_houses", Market: "n_markets", Records: "n_score"};
+const SEC = {"My day": "day", Timeline: "time", "Look up": "look", "My fund": "fund", Decide: "deal", Companies: "co", Rivals: "riv", Market: "mkt", Records: "rec"}, ICON = {"My day": "n_today", Timeline: "trend", "Look up": "n_library", "My fund": "n_fund", Decide: "n_trade", Companies: "n_file", Rivals: "n_houses", Market: "n_markets", Records: "n_score"};
 
 window.homePart = get => ({
   hmJob: ls.get("homejob2", "day"), hmCo: ls.get("homeco", null),
@@ -29,6 +29,7 @@ window.homePart = get => ({
     return [
       {k: "day", name: "Start my day", icon: "n_today", now: y ? `Fund ${one(+t.toFixed(2))}% on ${y.weekday}` : "What changed since you last looked"},
       {k: "fund", name: "Check my fund", icon: "n_fund", now: f?.now?.gap != null ? `${one(f.now.gap)} points since ${f.now.from.replace(/ \d{4}$/, "")}` : "Benchmark, risk, results, alerts"},
+      {k: "time", name: "See my timeline", icon: "trend", now: "Every bet, beside a rival's"},
       {k: "deal", name: "Decide a trade", icon: "n_trade", now: n?.ask?.length ? `${n.ask.length} questions to settle` : "Buy, sell, compare, try out"},
       {k: "co", name: "Study a company", icon: "n_file", now: c ? `${c.symbol}, or any other` : "Chart, business, owners, brokers"},
       {k: "riv", name: "Watch my rivals", icon: "n_houses", now: D ? `${D.schemes.length.toLocaleString("en-IN")} funds, ${D.people.length} managers` : "Every house and manager"},
@@ -66,17 +67,27 @@ window.homePart = get => ({
         ["What did I catch, and what did I miss?", sh ? `Ahead in ${sh.win} of ${sh.n} months, ${one(sh.total)} points in all.` : "Month by month, company by company.", go("fund", "ship")],
         ["Which results should I prepare for?", s?.say?.at(-1) || "Your holdings by results date.", go("fund", "ahead")],
         ["Show me every panel at once", "Your fund, your markets, the Nifty 500 map and the news on one board.", go("today", "board")]],
+      time: [
+        ["Where was I right and wrong, month by month?", "Every sector and share you held more or less of than the benchmark, and what it earned or cost.", go("times")],
+        ["What did a rival do that I did not?", "Their trades, what anyone could read that month, and what the share did next.", go("times")],
+        ["What could I change now?", "The gaps between you and them where today's evidence points the same way.", go("times")],
+        ["What do my own trades say about me?", "When you buy, when you sell, what you hold on to, and what each habit brought.", go("mirror")],
+        ["Show me every fund's return against the benchmark", "All funds of your kind, by month, then by sector, then by share.", go("rivals")]],
       deal: [
+        ["Which shares have the strongest case right now?", "Each claim with its figures, its documents and the case against it.", go("ideas")],
         ["What should I settle first?", n?.ask?.[0]?.title || "The gaps that stand out, ranked.", go("next")],
         [`Should I buy ${S}?`, this.hmHeld || "Pros, cons, limits, costs and what rivals did.", () => this.setTr({isin: i, side: "buy"})],
         [`Should I sell ${S}?`, this.hmHeld || "The same checks, from the other side.", () => this.setTr({isin: i, side: "sell"})],
         ["I have two companies and room for one", "Both go through the same checks. The answer can be neither.", go("trade", "versus")],
         ["What if I changed a few weights?", this.tries1.length ? `You have ${this.tries1.length} changes waiting.` : "See risk, limits and past shocks before and after.", go("fund", "try")],
         ["What did I decide before, and was I right?", this.journal.length ? `${this.journal.length} decisions written down.` : "Your notes and how each one has done since.", go("trade", "journal")],
+        ["Would hedging have helped my fund?", "What it saved in falling quarters, what it cost in rising ones, and what SEBI allows.", go("hedging")],
         ["I'm stuck", "Say what the problem is and get the page that settles it.", go("stuck")]],
       co: [
         [`What happened to ${S}, and why?`, this.hmHeld || "The move, the reason, six questions answered and the case to buy, wait or sell.", go("file", i)],
         [`What does the chart of ${S} say?`, "One quarter to thirty years, with averages, volume and RSI, read in words.", go("file", i, "chart")],
+        [`What is the proof for and against ${S}?`, "Cash, returns on capital, orders, price, calls and chart, each with its document.", go("file", i, "proof")],
+        [`Show me everything Screener has on ${S}`, "Every table, with a link to the same place on Screener.", go("file", i, "screener")],
         ["Is the business getting better?", "Sales, profit, cash and returns by year and quarter, beside its peers.", go("file", i, "numbers")],
         [`Show me the balance sheet, profit and cash flow of ${S}`, "All three statements as filed, ten years of history, and what brokers assume next.", go("file", i, "books")],
         ["What could move the share?", "Oil, the rupee, rates, policy and more, each with how sure we are.", go("file", i, "factors")],
@@ -85,7 +96,7 @@ window.homePart = get => ({
         ["Find companies that fit my rules", "Screen the Nifty 500 with your fund's weight beside every figure.", go("screen")]],
       riv: [
         ["How am I doing against each rival, month by month?", "The whole fund, then the sector, then the share: weights, trades, and what each won or lost.", go("rivals")],
-        ["What did fund managers just buy and sell?", top ? `Most money in three months went into ${top}.` : "The newest month's trades across all funds.", go("money")],
+        ["What did my rivals just buy and sell?", "The newest month's trades of every fund of your kind.", go("money")],
         ["Which funds look most like mine?", "Shared holdings, and what they do differently.", () => this.dk?.key?.startsWith("s-") ? this.to("boat", this.dk.key) : this.to("boat")],
         [`Which funds own ${S}?`, "Each one's weight against its own benchmark.", go("houses", "who", i)],
         ["Which managers are really different?", "How far each strays from the index, and what it brought.", go("houses", "skill")],
@@ -93,6 +104,7 @@ window.homePart = get => ({
       mkt: [
         ["How are the markets?", near || "India and the world, with charts.", go("markets")],
         ["What is the news saying?", this.d?.news?.[0]?.title || "Headlines linked to the sectors they touch.", go("news")],
+        ["What if oil, the rupee or metals move?", "Move a slider and see what it does to you and to each rival.", go("ahead")],
         ["Which outside force is moving, and who feels it?", "Oil, metals, the rupee, rates, monsoon and policy.", go("drivers")],
         ["Which sectors are leading?", "Every sector, with what pushes it.", go("sectors")],
         ["Who sells to whom in India?", "Money flows between 35 sectors, from official tables.", go("supply")],

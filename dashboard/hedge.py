@@ -131,8 +131,8 @@ def risk(con, key, picks=None):
                 ways.append({"core": "You may buy it", "side": "You may buy it from the part left for other shares", "ask": "Ask compliance before buying it", "no": "The fund may not buy it"}[may])
                 if near:
                     ways.append("Closest movers you may own: " + T.joined([f"{f[ids[k]]['symbol']} ({rho[j, k]:.2f})" for k in near]))
-            bets.append({"isin": i if f[i]["ours"] else None, "symbol": f[i]["symbol"], "a": r1(x), "part": round(100 * part[j]), "te": r1(without(j)), "future": i in fno, "ways": ways, "why": why,
-                         "mate": {"isin": ids[mate] if f[ids[mate]]["ours"] else None, "symbol": f[ids[mate]]["symbol"], "a": r1(100 * a[mate]), "rho": r2(rho[j, mate])} if mate is not None and rho[j, mate] >= .25 else None})
+            bets.append({"isin": i if f[i]["ours"] else None, "symbol": f[i]["symbol"], "a": r1(act[i]), "part": round(100 * part[j]), "te": r1(without(j)), "future": i in fno, "ways": ways, "why": why,
+                         "mate": {"isin": ids[mate] if f[ids[mate]]["ours"] else None, "symbol": f[ids[mate]]["symbol"], "a": r1(act[ids[mate]]), "rho": r2(rho[j, mate])} if mate is not None and rho[j, mate] >= .25 else None})
         in50 = held_list(con, "NIFTY 50") | held_list(con, "S&P Bse Sensex")
         share_ = 1 - (u["cash"] or 0) / 100
         call = sorted(((x, i) for i, x in w.items() if i in in50), reverse=True)
