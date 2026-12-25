@@ -20,10 +20,10 @@ window.CLIENT = true;
     if (!box) {
       box = document.createElement("div");
       box.className = "cgate";
-      box.innerHTML = `<style>.cgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#f5f7fa;color:#15181d;font:17px/1.5 Overpass,system-ui,sans-serif;padding:20px}
-        .cgate form{width:min(400px,100%)}.cgate h1{font:800 34px/1.15 Overpass,system-ui,sans-serif;margin:0 0 8px}.cgate label{display:block;margin:22px 0 6px;font-weight:600}
-        .cgate input{width:100%;height:48px;padding:0 14px;font:inherit;border:1px solid #6b7482;border-radius:8px;background:#fff;color:inherit}.cgate button{display:block;text-align:center;width:100%;height:48px;margin-top:12px;border:0;border-radius:8px;background:#0b4ea2;color:#fff;font:700 17px Overpass,system-ui,sans-serif;cursor:pointer}
-        .cgate button:disabled{opacity:.6}.cgate :focus-visible{outline:3px solid #ffcb1f;outline-offset:2px}.cgate .no{color:#b3261e;min-height:24px;margin:10px 0 0}</style>
+      box.innerHTML = `<style>.cgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#F6F3EC;color:#1F1B16;font:16px/1.5 Jakarta,system-ui,sans-serif;padding:20px}
+        .cgate form{width:min(400px,100%)}.cgate h1{font:500 34px/1.15 Fraunces,Georgia,serif;margin:0 0 8px}.cgate label{display:block;margin:22px 0 6px;font-weight:600}
+        .cgate input{width:100%;height:48px;padding:0 14px;font:inherit;border:1px solid #8C8375;border-radius:8px;background:#fff;color:inherit}.cgate button{display:block;text-align:center;width:100%;height:48px;margin-top:12px;border:0;border-radius:8px;background:#0E5446;color:#fff;font:600 16px Jakarta,system-ui,sans-serif;cursor:pointer}
+        .cgate button:disabled{opacity:.6}.cgate :focus-visible{outline:3px solid #A67C2D;outline-offset:2px}.cgate .no{color:#9B2C1F;min-height:24px;margin:10px 0 0}</style>
         <form><h1>Fund desk</h1><p>Research on Indian equity funds. Please sign in.</p><label for="cgcode">Your access code</label><input id="cgcode" type="password" autocomplete="current-password" required><button>Sign in</button><p class="no" role="alert"></p></form>`;
       box.querySelector("form").addEventListener("submit", e => { e.preventDefault(); const f = box.querySelector("input"); if (!f.value.trim()) return; box.querySelector("button").disabled = true; box.querySelector(".no").textContent = ""; send({code: f.value.trim()}); });
       document.body.append(box);
@@ -31,6 +31,10 @@ window.CLIENT = true;
     box.querySelector("button").disabled = false;
     box.querySelector(".no").textContent = say || "";
   }
+
+  const css = document.createElement("style");                                 // links into the owner's own records, which are not in this copy
+  css.textContent = ["score", "audit", "method"].map(x => `html body a[href^="#/${x}"][href]`).join() + "{display:none!important}";
+  document.head.append(css);
 
   window.addEventListener("message", async e => {
     if (e.source !== parent || !e.data || e.data.type !== "streamlit:render") return;

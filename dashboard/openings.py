@@ -153,7 +153,7 @@ def nxt(con, key, picks=None):
             add(2, "Model", f"Something changed at {f[i]['symbol']}, which our model watches. Have you read it?", ". ".join(V[i]["flags"]) + ".", i, "sell")
         br = M.brief(con, key, w, b, f)
         if br["warned"]:
-            add(3, "Model", "A market warning is on. Is the fund carrying the market risk you want?", br["warn"] + (" " + br["hedge"]["text"] if br["hedge"] else ""))
+            add(3, "Model", "A market warning is on. Is the fund carrying the market risk you want?", br["warn"] + (" " + br["cover"]["text"] if br["cover"] else ""))
         for r in [x for x in sell if x["a"] > .4 and (x["rel"] or 0) <= -8 and (x["rating"] or 0) >= 50][:3]:
             add(3, "Held", f"Is {r['symbol']} still worth {r['w']:.1f}% of the fund?", f"It trails the benchmark by {abs(r['rel']):.0f} points over six months and you hold {r['a']:.1f} points more than the index. {'Against it: ' + T.joined([x.lower() for x in r['for'][:2]]) + '.' if r['for'] else ''}", r["isin"], "sell")
         for r in [x for x in buy if x["a"] < -.4 and (x["rel"] or 0) >= 5 and (x["rating"] or 0) >= 52][:3]:

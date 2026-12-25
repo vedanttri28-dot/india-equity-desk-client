@@ -25,7 +25,7 @@ from pathlib import Path
 
 SCHEMA = 1
 IST = timezone(timedelta(hours=5, minutes=30))
-KINDS = {"books": dict, "follow": list, "journal": list, "screens": list, "ideaViews": dict}      # kept whole, as the page has them
+KINDS = {"books": dict, "follow": list, "journal": list, "screens": list, "ideaViews": dict, "votes": dict}      # kept whole, as the page has them
 DOC = re.compile(r"holdings/s-[a-z0-9-]{2,140}|" + "|".join(KINDS))
 ISIN = re.compile(r"IN[A-Z0-9]{10}")
 ID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
@@ -349,7 +349,7 @@ def _selftest():
         assert {e["owner"] for e in answer(L, "all", {}, "Asha", "contributor", "t")[1]["events"]} == {"Asha"} and len(answer(L, "all", {}, "Me", "admin", "t")[1]["events"]) == 5
         assert answer(L, "save", ask(), None, None, "t")[1] == {"on": True, "who": None} and answer(None, "saved", {}, None, None, "t")[1] == {"on": False} and len(L.all()) == 5
         f = next(Path(d).glob(f"events/*/{b['id']}.json"))
-        f.write_text(f.read_text(encoding="utf-8").replace("9", "8", 1), encoding="utf-8")          # a damaged file is counted, never shown
+        e = json.loads(f.read_text(encoding="utf-8")); e["payload"]["crore"] += 1; f.write_text(text(e), encoding="utf-8")          # a damaged file is counted, never shown
         L = Ledger(Folder(d))
         assert len(L.all()) == 4 and L.bad == 1
         L.hits["Asha"] = [time.time()] * MANY

@@ -224,14 +224,14 @@ def unit(con, key, picks=None, p=None):
         if not w:
             return None
         q = base["newest"]
-        return {"key": "me", "name": "My own portfolio", "house": None, "ks": [], "w": B.norm100(w), "b": bench_w(con, "me", q), "val": {}, "size": None, "cash": r1(100 - sum(w.values())), "month": q, "bench": {"name": "Nifty 500 TRI", "kind": "exact", "note": None, "category": None}}
+        return {"key": "me", "name": "My own portfolio", "house": None, "ks": [], "w": B.norm100(w), "b": bench_w(con, "me", q), "val": {}, "size": None, "cash": r1(100 - sum(w.values())), "nav": sum(w.values()) / 100, "month": q, "bench": {"name": "Nifty 500 TRI", "kind": "exact", "note": None, "category": None}}
     if picks:
         u = unit(con, key, None, p)
         return u and changed(con, u, picks)
     ks = members(con, key)
     if not ks:
         return None
-    t, val, bw, size, months = tables(con), defaultdict(float), defaultdict(float), 0, []
+    t, val, bw, size, months, print_ = tables(con), defaultdict(float), defaultdict(float), 0, [], {}
     for k in ks:
         s = base["schemes"][k]
         q = p or s["last"]
@@ -241,6 +241,7 @@ def unit(con, key, picks=None, p=None):
         size += size_of(s, q)
         pos = B.pos_of(con, k, q)
         tot = sum(v for _, v, _ in pos.values())
+        print_ = {i: x for i, (x, _, _) in pos.items()} if len(ks) == 1 else {}    # one scheme: the weight its own file prints
         for i, (_, v, _) in pos.items():
             val[i] += v
         for i, w in bench_w(con, k, q).items():
@@ -253,7 +254,7 @@ def unit(con, key, picks=None, p=None):
         b0 = {"name": f"Each fund's own benchmark, by fund size ({len(nm)} {'index' if len(nm) == 1 else 'indices'})", "kind": "stand-in" if any((t["bench"].get(k) or b0)["kind"] == "stand-in" for k in ks) else "exact", "note": None, "category": None}
     name = base["schemes"][key]["name"] if key.startswith("s-") else next((x["name"] for x in desk_list(con)["people"] if x["key"] == key), None) or house_name(con, key[2:])
     return {"key": key, "name": name, "house": base["schemes"][ks[0]]["house_name"], "ks": ks, "w": B.norm100(val), "b": B.norm100(bw), "val": dict(val), "size": round(size) if size else None,
-            "cash": r1(100 - 100 * sum(val.values()) / size) if size else None, "month": max(months), "bench": b0}
+            "cash": r1(100 - 100 * sum(val.values()) / size) if size else None, "nav": sum(val.values()) / size if size else 1, "file": print_, "month": max(months), "bench": b0}
 
 
 # ---------- prices ----------
@@ -367,7 +368,7 @@ def fund(con, key, picks=None):
             d = f.get(i, {}).get("delivery")
             m = mv.get(i)
             what = None if not m or m[1] <= {"Held"} else next(iter(m[1])) if len(m[1]) == 1 else "Bought" if m[0] > 0 else "Sold"
-            return share(con, i, f, lst, {"w": r2(w.get(i, 0)), "b": r2(b.get(i, 0)), "a": r2(a[i]), "part": r1(te["part"].get(i)) if te else None, "ret": r1(ret.get(i)), "add": r2(now["_c"].get(i)) if now else None,
+            return share(con, i, f, lst, {"w": r2(w.get(i, 0)), "all": r2((u.get("file") or {}).get(i) or w.get(i, 0) * u.get("nav", 1)), "b": r2(b.get(i, 0)), "a": r2(a[i]), "part": r1(te["part"].get(i)) if te else None, "ret": r1(ret.get(i)), "add": r2(now["_c"].get(i)) if now else None,
                     "crore": round(crore(i)) if crore(i) else None, "days": r1(crore(i) / (d * SPEED)) if crore(i) and d else None, "moved": what if what != "Held" else None, "cr": round(m[0]) if m and what and what != "Held" else None,
                     "own": round(100 * fl["own"].get(i, 0) / fl["schemes"]) if fl["schemes"] else None})
         rows = sorted((row(i) for i in a if w.get(i, 0) >= .005 or b.get(i, 0) >= .15), key=lambda r: -r["a"])
@@ -444,11 +445,11 @@ def changed(con, u, picks):
     if isinstance(picks, T.Whole):                                             # the full list as its manager typed it, in percent of the whole fund
         w = {i: x for i, x in picks.items() if i in f and x > 0}
         size = picks.crore or u["size"] or 0
-        return {**u, "w": B.norm100(w), "cash": r1(100 - sum(w.values())), "size": size or None, "val": {i: x * size / 100 for i, x in w.items()} if size else {}, "typed": picks.on, "lost": len(picks) - len(w)} if w else None
+        return {**u, "w": B.norm100(w), "cash": r1(100 - sum(w.values())), "nav": sum(w.values()) / 100, "file": None, "size": size or None, "val": {i: x * size / 100 for i, x in w.items()} if size else {}, "typed": picks.on, "lost": len(picks) - len(w)} if w else None
     share_, each = 1 - (u["cash"] or 0) / 100, sum(u["val"].values()) / 100
     w = {**u["w"], **{i: float(x) for i, x in picks.items() if i in f}}
     w = {i: x for i, x in w.items() if x > 0}
-    return {**u, "w": B.norm100(w), "cash": r1(100 - share_ * sum(w.values())), "val": {i: x * each for i, x in w.items()}, "tried": {i: x for i, x in picks.items() if i in f}, "name": f"{u['name']} with your changes"}
+    return {**u, "file": None, "w": B.norm100(w), "cash": r1(100 - share_ * sum(w.values())), "val": {i: x * each for i, x in w.items()}, "tried": {i: x for i, x in picks.items() if i in f}, "name": f"{u['name']} with your changes"}
 
 
 def bench_px(con, u):

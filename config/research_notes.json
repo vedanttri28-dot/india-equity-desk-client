@@ -14,7 +14,7 @@
    ],
    "gist": "On the October and November calls almost every carmaker said costs were still climbing. Since 30 October oil, copper and aluminium have all fallen hard and the rupee is firmer.",
    "what": [
-    "Results for October to December, due from mid-January, will still carry the old, dearer materials. The relief should reach the accounts for January to March.",
+    "Results for October to December, due from mid-January, will still carry the old, costlier materials. The relief should reach the accounts for January to March.",
     "So the useful question is who keeps the saving. Brands that raised prices to their own buyers can keep it. Parts makers with pass-through contracts have to hand it back."
    ],
    "move": [
@@ -75,7 +75,7 @@
    "against": [
     "After nine earlier falls in oil of this size since 2008, Maruti and Bajaj Auto beat the Sensex six times each over the next six months, and MRF and Apollo twice each. That is better than even for the makers, not a rule.",
     "Steel is the largest metal bill for a truck or a car, and Ashok Leyland expected it to rise again in this quarter. We hold no Indian steel price, so we cannot say it has turned.",
-    "Oil is still far dearer than a year ago.",
+    "Oil still costs far more than a year ago.",
     "A firmer rupee takes back part of the export gain at Bajaj Auto and the parts exporters.",
     "If demand slows after the tax-cut year, price rises get given away as discounts."
    ],
@@ -157,7 +157,10 @@
     "copper",
     "copper since the results calls ended"
    ],
-   "on": "2026-12-24"
+   "on": "2026-12-24",
+   "asks": {
+    "*": "Copper, aluminium and oil have fallen since your last call. When does that reach your costs, and how much of it will customers ask back?"
+   }
   },
   {
    "id": "tyres",
@@ -262,12 +265,15 @@
     "2 of 9",
     "times Apollo beat the market after oil fell this far"
    ],
-   "on": "2026-12-24"
+   "on": "2026-12-24",
+   "asks": {
+    "*": "Crude oil has fallen since your last call. When does that reach your rubber and carbon black costs, and will the price rises stay?"
+   }
   },
   {
    "id": "indigo-fuel",
    "kind": "Opportunity",
-   "title": "IndiGo raised fares for dear fuel. Fuel has since fallen.",
+   "title": "IndiGo raised fares when fuel was costly. Fuel has since fallen.",
    "drivers": [
     "brent",
     "diesel",
@@ -275,7 +281,7 @@
    ],
    "gist": "Revenue per seat rose 31% in the September quarter and still did not cover fuel. Management guided to more than 25% again this quarter, and fuel has dropped since.",
    "what": [
-    "Jet fuel was 60% dearer than a year before in the September quarter. US diesel futures, which move with jet fuel, are well below their level when the company gave that guidance.",
+    "Jet fuel cost 60% more than a year before in the September quarter. US diesel futures, which move with jet fuel, are well below their level when the company gave that guidance.",
     "Seats are being held back at the same time. If fares hold for even one quarter after fuel falls, the gap goes to profit. A firmer rupee also trims its dollar rents."
    ],
    "move": [
@@ -350,7 +356,10 @@
     "diesel",
     "US diesel since IndiGo gave its guidance"
    ],
-   "on": "2026-12-24"
+   "on": "2026-12-24",
+   "asks": {
+    "*": "Fuel has fallen since you gave your guidance. How much of that do you keep, and how much goes back in lower fares?"
+   }
   },
   {
    "id": "ev-capacity",
@@ -504,7 +513,12 @@
     "75%",
     "of its electric plan is all Bajaj could build"
    ],
-   "on": "2026-12-24"
+   "on": "2026-12-24",
+   "asks": {
+    "*": "When does your next electric line open, and how many vehicles a month can you build after that?",
+    "ENDURANCE": "Which electric scooter makers are adding capacity with you, and when do those orders start?",
+    "EXIDEIND": "How many customers have approved your cells, and when do paid deliveries start?"
+   }
   },
   {
    "id": "tractors",
@@ -619,7 +633,10 @@
     "5% → 0%",
     "Mahindra’s forecast for the tractor industry"
    ],
-   "on": "2026-12-24"
+   "on": "2026-12-24",
+   "asks": {
+    "*": "Tractor sales are now expected to be flat this year. How much of your own plan depends on them?"
+   }
   },
   {
    "id": "quick-commerce",
@@ -686,7 +703,10 @@
     "One month",
     "two opposite readings of the same market"
    ],
-   "on": "2026-12-24"
+   "on": "2026-12-24",
+   "asks": {
+    "*": "The other large player described this market very differently in the same month. What do you see that they do not?"
+   }
   },
   {
    "id": "tankers",
@@ -762,7 +782,10 @@
     "$25,000",
     "a day, the fall in crude tanker rates each day"
    ],
-   "on": "2026-12-24"
+   "on": "2026-12-24",
+   "asks": {
+    "*": "How many of your ships are on fixed contracts for next year, and at what rates, now that daily rates are falling?"
+   }
   },
   {
    "id": "ports-shift",
@@ -836,7 +859,11 @@
     "Closed",
     "the Strait of Hormuz, to most container ships"
    ],
-   "on": "2026-12-24"
+   "on": "2026-12-24",
+   "asks": {
+    "*": "How many of this quarter's boxes came only because Hormuz was shut, and what happens when it reopens?",
+    "JSWINFRA": "What has the closure cost at Fujairah so far, and when do you expect normal work there?"
+   }
   },
   {
    "id": "maruti-fire",
@@ -892,7 +919,10 @@
     "35,000",
     "cars at most lost to a fire at a supplier"
    ],
-   "on": "2026-12-24"
+   "on": "2026-12-24",
+   "asks": {
+    "*": "How many of the 35,000 lost cars can you still build by March, and have any orders been cancelled?"
+   }
   },
   {
    "id": "rules-slip",
@@ -980,7 +1010,10 @@
     "April 2027",
     "the tighter fuel limit for cars begins"
    ],
-   "on": "2026-12-24"
+   "on": "2026-12-24",
+   "asks": {
+    "*": "If the April 2027 fuel rule is put off again, which of your orders and plans move with it?"
+   }
   },
   {
    "id": "magnets",
@@ -1054,7 +1087,11 @@
     "Double",
     "Sona Comstar’s freight rates in one quarter"
    ],
-   "on": "2026-12-24"
+   "on": "2026-12-24",
+   "asks": {
+    "*": "How many weeks of magnets do you hold, and which models stop first if supply tightens?",
+    "SONACOMS": "How much more does the motor without heavy rare earths cost, and who pays the difference?"
+   }
   },
   {
    "id": "trucks",
@@ -1139,7 +1176,11 @@
     "+39%",
     "heavy truck sales in the September quarter"
    ],
-   "on": "2026-12-24"
+   "on": "2026-12-24",
+   "asks": {
+    "*": "How does your order book compare with the same months last year, when sales jumped after the tax cut?",
+    "BHARATFORG": "How far ahead have American customers booked, and can they cancel?"
+   }
   }
  ]
 }

@@ -167,7 +167,7 @@ def pool(con, key):
     """Transport shares: everything the funds or their benchmark hold, plus every Nifty 500 company NSE files under a transport trade."""
     v = V.versus(con, key)
     ids = [r[3] for r in v["rows"]]
-    names = set(V.SEG.values())
+    names = set(V.SEG.values()) if re.search("transport", (v.get("bench") or {}).get("name") or "", re.I) else set()
     return ids + [i for i, s in V.segments(con).items() if s in names and i not in set(ids) and i in B.facts(con)]
 
 
@@ -177,20 +177,24 @@ def rank_of(d):
     return {k: 100 * sum(y < x for y in v) / max(1, len(v) - 1) for k, x in d.items()}
 
 
+def measure_all(con, ids):
+    """isin -> measures, with each share's place among them all."""
+    U, est = C.universe(con), {}
+    for i in ids:
+        s = (B.facts(con).get(i) or {}).get("symbol")
+        if s:
+            est[s] = (C.estimates(s) or {}).get("rows") or []
+    M = {i: m for i in ids if (m := measures(con, i, U, est))}
+    a, b = rank_of({i: m["roce"] for i, m in M.items() if m["roce"] is not None and not m["arm"]}), rank_of({i: m["ey"] for i, m in M.items() if m["ey"] is not None and not m["arm"]})
+    both = rank_of({i: a[i] + b[i] for i in a if i in b})
+    for i, m in M.items():
+        m["rk_roce"], m["rk_ey"], m["rk_both"] = a.get(i), b.get(i), both.get(i)
+    return M
+
+
 def scores(con, key):
     def build():
-        U, ids = C.universe(con), pool(con, key)
-        est = {}
-        for i in ids:
-            s = (B.facts(con).get(i) or {}).get("symbol")
-            if s:
-                e = C.estimates(s)
-                est[s] = (e or {}).get("rows") or []
-        M = {i: m for i in ids if (m := measures(con, i, U, est))}
-        a, b = rank_of({i: m["roce"] for i, m in M.items() if m["roce"] is not None and not m["arm"]}), rank_of({i: m["ey"] for i, m in M.items() if m["ey"] is not None and not m["arm"]})
-        both = rank_of({i: a[i] + b[i] for i in a if i in b})
-        for i, m in M.items():
-            m["rk_roce"], m["rk_ey"], m["rk_both"] = a.get(i), b.get(i), both.get(i)
+        M = measure_all(con, pool(con, key))
         out = {}
         for i, m in M.items():
             d = {}

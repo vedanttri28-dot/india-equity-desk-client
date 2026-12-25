@@ -1,4 +1,4 @@
-"""The new front of the desk: what each page asks for, put together from the engines.
+"""The day, the readings, the gaps, the rivals and the charts: what those pages ask for, put together from the engines.
 
 Every answer carries `src`: [what, where from, link or None, "filed" | "outside" | "ours"]. filed = printed by a company, fund house,
 exchange or regulator; outside = somebody else's estimate or record; ours = worked out here. Read only. No call to trade is made here.
@@ -14,23 +14,42 @@ import charts as H
 import company as C
 import drivers as D
 import ideas as F
-import investors as I
 import markets as M
 import model
 import notes as N
+import reading as X
 import rivals as R
 import tech
 import today as T
 import why as W
 
 HERE = Path(__file__).resolve().parent
-NAMES = {"f_today", "f_ideas", "f_note", "f_rivals", "f_drivers", "f_driver", "f_chart", "f_share", "f_styles", "f_best", "f_sources", "f_news", "f_names", "f_market", "f_scan"}
-CODE = ("front.py", "notes.py", "ideas.py", "drivers.py", "investors.py", "charts.py", "why.py", "rivals.py")
+NAMES = {"f_day", "f_ideas", "f_note", "f_rivals", "f_drivers", "f_driver", "f_chart", "f_what", "f_reading", "f_read", "f_sources", "f_news", "f_names", "f_market", "f_scan", "f_macro"}
 LEAD = ["costs-turned", "ev-capacity", "indigo-fuel", "maruti-fire", "quick-commerce", "tyres", "tractors", "tankers", "ports-shift", "trucks", "magnets", "rules-slip"]
 
 
 def last_day(con):
     return con.execute("SELECT max(date) FROM price_daily WHERE kind = 'stock'").fetchone()[0]
+
+
+HOME = "s-uti-utitransportationandlogistics"
+
+
+def offered(con, key):
+    """(name, its funds with a portfolio file) of anything the switcher offers, None for anything else. A manager's key starts with p- there and is not one of boat.py's keys."""
+    L = R.P.desk_list(con)
+    x = next((x for x in L["people"] + L["schemes"] if x["key"] == key), None) or next((h for h in L["houses"] if f"h-{h['key']}" == key), None)
+    return x and (x["name"], R.P.members(con, key))
+
+
+def solo(con, key):
+    """These pages set one fund beside its rivals. A house or a manager with several funds is answered with their largest share fund, and the page says so."""
+    b = B.base(con)
+    if key in b["schemes"]:
+        return key
+    e = b["ent"].get(key) if key else None
+    m = e["members"] if e else (offered(con, key) or (None, []))[1] if key and key != "me" else []
+    return max([k for k in m if not b["schemes"][k]["passive"]] or m or [HOME], key=lambda k: (b["schemes"][k]["live"], b["schemes"][k]["kind"] == "Equity", b["schemes"][k]["months"][b["schemes"][k]["last"]]["aum"] or 0))
 
 
 def level(con, name):
@@ -62,41 +81,66 @@ def market(con, key):
     return rows
 
 
-def today(con, key):
+WORLD = (("SP500", "S&P 500"), ("NASDAQ", "Nasdaq"), ("NIKKEI", "Japan, Nikkei 225"), ("HANGSENG", "Hong Kong, Hang Seng"), ("BRENT_FUT", "Brent crude"), ("COPPER_FUT", "Copper"), ("ALUMINIUM_FUT", "Aluminium"), ("GOLD_FUT", "Gold"), ("USDINR", "US dollar in rupees"), ("DXY", "US dollar index"), ("US10Y_YIELD", "US 10-year yield"), ("INDIAVIX", "India VIX"))
+
+
+def world(con):
+    """What happened outside before the open: the newest close of each market we store, beside the one before it."""
+    out = []
+    for k, n in WORLD:
+        r = con.execute("SELECT date, max(close) FROM price_daily WHERE entity = ? AND close > 0 GROUP BY date ORDER BY date DESC LIMIT 24", (k,)).fetchall()
+        if len(r) > 21:
+            pts = k in ("US10Y_YIELD", "INDIAVIX")                                # a yield and a fear index move in points
+            mv = lambda a, b: round(a - b, 2) if pts else round(100 * (a / b - 1), 2)
+            out.append({"id": k, "name": n, "now": round(r[0][1], 2), "day": mv(r[0][1], r[1][1]), "month": mv(r[0][1], r[21][1]), "pts": pts, "on": T.day(r[0][0]), "at": r[0][0]})
+    return out
+
+
+ASK = re.compile(r"notice of (postal ballot|extra ?-?ordinary general meeting|annual general meeting|court convened|nclt convened|meeting of (equity )?shareholders)|postal ballot notice|egm notice|agm notice", re.I)
+DONE = re.compile(r"s[cr]*r?utini|voting result|results? of (the )?(postal|e-?voting|remote)|proceedings|outcome of", re.I)
+
+
+def votes(con, U, on, held):
+    """Shareholder votes called in the last 40 days on shares the fund holds or could hold, with no result filed yet. A fund must vote and write down why."""
+    n, called, done = ",".join("?" * len(U)), {}, {}
+    since = (date.fromisoformat(on) - timedelta(days=40)).isoformat()
+    for i, at, h, u in con.execute(f"SELECT isin, announced_at, headline, source_url FROM news_item WHERE isin IN ({n}) AND event_type = 'Shareholders meeting' AND announced_at >= ? ORDER BY announced_at", (*U, since)):
+        if DONE.search(h):
+            done[i] = at
+        elif ASK.search(h):
+            m = re.search(r"held on ([A-Z][a-z]+ \d{1,2}, ?\d{4})", h)
+            d = datetime.strptime(m.group(1).replace(", ", ","), "%B %d,%Y").date().isoformat() if m else None
+            called[i] = [N.person(i, con), i, "Shareholder meeting" if d or "general meeting" in h.lower() else "Postal ballot", T.day(at[:10]), T.day(d) if d else None, u, round(held.get(i, 0), 2), d or at[:10]]
+    return sorted((x for i, x in called.items() if not (i in done and done[i] > x[7]) and not (x[4] and x[7] < on)), key=lambda x: (-(x[6] > 0), x[7]))
+
+
+def day_(con, key):
     B.fresh(con)
-    return B.mem(("front", key, N.mark(N.FILE), N.wave(con)), lambda: _today(con, key))
+    return B.mem(("fday", key, N.mark(N.FILE), N.mark(D.FILE), N.wave(con)), lambda: _day(con, key))
 
 
-def _today(con, key):
-    v, nt, fd = R.versus(con, key), {n["id"]: n for n in N.all(con, key)}, F.finds(con, key)
-    rows, on = market(con, key), last_day(con)
-    dd = W.day_all(con)
-    seg = {s: list(W.seg_day(con, s, dd["prev"], dd["on"]).values()) for s in {r[3] for r in rows}}                  # the same group figure as in every sentence on the page
-    seg = sorted(([s, round(st.median(x), 2), len(x)] for s, x in seg.items() if len(x) >= 4), key=lambda x: -x[1])
-    p = v["months"][-1]
-    mv = []
+def _day(con, key):
+    v, U, on = R.versus(con, key), universe(con, key), last_day(con)
+    p, mv, n = v["months"][-1], [], ",".join("?" * len(U))
     for f in v["funds"][1:]:
-        m = v["mv"].get(f["key"], {}).get(p)
-        for i, x in ((m or {}).get("m") or {}).items():
+        for i, x in (((v["mv"].get(f["key"], {}).get(p)) or {}).get("m") or {}).items():
             if x[3] is not None and abs(x[3]) >= 25 and v["rows"][i][3].startswith("INE"):
                 mv.append([f["name"], v["rows"][i][3], N.person(v["rows"][i][3], con) or v["rows"][i][1], x[0], x[1], x[2], x[3], round(v["w"][f["key"]][p].get(i, 0), 2), round(v["w"][v["funds"][0]["key"]].get(p, {}).get(i, 0), 2)])
     mv.sort(key=lambda x: -abs(x[6]))
-    U = universe(con, key)
-    n = ",".join("?" * len(U))
-    cal = [[T.day(d), d, i, N.person(i, con), k, re.sub(r"\s+", " ", t)[:150]] for d, i, k, t in con.execute(f"SELECT event_date, isin, kind, description FROM catalyst_calendar WHERE isin IN ({n}) AND event_date >= ? ORDER BY event_date LIMIT 14", (*U, on))]
-    lead = [nt[i] for i in LEAD if i in nt]
-    seen, picks = set(), []
-    for x in fd["rows"]:                                                       # one find a share and a mix of kinds, so the page is not ten of a kind
-        if x["isin"] in seen or sum(y["kind"] == x["kind"] for y in picks) >= 2:
-            continue
-        seen.add(x["isin"]); picks.append(x)
-        if len(picks) == 8:
-            break
-    dr = D.board(con, key)["rows"]
-    ix = [x for x in (level(con, v["bench"]["name"]), level(con, "Nifty 500"), level(con, "Nifty Auto")) if x]
-    return {"found": True, "on": T.day(on), "at": on, "weekday": date.fromisoformat(on).strftime("%A"), "fund": v["funds"][0]["full"], "bench": v["bench"]["name"], "month": T.day(p + "-28")[3:], "levels": ix, "stories": [{k: n[k] for k in ("id", "kind", "title", "gist", "move", "shares", "drivers", "hook")} | {"quotes": len(n["proof"]), "first": n["proof"][0]} for n in lead],
-            "rows": rows, "hi": [[r[0], r[2], r[8], r[9]] for r in rows if r[14]], "lo": [[r[0], r[2], r[8], r[9]] for r in rows if r[15]], "segs": seg, "finds": picks, "nfinds": len(fd["rows"]), "rivals": mv[:9], "drivers": dr, "calendar": cal, "nshares": len(rows),
-            "src": [["Prices, volumes and index levels", f"NSE closing prices, {T.day(on)}", "https://www.nseindia.com/all-reports", "filed"], ["Reasons for a move", "Company filings to the NSE; Economic Times and Mint headlines", None, "filed"], ["Rival moves", f"Each fund house's own portfolio file, {T.day(p + '-28')[3:]}", None, "filed"], ["Stories", "Written by us from company calls and filings. Every quote is linked to its page", None, "ours"]]}
+    cal = [[T.day(d), d, i, N.person(i, con), k, re.sub(r"\s+", " ", t)[:150], round(U[i][3], 2)] for d, i, k, t in con.execute(f"SELECT event_date, isin, kind, description FROM catalyst_calendar WHERE isin IN ({n}) AND event_date > ? ORDER BY event_date LIMIT 40", (*U, on))]
+    rows = market(con, key)
+    seg = {}
+    for r in rows:
+        if r[17] == on and r[6] is not None:
+            seg.setdefault(r[3], []).append(r[6])
+    dr = [g for g in D.board(con, key)["rows"] if g.get("gauge") or g.get("top")]
+    dr.sort(key=lambda g: -abs((g.get("gauge") or {}).get("m1") or 0))
+    st_ = [{k: n[k] for k in ("id", "kind", "title", "gist", "hook", "old", "on")} | {"mine": [[s["name"], s["side"]] for s in n["shares"] if s["isin"] in U][:6]} for n in N.all(con, key) if sum(s["isin"] in U for s in n["shares"]) >= 1]
+    ix = [x for x in (level(con, v["bench"]["name"]), level(con, "Nifty 500")) if x]
+    return {"found": True, "on": T.day(on), "at": on, "weekday": date.fromisoformat(on).strftime("%A"), "fund": v["funds"][0]["full"], "bench": v["bench"]["name"], "month": T.month(p), "levels": ix[:1 if len(ix) > 1 and ix[0]["name"].lower() == "nifty 500" else 2], "world": world(con),
+            "rows": rows, "segs": sorted(([s, round(st.median(x), 2), len(x)] for s, x in seg.items() if len(x) >= 4), key=lambda x: -x[1]), "rivals": mv[:12], "nrivals": len(v["funds"]) - 1, "drivers": dr[:7], "stories": st_, "calendar": cal[:16], "votes": votes(con, list(U), on, {i: u[3] for i, u in U.items()}),
+            "src": {"px": ["Prices, volumes and index levels", f"NSE closing prices, {T.day(on)}", "https://www.nseindia.com/all-reports", "filed"], "why": ["Reasons for a move", "Company filings to the NSE; Economic Times and Mint headlines", None, "filed"], "riv": ["Rival trades", f"Each fund house's own portfolio file, {T.month(p)}", None, "filed"],
+                    "out": ["World prices", "Yahoo Finance, last close of each market", "https://finance.yahoo.com", "outside"], "cal": ["Dates", "Board-meeting and corporate-action notices filed with the NSE", "https://www.nseindia.com/companies-listing/corporate-filings-board-meetings", "filed"], "vote": ["Votes", "Shareholder-meeting notices filed with the NSE", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "filed"]}}
 
 
 def ideas(con, key):
@@ -134,13 +178,6 @@ def funds_by_month(con, key, i):
             "src": [["Weights and share counts", "Each fund house's own monthly portfolio file", None, "filed"], ["Benchmark weight", "Worked out by us from NSE's members, prices and free float", None, "ours"]]}
 
 
-def share(con, key, i):
-    B.fresh(con)
-    if not re.fullmatch(r"IN[A-Z0-9]{10}", i or ""):
-        return {"found": False}
-    return B.mem(("fshare", key, i, N.mark(N.FILE), N.wave(con)), lambda: _share(con, key, i))
-
-
 def safe(fn, *a):
     try:
         x = fn(*a)
@@ -150,41 +187,27 @@ def safe(fn, *a):
         return None
 
 
-def _share(con, key, i):
-    f = B.facts(con).get(i) or {}
-    b = W.because(con, i)
+LAB = {"BU.raw_material_share": "Materials, share of sales", "BU.operating_leverage": "Staff cost, share of sales", "BU.fx_revenue_share": "Earned in foreign currency", "BU.fx_cost_share": "Spent in foreign currency", "BU.fuel_cost_share": "Fuel, share of sales"}
+
+
+def what(con, key, i):
+    """One company: what happened, why, what it did before, what it said, and what every rival fund did with it."""
+    B.fresh(con)
+    if not re.fullmatch(r"IN[A-Z0-9]{10}", i or ""):
+        return {"found": False}
+    return B.mem(("fwhat", key, i, N.mark(N.FILE), N.mark(D.FILE), N.wave(con)), lambda: _what(con, key, i))
+
+
+def _what(con, key, i):
+    f, b = B.facts(con).get(i) or {}, W.because(con, i)
     if not f and not b:
         return {"found": False}
-    sym, nm = f.get("symbol"), N.person(i, con) or (b or {}).get("name")
-    u = C.universe(con).get(i) or {}
-    st, v = I.styles(con, key), R.versus(con, key)
-    row = next((r for r in st["rows"] if r["isin"] == i), None)
-    bst = next((r for r in I.best(con, key)["rows"] if r["isin"] == i), None)
-    g = safe(model.point, con, i)
-    m = model.views(con).get(i)
-    ns = [n for n in N.all(con, key) if any(s["isin"] == i for s in n["shares"])]
-    dr = [{"id": x["id"], "name": x["name"], "side": s[1], "say": s[2]} for x in D.read() for s in x["shares"] if s[0] == sym]
-    br = safe(brokers.brokers, con, i)
-    fs = [x for x in F.finds(con, key)["rows"] if x["isin"] == i]
-    fi = D.filed(con, [i]).get(i) or {}
-    lab = {"BU.raw_material_share": "Materials, share of sales", "BU.operating_leverage": "Staff cost, share of sales", "BU.fx_revenue_share": "Earned in foreign currency", "BU.fx_cost_share": "Spent in foreign currency", "BU.fuel_cost_share": "Fuel, share of sales"}
-    nx = con.execute("SELECT event_date, kind, description FROM catalyst_calendar WHERE isin = ? AND event_date >= ? ORDER BY event_date LIMIT 3", (i, last_day(con))).fetchall()
-    return {"found": True, "isin": i, "symbol": sym, "name": nm, "full": f.get("name"), "seg": v and next((r[2] for r in v["rows"] if r[3] == i), None) or (b or {}).get("seg"), "size": f.get("size"), "industry": u.get("industry"), "now": b, "past": safe(W.past, con, i, 3, 16) or [],
-            "held": N.held(v, i), "months": funds_by_month(con, key, i), "model": {"view": m["view"], "label": m["label"], "text": m["text"], "on": m["on"]} if m else None, "point": g,
-            "notes": [{"id": n["id"], "kind": n["kind"], "title": n["title"], "gist": n["gist"], "mine": next([s["side"], s["say"]] for s in n["shares"] if s["isin"] == i)} for n in ns], "finds": fs, "drivers": dr, "said": said(con, i, sym), "next": [[T.day(d), k, re.sub(r"\s+", " ", t)[:140]] for d, k, t in nx],
-            "nums": safe(C.numbers, con, i), "results": safe(C.results, con, i), "peers": peers(con, i), "owners": safe(owners, con, i), "brokers": br and {k: br[k] for k in ("head", "consensus", "houses", "count", "reports", "notes")} | {"houses": br["houses"][:10], "reports": br["reports"][:4]}, "estimates": safe(C.estimates, sym) if sym else None,
-            "lens": row, "lenses": [{k: x[k] for k in ("id", "name", "kind", "rules")} for x in st["lenses"]], "best": bst and {"own": bst["own"], "in": bst["in"], "out": bst["out"], "f": [[I.best(con, key)["funds"][j]["name"], w, d] for j, w, d in bst["f"][:8]], "of": I.best(con, key)["of"]},
-            "filed": [[lab[k], x[0], x[1], x[3], x[2]] for k, x in fi.items() if k in lab], "u": {k: u.get(k) for k in ("pe", "pb", "ev", "roce", "g5", "mcap", "cr", "pledge", "q", "yoy", "rank", "price")}}
-
-
-def peers(con, i):
-    p = safe(C.peers, con, i)
-    return p and p | {"rows": [r | {"name": N.person(r["isin"], con) or r["name"]} for r in p["rows"]]}
-
-
-def owners(con, i):
-    o = C.owners(con, i)
-    return o.get("found") and {k: o[k] for k in ("say", "cols", "rows", "on", "month", "over", "under", "none", "trades", "deals", "pledge")} | {"found": True, "funds": o["funds"][:12]}
+    sym, v, fi = f.get("symbol"), R.versus(con, key), D.filed(con, [i]).get(i) or {}
+    nx = con.execute("SELECT event_date, kind, description FROM catalyst_calendar WHERE isin = ? AND event_date > ? ORDER BY event_date LIMIT 4", (i, last_day(con))).fetchall()
+    return {"found": True, "isin": i, "symbol": sym, "name": N.person(i, con) or (b or {}).get("name"), "seg": next((r[2] for r in v["rows"] if r[3] == i), None) or (b or {}).get("seg"), "now": b, "past": safe(W.past, con, i, 3, 16) or [],
+            "held": N.held(v, i), "months": funds_by_month(con, key, i), "notes": [{"id": n["id"], "kind": n["kind"], "title": n["title"], "gist": n["gist"], "mine": next([s["side"], s["say"]] for s in n["shares"] if s["isin"] == i)} for n in N.all(con, key) if any(s["isin"] == i for s in n["shares"])],
+            "drivers": [{"id": x["id"], "name": x["name"], "side": s[1], "say": s[2]} for x in D.read() for s in x["shares"] if s[0] == sym], "said": said(con, i, sym), "next": [[T.day(d), k, re.sub(r"\s+", " ", t)[:140]] for d, k, t in nx],
+            "filed": [[LAB[k], x[0], x[1], x[3], x[2]] for k, x in fi.items() if k in LAB]}
 
 
 QUOTE = re.compile(r"share price$|share price today,? live|stock price, news|stock quote|price target today$", re.I)      # a quote page is not an article
@@ -247,7 +270,7 @@ def _sources(con, key):
     return {"found": True, "files": files, "data": [
         ["Share prices and volumes", "NSE closing prices through Yahoo Finance, checked against the NSE's own daily file", f"{day(p[0])} to {day(p[1])}", f"{p[2]} shares", "Daily, evening", "https://www.nseindia.com/all-reports", "filed"],
         ["Share prices before 2019", "Yahoo Finance weekly history, cleaned of undone splits and false prints by fixed rules", "From each share's first day on Yahoo, 1996 at the earliest, to 2018", "Shares in this category and the indices", "Once", "https://finance.yahoo.com", "outside"],
-        ["Fund portfolios", "The monthly portfolio file each fund house must publish", months, f"{sum(x['files'] for x in v['funds'])} transport funds here", "When a new month is published", None, "filed"],
+        ["Fund portfolios", "The monthly portfolio file each fund house must publish", months, f"{sum(x['files'] for x in v['funds'])} funds compared here", "When a new month is published", None, "filed"],
         ["Fund returns and size", "AMFI scheme performance, direct plan, after costs", f"As on {day(o)}", "Every open equity scheme", "Weekly", "https://www.amfiindia.com/research-information/other-data/scheme-performance", "filed"],
         ["Benchmark weights", "NSE index members with each day's price and free float", months, v["bench"]["name"], "Daily", "https://www.niftyindices.com", "ours"],
         ["Company filings", "NSE corporate announcements", f"{day(f[0])} to {day(f[1])}", f"{f[2]:,} filings", "Every minute while the desk PC is on", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "filed"],
@@ -263,28 +286,28 @@ def _sources(con, key):
         ["World tension index", "Caldara and Iacoviello, Geopolitical Risk Index", "Jan 1985 to 14 Dec 2026", "Daily", "When published, about ten days late", "https://www.matteoiacoviello.com/gpr.htm", "outside"],
         ["Rules, rates and rain", "Reserve Bank, GST Council, China's commerce ministry and India's weather office, their own releases", "2019 to 2026", "One link beside each date", "When released", None, "filed"]],
         "metrics": [
-        ["Above or below the benchmark", "The share's weight in the fund minus its weight in the benchmark, in percentage points. A gap under 0.1 is treated as none.", "Rivals"],
-        ["Earned from a position", "Weight above or below the benchmark at the start of the month, times the share's return that month less the benchmark's return. In hundredths of a per cent of the fund (bp).", "Rivals"],
-        ["Bought, sold, added, cut", "The change in the number of shares, corrected for splits and bonuses. A weight that moved only because the price moved is not counted.", "Rivals"],
-        ["Return over 1 month, 3 months, 1 year", "From the close on the same date that many months earlier (or the last session before it) to the latest close. Dividends are included for shares and left out for indices.", "Today, Share, Drivers, Charts"],
-        ["Usual volume", "The middle value of the 60 sessions before. '3 times its usual volume' is the day's volume divided by that.", "Today, Share, Charts"],
-        ["A share's usual day", "The standard deviation of its daily moves over the 120 sessions before, so about two days in three are smaller.", "Today, Share"],
-        ["A big move", "At least 2%, and at least 1.5 times the share's own usual day.", "Today, Share"],
-        ["How a group moved on a day", "The middle move of its shares, the share itself included, among those that traded more than \u20b950 lakh.", "Today, Share"],
-        ["A move nobody explained", "At least 1.8 times the usual day on at least twice the usual volume, with no filing and no headline found, in the last six sessions.", "Opportunities"],
-        ["Moving average (50 and 200 day, 10 and 40 week)", "The plain average of the last closing prices. Above a rising 200-day line is the usual test of a long upward trend.", "Charts"],
-        ["RSI (14)", "Wilder's relative strength index: average gain against average loss over 14 sessions, from 0 to 100. Above 70 is called stretched, below 30 washed out.", "Charts"],
-        ["Stage", "Stan Weinstein's four stages, on weekly prices and the 30-week average: base, rising, topping, falling.", "Charts"],
-        ["Return a year", "The yearly rate that turns the first price into the last, dividends included for shares, left out for indices.", "Charts"],
-        ["Quarter habit", "The middle return of the same calendar quarter in every year we hold, and how often it beat the Sensex. A description of the past.", "Charts"],
-        ["Free cash flow", "Cash from operations less money spent on fixed assets.", "Share"],
-        ["Return on capital (ROCE)", "Operating profit after depreciation as a share of net worth plus debt. As shown by Screener.", "Share, Investors"],
-        ["Price to earnings (P/E)", "Share price divided by the last twelve months' profit per share.", "Share, Investors"],
-        ["Investor match", "Checks passed out of checks we could answer, using each investor's published rules. Our reading of the rules, not the investor's opinion.", "Investors"],
-        ["Best twenty funds", "Diversified equity funds ranked by ten-year return above their own benchmark, direct plan, after costs.", "Investors"],
+        ["Above or below the benchmark", "The share's weight in the fund minus its weight in the benchmark, in percentage points. A gap under 0.1 is treated as none.", "Month by month"],
+        ["Earned from a position", "Weight above or below the benchmark at the start of the month, times the share's return that month less the benchmark's return. In per cent of the fund.", "Month by month"],
+        ["Bought, sold, added, cut", "The change in the number of shares, corrected for splits and bonuses. A weight that moved only because the price moved is not counted.", "Month by month"],
+        ["Return over 1 month, 3 months, 1 year", "From the close on the same date that many months earlier (or the last session before it) to the latest close. Dividends are included for shares and left out for indices.", "Every page"],
+        ["Usual volume", "The middle value of the 60 sessions before. '3 times its usual volume' is the day's volume divided by that.", "What happened, Price"],
+        ["A share's usual day", "The standard deviation of its daily moves over the 120 sessions before, so about two days in three are smaller.", "What moved, What happened"],
+        ["A big move", "At least 2%, and at least 1.5 times the share's own usual day.", "What moved, What happened"],
+        ["How a group moved on a day", "The middle move of its shares, the share itself included, among those that traded more than \u20b950 lakh.", "What moved, What happened"],
+        ["A move nobody explained", "At least 1.8 times the usual day on at least twice the usual volume, with no filing and no headline found, in the last six sessions.", "Unusual finds"],
+        ["Moving average (50 and 200 day, 10 and 40 week)", "The plain average of the last closing prices. Above a rising 200-day line is the usual test of a long upward trend.", "Price, Chart scan"],
+        ["RSI (14)", "Wilder's relative strength index: average gain against average loss over 14 sessions, from 0 to 100. Above 70 is called stretched, below 30 washed out.", "Price, Chart scan"],
+        ["Stage", "Stan Weinstein's four stages, on weekly prices and the 30-week average: base, rising, topping, falling.", "Price, Chart scan"],
+        ["Return a year", "The yearly rate that turns the first price into the last, dividends included for shares, left out for indices.", "Price, Chart scan"],
+        ["Quarter habit", "The middle return of the same calendar quarter in every year we hold, and how often it beat the Sensex. A description of the past.", "Price, Chart scan"],
+        ["Free cash flow", "Cash from operations less money spent on fixed assets.", "Business"],
+        ["Return on capital (ROCE)", "Operating profit after depreciation as a share of net worth plus debt. As shown by Screener.", "What happened, Business"],
+        ["Price to earnings (P/E)", "Share price divided by the last twelve months' profit per share.", "What happened, Business"],
+        ["Buy, wait or sell", "Six questions, each answered for, against or neither: the business, the price paid, the news and how the share took it, what comes next, the chart, and what other funds are doing. Fixed rules turn the six answers into one word. They are written out on the page. Our own work, not tested as a strategy.", "Buy, wait or sell"],
+        ["Funds buying or selling", "Money put in less money taken out over three months by every active fund we hold files for, counted from share counts.", "Buy, wait or sell"],
         ["Materials share", "Cost of materials divided by sales, from the profit and loss page of the annual report. Goods bought for resale are left out.", "Drivers"],
         ["Net foreign currency", "Foreign currency earned less spent, as shares of the parent company's sales.", "Drivers"]],
-        "finds": F.__doc__.split("\n\n")[1], "technical": I.CHARTS if hasattr(I, "CHARTS") else [], "record": model.record(con)}
+        "finds": F.__doc__.split("\n\n")[1], "record": model.record(con)}
 
 
 def scan(con, key):
@@ -305,54 +328,42 @@ def scan(con, key):
     return B.mem(("fscan", key), build)
 
 
+def page1(con, key, more):
+    """Prices, all macro news and what it touches. `more`: shares the reader typed in that the category does not cover, by code only."""
+    import macro
+    return macro.board(con, key, tuple(sorted(set(re.findall(r"\bIN[A-Z0-9]{10}\b", more or ""))))[:80])
+
+
 def route(con, name, one):
-    """one(field) -> str. Returns (status, payload)."""
-    key = one("f") or "s-uti-utitransportationandlogistics"
-    if key not in B.base(con)["schemes"]:
+    """one(field) -> str. Returns (status, payload). `fund` in the answer names the fund the page is about when a house or a manager was asked for."""
+    ask = one("f") or HOME
+    b = B.base(con)
+    a = None if ask in b["schemes"] or ask == "me" else (b["ent"][ask]["name"], b["ent"][ask]["members"]) if ask in b["ent"] else offered(con, ask)
+    if not a and ask not in b["schemes"] and ask != "me":
         return 404, {"found": False}
-    i = one("isin")
-    if name == "f_today":
-        return 200, today(con, key)
-    if name == "f_ideas":
-        return 200, ideas(con, key)
-    if name == "f_note":
-        return 200, note(con, key, one("id"))
-    if name == "f_rivals":
-        return 200, R.versus(con, key)
-    if name == "f_drivers":
-        return 200, D.board(con, key)
-    if name == "f_driver":
-        return 200, D.one(con, key, one("id"))
-    if name == "f_chart":
-        return 200, H.chart(con, i) if re.fullmatch(r"IN[A-Z0-9]{10}", i or "") else {"found": False}
-    if name == "f_share":
-        return 200, share(con, key, i)
-    if name == "f_styles":
-        return 200, I.styles(con, key)
-    if name == "f_best":
-        return 200, I.best(con, key)
-    if name == "f_sources":
-        return 200, sources(con, key)
-    if name == "f_news":
-        return 200, news(con, one("q"))
-    if name == "f_scan":
-        return 200, scan(con, key)
-    if name == "f_market":
-        return 200, {"found": True, "rows": market(con, key), "on": T.day(last_day(con)), "src": [["Prices and volumes", "NSE closing prices", "https://www.nseindia.com/all-reports", "filed"], ["Reasons", "Company filings to the NSE; Economic Times and Mint headlines", None, "filed"]]}
-    return 200, names(con, key)
+    key, i = solo(con, ask), one("isin")
+    ok = re.fullmatch(r"IN[A-Z0-9]{10}", i or "")
+    fn = {"f_day": lambda: day_(con, key), "f_ideas": lambda: ideas(con, key), "f_note": lambda: note(con, key, one("id")), "f_rivals": lambda: R.versus(con, key), "f_drivers": lambda: D.board(con, key), "f_driver": lambda: D.one(con, key, one("id")),
+          "f_chart": lambda: H.chart(con, i) if ok else {"found": False}, "f_what": lambda: what(con, key, i), "f_reading": lambda: X.table(con, key, bool(one("all"))), "f_read": lambda: X.one(con, key, i) if ok else {"found": False},
+          "f_sources": lambda: sources(con, key), "f_news": lambda: news(con, one("q")), "f_scan": lambda: scan(con, key), "f_macro": lambda: page1(con, key, one("x")), "f_names": lambda: names(con, key),
+          "f_market": lambda: {"found": True, "rows": market(con, key), "on": T.day(last_day(con)), "src": [["Prices and volumes", "NSE closing prices", "https://www.nseindia.com/all-reports", "filed"], ["Reasons", "Company filings to the NSE; Economic Times and Mint headlines", None, "filed"]]}}[name]
+    r = fn()
+    return 200, {**r, "fund": b["schemes"][key]["name"], "asked": None if ask == key else a[0] if a else "your model portfolio", "nofile": bool(a and not a[1])}
 
 
 def warm(con):
     """The first page of the day must not be the slow one: these are worked out with the shared tables and kept on disk."""
-    key = "s-uti-utitransportationandlogistics"
-    if key not in B.base(con)["schemes"]:
+    if HOME not in B.base(con)["schemes"]:
         return
-    for fn in (today, ideas, I.styles, I.best, names, sources, scan):
-        fn(con, key)
+    X.every(con)
+    X.table(con, HOME, True)
+    for fn in (X.table, day_, ideas, names, sources, scan):
+        fn(con, HOME)
     for g in D.read():
-        D.one(con, key, g["id"])
-    for i in universe(con, key):
-        share(con, key, i)
+        D.one(con, HOME, g["id"])
+    page1(con, HOME, "")
+    for i in universe(con, HOME):
+        what(con, HOME, i)
 
 
 B.EXTRA.append(warm)
@@ -363,7 +374,7 @@ def _selftest(con=None):
     own = con is None
     con = con or sqlite3.connect(f"file:{(HERE.parent / 'data/research.db').as_posix()}?mode=ro", uri=True)
     q = {"f": "s-uti-utitransportationandlogistics", "isin": "INE101A01026", "id": "oil", "q": "tyre"}
-    for n in sorted(NAMES - {"f_news", "f_note"}):
+    for n in sorted(NAMES - {"f_news", "f_note"} if own else {"f_day", "f_rivals", "f_what", "f_read", "f_names"}):
         s, x = route(con, n, lambda k: q.get(k, ""))
         t = json.dumps(x, default=str)
         assert s == 200 and x["found"] and len(t) > 900, n
@@ -371,7 +382,18 @@ def _selftest(con=None):
         assert not m, (n, t[max(0, m.start() - 80):m.end() + 60])
         assert "NaN" not in t and "Infinity" not in t, n
     assert route(con, "f_note", lambda k: {"id": "tyres"}.get(k, ""))[1]["title"]
-    assert not route(con, "f_share", lambda k: {"isin": "x' OR 1=1"}.get(k, ""))[1]["found"]
+    assert not route(con, "f_what", lambda k: {"isin": "x' OR 1=1"}.get(k, ""))[1]["found"] and not route(con, "f_read", lambda k: {"isin": "x' OR 1=1"}.get(k, ""))[1]["found"]
+    e = B.base(con)["ent"]
+    h, L = "h-uti", R.P.desk_list(con)
+    p, none = next(x for x in L["people"] if len(R.P.members(con, x["key"])) > 1), next(x for x in L["people"] if not R.P.members(con, x["key"]))
+    assert solo(con, h) in e[h]["members"] and solo(con, HOME) == HOME
+    for x in L["people"]:                                                      # every manager the switcher offers gets a page about one of their own funds
+        assert solo(con, x["key"]) in (R.P.members(con, x["key"]) or [HOME]), x["key"]
+    at = lambda key: route(con, "f_note", lambda k: {"id": "tyres", "f": key}.get(k, ""))
+    assert at(p["key"])[1]["asked"] == p["name"] and not at(p["key"])[1]["nofile"] and at(none["key"])[1]["nofile"] and at("p-nobody")[0] == 404 and all(at(f"h-{x['key']}")[0] == 200 for x in L["houses"])
+    assert route(con, "f_day", lambda k: "x' OR 1=1" if k == "f" else "")[0] == 404
+    w = day_(con, HOME)
+    assert len(w["world"]) >= 9 and len(w["rows"]) >= 45 and all(not DONE.search(x[2]) for x in w["votes"]) and DONE.search("submitted the Exchange a copy Srutinizers report of  Postal Ballot") and ASK.search("Notice of Extraordinary General Meeting to be held on January 16, 2027")
     if own:
         con.close()
 

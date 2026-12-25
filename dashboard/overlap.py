@@ -152,7 +152,7 @@ def write(r, on):
     for x in r["risks"]:
         L += [f"## {x['name']} ({x['level']}, {x['share']})", ""] + [f"- {m['symbol']}: {m['text']} [{m['ver']}]" for m in x["members"]] + ([f"- {x['cash']}"] if x["cash"] else []) + ([f"- On the avoid list with the same risk, for reference: {T.joined(x['avoid'])}"] if x["avoid"] else []) + [""]
     L += ["## Other limits", ""] + [f"- Same sector, {c['name']}: {T.joined(c['members'])} would take {c['held']}% against a 5% limit" for c in r["crowded"]] + [f"- {p['a']} and {p['b']}: price correlation {p['rho']} against a 0.7 limit" for p in r["pairs"] if p["over"]]
-    L += ["", "## Not known", ""] + [f"- {u['symbol']}: {u['text']} exposure pending" for u in r["unknown"]] + [f"- {b}: too few shared trading days" for b in r["blind"]] + ["- Company hedges, costs passed to customers, and home sales priced off dollar rates are not in these figures."]
+    L += ["", "## Not known", ""] + [f"- {u['symbol']}: {u['text']} exposure pending" for u in r["unknown"]] + [f"- {b}: too few shared trading days" for b in r["blind"]] + ["- Currency and commodity cover bought by the companies, costs passed to customers, and home sales priced off dollar rates are not in these figures."]
     out = [E.ROOT / "outputs" / f"overlap_check_{on}.{x}" for x in ("json", "md")]
     out[0].write_text(json.dumps({"as_of": on, **r}, ensure_ascii=False, indent=1), encoding="utf-8")
     out[1].write_text("\n".join(L) + "\n", encoding="utf-8")

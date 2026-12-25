@@ -109,7 +109,7 @@ def worldmap(con, key, way=1):
 # ---------- what calls reveal ----------
 WHAT = {"disappearance": "Stopped giving a figure", "moving_target": "Moved a target", "measure_switch": "Changed how a target is measured", "peer_asymmetry": "Leaves out a figure its peers give"}
 MEASURE = [("answer_discipline", "Answers that gave the kind of figure asked for", "pct"), ("answer_deflection", "Answers that put the question off", "pct"), ("specificity", "Numbers given, per 1,000 words", "num"),
-           ("hedging", "Hedging words, per 1,000 words", "num"), ("promo_ratio", "Promotional words for each number given", "num"), ("blame_ratio", "Explanations that point outside the company", "pct")]
+           ("hedging", "Careful words (may, could, expect), per 1,000 words", "num"), ("promo_ratio", "Promotional words for each number given", "num"), ("blame_ratio", "Explanations that point outside the company", "pct")]
 VOICE = [("wpm", "Words a minute"), ("pauses_per_min", "Pauses a minute"), ("long_pause_2s", "Pauses over two seconds"), ("hesitation_per_100w", "Hesitations per 100 words"), ("f0_median_hz", "Voice pitch (Hz)"), ("jitter_local_pct", "Pitch wobble (%)"),
          ("stress_0_100", "Stress score, uncalibrated (0 to 100)")]
 SCOPE = {"prepared": "Prepared remarks", "qa": "Questions and answers", "call": "Whole call"}

@@ -148,7 +148,7 @@ RegulatoryDeferralAccountDebitBalancesAndRelatedDeferredTaxAssets|Regulatory bal
 BS_LENDER = """
 CashAndCashEquivalents|Cash
 BankBalanceOtherThanCashAndCashEquivalents|Other bank balances
-DerivativeFinancialInstrumentsFinancialAssets|Hedging contracts in profit
+DerivativeFinancialInstrumentsFinancialAssets|Currency and commodity contracts in profit
 TradeReceivables|Customers owe
 OtherReceivables|Other amounts owed
 Loans|Loans given
@@ -207,7 +207,7 @@ Liabilities|Total liabilities|t
 EquityAndLiabilities|Total equity and liabilities|t
 """
 BS_LEN = "\n|What it owns|h" + BS_LENDER + "Assets|Total assets|t\n|Who paid for it: owners|h" + EQ + """|Who paid for it: lenders and depositors|h
-DerivativeFinancialInstrumentsFinancialLiabilities|Hedging contracts in loss
+DerivativeFinancialInstrumentsFinancialLiabilities|Currency and commodity contracts in loss
 TotalOutstandingDuesOfMicroEnterpriseAndSmallEnterprise|Owed to small suppliers
 TotalOutstandingDuesOfCreditorsOtherThanMicroEnterpriseAndSmallEnterprise|Owed to other suppliers
 TotalOutstandingDuesOfMicroEnterpriseAndSmallEnterpriseOtherPayables|Other dues to small suppliers
@@ -316,8 +316,8 @@ PurchaseOfOtherLongTermAssetsClassifiedAsInvestingActivities|Other long-term ass
 ProceedsFromSalesOfOtherLongTermAssetsClassifiedAsInvestingActivities|Other long-term assets sold
 CashAdvancesAndLoansMadeToOtherPartiesClassifiedAsInvestingActivities|Loans given|-
 CashReceiptsFromRepaymentOfAdvancesAndLoansMadeToOtherPartiesClassifiedAsInvestingActivities|Loans repaid to the company
-CashPaymentsForFutureContractsForwardContractsOptionContractsAndSwapContractsClassifiedAsInvestingActivities|Paid on hedging contracts|-
-CashReceiptsFromFutureContractsForwardContractsOptionContractsAndSwapContractsClassifiedAsInvestingActivities|Received on hedging contracts
+CashPaymentsForFutureContractsForwardContractsOptionContractsAndSwapContractsClassifiedAsInvestingActivities|Paid on currency and commodity contracts|-
+CashReceiptsFromFutureContractsForwardContractsOptionContractsAndSwapContractsClassifiedAsInvestingActivities|Received on currency and commodity contracts
 DividendsReceivedClassifiedAsInvestingActivities|Dividends received
 InterestReceivedClassifiedAsInvestingActivities|Interest received
 IncomeTaxesPaidRefundClassifiedAsInvestingActivities|Tax paid|-

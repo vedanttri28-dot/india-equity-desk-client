@@ -20,7 +20,7 @@ import boat as B
 import today as T
 
 STALE = 10          # days; the screen runs weekly
-LABEL = {"avoid": "Model: avoid", "watch": "Model: watching", "lean": "Model: long avoid list", "paper": "Model: paper test"}
+LABEL = {"avoid": "Model: avoid", "watch": "Model: watching", "lean": "Model: mild caution", "paper": "Model: paper test"}
 CHECK = {"results": "Its sales no longer support what the price needs", "price": "It fell to a 52-week low", "new_gap": "It stopped giving a figure it used to give", "pledge": "Promoters have pledged shares", "filings": "It made a filing that needs reading"}
 
 
@@ -122,8 +122,8 @@ def record(con):
     return " ".join(x for x in (say(w, "Watched"), say(a, "Avoided")) if x).replace("-", "\u2212")
 
 
-def hedge(con, key):
-    """The weekly hedge run's newest line for one fund."""
+def cover(con, key):
+    """The weekly run on falling and rising quarters: its newest line for one fund."""
     r = con.execute("SELECT as_of, quarters, fut, fut_w, fall_raw, fall_hedged, rise_raw, rise_hedged FROM fund_hedge_q WHERE key = ? ORDER BY as_of DESC LIMIT 1", (key,)).fetchone()
     if not r or r[2] is None or None in r[4:]:
         return None
@@ -145,7 +145,7 @@ def brief(con, key, w, b, f):
     warn = f"{T.joined(wn['on'])}." if wn["on"] else f"No market warning is on ({wn['off']} of {wn['of']} checked and quiet{', ' + str(wn['unknown']) + ' without enough data' if wn['unknown'] else ''})."
     return {"on": T.day(s["as_of"]) if s.get("as_of") else None, "old": n is None or n > STALE, "calls": calls,
             "head": ("It has no buy candidate." if not calls else f"It has {calls} buy candidate{'s' if calls > 1 else ''}.") + f" It is watching {len(s.get('watch') or [])} shares and would avoid {len(s.get('avoid') or [])}.",
-            "moved": moved(con), "mine": sorted(mine, key=lambda r: (r["view"] != "avoid", -r["w"], -r["b"])), "warn": warn, "warned": bool(wn["on"]), "record": record(con), "hedge": hedge(con, key),
+            "moved": moved(con), "mine": sorted(mine, key=lambda r: (r["view"] != "avoid", -r["w"], -r["b"])), "warn": warn, "warned": bool(wn["on"]), "record": record(con), "cover": cover(con, key),
             "rule": "A share it would avoid is never put forward to buy. If you hold one, it comes first under sales. A share it is watching is always checked, and comes first if the evidence is at least level. The rating does not change, because the model uses the same price and growth figures."}
 
 

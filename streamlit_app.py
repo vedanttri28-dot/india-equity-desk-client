@@ -41,6 +41,7 @@ HERE = Path(__file__).resolve().parent
 DAYS, KEEP = 14, 180                                                           # how long one sign-in lasts in a browser: for looking, for saving
 EVERY = 900                                                                    # seconds between two looks for newer figures
 SHORT = 10                                                                     # a code shorter than this is not accepted as set up
+OWNER = {"sync", "method", "graduation", "blockers", "compliance"}                       # pages that are not in this copy
 st.set_page_config(page_title="Fund desk", page_icon=str(HERE / "web/vendor/icon-192.png"), layout="wide", initial_sidebar_state="collapsed")
 
 
@@ -164,13 +165,14 @@ def opened(man):
                         out.write(b)
             tmp.replace(dst)
             mark.write_text(man["built"])
-    for p in [*(HERE / "dashboard").glob("*.py"), *(HERE / "scripts").rglob("*.py")]:
+    for p in [*(HERE / "dashboard").glob("*.py"), *(HERE / "scripts").rglob("*.py"), *(HERE / "config").glob("*.json")]:      # all that boat.stamp counts
         os.utime(p, (man["stamp"], man["stamp"]))
     sys.path[:0] = [p for p in (str(HERE / "dashboard"), str(HERE / "scripts")) if p not in sys.path]
     import sqlite3
 
     import server
     import markets
+    import statements
     import today
     built = man["built"]
 
@@ -184,12 +186,22 @@ def opened(man):
     markets.far = lambda *a, **k: []
     markets.lookup = lambda q: {"rows": [], "error": "Only the markets on this list are in this copy."}
     markets.LIVE.q, markets.LIVE.every, markets.LIVE.at = {}, 1e9, time.time()
+    said = HERE / "data/statements.db"
+    if said.exists():
+        def books(con, isin, *a, **k):
+            c = sqlite3.connect(f"file:{said.as_posix()}?mode=ro", uri=True)
+            try:
+                r = c.execute("SELECT body FROM books WHERE isin = ?", (isin,)).fetchone()
+            finally:
+                c.close()
+            return json.loads(gzip.decompress(r[0])) if r else {"found": False}
+        statements.books = books
     con = sqlite3.connect(f"file:{server.DB.as_posix()}?mode=ro", uri=True)
     try:
         server.boat.load(con), server.desk.load(con)
     finally:
         con.close()
-    names = server.front.NAMES                                                 # the new pages only; nothing else answers here
+    names = set(server.PLAIN) - OWNER
     sys.setswitchinterval(0.002)
     shelf()["ledger"] = None                                                   # new code: the store is opened again with it
 
@@ -199,6 +211,9 @@ def opened(man):
             if path.startswith("/api/plain/") and path[11:] in names:
                 code, out = server.plain_hot(path[11:], q)
                 kind = "application/json"
+            elif path.startswith("/api/sheet/") and path[11:].removesuffix(".csv") in markets.SHEETS:
+                code, out, *t = server.sheet(path[11:].removesuffix(".csv"), server.parse_qs(q))
+                kind = t[0] if t else "application/json"
             else:
                 code, out, kind = 404, {"error": "This page is not part of this copy."}, "application/json"
         except KeyError:
@@ -318,8 +333,10 @@ def reply(v):
 
 
 def main():
+    # Streamlit fades the whole page while an answer is on its way; data-stale switches that off
     st.html("""<style>header,footer,[data-testid="stToolbar"],[data-testid="stDecoration"],[data-testid="stStatusWidget"],[data-testid="stSidebar"]{display:none!important}
-      html,body,.stApp{background:#f5f7fa;overflow:hidden}.stMainBlockContainer,.block-container{padding:0!important;max-width:none!important}
+      html,body,.stApp{background:#F6F3EC;overflow:hidden}.stMainBlockContainer,.block-container{padding:0!important;max-width:none!important}
+      [data-stale],[data-stale] *{opacity:1!important;transition:none!important}
       iframe[title*="fund_desk"]{position:fixed!important;inset:0;width:100vw!important;height:100vh!important;height:100dvh!important;border:0;z-index:10}</style>""")
     page = declare_component("fund_desk", path=str(HERE / "web"))
     page(reply=reply(st.session_state.get("desk") or {}), key="desk", default=None)

@@ -20,9 +20,9 @@ import ohlc                                                                    #
 
 JUNK = re.compile(r"\bamong (the )?\w+ (stocks|shares)|\bstocks? to (buy|watch|sell)|\bVWAP\b|marubozu|rsi trend|golden cross|dma\b|top \w+ stocks|full list|check (the )?list|stock picks|stocks in (focus|news)|record dates? next week|trade setup|breakout stocks|"
                   r"do you own|sensex today|nifty today|stock market (today|live)|52-week (high|low)s?\b.*stocks|overbought|oversold|closing bell|ahead of market|\bmultibagger", re.I)
-HIDE = re.compile(r"\bHouse Q\b|House Q|House Q", re.I)            # no House Q view, from any source
+HIDE = re.compile(r"\bHouse Q\b|House Q|House Q|\b(un)?hedg", re.I)      # no House Q view, from any source, and never the one word the client does not want to read
 DULL = re.compile(r"allotment of (equity )?shares|\besop|\besos|esps|stock option|trading window|newspaper|loss of share|share certificate|74 ?\(5\)|unclaimed|book closure|investor complaint|compliance certificate|schedule of meet|machine readable|srutini|scrutini|postal ballot|"
-                  r"esg rating|annual general meeting|shareholders meeting|monitoring agency|certificate under sebi|company secretary|analysts?/institutional|investor meet|closure of register|general updates$|copy of|brsr|in principle approval", re.I)
+                  r"esg rating|related party|annual general meeting|shareholders meeting|monitoring agency|certificate under sebi|company secretary|analysts?/institutional|investor meet|closure of register|general updates$|copy of|brsr|in principle approval", re.I)
 KIND = [("results", "Results", r"financial result|outcome of board meeting|integrated filing"), ("sales", "Monthly sales", r"monthly business|production, sales|sales (figures|volume)|sales update"), ("deal", "Deal", r"acqui|merger|amalgam|stake|joint venture|demerg|sale or disposal|scheme of arr"),
         ("order", "Order win", r"bagging|receiving of order|order win|contract"), ("legal", "Tax or legal order", r"action\(s\)|orders? passed|litigation|penalt|gst (demand|order)|tax demand"), ("people", "Management change", r"resign|cessation|change in (management|director|auditor)|appoint"),
         ("rating", "Credit rating", r"credit rating"), ("stop", "Disruption", r"disruption|fire|strike|flood|accident|shutdown"), ("price", "Price rise", r"price (increase|hike|revision)"), ("split", "Split or bonus", r"bonus|split|sub-?division|record date"), ("rumour", "Reply to a news report", r"rumour|clarification|news verification|sought clarification"),
@@ -225,7 +225,7 @@ def rnd(x):
     return None if x is None else round(x, 1)
 
 
-def past(con, isin, years=3, n=14):
+def past(con, isin, years=3, n=14, since=""):
     """The biggest days of the last years against its own usual size, each with the reason on file."""
     r = bars(con, isin, 252 * years + 60)
     if len(r) < 90:
@@ -239,7 +239,7 @@ def past(con, isin, years=3, n=14):
     score = np.where(np.isnan(sd) | (sd == 0), 0, abs(x) / sd)
     out, seg = [], V.segments(con).get(isin, "")
     for j in sorted(np.argsort(-score)[:n]):
-        if score[j] < 2.5:
+        if score[j] < 2.5 or d[j] < since:
             continue
         a, z = f"{d[j - 1]}T15:30:00+05:30", f"{d[j]}T15:30:00+05:30"
         F = [w for w in filings(con, isin, a, z)][:2]

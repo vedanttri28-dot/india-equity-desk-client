@@ -22,6 +22,7 @@ import numpy as np                                                              
 import desk                                                                     # noqa: E402
 import explore as E                                                             # noqa: E402
 import today as T                                                               # noqa: E402
+from core.sessions import closed_on                                             # noqa: E402
 from core.stats import corr_pair                                                # noqa: E402
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -121,6 +122,15 @@ def one_quote(tk, days="5d"):
             if bar and abs(prev / bar - 1) > 0.004:                            # the vendor's previous close is stale: use the last bar of the session before
                 prev = bar
         pts = [round(float(v), 6) for v in day]
+        if m.get("instrumentType") == "FUTURE":
+            # Yahoo's headline quote can belong to next month's contract while its daily closes still follow this month's (Brent 88.22 against 90.80, gas 3.12 against 3.44 on 2026-12-24).
+            # Price, day change and our stored history must come from one contract, so all of them use the daily series, which is also the one the papers quote.
+            d = t.history(period="8d", interval="1d", auto_adjust=False)["Close"].dropna()
+            if len(d) < 2:
+                return None
+            last, prev = float(d.iloc[-1]), float(d.iloc[-2])
+            if abs(pts[-1] / last - 1) > 0.01:
+                pts = [round(float(v), 6) for v in d]
         step = max(1, math.ceil(len(pts) / 48))
         return {"last": last, "prev": prev, "at": at.astimezone(IST).isoformat(timespec="minutes"), "line": pts[::step] + ([last] if (len(pts) - 1) % step or pts[-1] != last else []), "name": m.get("longName") or m.get("shortName") or tk}
     except Exception:                                                          # one market that does not answer must not empty the board
@@ -135,7 +145,7 @@ class Live:
         self.q, self.at, self.busy, self.lock = {}, 0.0, False, threading.Lock()
         try:
             s = json.loads(SAVED.read_text(encoding="utf-8"))
-            self.q, self.at = s["q"], 0.0
+            self.q, self.at = s["q"] if s.get("v") == 2 else {}, 0.0            # 2: futures on one contract since 2026-12-25
         except (OSError, ValueError, KeyError):
             pass
 
@@ -148,7 +158,7 @@ class Live:
                 self.q = {**self.q, **got}
                 SAVED.parent.mkdir(exist_ok=True)
                 tmp = SAVED.with_suffix(".tmp")
-                tmp.write_text(json.dumps({"q": self.q}), encoding="utf-8")
+                tmp.write_text(json.dumps({"v": 2, "q": self.q}), encoding="utf-8")
                 tmp.replace(SAVED)
             self.at = time.time()
         finally:
@@ -168,6 +178,49 @@ class Live:
 
 
 LIVE = Live()
+
+
+class Shares:
+    """NSE prices of the shares on the page while a session is running and our own close is not in yet. Owner's PC only (LIVE is switched off in the clients' copy)."""
+
+    def __init__(self):
+        self.q, self.at, self.busy = {}, 0.0, False
+
+    def pull(self, want):
+        try:
+            import yfinance as yf
+            px = yf.download([s + ".NS" for s in want.values()], period="1d", interval="5m", progress=False, auto_adjust=False, threads=8, timeout=10)["Close"]
+            for i, s in want.items():
+                c = px[s + ".NS"].dropna() if s + ".NS" in px else ()
+                if len(c):
+                    self.q[i] = (float(c.iloc[-1]), c.index[-1].tz_convert(IST).isoformat(timespec="minutes"))
+        except Exception as e:                                                 # no quotes: the page keeps the last close and says so
+            print("share quotes:", type(e).__name__, flush=True)
+        finally:
+            self.busy, self.at = False, time.time()
+
+    def get(self, con, syms):
+        t, last = T.now(), con.execute("SELECT max(date) FROM price_daily WHERE kind = 'stock'").fetchone()[0]
+        day = t.date().isoformat()
+        if LIVE.every > 1e8 or last >= day or t.weekday() > 4 or t.hour * 60 + t.minute < 555 or closed_on(day):
+            return {}
+        want = {i: s for i, s in syms.items() if re.fullmatch(r"[A-Z0-9&-]{2,20}", s or "")}
+        if not self.busy and want and (time.time() - self.at > 150 or set(want) - set(self.q) and time.time() - self.at > 20):
+            self.busy = True
+            th = threading.Thread(target=self.pull, args=(dict(list(want.items())[:120]),), daemon=True)
+            th.start()
+            if not self.q:
+                th.join(6)
+        out = {}
+        for i in want:
+            p = con.execute("SELECT close FROM price_daily WHERE entity = ? AND close > 0 ORDER BY date DESC LIMIT 1", (i,)).fetchone()
+            if i in self.q and p and self.q[i][1][:10] == day and abs(self.q[i][0] / p[0] - 1) < .18:      # a larger gap is more likely a split we have not adjusted for
+                out[i] = {"last": self.q[i][0], "prev": p[0], "at": self.q[i][1]}
+        return out
+
+
+SHARE = Shares()
+shares = SHARE.get
 
 
 def official_prev(con, name, on):

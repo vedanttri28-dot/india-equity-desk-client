@@ -80,7 +80,7 @@ def _all(con, key):
     for n in read():
         o = {k: n[k] for k in ("id", "kind", "title", "gist", "what", "against", "wrong", "check")}
         o["on"], o["old"] = T.day(n["on"]), (date.fromisoformat(today) - date.fromisoformat(n["on"])).days > STALE
-        o["hook"] = n.get("hook")
+        o["hook"], o["ask"] = n.get("hook"), n["asks"]["*"]
         o["drivers"], o["table"] = n.get("drivers", []), n.get("table")
         o["move"] = [x for x in (since(con, k, d) for k, d in n.get("move", [])) if x]
         if o["hook"] and o["hook"][0] in {x["id"] for x in o["move"]}:

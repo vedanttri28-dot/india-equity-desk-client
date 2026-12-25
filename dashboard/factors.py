@@ -34,7 +34,7 @@ CAUSE = {"brent": "Dearer crude oil", "inr_usd": "A weaker rupee", "us10y": "A r
 ROUTE = {"inr_usd": "Dollar-rupee futures trade on NSE.", "brent": "Crude futures trade on MCX, which most equity schemes cannot use.", "gold": "Gold futures and gold exchange-traded funds exist.", "natgas": "Gas futures trade on MCX, which most equity schemes cannot use.",
          "global_risk_off": "Index futures and options reduce the whole market's part of the risk, not this one alone.", "fii_flows": "Index futures reduce the whole market's part of the risk.", "copper": "Copper futures trade on MCX, which most equity schemes cannot use.",
          "aluminium": "Aluminium futures trade on MCX, which most equity schemes cannot use."}
-OUTSIDE = "Think in months: a fund cannot run a hedge for a few days, so an offset has to be something it is content to hold. Futures and options are outside our own written policy; a fund's scheme document decides what it may use."
+OUTSIDE = "Think in months: an offset has to be something the fund is content to hold. Futures and options are outside our own written policy; a fund's scheme document decides what it may use."
 WAY = {1: "helps", -1: "hurts", 0: "cuts both ways"}
 
 
@@ -185,15 +185,15 @@ def stock(con, isin, key=None):
     live = [r for r in rows if r["group"] in GROUPS[:2]]
     live.sort(key=lambda r: (not (r["big"] and r["push"] in ("Helping", "Hurting")), order[r["ev"]], -r["size"]))
     main = [r for r in live if r["dir"]][:6]
-    hedge = []
+    offs = []
     for r in main:
         o = offsets(con, r["key"], r["dir"], (isin,))
-        hedge.append({"name": r["name"], "risk": f"{CAUSE[r['key']]} hurts it" if r["dir"] < 0 else f"{CAUSE[r['key']]} helps it, so the reverse hurts", "offset": o, "route": ROUTE.get(r["key"], "No simple exchange-traded hedge."), "ev": r["ev"]})
+        offs.append({"name": r["name"], "risk": f"{CAUSE[r['key']]} hurts it" if r["dir"] < 0 else f"{CAUSE[r['key']]} helps it, so the reverse hurts", "offset": o, "route": ROUTE.get(r["key"], "Nothing simple trades on an exchange for this."), "ev": r["ev"]})
     good, bad = [r["name"] for r in live if r["push"] == "Helping"], [r["name"] for r in live if r["push"] == "Hurting"]
     head = (f"Over the last month, {T.joined([x if x[:2] in ('US', 'RB', 'GS') else x.lower() for x in good[:3]])} moved in its favour" if good else "") + (("; " if good else "Over the last month, ") + f"{T.joined([x if x[:2] in ('US', 'RB', 'GS') else x.lower() for x in bad[:3]])} moved against it" if bad else "")
     out = {"found": True, "isin": isin, "symbol": f["symbol"], "name": f["name"], "sector": f["sector"], "head": (head + ".") if head else "None of its known drivers has moved much in the last month.", "beta": beta, "groups": [{"name": g, "rows": [r for r in (live if g in GROUPS[:2] else rows) if r["group"] == g]} for g in GROUPS],
-           "hedge": hedge, "outside": OUTSIDE, "events": [{"on": T.day(d), "text": x} for d, x in dates(con, isin)], "count": len(rows),
-           "market": f"For every ₹100 of this share, about ₹{100 * beta:.0f} behaves like the Nifty 500. The rest is its own story, which no index hedge removes." if beta and beta > 0 else None,
+           "offsets": offs, "outside": OUTSIDE, "events": [{"on": T.day(d), "text": x} for d, x in dates(con, isin)], "count": len(rows),
+           "market": f"For every ₹100 of this share, about ₹{100 * beta:.0f} behaves like the Nifty 500. The rest is its own story, which no index position removes." if beta and beta > 0 else None,
            "notes": ["Filed: a figure in the company's own report. Measured: how its price moved over 250 sessions after taking out the market, shown only when it beats chance across all drivers and holds in both halves. Textbook: an economic link that nobody has proved for this company.",
                      "Size runs from 1 (small) to 3 (large) and is our judgement unless the company filed the figure."]}
     out["groups"] = [g for g in out["groups"] if g["rows"]]
@@ -347,7 +347,7 @@ def fund(con, key, picks=None):
             lean = "Leans to gain" if d > 0 else "Leans to lose" if d < 0 else "About the same as its benchmark"
             rows.append({"key": k, "name": E.D[k][0], "rise": RISE[k], "up": round(hu, 1), "down": round(hd, 1), "bup": round(bhu, 1), "bdown": round(bhd, 1), "gap": round(gap, 1), "dir": d, "lean": lean, "filed": round(100 * filed / (hu + hd)) if hu + hd else 0, "helped": top(up), "hurt": top(dn), "now": st[k]["text"], "big": st[k]["big"],
                          "push": push({"dir": d}, st[k]) if d else "Quiet", "moved": f"Its lead over the benchmark has moved {'with' if c['r'] > 0 else 'against'} it over a year ({c['r']:+.2f})" if c and c["real"] else None,
-                         "offset": offsets(con, k, d, w, fund=u["ks"][0] if len(u["ks"]) == 1 else None) if d else [], "route": ROUTE.get(k, "No simple exchange-traded hedge.")})
+                         "offset": offsets(con, k, d, w, fund=u["ks"][0] if len(u["ks"]) == 1 else None) if d else [], "route": ROUTE.get(k, "Nothing simple trades on an exchange for this.")})
         rows.sort(key=lambda r: (-abs(r["gap"])))
         te = pm.te_split(con, w, b)
         hot = [r for r in rows if r["big"] and r["push"] in ("Helping", "Hurting")]
@@ -360,7 +360,7 @@ def fund(con, key, picks=None):
             sec.setdefault(f[i]["sector"] if i in f else "Not classified", [0.0])[0] += v
         beta = te and te["beta"]
         out = {"found": True, "name": u["name"], "house": u["house"], "bench": u["bench"]["name"], "month": T.month(u["month"]), "head": head, "rows": rows, "known": round(sum(v for i, v in w.items() if i in sg)), "beta": beta,
-               "market": f"The fund moves about {beta:.2f}% when its benchmark moves 1%." + (" A desk that wanted to match the market would need slightly " + ("less" if beta > 1 else "more") + " market exposure; holding cash does the same as an index hedge and is the only route our own policy allows." if abs(beta - 1) > .05 else "") if beta else None, "outside": OUTSIDE,
+               "market": f"The fund moves about {beta:.2f}% when its benchmark moves 1%." + (" A desk that wanted to match the market would need slightly " + ("less" if beta > 1 else "more") + " market exposure; holding cash does that and is the only route our own policy allows." if abs(beta - 1) > .05 else "") if beta else None, "outside": OUTSIDE,
                "notes": ["Up and down are the share of the fund in companies a rise would help or hurt. The gap multiplies each by its size (1 to 3) and takes away the benchmark's own figure.", "Most links are textbook, not proven. The filed column says how much of the exposed money rests on a figure in a company report."]}
         T.assert_plain(out, skip=B.SKIP + ("key",))
         return out

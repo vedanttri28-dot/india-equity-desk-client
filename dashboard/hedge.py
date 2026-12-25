@@ -18,7 +18,7 @@ import hedge_quarter as Q
 
 r1, r2 = pm.r1, pm.r2
 SEBI = {"url": MD.SEBI["doc"], "name": MD.SEBI["name"]}
-LAW = [("Same share only", "A short futures position counts as a hedge, outside the exposure limit, only when it is on the same share the fund holds and no larger than that holding (paragraph 13.18, pages 226 to 227). An index future against a basket of shares is not covered by that wording, so compliance decides how it counts."),
+LAW = [("Same share only", "A short futures position is left out of the exposure limit only when it is on the same share the fund holds and no larger than that holding (paragraph 13.18, pages 226 to 227). An index future against a basket of shares is not covered by that wording, so compliance decides how it counts."),
        ("The whole book", "Shares, bonds and open futures together may not pass 100% of the fund's net assets (paragraph 13.18, page 226)."),
        ("Selling calls", "A fund may sell a call only on a Nifty 50 or Sensex share it already holds, on at most 15% of the value of its shares. Index funds may not (paragraph 13.15.1, page 218).")]
 
@@ -92,7 +92,7 @@ def risk(con, key, picks=None):
         px = pm.daily(con)
         days, y, z = H.series(con, u, px)
         if y is None or z is None:
-            return {"found": False, "error": "Too few of its shares have a year of prices, so no hedge can be measured."}
+            return {"found": False, "error": "Too few of its shares have a year of prices, so none of this can be measured."}
         beta = float(np.cov(y, z)[0, 1] / z.var(ddof=1))
         te = float((y - z).std() * 250 ** .5 * 100)
 
@@ -126,7 +126,7 @@ def risk(con, key, picks=None):
             ways = []
             if x > 0:
                 ways.append("Sell part of it")
-                ways.append("A short future on the same share counts as a hedge" if i in fno else "It has no listed future")
+                ways.append("A short future on the same share is allowed as cover" if i in fno else "It has no listed future")
             else:
                 ways.append({"core": "You may buy it", "side": "You may buy it from the part left for other shares", "ask": "Ask compliance before buying it", "no": "The fund may not buy it"}[may])
                 if near:
@@ -144,18 +144,18 @@ def risk(con, key, picks=None):
         if hold and "future" in R:
             t, z0, full = R["future"], R["base"], R["full"]
             head = f"Held for a quarter, a tenth of the fund short in {hold['best']} futures took {r1(t['down'] - z0['down'])} points off its average falling quarter and gave up {r1(z0['up'] - t['up'])} in a rising one."
-            lesson = f"Hedging its whole market part would have turned an average rising quarter from {z0['up']}% into {full['up']}%, and moved its usual quarterly gap to the benchmark from {z0['gap']} to {full['gap']} points. " + (f"Closing its three widest gaps took that gap to {R['bet']['gap']}: the bets are the cheaper place to cut risk." if R["bet"]["gap"] < z0["gap"] else "Closing its three widest gaps would not have narrowed it either.")
+            lesson = f"Selling futures against its whole market part would have turned an average rising quarter from {z0['up']}% into {full['up']}%, and moved its usual quarterly gap to the benchmark from {z0['gap']} to {full['gap']} points. " + (f"Closing its three widest gaps took that gap to {R['bet']['gap']}: the bets are the cheaper place to cut risk." if R["bet"]["gap"] < z0["gap"] else "Closing its three widest gaps would not have narrowed it either.")
         elif hold:
-            head, lesson = f"In an average falling quarter it lost {-R['base']['down']}%, and in a rising one it made {R['base']['up']}%.", "No index future has enough shared history with it to judge a hedge."
+            head, lesson = f"In an average falling quarter it lost {-R['base']['down']}%, and in a rising one it made {R['base']['up']}%.", "No index future has enough shared history with it to judge."
         else:
-            head, lesson = "Too few of its shares have the price history to judge a hedge held for a quarter.", "What is left is the size of each bet, below."
+            head, lesson = "Too few of its shares have the price history to judge a quarter at a time.", "What is left is the size of each bet, below."
         out = {"found": True, "name": u["name"], "bench": u["bench"]["name"], "kind": u["bench"]["kind"], "month": T.month(u["month"]), "beta": r2(beta), "te": r1(te), "days": len(y), "hold": hold, "bets": bets, "head": head, "lesson": lesson,
                "cash": {"text": f"One point more in cash takes about {beta / 100:.3f} off the fund's {beta:.2f} sensitivity to its benchmark." + (f" Its document asks for at least {p['eq'][0]:.0f}% in shares; it has {100 * share_:.0f}%, so there {'are' if room > 0 else 'is no room:'} {abs(room):.0f} points {'of room' if room > 0 else 'below that'}." if room is not None else ""), "room": r1(room)},
                "calls": {"n": len(call), "share": r1(sum(x for x, _ in call) * share_), "rows": [{"isin": i, "symbol": f[i]["symbol"], "w": r1(x)} for x, i in call[:8]], "cap": 15, "may": not (p and p["kind"] == "index")},
                "field": fl, "law": [{"name": n, "text": t} for n, t in LAW], "sebi": SEBI,
-               "notes": [f"Every hedge here is opened once and left alone for {Q.HELD} sessions, about three months. A fund cannot run hedges for days or weeks, so shorter ones are left out. That length is our working rule: we found no SEBI rule that sets a minimum.",
-                         "The hedge's weight is fitted on the 120 sessions before each quarter, so no quarter helped to choose its own hedge.", "Today's portfolio is held fixed through every quarter. Its shares were picked since, so the levels flatter it: read the difference between two lines, not the level of one.",
-                         f"Costs: {Q.FUT_COST * 1e4:.0f} hundredths of a percent of the futures position a quarter (three monthly rolls, with slippage assumed), {Q.CASH_COST * 1e4:.0f} of any money moved to cash and back. Interest on the cash and the premium in futures prices are left out, and both would help the hedge a little.",
+               "notes": [f"Every line here is opened once and left alone for {Q.HELD} sessions, about three months. A fund cannot do this for days or weeks, so shorter ones are left out. That length is our working rule: we found no SEBI rule that sets a minimum.",
+                         "The size of the futures position is fitted on the 120 sessions before each quarter, so no quarter helped to choose its own.", "Today's portfolio is held fixed through every quarter. Its shares were picked since, so the levels flatter it: read the difference between two lines, not the level of one.",
+                         f"Costs: {Q.FUT_COST * 1e4:.0f} hundredths of a percent of the futures position a quarter (three monthly rolls, with slippage assumed), {Q.CASH_COST * 1e4:.0f} of any money moved to cash and back. Interest on the cash and the premium in futures prices are left out, and both would help a little.",
                          "Index closes stand in for futures prices. Margin is not measured. Selling calls cannot be tested here: we hold no option prices.", "'Closest movers' compares how shares moved beside the benchmark over a year. Below about 0.13 is noise, and a link can fade.", "A scheme may use futures only if its own document says so. This page measures; it does not tell anyone to trade."]}
         T.assert_plain(out, skip=pm.SKIP + ("key",))
         return out

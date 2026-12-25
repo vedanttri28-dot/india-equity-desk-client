@@ -269,7 +269,7 @@ def lib_search(qs):
     return 200, [dict(zip(cols, r)) for r in rows]
 
 
-OWN = {"books", "hedge", "homes", "numbers", "peers", "owners", "results", "season", "fnews", "houses", "skill", "sides", "bets", "screen", "shares"}      # company.py and mine.py
+OWN = {"books", "cover", "homes", "numbers", "peers", "owners", "results", "season", "fnews", "houses", "skill", "sides", "bets", "screen", "shares"}      # company.py and mine.py
 SYNC = ROOT / "data/raw/fund_managers_source/_sync.json"
 
 
@@ -330,10 +330,10 @@ def fund_desk(con, name, one):
         return 400, {"error": str(e) if "float" not in str(e) else "One of the numbers is not valid."}
     if name == "outcome":
         return 200, trade.outcome(con, items)
-    if name in ("fund", "ship", "next", "ffactors", "season", "fnews", "bets", "hedge"):
+    if name in ("fund", "ship", "next", "ffactors", "season", "fnews", "bets", "cover"):
         if not key:
             return 400, {"error": "Pick a fund first."}
-        return 200, {"fund": pm.fund, "hedge": hedge.risk, "ship": lambda c, k, p: pm.ship(c, k), "next": openings.nxt, "ffactors": factors.fund, "season": mine.season, "fnews": mine.news, "bets": lambda c, k, p: mine.heat(c, k, "share" if one("by") == "share" else "sector", 24 if one("months") == "24" else 12)}[name](con, key, picks)
+        return 200, {"fund": pm.fund, "cover": hedge.risk, "ship": lambda c, k, p: pm.ship(c, k), "next": openings.nxt, "ffactors": factors.fund, "season": mine.season, "fnews": mine.news, "bets": lambda c, k, p: mine.heat(c, k, "share" if one("by") == "share" else "sector", 24 if one("months") == "24" else 12)}[name](con, key, picks)
     if name == "sides":
         if one("isin") and isin.fullmatch(one("isin")):
             return 200, mine.sides(con, one("isin"))
@@ -371,6 +371,9 @@ def plain(name, qs):
         if name == "ask":
             words, sym = today.ask(one("q")[:200], today.names(con))
             code, hits = lib_search({"q": [words or one("q")], "as_of": [one("as_of")], **({"sym": [sym]} if sym else {})})
+            if code == 200:
+                by = {n["symbol"]: n for n in today.names(con).values()}
+                hits = [{**h, "isin": by[h["symbol"]]["isin"], "name": by[h["symbol"]]["name"]} if h["symbol"] in by else h for h in hits]
             return code, hits if code != 200 else {"words": words, "symbol": sym, "hits": hits}
         if name == "stock" and not re.fullmatch(r"IN[A-Z0-9]{10}", one("isin")):
             return 400, {"error": "isin required"}
@@ -513,7 +516,7 @@ def waiting(confirm=None, queue=None, now=None):
 PLAIN = front.NAMES | markets.NAMES | OWN | {"sync", "desks", "fund", "ship", "next", "trade", "versus", "outcome", "tech", "factors", "ffactors", "fgrid", "brokers", "supply", "boats", "tape", "fundstock", "boat", "xray", "combine", "portfolio", "alerts", "brief", "manager", "ideas", "crowd", "compliance", "starter", "saved", "smart", "overlap", "map", "candor", "longterm", "page", "names", "ask", "stock", "sector", "graduation", "drivers", "driver", "sectors", "flow", "method", "blockers"}
 HOSTS = re.compile(r"(127\.0\.0\.1|localhost|\[::1\]|[a-z0-9-]+\.[a-z0-9-]+\.ts\.net)(:\d+)?$", re.I)      # this PC, and its private Tailscale name
 ASSETS = {"app.js": "text/javascript", "keep.js": "text/javascript", "deep.js": "text/javascript", "deep.css": "text/css", "desk.js": "text/javascript", "desk.css": "text/css", "term.js": "text/javascript", "supply.js": "text/javascript", "pm.js": "text/javascript", "update.js": "text/javascript", "own.js": "text/javascript", "home.js": "text/javascript", "books.js": "text/javascript", "pm.css": "text/css", "term.css": "text/css", "calm.css": "text/css", "phone.css": "text/css",
-          "front.css": "text/css", **{f"front{x}.js": "text/javascript" for x in ("", "_rivals", "_pages", "_keep")}}
+          "insight.css": "text/css", "insight.js": "text/javascript"}
 FONTS = ("fraunces", "plus-jakarta-sans", "ibm-plex-mono-400", "ibm-plex-mono-500", "ibm-plex-sans", "overpass", "overpass-mono")
 VENDOR = {"alpine-3.14.9.min.js": "text/javascript", "app.webmanifest": "application/manifest+json", **{f"icon-{s}.png": "image/png" for s in (180, 192, 512)}, **{f"{n}-{s}.woff2": "font/woff2" for n in FONTS for s in ("latin", "latin-ext")}}   # nothing else is served from disk
 
@@ -605,9 +608,7 @@ class H(BaseHTTPRequestHandler):
                 return self._send(403, b"This address is not served here.", "text/plain")
             if u.path.startswith("/api/") and self.headers.get("Sec-Fetch-Site") == "cross-site":      # another website must not make this page search or fetch for it
                 return self._send(403, {"error": "Open the dashboard itself."})
-            if u.path in ("/", "/index.html"):
-                return self._send(200, (HERE / "front.html").read_bytes(), "text/html", "no-cache")
-            if u.path == "/classic":                                                # every page of before 24 Dec 2026
+            if u.path in ("/", "/index.html", "/classic"):                          # one site; the sign pages of 24 Dec 2026 were rejected and are linked from nowhere
                 return self._send(200, (HERE / "index.html").read_bytes(), "text/html", "no-cache")
             if u.path in ("/advanced", "/advanced.html"):
                 return self._send(200, (HERE / "advanced.html").read_bytes(), "text/html")
@@ -682,7 +683,7 @@ def _selftest(full=True):
     if full:
         assert plain("stock", {"isin": ["INE009A01021"]})[1]["symbol"] == "INFY" and plain("sector", {"key": ["banks"]})[1]["links"] and plain("driver", {"key": ["brent"], "move": ["10"]})[1]["sectors"]
     assert plain("driver", {"key": ["brent"], "move": ["abc"]})[0] == 400 and all((HERE / f).is_file() for f in ASSETS)
-    assert plain("f_names", {})[1]["found"] and plain("f_share", {"isin": ["x' OR 1"]})[1] == {"found": False} and plain("f_today", {"f": ["nobody"]})[0] == 404
+    assert plain("f_names", {})[1]["found"] and not plain("f_what", {"isin": ["x' OR 1"]})[1]["found"] and plain("f_day", {"f": ["nobody"]})[0] == 404
     con = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
     if full:
         explore._selftest(con)
@@ -692,9 +693,10 @@ def _selftest(full=True):
         desk._selftest(con)
         boat._selftest(con)
         __import__("model")._selftest(con)
+        __import__("macro")._selftest(con)
         markets._selftest()
         supply._selftest(con)
-        for m in (front, front.R, front.W, front.H, front.F, front.I):
+        for m in (front, front.R, front.W, front.H, front.F, front.X, front.X.I):
             m._selftest(con)
         assert sheet("stocks", {})[0] == 200 and sheet("history", {"key": ["x:Nifty 50"]})[1].startswith("\ufeffDate,Nifty 50".encode()) and sheet("history", {"key": ["a'b"]})[0] == 400 and plain("comove", {"key": ["m:NOPE;"]})[0] == 400
         assert plain("boat", {"key": ["s-x' OR 1"]})[0] == 400 and plain("combine", {"keys": ["h-ppfas"]})[0] == 400 and plain("fundstock", {"isin": ["x"]})[0] == 400
@@ -730,7 +732,7 @@ def warm_loop():
 
 
 # ---------- answers kept for a moment ----------
-HOT, HOTL, AGE = {}, threading.Lock(), {"page": 30, "pulse": 20, "alerts": 60, "fnews": 60, "sync": 0, "f_today": 60, "f_news": 60}      # seconds an answer counts as new; others 120
+HOT, HOTL, AGE = {}, threading.Lock(), {"page": 30, "pulse": 20, "alerts": 60, "fnews": 60, "sync": 0, "f_day": 60, "f_news": 60, "f_macro": 60}      # seconds an answer counts as new; others 120
 LIVE = {"board", "chart", "find", "wire", "talk", "lookup", "comove", "world", "heat"}                        # markets.py keeps its own
 
 
@@ -809,6 +811,10 @@ if __name__ == "__main__":
             plain_hot("page", "")
         except Exception as e:
             print(f"warm-up page: {e}", file=sys.stderr)
+        try:
+            plain_hot("f_macro", "f=" + front.HOME)      # page 1 reads a week of headlines once
+        except Exception as e:
+            print(f"warm-up page 1: {e}", file=sys.stderr)
         for k in ("brent", "inr_usd"):
             try:
                 plain("driver", {"key": [k]})

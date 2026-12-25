@@ -26,6 +26,7 @@ import today as T
 import why as W
 
 HERE = Path(__file__).resolve().parent
+MOST = 130
 ORDER = ["holders", "rivals", "apart", "winners", "nonews", "alone", "owners", "brokers"]
 KIND = {"holders": "Big holders", "rivals": "Rival funds", "alone": "Rival funds", "winners": "Best long-run funds", "apart": "Price against profit", "nonews": "Moved without news", "owners": "Who owns it", "brokers": "Brokers"}
 SMALL = {"llp", "llc", "fzco", "plc", "huf", "fmr", "gqg", "sbi", "hdfc", "icici", "uti", "lic", "ii", "iii", "svf", "de", "fil", "amc", "jp", "bnp", "ubs"}
@@ -179,6 +180,8 @@ def of_rivals(con, v, nm):
                 net.setdefault(i, {}).setdefault(x["key"], []).append((q, m))
     for n, by in net.items():
         i, sm = v["rows"][n][3], {}
+        if i not in nm:                                                        # sold by everyone since, or not a listed Indian share
+            continue
         for k, ms in by.items():
             b = sum(m[3] or 0 for _, m in ms)
             if abs(b) >= 10:
@@ -199,7 +202,7 @@ def of_rivals(con, v, nm):
     for n in set(v["b"].get(p, {})) | set(v["w"][me].get(p, {})):
         i, wb = v["rows"][n][3], v["b"].get(p, {}).get(n, 0)
         w, o = v["w"][me].get(p, {}).get(n, 0) - wb, [v["w"][x["key"]].get(p, {}).get(n, 0) - wb for x in f[1:]]
-        if abs(w) >= .6 and len(o) >= 3 and all((y < .1) if w > 0 else (y > -.1) for y in o):
+        if i in nm and abs(w) >= .6 and len(o) >= 3 and all((y < .1) if w > 0 else (y > -.1) for y in o):
             facts = [["Your fund", f"{w + wb:.2f}%"], ["Benchmark", f"{wb:.2f}%"]] + [[x["name"], f"{y + wb:.2f}%"] for x, y in zip(f[1:], o)]
             out.append(ask("alone", i, f"{nm[i]}: you are the only one {'above' if w > 0 else 'below'} the benchmark", f"You hold {abs(w):.1f} points {'more' if w > 0 else 'less'} than the benchmark. None of the {len(o)} rivals has the same view. This is a position to be sure about.", facts,
                            [["Weights", f"Each fund house's own portfolio file, {T.day(p + '-28')[3:]}", None, "filed"], ["Benchmark weights", "Worked out by us from NSE's members, prices and free float", None, "ours"]], "look", 2.4 + abs(w), B.month_end(con, p)))
@@ -211,11 +214,11 @@ def of_nobody(con, v, nm):
     f, p, out, U = [x for x in v["funds"] if x["files"]], v["months"][-1], [], C.universe(con)
     for n, wb in v["b"].get(p, {}).items():
         i = v["rows"][n][3]
-        if wb < .6 or any(v["w"][x["key"]].get(p, {}).get(n, 0) >= .02 for x in f):
+        if i not in nm or wb < .6 or any(v["w"][x["key"]].get(p, {}).get(n, 0) >= .02 for x in f):
             continue
         ever = [q for q in v["months"] if any(v["w"][x["key"]].get(q, {}).get(n, 0) >= .02 for x in f)]
         u = U.get(i) or {}
-        out.append(ask("alone", i, f"{nm[i]}: {wb:.1f}% of the benchmark, and no transport fund owns it", (f"The last to hold it was in the files for {T.day(ever[-1] + '-28')[3:]}. " if ever else f"None has owned it since our files begin in {T.day(v['months'][0] + '-28')[3:]}. ") + "If it does well, all five lose to the benchmark together, and the first to own it is alone.", [["Benchmark weight", f"{wb:.2f}%"], ["Funds that own it", f"0 of {len(f)}"], ["Share price, one year", f"{u['y1']:+.0f}%" if u.get("y1") is not None else "Not known"], ["Price to earnings", f"{u['pe']:.0f} times" if u.get("pe") else "Not meaningful"], ["Sales, quarter to " + (u.get("q") or ""), f"{u['yoy']:+.0f}% on a year before" if u.get("yoy") is not None else "Not known"]],
+        out.append(ask("alone", i, f"{nm[i]}: {wb:.1f}% of the benchmark, and no fund in your group owns it", (f"The last to hold it was in the files for {T.day(ever[-1] + '-28')[3:]}. " if ever else f"None has owned it since our files begin in {T.day(v['months'][0] + '-28')[3:]}. ") + "If it does well, every one of them loses to the benchmark together, and the first to own it is alone.", [["Benchmark weight", f"{wb:.2f}%"], ["Funds that own it", f"0 of {len(f)}"], ["Share price, one year", f"{u['y1']:+.0f}%" if u.get("y1") is not None else "Not known"], ["Price to earnings", f"{u['pe']:.0f} times" if u.get("pe") else "Not meaningful"], ["Sales, quarter to " + (u.get("q") or ""), f"{u['yoy']:+.0f}% on a year before" if u.get("yoy") is not None else "Not known"]],
                        [["Weights", f"Each fund house's own portfolio file, {T.day(p + '-28')[3:]}", None, "filed"], ["Benchmark weights", "Worked out by us from NSE's members, prices and free float", None, "ours"]], "look", 3 + wb, B.month_end(con, p)))
     return out
 
@@ -229,7 +232,7 @@ def of_winners(con, key, v, nm):
         if cut > add:
             continue
         x = [b["funds"][j] for j, w, d in r["f"][:5]]
-        facts = [[b["funds"][j]["name"], f"{w:.2f}% of the fund, {d.lower()}"] for j, w, d in r["f"][:6]] + [["Your fund", f"{r['me']:.2f}%; benchmark {r['b']:.2f}%"]]
+        facts = [[b["funds"][j]["name"], f"{w:.2f}% of the fund" + (f", {d.lower()}" if d else "")] for j, w, d in r["f"][:6]] + [["Your fund", f"{r['me']:.2f}%; benchmark {r['b']:.2f}%"]]
         out.append(ask("winners", r["isin"], f"{r['name']}: {r['own']} of India's 20 best ten-year funds own it, " + ("you do not" if r["me"] < .05 else "you hold less than your benchmark"), (f"{add} of them bought more in the last three months, {cut or 'none'} sold. " if add else "None of them sold in the last three months. ") + "These managers were picked on ten-year returns alone, not on their view of transport.", facts,
                        [["Who the 20 are", f"Highest ten-year return over their own benchmark among {b['of']} diversified funds; AMFI, {b['on']}", "https://www.amfiindia.com/research-information/other-data/scheme-performance", "ours"], ["What they hold", "Each fund house's own portfolio files", None, "filed"]], "up", 1.8 + r["own"] * .2 + add * .35, None))
     return out
@@ -259,7 +262,7 @@ def of_price(con, key, ids, nm):
             a = "Foreign institutions" if big is fi else "Indian institutions"
             pr_ = u.get("proch") or 0
             facts = [["Foreign institutions", f"{u['fii']:.1f}% now, {fi:+.1f} points in a year"], ["Indian institutions", f"{u['dii']:.1f}% now, {di:+.1f} points in a year"], ["Promoters", f"{u['promoter']:.1f}% now, {u['proch'] or 0:+.1f} points in a year" if u.get("promoter") else "None: no promoter group"]]
-            text = (f"{'Indian' if big is fi else 'Foreign'} institutions took the other side, {oth:+.1f} points." if big * oth < 0 and abs(oth) >= 1.5 else f"The promoters' share fell {abs(pr_):.1f} points, through a sale or new shares." if pr_ <= -3 else "No other group moved as much.") + (f" The share is {y:+.0f}% over the year." if y is not None else "")
+            text = (f"{'Indian' if big is fi else 'Foreign'} institutions took the other side, {oth:+.1f} points." if big * oth < 0 and abs(oth) >= 1.5 else f"The promoters' share fell {abs(pr_):.1f} points, through a sale or new shares." if pr_ <= -3 else "No other group moved as much.") + ("" if y is None else f" The share has {'risen' if y > 0 else 'fallen'} {abs(y):.0f}% over the year." if abs(y) >= .5 else " The share is where it was a year ago.")
             out.append(ask("owners", i, f"{nm[i]}: {a.replace('Foreign', 'foreign')} {'raised' if big > 0 else 'cut'} their stake by {abs(big):.1f} points in a year", text, facts, [["Shareholding by group", "Company filing to the exchange each quarter, as shown by Screener", f"https://www.screener.in/company/{u['symbol'].replace('&', '%26')}/#shareholding", "filed"]], "up" if big > 0 else "down", 1 + min(2, abs(big) / 5), None))
     return out
 
@@ -283,7 +286,7 @@ def of_brokers(con, ids, nm):
         s = B.facts(con).get(i, {}).get("symbol")
         e = C.estimates(s) if s else None
         n = next((x for x in (e or {}).get("rows", []) if x["name"] == "This year"), None)
-        if n and n["n"] >= 8 and (n["up"] or 0) + (n["down"] or 0) >= 6:
+        if n and (n["n"] or 0) >= 8 and (n["up"] or 0) + (n["down"] or 0) >= 6:
             up, dn = n["up"] or 0, n["down"] or 0
             if max(up, dn) >= 5 * max(1, min(up, dn)):
                 raised = up > dn
@@ -300,6 +303,8 @@ def _finds(con, key):
     v = R.versus(con, key)
     p, me = v["months"][-1], v["funds"][0]["key"]
     live = set(v["b"].get(p, {})) | {n for f in v["funds"] if f["files"] for n in v["w"][f["key"]].get(p, {})}
+    size = {n: max(v["b"].get(p, {}).get(n, 0), v["w"][me].get(p, {}).get(n, 0) * 2, max((v["w"][f["key"]].get(p, {}).get(n, 0) for f in v["funds"][1:] if f["files"]), default=0) / 2) for n in live}
+    live = sorted(live, key=lambda n: -size[n])[:MOST]                        # a broad fund's list is cut at the shares that matter to it
     ids = [v["rows"][n][3] for n in live if v["rows"][n][3].startswith("INE")]
     nm = {i: N.person(i, con) or v["rows"][n][1] for n in live for i in [v["rows"][n][3]]}
     end, mv, out, why = date.fromisoformat(con.execute("SELECT max(date) FROM price_daily WHERE kind = 'stock'").fetchone()[0]), model.views(con), [], {}

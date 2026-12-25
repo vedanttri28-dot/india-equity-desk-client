@@ -12,13 +12,13 @@ A research desk for the managers of Indian equity funds, set up first for transp
 
 ## What it answers
 
-- **Today.** What moved, why, and what is still unexplained.
-- **Opportunities.** Gaps between what companies said and what has happened since, with quotes and page numbers.
+- **My day.** Before the open, during the session and after the close: what moved and why, votes to cast, results ahead.
+- **My fund.** Any fund, manager or house beside its own benchmark, or a list you type yourself.
+- **Decide.** Buy, wait or sell for every company, from six questions with the evidence shown. Gaps between what companies said and what has happened since, with quotes and page numbers.
+- **Companies.** What happened, charts from one quarter to thirty years, statements, owners, calls.
 - **Rivals.** Only funds of the same category: the whole fund, then the sector, then the share, for every month on file.
-- **Drivers.** Oil, metals, the rupee, war, rules and rain: who gains, who loses, and what past moves of this size did.
-- **Charts.** One quarter to thirty years, with averages, volume and RSI.
-- **Investors.** How the published methods of well-known investors would read each share. This is our reading, not theirs.
-- **Search.** Type any word to get filings and articles.
+- **Market.** Oil, metals, the rupee, war, rules and rain: who gains, who loses, and what past moves of this size did.
+- **Library.** Type any word to get articles, filings, and the pages of earnings calls and annual reports that use it.
 
 ## Run it
 
@@ -33,7 +33,7 @@ The first start unpacks the figures into `data/`: about 1.2 GB on disk, and a mi
 
 ## How it works
 
-- `web/` is the page itself: plain HTML, CSS and JavaScript, no library and no build step.
+- `web/` is the page itself: plain HTML, CSS and JavaScript with Alpine, no build step.
 - `dashboard/` answers the page's questions in Python, from a read-only SQLite database.
 - `db/` holds that database, compressed and split into parts.
 - `streamlit_app.py` puts the page inside Streamlit and passes questions and answers between the two. `web/bridge.js` is the other half.

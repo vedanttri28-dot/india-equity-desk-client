@@ -20,6 +20,7 @@ import today as T                                                              #
 
 FLAT = 0.10                                                                    # a gap under 0.1% of the fund is no position (10 basis points)
 BROAD = 14
+LIKE = 40                                                                      # per cent of holdings in common before a sector fund counts as a rival
 OHLC = Path(__file__).resolve().parents[1] / "data/ohlc.db"
 SEG = {"Passenger Cars & Utility Vehicles": "Cars and SUVs", "2/3 Wheelers": "Two and three wheelers", "Commercial Vehicles": "Trucks and buses", "Tractors": "Tractors", "Construction Vehicles": "Construction equipment",
        "Auto Components & Equipments": "Auto parts", "Tyres & Rubber Products": "Tyres", "Airline": "Airlines", "Airport & Airport services": "Airports", "Port & Port services": "Ports", "Shipping": "Shipping",
@@ -54,8 +55,14 @@ def rivals(con, key):
     else:
         cat = (t["official"].get(key) or {}).get("category") or me.get("category")
         live = [k for k, o in t["official"].items() if cat and o["category"] == cat and k in b and b[k]["live"] and not b[k]["passive"] and k != key]
-        live = sorted(live, key=size)[:7]
-        rule = f"the largest {P.CAT(cat) if cat else 'equity'} funds"
+        if re.search("sector|themat", cat or "", re.I):                        # "thematic" covers defence and pharma alike: keep the ones that own what this fund owns
+            mine = {i: w for i, (w, _, _) in B.pos_of(con, key, b[key]["last"]).items()}
+            like = {k: sum(min(w, mine.get(i, 0) or 0) for i, (w, _, _) in B.pos_of(con, k, b[k]["last"]).items() if w) for k in live}
+            near = sorted((k for k in live if like[k] >= LIKE), key=lambda k: -like[k])[:7]
+            live, rule = near or sorted(live, key=lambda k: -like[k])[:3], f"sector funds that share at least {LIKE}% of their holdings with yours" if near else "the sector funds whose holdings are closest to yours"
+        else:
+            live = sorted(live, key=size)[:7]
+            rule = f"the largest {P.CAT(cat) if cat else 'equity'} funds"
     houses = {k.split("-")[1] for k in live + [key]}
     only = [k for k, x in t["bench"].items() if x["name"] == me.get("name") and me.get("name") and (k not in b or not b[k]["live"]) and k.split("-")[1] not in houses and len(live) <= BROAD and "same" in rule]
     return [key] + sorted(live, key=size), only, rule

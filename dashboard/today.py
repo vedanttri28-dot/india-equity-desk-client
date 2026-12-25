@@ -40,7 +40,7 @@ MISSING = {"Dated catalyst": "a dated event", "Promoter pledge": "promoter pledg
            "Cleared by your compliance list": "compliance clearance", "Expected move beats cost and the index": "a proven edge after costs"}
 EXPOSURE = {"BU.fx_cost_share": "Spends {p} of the parent company's revenue in foreign currency", "BU.fx_revenue_share": "Earns {p} of the parent company's revenue in foreign currency", "BU.fuel_cost_share": "Fuel and power cost {p} of revenue",
             "BU.raw_material_share": "Materials cost {p} of revenue", "BU.operating_leverage": "Staff costs are {p} of revenue", "BU.floating_debt_share": "{p} of its debt carries a floating rate",
-            "BU.hedge_ratio": "Hedges {p} of the currency exposure it discloses", "BU.seasonality_h2_share": "Earns {p} of yearly revenue between October and March"}
+            "BU.hedge_ratio": "Has covered {p} of the currency exposure it discloses", "BU.seasonality_h2_share": "Earns {p} of yearly revenue between October and March"}
 # exposure that shows how much a driver matters to a company
 RELEVANT = {"brent": ("BU.fuel_cost_share", "BU.raw_material_share"), "inr_usd": ("BU.fx_revenue_share", "BU.fx_cost_share"), "us10y": ("BU.floating_debt_share",)}
 FLAGS = {"India VIX above 20": "Market volatility is high", "Nifty 500 below 200-day average": "The market is below its long-term trend",
