@@ -1,7 +1,7 @@
 {
- "built": "2026-12-25T20:46:34+05:30",
+ "built": "2026-12-25T21:06:03+05:30",
  "stamp": 1700000000,
- "code": "b8afd68e3a6e2962",
+ "code": "0cf663af3f64fedc",
  "from": "https://github.com/vedanttri28-dot/india-equity-desk-client/releases/download/figures/",
  "rows": {
   "entity": 502,
@@ -142,7 +142,7 @@
    ]
   },
   "data/cache/boat.pkl": {
-   "bytes": 74185549,
+   "bytes": 74185322,
    "parts": [
     "data__cache__boat.pkl.00.xz",
     "data__cache__boat.pkl.01.xz"
