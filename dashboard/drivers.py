@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 FILE = HERE / "config/drivers.json" if (HERE / "config/drivers.json").is_file() else HERE.parent / "config/drivers.json"
 EVENT = {"oil": ["brent"], "gulf": ["geopolitics"], "rupee": ["inr_usd"], "rates": ["repo"], "magnets": ["china_export_curbs"], "rain": ["monsoon"], "taxcut": ["gst_change"]}
 NAME = {**N.SERIES, "gpr": ("World tension index", None, None, "30-day average, 100 = usual"), "repo": ("RBI policy rate", None, None, "% a year")}
-SOURCE = {"BRENT_FUT": "Yahoo Finance, front-month futures", "USDINR": "Yahoo Finance; European Central Bank rate for one-day moves", "gpr": "Geopolitical Risk Index, Caldara and Iacoviello, matteoiacoviello.com", "repo": "Reserve Bank of India press releases"}
+SOURCE = {"US10Y_YIELD": "Yahoo Finance, last close", "IN10Y_YIELD": "Reserve Bank of India; days between its figures from NSE's 10-year bond index", "BRENT_FUT": "Yahoo Finance, front-month futures", "USDINR": "Yahoo Finance; European Central Bank rate for one-day moves", "gpr": "Geopolitical Risk Index, Caldara and Iacoviello, matteoiacoviello.com", "repo": "Reserve Bank of India press releases"}
 FX = ("BU.fx_revenue_share", "BU.fx_cost_share")
 WIDE = 26                                                                       # weeks between two counted cases
 
@@ -64,7 +64,7 @@ def gauge(con, k):
     if not d:
         return None
     on, x = d[-1]
-    pts = k in ("us10y", "repo")                                                # a rate moves in points, not per cent
+    pts = k in ("us10y", "in10y", "repo")                                                # a rate moves in points, not per cent
 
     ds = [q for q, _ in d]
 

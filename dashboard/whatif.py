@@ -23,8 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OWN = N.mark(Path(__file__))
 RBI = {"url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116", "on": "4 Dec 2026", "repo": 6.0,       # read from the resolution itself (data/raw/rbi_mpc/resolution_2026-12-04.html), paragraphs 5 and 7
        "x": ["Oct to Dec 2026", "Jan to Mar 2027", "Apr to Jun 2027", "Jul to Sep 2027"], "cpi": [6.3, 6.1, 5.8, 5.3], "gdp": [7.5, 7.1, 7.2, 7.3]}
-FORCES = [("nifty500", "Indian shares (Nifty 500)", None), ("brent", "Crude oil", "brent"), ("usdinr", "Dollar against the rupee", None), ("aluminium", "Aluminium", "aluminium"), ("copper", "Copper", "copper")]
-WORD = {"brent": ("dearer oil", "cheaper oil"), "usdinr": ("a weaker rupee", "a stronger rupee"), "aluminium": ("dearer aluminium", "cheaper aluminium"), "copper": ("dearer copper", "cheaper copper"), "nifty500": ("a rising market", "a falling market")}
+FORCES = [("nifty500", "Indian shares (Nifty 500)", None), ("brent", "Crude oil", "brent"), ("usdinr", "Dollar against the rupee", None), ("aluminium", "Aluminium", "aluminium"), ("copper", "Copper", "copper"), ("in10y", "India's 10-year bond yield", None)]
+PTS = {"in10y"}                                                                 # a yield moves in points, not in per cent
+WORD = {"in10y": ("a higher yield", "a lower yield"), "brent": ("dearer oil", "cheaper oil"), "usdinr": ("a weaker rupee", "a stronger rupee"), "aluminium": ("dearer aluminium", "cheaper aluminium"), "copper": ("dearer copper", "cheaper copper"), "nifty500": ("a rising market", "a falling market")}
 DEMAND = [("Vehicles made", "IIP22.MANUFACTURING_MANUFACTURE_OF_MOTOR_VEHIC_YOY", 1, "Ministry of Statistics, index of industrial production", "https://www.mospi.gov.in/iip"),
           ("Vehicle loans outstanding", "CREDIT.4_7_VEHICLE_LOANS", 0, "RBI, sectoral deployment of bank credit", "https://www.rbi.org.in/Scripts/Data_Sectoral_Deployment.aspx"),
           ("Bank credit to transport operators", "CREDIT.3_1_TRANSPORT_OPERATORS", 0, "RBI, sectoral deployment of bank credit", "https://www.rbi.org.in/Scripts/Data_Sectoral_Deployment.aspx"),
@@ -32,19 +33,24 @@ DEMAND = [("Vehicles made", "IIP22.MANUFACTURING_MANUFACTURE_OF_MOTOR_VEHIC_YOY"
 r1 = lambda x: None if x is None else round(float(x), 1)
 
 
+def went(k, a, b):
+    return b - a if k in PTS else 100 * (b / a - 1)
+
+
 def travelled(con, k):
     """How far a force went in every three-month stretch since 2019, and where it stands."""
     s = [(a, x * (2204.62 if k == "copper" else 1)) for a, x, *_ in D.series(con, k)]       # copper futures are quoted per pound, the World Bank forecasts a tonne
     v = np.array([x[1] for x in s if x[0] >= "2019-01"], float)
-    m = 100 * (v[13:] / v[:-13] - 1)
-    return {"now": round(float(s[-1][1]), 2), "on": T.day(s[-1][0]) if s[-1][0][4] == "-" else s[-1][0], "lo": r1(np.percentile(m, 10)), "hi": r1(np.percentile(m, 90)), "min": r1(m.min()), "max": r1(m.max()), "n": len(m), "spark": [round(float(x), 2) for x in v[-156::4]]}
+    m = went(k, v[:-13], v[13:])
+    r = (lambda x: round(float(x), 2)) if k in PTS else r1
+    return {"pt": k in PTS, "now": round(float(s[-1][1]), 2), "on": T.day(s[-1][0]) if s[-1][0][4] == "-" else s[-1][0], "lo": r(np.percentile(m, 10)), "hi": r(np.percentile(m, 90)), "min": r(m.min()), "max": r(m.max()), "n": len(m), "spark": [round(float(x), 2) for x in v[-156::4]]}
 
 
 def weekly(con):
-    """Week -> the five forces' moves, %, on the weeks all of them have."""
+    """Week -> the forces' moves, % (points for a yield), on the weeks all of them have."""
     F = {k: {D.H.week(r[0]): r[1] for r in D.series(con, k)} for k, _, _ in FORCES}
     ks = sorted(set.intersection(*(set(f) for f in F.values())))[-157:]
-    return ks, np.column_stack([[100 * (F[k][b] / F[k][a] - 1) for a, b in zip(ks, ks[1:])] for k, _, _ in FORCES])
+    return ks, np.column_stack([[went(k, F[k][a], F[k][b]) for a, b in zip(ks, ks[1:])] for k, _, _ in FORCES])
 
 
 def sums(con, v):
@@ -114,7 +120,7 @@ def _page(con, key):
     for j, (k, name, wb) in enumerate(FORCES):
         o = X.OUTLOOK.get(wb)
         t = travelled(con, k)
-        F.append({"id": k, "name": name, **t, "words": WORD[k], "unit": o[1] if o else "₹ a dollar" if k == "usdinr" else "points", "bank": {"y": ["2025", "2026", "2027", "2028"], "v": list(o[2:]), "to": r1(100 * (o[4] / t["now"] - 1))} if o else None})
+        F.append({"id": k, "name": name, **t, "words": WORD[k], "unit": o[1] if o else "₹ a dollar" if k == "usdinr" else "% a year" if k in PTS else "points", "bank": {"y": ["2025", "2026", "2027", "2028"], "v": list(o[2:]), "to": r1(100 * (o[4] / t["now"] - 1))} if o else None})
     funds = []
     bl = L["b"][0]
     for f in v["funds"]:
@@ -143,19 +149,19 @@ def _page(con, key):
             g, f = me["gap"][j], F[j]
             big = f["hi"] if abs(f["hi"]) > abs(f["lo"]) else f["lo"]
             if g["sure"]:
-                say.append([1 if g["b"] * big > 0 else -1, f"{name} is a bet you hold whether you meant to or not. When it rose 10%, your holdings did {10 * g['b']:+.1f} points against the benchmark in the same weeks (give or take {10 * g['e']:.1f}), and in both halves of the three years."])
+                say.append([1 if g["b"] * big > 0 else -1, f"{name} is a bet you hold whether you meant to or not. When it rose {'half a point' if k in PTS else '10%'}, your holdings did {(z := .5 if k in PTS else 10) * g['b']:+.1f} points against the benchmark in the same weeks (give or take {z * g['e']:.1f}), and in both halves of the three years."])
         if not say:
-            say.append([0, "None of these forces has clearly helped or hurt your holdings against the benchmark over three years. What separates you from it is the companies you picked, and the cars, trucks and tyres mix, more than oil, metals or the rupee."])
+            say.append([0, "None of these forces has clearly helped or hurt your holdings against the benchmark over three years. What separates you from it is the companies you picked, and the cars, trucks and tyres mix, more than oil, metals, the rupee or interest rates."])
     return {"found": True, "name": me and me["name"], "bench": v["bench"]["name"], "forces": F, "funds": funds, "b": b, "rows": rows, "say": say, "rbi": RBI, "demand": demand(con), "chain": chain(con), "weeks": len(ks) - 1,
             "src": [["Forecasts for oil and metals", "World Bank, Commodity Markets Outlook, October 2026", X.CMO, "outside"], ["Growth, prices and the repo rate", "Reserve Bank of India, policy resolution of 4 December 2026, paragraphs 5 and 7", RBI["url"], "outside"],
-                    ["Prices of the forces", "Yahoo Finance futures and index closes; European Central Bank for the rupee", "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html", "filed"], ["Who buys from whom", "Ministry of Statistics, Supply and Use Tables 2023-24", supply.table()["url"], "filed"],
-                    ["Sensitivities", f"Our own sums: {len(ks) - 1} weeks to today, today's holdings, all five forces measured together", None, "ours"]]}
+                    ["Prices of the forces", "Yahoo Finance futures and index closes; European Central Bank for the rupee; Reserve Bank of India and NSE's bond index for the yield", "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html", "filed"], ["Who buys from whom", "Ministry of Statistics, Supply and Use Tables 2023-24", supply.table()["url"], "filed"],
+                    ["Sensitivities", f"Our own sums: {len(ks) - 1} weeks to today, today's holdings, all {len(FORCES)} forces measured together", None, "ours"]]}
 
 
 def _selftest(con=None):
     c = con or sqlite3.connect(f"file:{(ROOT / 'data/research.db').as_posix()}?mode=ro", uri=True)
     rng = np.random.default_rng(1)
-    M = rng.normal(size=(150, 5))
+    M = rng.normal(size=(150, len(FORCES)))
     s = slope(1 * M[:, 0] - .5 * M[:, 1] + rng.normal(size=150) * .3, M)
     assert abs(s[0]["b"] - 1) < .15 and abs(s[1]["b"] + .5) < .15 and s[1]["sure"] and not s[3]["sure"] or abs(s[3]["b"]) < .1
     t = (ROOT / "data/raw/rbi_mpc/resolution_2026-12-04.html")                 # the typed projections must still be what the resolution says
@@ -166,6 +172,8 @@ def _selftest(con=None):
     p = page(c, X.RD.HOME)
     assert p["found"] and len(p["funds"]) >= 3 and len(p["rows"]) > 25 and "NaN" not in json.dumps(p)
     assert all(abs(f["bank"]["to"]) < 90 for f in p["forces"] if f["bank"])                  # a forecast in another unit than the price shows up here
+    y = next(f for f in p["forces"] if f["id"] == "in10y")                          # the yield is the page 1 figure, and its moves are points
+    assert y["pt"] and 4 < y["now"] < 12 and -2 < y["min"] < y["lo"] < 0 < y["hi"] < y["max"] < 2 and not any(f["pt"] for f in p["forces"] if f["id"] != "in10y")
     for c_ in p["chain"]:
         assert sum(x[1] for x in c_["in"]) <= 100.5
 

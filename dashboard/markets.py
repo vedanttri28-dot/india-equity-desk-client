@@ -42,12 +42,13 @@ M = {"NIFTY50": ("^NSEI", "Nifty 50", "India", "india market index nse", 0, 0, 0
      "BRENT_FUT": ("BZ=F", "Brent crude", "Energy", "oil crude petrol opec", 1, 0, 2), "WTI_FUT": ("CL=F", "US crude", "Energy", "oil crude wti", 1, 0, 2), "NATGAS_FUT": ("NG=F", "Natural gas", "Energy", "lng gas", 1, 0, 2), "GASOLINE_FUT": ("RB=F", "Petrol (US)", "Energy", "gasoline petrol", 1, 0, 2), "HEATINGOIL_FUT": ("HO=F", "Diesel (US)", "Energy", "heating oil diesel", 1, 0, 2),
      "GOLD_FUT": ("GC=F", "Gold", "Metals", "bullion jewellery", 1, 0, 0), "SILVER_FUT": ("SI=F", "Silver", "Metals", "bullion", 1, 0, 2), "COPPER_FUT": ("HG=F", "Copper", "Metals", "metal wire", 1, 0, 2), "ALUMINIUM_FUT": ("ALI=F", "Aluminium", "Metals", "aluminum metal", 1, 0, 0), "PLATINUM": ("PL=F", "Platinum", "Metals", "bullion", 1, 0, 0),
      "WHEAT_FUT": ("ZW=F", "Wheat", "Crops", "grain food", 1, 0, 0), "CORN_FUT": ("ZC=F", "Corn", "Crops", "maize grain food", 1, 0, 0), "SUGAR_FUT": ("SB=F", "Sugar", "Crops", "ethanol", 1, 0, 2), "COTTON_FUT": ("CT=F", "Cotton", "Crops", "textile yarn", 1, 0, 2), "COFFEE_FUT": ("KC=F", "Coffee", "Crops", "beans", 1, 0, 0), "SOYOIL": ("ZL=F", "Soybean oil", "Crops", "edible oil palm", 1, 0, 2),
+     "IN10Y_YIELD": (None, "India 10-year yield", "Rates", "bond government g-sec gsec gilt rbi interest rates", 0, 1, 2),      # Reserve Bank of India, scripts/fetch_gsec.py; no Yahoo ticker
      "US10Y_YIELD": ("^TNX", "US 10-year yield", "Rates", "bond treasury fed interest rates", 1, 1, 2), "US5Y": ("^FVX", "US 5-year yield", "Rates", "bond treasury fed interest rates", 1, 1, 2), "US30Y": ("^TYX", "US 30-year yield", "Rates", "bond treasury interest rates", 1, 1, 2),
      "BTC": ("BTC-USD", "Bitcoin", "Crypto", "crypto btc", 1, 0, 0), "ETH": ("ETH-USD", "Ethereum", "Crypto", "crypto eth ether", 1, 0, 0)}
-GROUPS = ["India", "Americas", "Europe", "Asia", "Currencies", "Energy", "Metals", "Crops", "Rates", "Crypto"]
+GROUPS = ["India", "Rates", "Currencies", "Energy", "Metals", "Asia", "Americas", "Europe", "Crops", "Crypto"]      # what an Indian fund manager looks at first comes first
 NSE_NAME = {"NIFTY50": "Nifty 50", "NIFTY500": "Nifty 500", "NIFTYBANK": "Nifty Bank", "INDIAVIX": "India VIX"}      # measured against NSE's own close
 # word -> driver key, for words that have no price of their own
-DRIVER = {"BRENT_FUT": "brent", "WTI_FUT": "brent", "USDINR": "inr_usd", "US10Y_YIELD": "us10y", "US_VIX": "global_risk_off", "DXY": "dxy", "GOLD_FUT": "gold", "NATGAS_FUT": "natgas", "COPPER_FUT": "copper", "ALUMINIUM_FUT": "aluminium"}
+DRIVER = {"BRENT_FUT": "brent", "WTI_FUT": "brent", "USDINR": "inr_usd", "US10Y_YIELD": "us10y", "IN10Y_YIELD": "repo", "US_VIX": "global_risk_off", "DXY": "dxy", "GOLD_FUT": "gold", "NATGAS_FUT": "natgas", "COPPER_FUT": "copper", "ALUMINIUM_FUT": "aluminium"}
 SECTORS = ["Nifty Bank", "Nifty Private Bank", "Nifty PSU Bank", "Nifty Financial Services", "Nifty NBFC", "Nifty Insurance", "Nifty Capital Markets", "Nifty IT", "Nifty Telecommunications", "Nifty Pharma", "Nifty Healthcare Index", "Nifty Hospitals",
            "Nifty Auto", "Nifty FMCG", "Nifty Consumer Durables", "Nifty Retail", "Nifty Media", "Nifty Metal", "Nifty Oil & Gas", "Nifty Energy", "Nifty Power", "Nifty Chemicals", "Nifty Cement", "Nifty Realty", "Nifty Construction",
            "Nifty Capital Goods", "Nifty India Defence", "Nifty India Railways PSU", "Nifty Transportation & Logistics", "Nifty India Tourism", "Nifty Commodities", "Nifty India Consumption", "Nifty India Manufacturing", "Nifty PSE"]
@@ -152,7 +153,7 @@ class Live:
     def pull(self):
         try:
             with ThreadPoolExecutor(8) as p:
-                got = dict(zip(M, p.map(lambda k: one_quote(M[k][0]), M)))
+                got = dict(zip(M, p.map(lambda k: one_quote(M[k][0]) if M[k][0] else None, M)))
             got = {k: v for k, v in got.items() if v}
             if len(got) > len(M) // 3:
                 self.q = {**self.q, **got}
@@ -266,13 +267,15 @@ def closes(con, key):
         f = {"name": k, "late": 0, "pts": 0, "src": "NSE's daily index file", "india": 1}
     elif kind == "m" and k in M:
         tk, name, grp, _, late, pts, _ = M[k]
-        f = {"name": name, "late": late, "pts": pts, "src": "Yahoo Finance daily close", "india": grp == "India"}
+        f = {"name": name, "late": late, "pts": pts, "src": "Yahoo Finance daily close", "india": grp == "India" or k == "IN10Y_YIELD"}
         if k in NSE_NAME:
             r, f["src"] = con.execute("SELECT date, close FROM index_daily WHERE index_name = ? AND close > 0 ORDER BY date", (NSE_NAME[k],)).fetchall(), "NSE's daily index file"
         elif k == "USDINR":
             r, f["src"] = ecb(con), "European Central Bank daily rate"
         else:
-            r = con.execute("SELECT date, close FROM price_daily WHERE entity = ? AND close > 0 ORDER BY date", (k,)).fetchall() or far(tk)
+            r = con.execute("SELECT date, close FROM price_daily WHERE entity = ? AND close > 0 ORDER BY date", (k,)).fetchall() or (far(tk) if tk else [])
+            if k == "IN10Y_YIELD":
+                f["src"] = "Reserve Bank of India; days between its figures worked out from NSE's 10-year bond index"
     elif kind == "y":
         r, late = far(k), not re.search(r"\.(NS|BO|T|HK|SS|SZ|KS|TW|AX|SI)$", k)
         f = {"name": far_name(k), "late": int(late), "pts": 0, "src": "Yahoo Finance daily close", "india": bool(re.search(r"\.(NS|BO)$", k))}
@@ -316,7 +319,7 @@ def board(con, keys):
     return {"rows": [r for r in out if r], "missing": [k for k, r in zip(keys, out) if not r]}
 
 
-SPAN = {"1m": 31, "3m": 92, "6m": 183, "1y": 366, "3y": 1096, "5y": 1827}
+SPAN = {"1m": 31, "3m": 92, "6m": 183, "1y": 366, "3y": 1096, "5y": 1827, "all": 40000}
 
 
 def chart(con, keys, span):
@@ -661,10 +664,10 @@ def find(con, q):
             return 1
         if s in words.lower().split():
             return 2
-        toks = re.findall(r"[a-z0-9&]+", a)
+        toks = re.findall(r"[a-z0-9&]+", a) + a.split()                            # a.split() keeps '10-year' whole
         return 3 if all(any(t.startswith(w) for t in toks) for w in ws) else 9
     for k, (tk, name, grp, words, *_) in M.items():
-        r = rank(name, words, tk)
+        r = rank(name, words, tk or "")
         if r < 9:
             hits.append((r, 0, {"key": "m:" + k, "name": name, "kind": grp}))
     for n in SECTORS + SIZES:
@@ -938,7 +941,7 @@ def _selftest(net=False):
         assert abs({r["name"]: r["r"] for r in n["sectors"]}["Nifty Private Bank"]) > 0.5
         p = pair(con, "m:COPPER_FUT", "x:Nifty Metal", "1y")
         assert p["found"] and p["line"][0][1:] == [100, 100] and all(abs(r[1]) <= 1 for r in p["roll"])
-        for w, want in (("copper", "m:COPPER_FUT"), ("INFY", "s:INE009A01021"), ("nikkei", "m:NIKKEI"), ("rupee", "m:USDINR"), ("oil", "m:BRENT_FUT")):
+        for w, want in (("copper", "m:COPPER_FUT"), ("INFY", "s:INE009A01021"), ("nikkei", "m:NIKKEI"), ("rupee", "m:USDINR"), ("oil", "m:BRENT_FUT"), ("bond", "m:IN10Y_YIELD"), ("bond yield", "m:IN10Y_YIELD"), ("gsec", "m:IN10Y_YIELD"), ("10-year", "m:IN10Y_YIELD"), ("us 10-year", "m:US10Y_YIELD")):
             assert find(con, w)["main"]["key"] == want, (w, find(con, w)["main"])
         assert find(con, "monsoon")["driver"]["key"] == "monsoon" and find(con, "zzqx")["main"] is None
         h = heat(con)

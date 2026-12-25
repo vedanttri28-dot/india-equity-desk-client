@@ -27,7 +27,7 @@ LONG = Path(__file__).resolve().parents[1] / "data/long.db"
 JOIN = "2019-01-01"
 SPANS = (1, 3, 5, 10, 20, 30)
 MARKET = {"brent": ("Brent crude oil", "BRENT_FUT", "BZ=F", "US$ a barrel"), "usdinr": ("US dollar in rupees", "USDINR", "USDINR=X", "\u20b9 for US$1"), "copper": ("Copper", "COPPER_FUT", "HG=F", "US$ a pound"), "aluminium": ("Aluminium", "ALUMINIUM_FUT", "ALI=F", "US$ a tonne"),
-          "steel": ("Steel makers (US-listed fund SLX)", None, "SLX", "US$ a share"), "gold": ("Gold", "GOLD_FUT", "GC=F", "US$ an ounce"), "us10y": ("US 10-year yield", "US10Y_YIELD", None, "% a year"), "jpyinr": ("Japanese yen in rupees", "JPYINR", "JPYINR=X", "\u20b9 for \u00a51"),
+          "steel": ("Steel makers (US-listed fund SLX)", None, "SLX", "US$ a share"), "gold": ("Gold", "GOLD_FUT", "GC=F", "US$ an ounce"), "us10y": ("US 10-year yield", "US10Y_YIELD", None, "% a year"), "in10y": ("India 10-year government bond yield", "IN10Y_YIELD", None, "% a year"), "jpyinr": ("Japanese yen in rupees", "JPYINR", "JPYINR=X", "\u20b9 for \u00a51"),
           "freight": ("Dry bulk freight (US-listed fund BDRY)", None, "BDRY", "US$ a share"), "sensex": ("Sensex", "SENSEX", "^BSESN", "points"), "nifty": ("Nifty 50", "NIFTY50", "^NSEI", "points"), "nifty500": ("Nifty 500", "NIFTY500", "^CRSLDX", "points")}
 
 

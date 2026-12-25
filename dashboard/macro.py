@@ -13,6 +13,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import boat as B
+import bonds as BD
 import drivers as D
 import factors
 import markets as M
@@ -220,7 +221,7 @@ def reach(con, U):
     return out
 
 
-SAME = {"brent": "BRENT_FUT", "natgas": "NATGAS_FUT", "gold": "GOLD_FUT", "copper": "COPPER_FUT", "us10y": "US10Y_YIELD", "usdinr": "USDINR"}      # a force's own gauge -> the row of the price list with the same market
+SAME = {"brent": "BRENT_FUT", "natgas": "NATGAS_FUT", "gold": "GOLD_FUT", "copper": "COPPER_FUT", "us10y": "US10Y_YIELD", "in10y": "IN10Y_YIELD", "usdinr": "USDINR"}      # a force's own gauge -> the row of the price list with the same market
 
 
 def fresh(px):
@@ -286,6 +287,14 @@ def prices(con, U):
 OWN_MARK = N.mark(Path(__file__))                                              # a change to the word rules here makes this page read again, and nothing else on the desk (so macro.py is not in boat.CODE)
 
 
+def india(con):
+    """India's rates, foreign money and official numbers, without the long histories (more.py f_bonds has those)."""
+    r = BD.rates(con)
+    if r["found"]:
+        r = {k: v for k, v in r.items() if k not in ("wx", "wy", "miss")} | {"pay": r["pay"] and {k: v for k, v in r["pay"].items() if k not in ("x", "e", "b")}}
+    return {"rates": r, "flows": BD.flows(con), "eco": B.mem(("eco", BD.OWN, N.wave(con)), lambda: BD.economy(con))}
+
+
 def board(con, key, more=()):
     """Everything page 1 shows, in the reader's order: prices, all macro news, the news that touches the fund."""
     B.fresh(con)
@@ -324,12 +333,12 @@ def board(con, key, more=()):
     now = fresh(px)
     F = {g["id"]: g for g in D.read()}
     for k in used:
-        s = S[k][4] and F[S[k][4]]["series"]
+        s = "in10y" if k == "rates" else S[k][4] and F[S[k][4]]["series"]              # the bond yield moves every day, the RBI's rate a few times a year
         q = D.gauge(con, s) if s else D.gauge(con, {"gold": "gold", "gas": "natgas", "fed": "us10y"}[k]) if k in ("gold", "gas", "fed") else None
         q = q and {**q, **now.get(q["id"], {})}
         g1[k] = {"name": S[k][1], "group": S[k][2], "force": S[k][4], "up": S[k][7], "down": S[k][8], "n": used[k], "line": F[S[k][4]]["line"] if S[k][4] else None, "gauge": q, "shares": r[k]}
     v = R.versus(con, key)
-    return {"found": True, "prices": px, "fresh": now, "bench": R.P.LEVEL.get(v["bench"]["name"], v["bench"]["name"]), "news": news, "subjects": g1, "groups": [g for g in GROUPS if any(v["group"] == g for v in g1.values())], "wide": {s: [T.SECTORS.get(s, T.clean(s)), mem[s]] for s in {w for x in news for w in x["wide"]}},
+    return {"found": True, "prices": px, "fresh": now, "bench": R.P.LEVEL.get(v["bench"]["name"], v["bench"]["name"]), "news": news, "subjects": g1, "groups": [g for g in GROUPS if any(v["group"] == g for v in g1.values())], "ind": india(con), "wide": {s: [T.SECTORS.get(s, T.clean(s)), mem[s]] for s in {w for x in news for w in x["wide"]}},
             "people": {i: [u[0], u[1], u[2], u[3], u[5]] for i, u in U.items()}, "late": late, "days": DAYS, "at": T.now().isoformat(timespec="minutes"), "papers": sorted({x["source"] for x in news}),
             "src": {"px": ["Shares and Indian indices", "NSE closing prices" + ("; today's share prices from Yahoo Finance, up to 15 minutes late" if any(s["live"] for s in px["shares"]) else ""), "https://www.nseindia.com/all-reports", "filed"], "out": ["Commodities, currencies and world indices", "Yahoo Finance, up to 15 minutes late" if M.LIVE.every < 1e8 else "Yahoo Finance, last close", "https://finance.yahoo.com", "outside"]}}
 
@@ -354,6 +363,7 @@ def _selftest(con=None):
     import front
     r = board(con, front.HOME)
     P = r["prices"]
+    assert r["ind"]["rates"]["now"] == next(a["last"] for a in P["money"] if a["key"] == "m:IN10Y_YIELD") and r["ind"]["eco"] and r["ind"]["flows"]      # India's yield is on the page, and it is one figure
     assert P["shares"] and P["goods"] and P["nse"] and all(p["last"] > 0 for p in P["shares"])
     assert all(x["subj"] or x["named"] or x["seg"] for x in r["news"]) and r["news"] == sorted(r["news"], key=lambda x: x["at"], reverse=True)
     m = r["subjects"].get("rupee")

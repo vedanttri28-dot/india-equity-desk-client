@@ -8,6 +8,7 @@ pages     where the same statements sit in the annual report, as links to the PD
 Every filed column is checked: assets against equity and liabilities, the three cash flows against the change in cash, income less expenses
 against profit. A gap is shown, never repaired. Descriptive only: nothing else reads this module.
 """
+import gzip
 import json
 import re
 import sqlite3
@@ -23,6 +24,7 @@ import explore as E                                                            #
 import today as T                                                              # noqa: E402
 
 XB, QU, LIB = E.ROOT / "data/raw/nse_results_xbrl", E.ROOT / "data/processed/quarterly_universe", E.ROOT / "data/library.db"
+DONE = E.ROOT / "data/statements.db"                                             # only in the clients' copy
 TAG = re.compile(r'<[\w-]+:(\w+) [^>]*?contextRef="([^"]+)"[^>]*?>([^<]*)<')
 CTX = re.compile(r'<xbrli:context id="(\w+)">(?:(?!</xbrli:context>).)*?<xbrli:startDate>([\d-]+)</xbrli:startDate>\s*<xbrli:endDate>([\d-]+)', re.S)
 
@@ -433,9 +435,21 @@ def checks(f):
     return out
 
 
+def done(table, col, k):
+    """The clients' copy holds no raw filings: client_copy.py read them where they are and stored the result."""
+    c = sqlite3.connect(f"file:{DONE.as_posix()}?mode=ro", uri=True)
+    try:
+        r = c.execute(f"SELECT body FROM {table} WHERE {col} = ?", (k,)).fetchone()
+    finally:
+        c.close()
+    return json.loads(gzip.decompress(r[0])) if r else None
+
+
 @lru_cache(maxsize=64)
 def filings(sym, stamp):
     """Every usable filing of one company, oldest first: the earliest original of each quarter, consolidated where the company files it."""
+    if DONE.exists():
+        return done("filings", "symbol", sym) or []
     import fetch_quarterly as FQ
     p = QU / f"{sym}.json"
     rows = json.loads(p.read_text(encoding="utf-8"))["rows"] if p.exists() else []
@@ -661,6 +675,8 @@ def ahead(con, isin, sym, f):
 
 
 def books(con, isin):
+    if DONE.exists():
+        return done("books", "isin", isin) or {"found": False}
     r = con.execute("SELECT alias FROM entity_alias WHERE isin = ? AND alias_type = 'nse_symbol' LIMIT 1", (isin,)).fetchone()
     sym = r[0] if r else ""
     p = QU / f"{sym}.json"

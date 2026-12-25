@@ -41,6 +41,7 @@ HERE = Path(__file__).resolve().parent
 DAYS, KEEP = 14, 180                                                           # how long one sign-in lasts in a browser: for looking, for saving
 EVERY = 900                                                                    # seconds between two looks for newer figures
 SHORT = 10                                                                     # a code shorter than this is not accepted as set up
+DAYLONG = {"lab", "labusual", "labpage", "labs", "mirror", "claims", "proof", "proofweeks", "whatif", "bonds", "bondfelt", "ffund", "hrisk", "hfield", "company_universe", "caps"}
 OWNER = {"sync", "method", "graduation", "blockers", "compliance"}                       # pages that are not in this copy
 st.set_page_config(page_title="Fund desk", page_icon=str(HERE / "web/vendor/icon-192.png"), layout="wide", initial_sidebar_state="collapsed")
 
@@ -201,6 +202,14 @@ def opened(man):
         server.boat.load(con), server.desk.load(con)
     finally:
         con.close()
+    mem, made = server.boat.mem, next((k[1] for k in server.boat.STORE["now"] if isinstance(k, tuple) and k[0] == "company_universe"), "")
+
+    def kept(key, fn):                                                         # these are filed under the day they were made; no new prices come after midnight, so they stay good until the next figures
+        if made and isinstance(key, tuple) and key[0] in DAYLONG:
+            now = today.now().date().isoformat()
+            key = tuple(made if k == now else k for k in key)
+        return mem(key, fn)
+    server.boat.mem = kept
     names = set(server.PLAIN) - OWNER
     sys.setswitchinterval(0.002)
     shelf()["ledger"] = None                                                   # new code: the store is opened again with it

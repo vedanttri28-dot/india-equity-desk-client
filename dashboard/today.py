@@ -431,11 +431,12 @@ def score(con, today):
 def status(con, t):
     """Live or not, and only problems a reader should care about. A job counts as missed one hour after its time limit has passed."""
     bad, beat = [], one(con, "SELECT max(beat_at) FROM worker_beat")
-    cur = one(con, "SELECT current_job FROM worker_beat")
+    cur, began = one(con, "SELECT current_job FROM worker_beat"), one(con, "SELECT job_started FROM worker_beat")
     if not beat or (t - datetime.fromisoformat(beat)).total_seconds() > 600:
         bad.append("The background engine is not running, so nothing is updating.")
     ran = {r[0]: r for r in con.execute("SELECT job, last_start, fails FROM worker_status")}
-    late = [j for j, exp, to in con.execute("SELECT job, expected_at, timeout_s FROM job_schedule")
+    catching = bool(cur and began and (t - datetime.fromisoformat(began)).total_seconds() < 5400 and one(con, "SELECT 1 FROM job_schedule WHERE job = ?", cur))      # a daily job is running and jobs run one at a time: after the laptop slept, the others are next in line, not missed
+    late = [] if catching else [j for j, exp, to in con.execute("SELECT job, expected_at, timeout_s FROM job_schedule")
             if j != cur and t > datetime.fromisoformat(exp) + timedelta(seconds=to + 3600) and (j not in ran or ran[j][1] < exp)]
     broken = [j for j, r in ran.items() if (r[2] or 0) >= 3]
     k = len(set(late + broken))
@@ -670,12 +671,15 @@ def _selftest():
     assert hero(ok, {}, {}, [{"isin": "a", "kind": "watch"}], soon, {"a": {"name": "X"}}, date(2026, 12, 19))["state"] == "prep" and hero(ok, {}, {}, [{"isin": "a", "kind": "watch"}], soon, {"a": {"name": "X"}}, date(2026, 12, 10))["state"] == "none"
     assert hero({"ok": False, "problems": ["The background engine is not running, so"]}, {}, {}, [], {}, {}, date(2026, 12, 19))["state"] == "stale"
     con = sqlite3.connect(":memory:")
-    con.executescript("""CREATE TABLE worker_beat (beat_at, current_job); CREATE TABLE worker_status (job, last_start, fails); CREATE TABLE job_schedule (job, expected_at, timeout_s);
-                         CREATE TABLE price_daily (kind, date); INSERT INTO worker_beat VALUES ('2026-12-19T16:59:40+05:30', NULL); INSERT INTO price_daily VALUES ('stock', '2026-12-18');
+    con.executescript("""CREATE TABLE worker_beat (beat_at, current_job, job_started); CREATE TABLE worker_status (job, last_start, fails); CREATE TABLE job_schedule (job, expected_at, timeout_s);
+                         CREATE TABLE price_daily (kind, date); INSERT INTO worker_beat VALUES ('2026-12-19T16:59:40+05:30', NULL, NULL); INSERT INTO price_daily VALUES ('stock', '2026-12-18');
                          INSERT INTO worker_status VALUES ('a', '2026-12-19T01:00:00+05:30', 0); INSERT INTO job_schedule VALUES ('a', '2026-12-19T01:00:00+05:30', 600);""")
     t = datetime(2026, 12, 19, 17, 0, tzinfo=IST)
     assert status(con, t)["ok"]
     con.execute("INSERT INTO job_schedule VALUES ('b', '2026-12-19T15:30:00+05:30', 600)"); assert not status(con, t)["ok"]      # 90 min late
+    con.execute("UPDATE worker_beat SET current_job = 'news', job_started = '2026-12-19T16:59:00+05:30'"); assert not status(con, t)["ok"]      # the minute-by-minute news job does not excuse it
+    con.execute("UPDATE worker_beat SET current_job = 'a'"); assert status(con, t)["ok"]                                          # a daily job does: 'b' is next in line
+    con.execute("UPDATE worker_beat SET current_job = NULL")
     con.execute("UPDATE job_schedule SET expected_at = '2026-12-19T16:10:00+05:30' WHERE job = 'b'"); assert status(con, t)["ok"]  # 50 min: not yet
     con.execute("UPDATE price_daily SET date = '2026-12-10'"); assert "prices stop" in status(con, t)["problems"][0]
 

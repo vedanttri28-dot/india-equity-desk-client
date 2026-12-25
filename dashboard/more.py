@@ -11,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import boat as B
+import bonds
 import lab
 import mirror
 import notes as N
@@ -24,7 +25,7 @@ from core import mechanical
 
 ROOT = Path(__file__).resolve().parents[1]
 OWN = N.mark(Path(__file__))
-NAMES = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener"}
+NAMES = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener", "f_bonds"}
 BOOK = ROOT / "data/screener.db"
 PARTS = [("analysis", "Pros, cons and growth"), ("peers", "Peers"), ("quarters", "Quarterly results"), ("profit-loss", "Profit and loss"), ("balance-sheet", "Balance sheet"), ("cash-flow", "Cash flow"), ("ratios", "Ratios"), ("shareholding", "Who owns it"), ("documents", "Documents"), ("chart", "Price chart")]
 
@@ -89,6 +90,14 @@ def labs(con, key):
     return B.mem(("labs", OWN, lab.OWN, key, T.now().date().isoformat()), build)
 
 
+def rate_news(con):
+    """Headlines about India's own rates and bonds, newest first; another country's rate decision has its own subject."""
+    import drivers
+    import macro
+    L = [x for x in drivers.heads(con, {"words": macro.S["rates"][3]}, n=80)["rows"] if "rates" in dict(macro.about(x["text"])) and "Variable Rate" not in x["text"]]      # the RBI's routine money auctions say nothing about where rates go
+    return {"n": len(L), "rows": L[:10]}
+
+
 def route(con, name, key, one):
     i = one("isin")
     ok = re.fullmatch(r"IN[A-Z0-9]{10}", i or "")
@@ -107,6 +116,9 @@ def route(con, name, key, one):
         return labs(con, key)
     if name == "f_next":
         return whatif.page(con, key)
+    if name == "f_bonds":
+        r = bonds.rates(con)
+        return {**r, "felt": bonds.felt(con, key), "flows": bonds.flows(con), "news": rate_news(con)} if r["found"] else r
     return shelf(con, i) if ok else {"found": False}
 
 
@@ -116,6 +128,7 @@ def warm(con, key):
     claims(con, key)
     labs(con, key)
     whatif.page(con, key)
+    bonds.felt(con, key)
 
 
 def _selftest(con=None):
@@ -124,6 +137,8 @@ def _selftest(con=None):
     assert s["found"] and s["symbol"] == "BOSCHLTD" and s["tables"]["quarters"]["rows"] and all(u.startswith("https://www.screener.in/company/") for _, u, _ in s["links"])
     assert not shelf(c, "INE000000000")["found"]
     x = claims(c, P.RD.HOME)
+    b = page(c, P.RD.HOME, "f_bonds", lambda k: "") if "page" in globals() else bonds.rates(c)
+    assert b["found"] and len(b["wx"]) > 600
     assert x["looked"] > 30 and all(q["side"] in ("buy", "sell", "miss") for q in x["claims"])
 
 

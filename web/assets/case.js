@@ -114,7 +114,9 @@ VIEW.proof = {
 /* the same thing opened under a row of a list */
 const fillRow = async (td, o, i) => { td.innerHTML = `<div class="sk" style="height:180px"></div>`; try { const [d, r] = await both(o, i); if (!td.isConnected) return; td.innerHTML = `<p class="itags cfl">${more(`${FILE(i)}/proof`, "Open on its own page")}</p>${evid(d, r)}`; pics(td); sorters(td); } catch (e) { td.innerHTML = `<p class="warnline">This did not load: ${esc(e.message)}.</p>`; } };
 window.PROOF = {
-  toggle(b, B) { const i = b.dataset.i, tr = b.closest("tr"), n = tr.nextElementSibling; (B.six ??= new Set()); if (n?.classList.contains("cxr")) { n.remove(); B.six.delete(i); b.setAttribute("aria-expanded", "false"); return; } B.six.add(i); b.setAttribute("aria-expanded", "true"); const x = document.createElement("tr"); x.className = "cxr"; x.innerHTML = `<td colspan="${tr.children.length}"></td>`; tr.after(x); fillRow(x.firstChild, B.o, i); },
+  card(b, B, i) { const a = b.closest("article"), x = $(".rcx", a), on = x.hidden, set = (B.six ??= new Set()); if (on) set.add(i); else set.delete(i); x.hidden = !on; a.classList.toggle("wide", on);
+    $$("[data-act=six]", a).forEach(q => { q.setAttribute("aria-expanded", on); if (q.classList.contains("link")) q.textContent = on ? "Close the answers" : "Read the six answers"; }); if (on && !x.firstChild) fillRow(x, B.o, i); },
+  toggle(b, B) { const i = b.dataset.i, tr = b.closest("tr"); if (!tr) return this.card(b, B, i); const n = tr.nextElementSibling; (B.six ??= new Set()); if (n?.classList.contains("cxr")) { n.remove(); B.six.delete(i); b.setAttribute("aria-expanded", "false"); return; } B.six.add(i); b.setAttribute("aria-expanded", "true"); const x = document.createElement("tr"); x.className = "cxr"; x.innerHTML = `<td colspan="${tr.children.length}"></td>`; tr.after(x); fillRow(x.firstChild, B.o, i); },
   again(el, B) { if (!B.six?.size) return; const L = [...B.six]; B.six.clear(); for (const i of L) { const b = $(`[data-act="six"][data-i="${i}"]`, el); if (b) this.toggle(b, B); } },
   act: evAct,
 };

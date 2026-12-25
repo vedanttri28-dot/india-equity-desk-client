@@ -22,12 +22,35 @@ _bud = ROOT / "data/raw/macro/union_budget/manifest.json"
 SPECIAL = {r["date"] for r in json.loads(_bud.read_text(encoding="utf-8"))["rows"]} if _bud.exists() else set()
 
 
+def late(s, days=30):
+    """NSE adds the bond indices to a day's file late in the evening, after our 18:45 run has read it: between 16 and 24 December 2026 every stored file lacked them.
+    A stored file without them is asked for again, and replaced only by one that has every line of the old one and more."""
+    got = 0
+    for p in sorted(RAW.glob("ind_close_all_*.csv"), key=lambda p: datetime.strptime(p.stem[-8:], "%d%m%Y"))[-days:]:
+        old = p.read_bytes()
+        if b"Benchmark G-Sec" in old:
+            continue
+        try:
+            r = s.get(URL.format(datetime.strptime(p.stem[-8:], "%d%m%Y")), timeout=40)
+        except requests.RequestException:
+            continue
+        names = lambda b: {x.split(b",")[0].strip() for x in b.splitlines() if x.strip()}
+        if r.status_code == 200 and b"Benchmark G-Sec" in r.content and names(old) <= names(r.content):
+            keep = RAW / "_early"
+            keep.mkdir(exist_ok=True)
+            (keep / p.name).write_bytes(old)
+            p.write_bytes(r.content)
+            got += 1
+        time.sleep(0.35)
+    return got
+
+
 def fetch(asof, start="2019-01-01"):
     RAW.mkdir(parents=True, exist_ok=True)
     miss_p = RAW / "_no_file.json"
     missing = set(json.loads(miss_p.read_text())) if miss_p.exists() else set()
     s = requests.Session(); s.headers.update({"User-Agent": "Mozilla/5.0", "Referer": "https://www.nseindia.com/"})
-    d, end, got = date.fromisoformat(start), date.fromisoformat(asof), 0
+    d, end, got = date.fromisoformat(start), date.fromisoformat(asof), late(s)
     while d <= end:
         p = RAW / f"ind_close_all_{d:%d%m%Y}.csv"
         if (d.weekday() < 5 or d.isoformat() in SPECIAL) and not p.exists() and d.isoformat() not in missing:

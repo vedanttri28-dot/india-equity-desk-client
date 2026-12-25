@@ -226,6 +226,7 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
 <link rel="stylesheet" href="assets/pm.css">
 <link rel="stylesheet" href="assets/calm.css">
 <link rel="stylesheet" href="assets/insight.css">
+<link rel="stylesheet" href="assets/india.css">
 <link rel="stylesheet" href="assets/case.css">
 <link rel="stylesheet" href="assets/phone.css" media="(max-width:620px)">
 </head>
@@ -328,7 +329,7 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
 <div class="glow" aria-hidden="true"><i></i></div>
 <main class="wrap" :class="onDesk && 'ondesk'">
 <!-- YOUR DESK: which fund every page below looks at -->
-<form class="dkb" :class="{thin: !pick1 && !['today', 'fund'].includes(tab), hme: !pick1 && tab === 'home'}" :style="hero1" @submit.prevent x-cloak x-show="onDesk" aria-label="Which fund you are looking at"><template x-if="dks && dk"><div>
+<form class="dkb" :class="{thin: !pick1 && tab !== 'fund', hme: !pick1 && tab === 'home'}" :style="hero1" @submit.prevent x-cloak x-show="onDesk" aria-label="Which fund you are looking at"><template x-if="dks && dk"><div>
   <div class="bnd"><div><p class="bnm" x-text="(dk.name || 'Your fund') + (up ? ', your own list' : '')"></p><p class="bsub"><template x-for="x in band1" :key="x"><span x-text="x"></span></template><a href="#/houses/log" x-show="sy" data-tip="When the fund portfolios were last checked for changes" x-text="'Checked ' + ago(sy?.checked)"></a></p></div><button type="button" class="chg" @click="pick1 = !pick1" :aria-expanded="pick1" x-text="pick1 ? 'Done' : 'Change fund'"></button><a class="chg upl" x-show="!pick1 && dk.key.startsWith('s-') && fa !== 'edit'" href="#/fund/edit" x-text="up ? 'Edit your list' : 'Update holdings'"></a></div>
   <div class="dkr" x-show="pick1">
   <label><span class="sr">Fund house</span><select @change="setHouse($event.target.value)"><template x-if="bp"><option value="me" :selected="dk.key === 'me'" x-text="'Draft: ' + bn"></option></template><template x-for="h in dks.houses" :key="h.key"><option :value="h.key" x-text="h.name" :selected="h.key === dk.house"></option></template></select></label>
@@ -381,7 +382,7 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
 </div></template></div>
 
 <div class="page" x-cloak x-show="tab === 'ahead'"><template x-if="tab === 'ahead'"><div>
-  <header class="hh" :style="hero1"><div class="h1r"><h1>What if oil, metals, the rupee or the market move?</h1><p class="hsub">What each one would do to you and to your rivals, and what the World Bank and the RBI expect.</p></div></header><div class="gapb"></div>
+  <header class="hh" :style="hero1"><div class="h1r"><h1>What if oil, the rupee, bond yields or the market move?</h1><p class="hsub">What each one would do to you and to your rivals, and what the World Bank and the RBI expect.</p></div></header><div class="gapb"></div>
   <div x-ins="insO('ahead', [arg, sub])"></div>
 </div></template></div>
 
@@ -1666,6 +1667,7 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
 <script src="assets/home.js"></script>
 <script src="assets/books.js"></script>
 <script src="assets/insight.js"></script>
+<script src="assets/india.js"></script>
 <script src="assets/case.js"></script>
 <script src="assets/times.js"></script>
 <script src="assets/ahead.js"></script>

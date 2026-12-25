@@ -249,6 +249,8 @@ def build(db_path=DB, preserve_from=None):
     fetch_quarterly.load_universe(con)
     import fetch_index_changes                       # NIFTY 500 membership history (point in time, reconstructed: 'inferred')
     fetch_index_changes.load(con)
+    import fetch_gsec                                # India's government bond yields from RBI's own pages, and the daily line between them
+    fetch_gsec.load(con)
     import fetch_former_members                      # past members outside today's universe -> former_member + price_daily_former
     fetch_former_members.load(con)
     def h2(sym, fy):

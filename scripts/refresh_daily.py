@@ -194,8 +194,9 @@ def refresh_indices(con):
     import fetch_index_history as F
     got, _ = F.fetch(date.today().isoformat(), (date.today() - timedelta(days=10)).isoformat())
     rows = F.build()
-    have = con.execute("SELECT max(date) FROM index_daily").fetchone()[0] or ""
-    new = [r for r in rows if r[0] > have]
+    since = (date.today() - timedelta(days=45)).isoformat()                     # by day and name, not by day alone: NSE adds the bond indices to a file hours after the share indices
+    have = set(con.execute("SELECT date, index_name FROM index_daily WHERE date >= ?", (since,)))
+    new = [r for r in rows if r[0] >= since and (r[0], r[1]) not in have]
     con.executemany("INSERT OR REPLACE INTO index_daily VALUES (?,?,?,?,?,?,?,?,?)", [(*r, datetime.now(IST).isoformat(timespec="seconds")) for r in new])
     con.commit()
     return got, len(new), fill_index_gaps(con)

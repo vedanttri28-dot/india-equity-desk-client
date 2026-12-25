@@ -25,7 +25,7 @@ import why as W
 
 HERE = Path(__file__).resolve().parent
 NAMES = {"f_day", "f_ideas", "f_note", "f_rivals", "f_drivers", "f_driver", "f_chart", "f_what", "f_reading", "f_read", "f_sources", "f_news", "f_names", "f_market", "f_scan", "f_macro"}
-MORE = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener"}      # answered by more.py
+MORE = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener", "f_bonds"}      # answered by more.py
 NAMES |= MORE
 LEAD = ["costs-turned", "ev-capacity", "indigo-fuel", "maruti-fire", "quick-commerce", "tyres", "tractors", "tankers", "ports-shift", "trucks", "magnets", "rules-slip"]
 
@@ -83,19 +83,27 @@ def market(con, key):
     return rows
 
 
-WORLD = (("SP500", "S&P 500"), ("NASDAQ", "Nasdaq"), ("NIKKEI", "Japan, Nikkei 225"), ("HANGSENG", "Hong Kong, Hang Seng"), ("BRENT_FUT", "Brent crude"), ("COPPER_FUT", "Copper"), ("ALUMINIUM_FUT", "Aluminium"), ("GOLD_FUT", "Gold"), ("USDINR", "US dollar in rupees"), ("DXY", "US dollar index"), ("US10Y_YIELD", "US 10-year yield"), ("INDIAVIX", "India VIX"))
+WORLD = (("IN10Y_YIELD", "India 10-year yield"), ("SP500", "S&P 500"), ("NASDAQ", "Nasdaq"), ("NIKKEI", "Japan, Nikkei 225"), ("HANGSENG", "Hong Kong, Hang Seng"), ("BRENT_FUT", "Brent crude"), ("COPPER_FUT", "Copper"), ("ALUMINIUM_FUT", "Aluminium"), ("GOLD_FUT", "Gold"), ("USDINR", "US dollar in rupees"), ("DXY", "US dollar index"), ("US10Y_YIELD", "US 10-year yield"), ("INDIAVIX", "India VIX"))
 
 
 def world(con):
     """What happened outside before the open: the newest close of each market we store, beside the one before it."""
     out = []
     for k, n in WORLD:
-        r = con.execute("SELECT date, max(close) FROM price_daily WHERE entity = ? AND close > 0 GROUP BY date ORDER BY date DESC LIMIT 24", (k,)).fetchall()
-        if len(r) > 21:
-            pts = k in ("US10Y_YIELD", "INDIAVIX")                                # a yield and a fear index move in points
+        r = con.execute("SELECT date, max(close) FROM price_daily WHERE entity = ? AND close > 0 GROUP BY date ORDER BY date DESC LIMIT 45", (k,)).fetchall()
+        j = tech.ago([q for q, _ in r[::-1]], 1) if len(r) > 1 else None                              # a month as on every other page: the close on the same date a month earlier
+        if j is not None:
+            pts = k in ("US10Y_YIELD", "IN10Y_YIELD")                                            # a yield moves in points
             mv = lambda a, b: round(a - b, 2) if pts else round(100 * (a / b - 1), 2)
-            out.append({"id": k, "name": n, "now": round(r[0][1], 2), "day": mv(r[0][1], r[1][1]), "month": mv(r[0][1], r[21][1]), "pts": pts, "on": T.day(r[0][0]), "at": r[0][0]})
+            out.append({"id": k, "name": n, "now": round(r[0][1], 2), "day": mv(r[0][1], r[1][1]), "month": mv(r[0][1], r[::-1][j][1]), "pts": pts, "on": T.day(r[0][0]), "at": r[0][0]})
     return out
+
+
+def readings(con, key, all_):
+    """Every reading, and the shares of this fund and its rivals that have none because they are outside the NSE 500: isin -> [name, weight]."""
+    t = X.table(con, key, all_)
+    have = {r["isin"] for r in t["rows"]}
+    return {**t, "rest": {i: [u[0], u[3]] for i, u in universe(con, key).items() if i not in have}}
 
 
 ASK = re.compile(r"notice of (postal ballot|extra ?-?ordinary general meeting|annual general meeting|court convened|nclt convened|meeting of (equity )?shareholders)|postal ballot notice|egm notice|agm notice", re.I)
@@ -142,7 +150,7 @@ def _day(con, key):
     return {"found": True, "on": T.day(on), "at": on, "weekday": date.fromisoformat(on).strftime("%A"), "fund": v["funds"][0]["full"], "bench": v["bench"]["name"], "month": T.month(p), "levels": ix[:1 if len(ix) > 1 and ix[0]["name"].lower() == "nifty 500" else 2], "world": world(con),
             "rows": rows, "segs": sorted(([s, round(st.median(x), 2), len(x)] for s, x in seg.items() if len(x) >= 4), key=lambda x: -x[1]), "rivals": mv[:12], "nrivals": len(v["funds"]) - 1, "drivers": dr[:7], "stories": st_, "calendar": cal[:16], "votes": votes(con, list(U), on, {i: u[3] for i, u in U.items()}),
             "src": {"px": ["Prices, volumes and index levels", f"NSE closing prices, {T.day(on)}", "https://www.nseindia.com/all-reports", "filed"], "why": ["Reasons for a move", "Company filings to the NSE; Economic Times and Mint headlines", None, "filed"], "riv": ["Rival trades", f"Each fund house's own portfolio file, {T.month(p)}", None, "filed"],
-                    "out": ["World prices", "Yahoo Finance, last close of each market", "https://finance.yahoo.com", "outside"], "cal": ["Dates", "Board-meeting and corporate-action notices filed with the NSE", "https://www.nseindia.com/companies-listing/corporate-filings-board-meetings", "filed"], "vote": ["Votes", "Shareholder-meeting notices filed with the NSE", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "filed"]}}
+                    "out": ["Markets overnight", "Yahoo Finance, last close of each market; India's yield from the Reserve Bank and NSE's 10-year bond index; India VIX from the NSE", "https://finance.yahoo.com", "outside"], "cal": ["Dates", "Board-meeting and corporate-action notices filed with the NSE", "https://www.nseindia.com/companies-listing/corporate-filings-board-meetings", "filed"], "vote": ["Votes", "Shareholder-meeting notices filed with the NSE", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "filed"]}}
 
 
 def ideas(con, key):
@@ -346,7 +354,7 @@ def route(con, name, one):
     key, i = solo(con, ask), one("isin")
     ok = re.fullmatch(r"IN[A-Z0-9]{10}", i or "")
     fn = {"f_day": lambda: day_(con, key), "f_ideas": lambda: ideas(con, key), "f_note": lambda: note(con, key, one("id")), "f_rivals": lambda: R.versus(con, key), "f_drivers": lambda: D.board(con, key), "f_driver": lambda: D.one(con, key, one("id")),
-          "f_chart": lambda: H.chart(con, i) if ok else {"found": False}, "f_what": lambda: what(con, key, i), "f_reading": lambda: X.table(con, key, bool(one("all"))), "f_read": lambda: X.one(con, key, i) if ok else {"found": False},
+          "f_chart": lambda: H.chart(con, i) if ok else {"found": False}, "f_what": lambda: what(con, key, i), "f_reading": lambda: readings(con, key, bool(one("all"))), "f_read": lambda: X.one(con, key, i) if ok else {"found": False},
           "f_sources": lambda: sources(con, key), "f_news": lambda: news(con, one("q")), "f_scan": lambda: scan(con, key), "f_macro": lambda: page1(con, key, one("x")), "f_names": lambda: names(con, key),
           "f_market": lambda: {"found": True, "rows": market(con, key), "on": T.day(last_day(con)), "src": [["Prices and volumes", "NSE closing prices", "https://www.nseindia.com/all-reports", "filed"], ["Reasons", "Company filings to the NSE; Economic Times and Mint headlines", None, "filed"]]}}
     if name in MORE:
