@@ -22,7 +22,7 @@ import ohlc                                                                    #
 JUNK = re.compile(r"\bamong (the )?\w+ (stocks|shares)|\bstocks? to (buy|watch|sell)|\bVWAP\b|marubozu|rsi trend|golden cross|dma\b|top \w+ stocks|full list|check (the )?list|stock picks|stocks in (focus|news)|record dates? next week|trade setup|breakout stocks|"
                   r"do you own|sensex today|nifty today|stock market (today|live)|52-week (high|low)s?\b.*stocks|overbought|oversold|closing bell|ahead of market|\bmultibagger|among \d+ (companies|stocks|shares)|brokerage outlook|fixed return|\bbonds?: get", re.I)
 HIDE = re.compile(r"\bHouse Q\b|House Q|House Q", re.I)      # no House Q view, from any source
-DULL = re.compile(r"allotment of (equity )?shares|\besop|\besos|esps|stock option|trading window|newspaper|loss of share|share certificate|74 ?\(5\)|unclaimed|book closure|investor complaint|compliance certificate|schedule of meet|machine readable|srutini|scrutini|postal ballot|"
+DULL = re.compile(r"allotment of (equity )?shares|\besop|\besos|esps|stock option|trading window|newspaper|loss of share|share certificate|74 ?\(5\)|unclaimed|book closure|investor complaint|compliance certificate|schedule of meet|machine readable|srutini|scrutini|postal ballot|reclassification application|regulation 31 ?a\b|"
                   r"esg rating|related party|annual general meeting|shareholders meeting|monitoring agency|certificate under sebi|company secretary|analysts?/institutional|investor meet|closure of register|general updates$|copy of|brsr|in principle approval|"
                   r"registrar|\brta\b|office address|code of conduct|commercial papers?|debenture|non[- ]*convertible|regulations? 57\b|30 and 30a|utili[sz]ation certificate|grant of |interaction with (the )?media|imposition of fine|allotment of [\d,]+ (securities|non)", re.I)
 NOCAUSE = re.compile(r"investor presentation|significant increase in volume|rumour verification - reg|incorporation of|announcement under regulation 30[^a-z]*(\(lodr\))?[^a-z]*(updates?)?$|\bloan portfolio of", re.I)      # worth listing, never the reason for a big day
@@ -284,7 +284,7 @@ def _selftest_words():
 
 def _selftest(con=None):
     _selftest_words()
-    for t in ("RTA Correspondence Address Change", "Code of Conduct under SEBI (Prohibition of Insider Trading) Regulations, 2015", "Issuance of Commercial Papers of Rs. 100 Crores", "Allotment of 3,00,000 non- convertible debentures", "Grant of ADS-RSUs"):
+    for t in ("RTA Correspondence Address Change", "Code of Conduct under SEBI (Prohibition of Insider Trading) Regulations, 2015", "Issuance of Commercial Papers of Rs. 100 Crores", "Allotment of 3,00,000 non- convertible debentures", "Grant of ADS-RSUs", "Submission of reclassification application with exchanges as per Regulation 31A"):
         assert DULL.search(t), t                                               # paperwork once named as the reason for a 5 to 15% day
     assert not DULL.search("Resignation of Statutory Auditor") and not DULL.search("Zydus receives EIR from the USFDA") and NOCAUSE.search("Investor Presentation")
     assert kind_of('Press release: Jupiter Wagons secures order for 2,583 wagons')[0] == "order" and kind_of("Sales for the month of September 2026")[0] == "sales" and kind_of("Quarterly Update Q2 FY2026-27")[0] == "biz"

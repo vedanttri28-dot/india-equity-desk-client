@@ -48,7 +48,7 @@ footer .wrap{padding-inline:var(--edge)}
 .ondesk .hpl>:is(span,a){background:none;color:var(--dim);padding:0;min-height:22px;font-size:14px}.ondesk .hpl{gap:2px 18px}.ondesk .hpl .lv,.ondesk .hh:has(h1.sr) .hpl{display:none}.ondesk .hh:has(h1.sr){padding-top:10px}
 .ondesk .hh .act,.ondesk .hh .pk input{background:var(--raise)!important;color:var(--ink);border:1px solid var(--line)}.ondesk .hh .act:hover{border-color:var(--ink)}.ondesk .hh .pk input::placeholder{color:var(--dim)}
 .ondesk .htb{margin:10px 0 0;padding:0;background:none;border-radius:0;border-bottom:2px solid var(--si);gap:4px}.htb .fold{display:none}
-.ondesk .htb button{color:var(--soft);padding:0 15px;min-height:40px;font-size:15px;border-radius:9px 9px 0 0}.ondesk .htb button::after{display:none}.ondesk .htb button[aria-pressed=true]{background:var(--sec);color:#fff}
+.ondesk .htb button{color:var(--soft);padding:0 15px;min-height:40px;font-size:15px;border-radius:9px 9px 0 0}.ondesk .htb button::after{display:none}.ondesk .htb:has(button:nth-of-type(8)) button{padding:0 11px}.ondesk .htb button[aria-pressed=true]{background:var(--sec);color:#fff}
 .ondesk .hh :focus-visible{outline-color:var(--info)}
 .ondesk .lead2{font:400 clamp(20px,1.9vw,25px)/1.36 var(--serif);letter-spacing:-.012em;max-width:62ch;margin:24px 0 4px;text-wrap:pretty}.ondesk .lead2+.hint,.ondesk .hint{max-width:78ch;font-size:14.5px}
 .page>h1:first-child,.page>div>h1:first-child{margin-top:22px}.foot2 [onclick^=resetBoard]{display:none}

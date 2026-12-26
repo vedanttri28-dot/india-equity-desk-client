@@ -51,7 +51,7 @@ const VIEW = {};                                       // name -> {load(o), html
 document.addEventListener("alpine:init", () => Alpine.directive("ins", (el, {expression}, {evaluateLater, effect, cleanup}) => {
   const ev = evaluateLater(expression), B = {el, o: null, key: "", d: null, turn: 0, dead: false};
   el.classList.add("ins");
-  B.draw = () => { const V = VIEW[B.o.v]; el.innerHTML = V.html(B.d, B.o, B); sorters(el); V.run?.(el, B.d, B.o, B); };
+  B.draw = () => { const V = VIEW[B.o.v]; el.innerHTML = V.html(B.d, B.o, B); sorters(el); V.run?.(el, B.d, B.o, B); level(el); setTimeout(() => !B.dead && scrollY < 160 && level(el), 1500); };
   B.load = async () => {
     const t = ++B.turn, V = VIEW[B.o.v], slow = setTimeout(() => { if (t === B.turn && !B.dead) el.innerHTML = `<div class="sk" style="height:46px;max-width:520px"></div><div class="sk" style="height:300px;margin-top:16px"></div>`; }, B.d ? 500 : 60);
     let d; try { d = await V.load(B.o); } catch (e) { clearTimeout(slow); if (t !== B.turn || B.dead) return; el.innerHTML = `<p class="warnline">This part did not load: ${esc(e.message)}. <button type="button" class="link" data-act="again">Try again</button></p>`; return; }
@@ -72,6 +72,32 @@ document.addEventListener("alpine:init", () => Alpine.directive("ins", (el, {exp
   el.addEventListener("submit", e => { e.preventDefault(); VIEW[B.o.v].act?.submit?.(e.target, B); });
   cleanup(() => { B.dead = true; });
 }));
+/* No empty corners. Two columns share the width so that both end at about the same height, and a short one takes in the next part of the page.
+   Nothing is left out. Where the page has room for one column only, nothing is touched. */
+const SHARE = [[1.7, 1], [1, 1.7], [1.35, 1], [1, 1.35], [1, 1], [2.2, 1], [1, 2.2]];
+const halve = (root, min = 660) => { for (const l of $$("ul.il,ul.irds,ul.irt", root)) { l.classList.remove("l2"); if (l.children.length < 6 || l.offsetWidth < min || l.closest(".idia,.mvs")) continue; const h = l.offsetHeight; l.classList.add("l2"); if (l.offsetHeight > h * .72) l.classList.remove("l2"); } };      // a long list of short lines goes in two columns
+const stack = root => { for (const c of $$(".ccl", root)) { const L = c._all ??= [...c.children]; c.classList.remove("st2"); c.replaceChildren(...L); if (L.length < 3 || c.offsetWidth < 760) continue; c.classList.add("st2"); const two = [0, 1].map(() => document.createElement("div")); c.replaceChildren(...two); two[0].append(...L); const H = L.map(e => e.offsetHeight + 20), at = []; let a = 0, b = 0, best = Infinity, pick = 0; const k = Math.max(0, L.length - 7);
+  H.slice(0, k).forEach((h, i) => { at[i] = a <= b ? 0 : 1; at[i] ? b += h : a += h; }); for (let m = 0; m < 1 << (L.length - k); m++) { let x = a, y = b; H.slice(k).forEach((h, i) => m >> i & 1 ? y += h : x += h); if (Math.abs(x - y) < best) { best = Math.abs(x - y); pick = m; } } L.forEach((e, i) => { if (i < k ? at[i] : pick >> (i - k) & 1) two[1].append(e); }); } };      // cards of unequal height: two columns that end together, each in reading order
+function level(root) {
+  stack(root); halve(root);
+  const two = g => { const k = [...g.children].filter(c => c.offsetHeight); return k.length === 2 && Math.abs(k[0].offsetTop - k[1].offsetTop) < 4 ? k : null; }, off = k => Math.abs(k[0].offsetHeight - k[1].offsetHeight);
+  const spill = g => sum($$(".itw", g).map(t => Math.max(0, t.scrollWidth - t.clientWidth))), thin = k => sum(k.map(c => $("[data-plot],svg.pic", c) && c.offsetWidth < 400 ? 500 : 0)), cost = (g, k) => Math.max(k[0].offsetHeight, k[1].offsetHeight) + .6 * off(k) + 2 * spill(g) + thin(k);
+  for (const g of $$(".ih,.i2", root)) {
+    if (!g.isConnected || !g.offsetParent) continue; g.style.gridTemplateColumns = ""; let k = two(g); if (!k) continue;
+    for (let n; (n = g.nextElementSibling) && (k = two(g)) && off(k) > 130;) {
+      const parts = n.matches(".ih") ? [...n.children] : n.matches(".ibox") && !n.id ? [n] : []; if (!parts.length || parts.length > 2 || parts.some(p => $("[data-plot],.rcs,.nc,.ccl,.itw.stick,.i2,.ih", p))) break;
+      const d0 = off(k), h0 = root.offsetHeight, s0 = spill(root), mark = document.createComment(""), cols = k.map(c => { if (!c.matches(".ibox")) return c; const w = document.createElement("div"); c.replaceWith(w); w.append(c); return w; }); n.before(mark);
+      for (const p of parts) cols[cols[0].offsetHeight <= cols[1].offsetHeight ? 0 : 1].append(p);
+      if (n.matches(".ih")) n.remove();
+      if (h0 - root.offsetHeight < 70 || spill(root) > s0 + 4 || off(two(g) || k) > Math.max(d0, 160)) { if (n.matches(".ih")) { mark.replaceWith(n); n.append(...parts); } else mark.replaceWith(n); break; }
+      mark.remove();
+    }
+    if (!(k = two(g)) || off(k) < 60) continue; let best = cost(g, k) - 40, keep = "", kl = 660;
+    for (const [a, b] of SHARE) for (const w of [660, 9999]) { g.style.gridTemplateColumns = `minmax(0,${a}fr) minmax(0,${b}fr)`; halve(g, w); const c = cost(g, k); if (c < best) { best = c; keep = g.style.gridTemplateColumns; kl = w; } }
+    g.style.gridTemplateColumns = keep; halve(g, kl);
+  }
+}
+addEventListener("resize", () => { clearTimeout(level.t); level.t = setTimeout(() => $$(".ins").forEach(e => e.offsetParent && level(e)), 200); });
 function sorters(root) {                               // a table sorts by the heading that is pressed
   for (const h of $$("th[data-sort]", root)) { h.tabIndex = 0; const run = () => { const t = h.closest("table"), i = [...h.parentNode.children].indexOf(h), up = h.getAttribute("aria-sort") === "descending", b = t.tBodies[0], v = r => { const c = r.children[i], x = c?.dataset.x ?? c?.textContent; return x == null || x === "" || x === "–" ? null : isNaN(x) ? x : +x; };
     $$("th[aria-sort]", t).forEach(x => x.removeAttribute("aria-sort")); h.setAttribute("aria-sort", up ? "ascending" : "descending");
@@ -325,7 +351,7 @@ function diary(v) {                                    // every trade, one month
   const crowd = Object.entries(cnt).map(([i, a]) => [i, a.filter(x => x[1] > 0), a.filter(x => x[1] < 0)]).filter(x => v.rows[x[0]][3]), same = crowd.filter(([, b, s]) => b.length >= 3 && !s.length || s.length >= 3 && !b.length), against = crowd.filter(([, b, s]) => b.length === 1 && b[0][0].me && s.length >= 2 || s.length === 1 && s[0][0].me && b.length >= 2), nm = i => sh(v.rows[i][3], v.nm[i]);
   const col = f => { const m = v.mv[f.key]?.[p], h = `<h3>${fnd(f, v.funds.indexOf(f))}</h3>`; if (!m) return `<div>${h}<p class="mut">${v.w[f.key]?.[p] ? "First file we hold, so no trades can be worked out." : "No file for this month."}</p></div>`; const e = Object.entries(m.m).filter(([i]) => v.rows[i][3]).sort((a, b) => Math.abs(b[1][3] ?? 0) - Math.abs(a[1][3] ?? 0)), late = m.from && v.months.indexOf(p) - v.months.indexOf(m.from) > 1;
     return `<div>${h}<p class="mut">${plur(e.length, "trade")}${late ? `, over two months since ${mon(m.from)}` : ""}</p><ul class="itr">${["N", "X", "A", "T"].flatMap(k => e.filter(x => x[1][0] === k)).slice(0, long ? 99 : 8).map(([i, x]) => `<li>${tg(DID[x[0]] + (x[0] === "A" || x[0] === "T" ? " " + num(Math.abs(x[1]), 0) + "%" : ""), didCls(x[0]))}<span>${nm(i)}</span><span class="mut">${x[2] == null ? "" : "₹" + num(Math.abs(x[2]), Math.abs(x[2]) < 10 ? 1 : 0) + " cr"}${x[4] ? `<br>${num(Math.abs(x[4]), 0)} shares` : ""}</span></li>`).join("") || `<li class="mut">No trades.</li>`}</ul></div>`; };
-  return box("Every trade, month by month", `${same.length ? `<p><b>Moving together:</b> ${same.slice(0, 12).map(([i, b, s]) => `${nm(i)} (${b.length || s.length} funds ${b.length ? "bought" : "sold"})`).join(", ")}.</p>` : ""}${against.length ? `<p><b>You went the other way:</b> ${against.slice(0, 12).map(([i, b, s]) => { const w = b.some(x => x[0].me); return `${nm(i)} (you ${w ? "bought" : "sold"}, ${plur(w ? s.length : b.length, "rival")} ${w ? "sold" : "bought"})`; }).join(", ")}.</p>` : ""}<div class="idia">${F.map(col).join("")}</div><p class="imid"><button type="button" class="act" data-set="v.long" data-v="${long ? "" : "1"}">${long ? "Show fewer" : "Show every trade"}</button></p>`, pick("v.month", [...v.months].reverse().map(m => [m, mon(m)]), p, "Month"), "Counted from the number of shares in each fund's file, corrected for splits and bonuses. Amounts are the shares traded at the month's average price.");
+  return box("Every trade, month by month", `${same.length ? `<p><b>Moving together:</b> ${same.slice(0, 12).map(([i, b, s]) => `${nm(i)} (${b.length || s.length} funds ${b.length ? "bought" : "sold"})`).join(", ")}.</p>` : ""}${against.length ? `<p><b>You went the other way:</b> ${against.slice(0, 12).map(([i, b, s]) => { const w = b.some(x => x[0].me); return `${nm(i)} (you ${w ? "bought" : "sold"}, ${plur(w ? s.length : b.length, "rival")} ${w ? "sold" : "bought"})`; }).join(", ")}.</p>` : ""}<div class="idia" style="--n:${F.length < 6 ? F.length : Math.ceil(F.length / 2)}">${F.map(col).join("")}</div><p class="imid"><button type="button" class="act" data-set="v.long" data-v="${long ? "" : "1"}">${long ? "Show fewer" : "Show every trade"}</button></p>`, pick("v.month", [...v.months].reverse().map(m => [m, mon(m)]), p, "Month"), "Counted from the number of shares in each fund's file, corrected for splits and bonuses. Amounts are the shares traded at the month's average price.");
 }
 const RSRC = v => [["Holdings and share counts", `Each fund house's own monthly portfolio file, ${mon(v.months[0])} to ${mon(v.months.at(-1))}`, null, "filed"], ["Fund returns", `AMFI net asset values, direct plan, after costs, to ${v.ret_on}`, "https://www.amfiindia.com/net-asset-value/nav-history", "filed"], ["Share returns", "NSE closing prices, adjusted for splits and bonuses", "https://www.nseindia.com/all-reports", "filed"], ["Benchmark weights and won or lost", "NSE's members, prices and free float; the sums are ours", null, "ours"]];
 function shareGrid(g, full) {                          // one share, every fund, every month
@@ -566,5 +592,5 @@ window.insightPart = get => ({
   },
   hist(d) { const t = this.trl; if (t.i + d >= 0 && t.i + d < t.a.length) d < 0 ? history.back() : history.forward(); },
 });
-window.INS = {$, $$, esc, none, num, sg, pc, big, tone, pct, mon, day, by, sum, plur, list, use, link, FILE, sh, srcs, more, seg, chips, tg, pick, box, table, heat, fc, empty, asked, ask, S, put, VIEW, plot, PLOT, ctag, vtag, own, quote, sorters, typed, earned, total, spanOf, nameIn, DID, didCls, spark, desk1, arrow, effect, news1, moved1, UNIT, GO, SUBJ, DEEP, clock, cap1};      // for india.js, case.js, times.js and ahead.js
+window.INS = {level, $, $$, esc, none, num, sg, pc, big, tone, pct, mon, day, by, sum, plur, list, use, link, FILE, sh, srcs, more, seg, chips, tg, pick, box, table, heat, fc, empty, asked, ask, S, put, VIEW, plot, PLOT, ctag, vtag, own, quote, sorters, typed, earned, total, spanOf, nameIn, DID, didCls, spark, desk1, arrow, effect, news1, moved1, UNIT, GO, SUBJ, DEEP, clock, cap1};      // for india.js, case.js, times.js and ahead.js
 }

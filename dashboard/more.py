@@ -18,6 +18,9 @@ import notes as N
 import proof as P
 import reading as X
 import rivals as R
+import sales
+import shortlist
+import sites
 import timeline
 import today as T
 import whatif
@@ -25,9 +28,9 @@ from core import mechanical
 
 ROOT = Path(__file__).resolve().parents[1]
 OWN = N.mark(Path(__file__))
-NAMES = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener", "f_bonds"}
+NAMES = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener", "f_bonds", "f_list", "f_sites", "f_sales"}
 BOOK = ROOT / "data/screener.db"
-PARTS = [("analysis", "Pros, cons and growth"), ("peers", "Peers"), ("quarters", "Quarterly results"), ("profit-loss", "Profit and loss"), ("balance-sheet", "Balance sheet"), ("cash-flow", "Cash flow"), ("ratios", "Ratios"), ("shareholding", "Who owns it"), ("documents", "Documents"), ("chart", "Price chart")]
+PARTS = [("analysis", "Pros, cons and growth"), ("peers", "Peers"), ("quarters", "Quarterly results"), ("profit-loss", "Profit and loss"), ("balance-sheet", "Balance sheet"), ("cash-flow", "Cash flow"), ("ratios", "Ratios"), ("shareholding", "Shareholding"), ("documents", "Documents"), ("chart", "Price chart")]
 
 
 def shelf(con, isin):
@@ -40,11 +43,11 @@ def shelf(con, isin):
     all_ = B.mem(("screenernames", BOOK.stat().st_mtime_ns), lambda: sorted((N.person(i, con) or json.loads(zlib.decompress(b))["name"], i, s) for i, s, b in o.execute("SELECT isin, sym, body FROM book")))
     o.close()
     if not r:
-        return {"found": False, "names": all_}
+        return {"found": False, "names": all_, "sites": sites.company(con, isin)}
     b = json.loads(zlib.decompress(r[3]))
     act = sorted((d, x) for d, k in mechanical.ex_dates(con).get(isin, {}).items() for x in k.split("+") if x in ("split", "bonus", "consolidation", "demerger", "rights") and r[1][:10] < d <= F.last_day(con))
     old = f"Screener's page was read before the {T.joined(sorted({k for _, k in act}))} of {T.day(act[-1][0])}, so the price, earnings, dividend and book value for one share below are from before it and cannot be set beside today's price. The links open today's page." if act else None
-    return {"found": True, "isin": isin, "symbol": r[0], "name": N.person(isin, con) or b["name"], "read": T.day(r[1]), "old": old, "url": r[2], "cons": b["cons"], "links": [[t, f"{r[2]}#{k}", k] for k, t in PARTS], "top": b["top"], "ranges": b["ranges"], "tables": b["tables"], "docs": b["docs"], "names": all_,
+    return {"found": True, "isin": isin, "symbol": r[0], "name": N.person(isin, con) or b["name"], "read": T.day(r[1]), "old": old, "url": r[2], "cons": b["cons"], "links": [[t, f"{r[2]}#{k}", k] for k, t in PARTS], "top": b["top"], "ranges": b["ranges"], "tables": b["tables"], "docs": b["docs"], "names": all_, "sites": sites.company(con, isin),
             "src": [["Every figure on this page", f"Screener.in, read {T.day(r[1])}, {'group' if b['cons'] else 'company-only'} accounts, ₹ crore unless marked", r[2], "outside"], ["Documents", "filed by the company with the BSE; the links open the BSE's copy", f"{r[2]}#documents", "filed"]]}
 
 
@@ -114,6 +117,16 @@ def route(con, name, key, one):
         return lab.page(con, key, one("a") or "volup", one("b"))
     if name == "f_labs":
         return labs(con, key)
+    if name == "f_sales":
+        return sales.page(con, key)
+    if name == "f_sites":
+        if not ok:                                  # no company asked for: the fund's largest holding
+            v = R.versus(con, key)
+            w = (v["w"].get(key) or {}).get(v["months"][-1]) if v.get("found") else None
+            i = v["rows"][max(w, key=w.get)][3] if w else None
+        return sites.page(con, i)
+    if name == "f_list":
+        return shortlist.page(con, key)
     if name == "f_next":
         return whatif.page(con, key)
     if name == "f_bonds":
@@ -129,6 +142,7 @@ def warm(con, key):
     labs(con, key)
     whatif.page(con, key)
     bonds.felt(con, key)
+    shortlist.page(con, key)
 
 
 def _selftest(con=None):

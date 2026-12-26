@@ -54,7 +54,9 @@ window.homePart = get => ({
         ["Take me through the whole day", "Before the open, while the market is open, and after the close.", go("today")]],
       look: [
         ["Find a word in articles, filings, calls and annual reports", "Every page that uses it, with the page number and the date it became public.", go("library")],
+        ["Who is taking market share from whom?", "Cars, two-wheelers, trucks, three-wheelers and tractors sold each month, by maker, beside what you own.", go("sales")],
         ["What is the price of something, and what moves with it?", "Copper, crude, the rupee, any share or index.", go("markets")],
+        ["Which website has the figure I need?", "Vehicle sales, freight, ports, fuel, foreign money and ratings, and direct links to any company's page elsewhere.", go("sites")],
         ["Where does a number come from?", "Every source we use, how far back it goes, and how each measure is worked out.", go("sources")],
         ["What has a company said and filed?", "Its calls, annual reports, presentations and exchange filings.", go("file", i, "papers")],
         ["Work with the figures in Excel", "Download any table, or build one from a word.", go("excel")]],
@@ -74,6 +76,7 @@ window.homePart = get => ({
         ["What do my own trades say about me?", "When you buy, when you sell, what you hold on to, and what each habit brought.", go("mirror")],
         ["Show me every fund's return against the benchmark", "All funds of your kind, by month, then by sector, then by share.", go("rivals")]],
       deal: [
+        ["Which shares does our hedge model like, and which would it avoid?", "Every name since 17 December 2026, the reason, the result so far, and which mutual funds are buying or selling it.", go("hedging")],
         ["Which shares have the strongest case right now?", "Each claim with its figures, its documents and the case against it.", go("ideas")],
         ["What should I settle first?", n?.ask?.[0]?.title || "The gaps that stand out, ranked.", go("next")],
         [`Should I buy ${S}?`, this.hmHeld || "Pros, cons, limits, costs and what rivals did.", () => this.setTr({isin: i, side: "buy"})],
@@ -81,7 +84,7 @@ window.homePart = get => ({
         ["I have two companies and room for one", "Both go through the same checks. The answer can be neither.", go("trade", "versus")],
         ["What if I changed a few weights?", this.tries1.length ? `You have ${this.tries1.length} changes waiting.` : "See risk, limits and past shocks before and after.", go("fund", "try")],
         ["What did I decide before, and was I right?", this.journal.length ? `${this.journal.length} decisions written down.` : "Your notes and how each one has done since.", go("trade", "journal")],
-        ["Would hedging have helped my fund?", "What it saved in falling quarters, what it cost in rising ones, and what SEBI allows.", go("hedging")],
+        ["Would futures or more cash have protected my fund?", "What each saved in falling quarters, what it cost in rising ones, and what SEBI allows.", go("hedging", "cover")],
         ["I'm stuck", "Say what the problem is and get the page that settles it.", go("stuck")]],
       co: [
         [`What happened to ${S}, and why?`, this.hmHeld || "The move, the reason, six questions answered and the case to buy, wait or sell.", go("file", i)],
@@ -91,15 +94,15 @@ window.homePart = get => ({
         ["Is the business getting better?", "Sales, profit, cash and returns by year and quarter, beside its peers.", go("file", i, "numbers")],
         [`Show me the balance sheet, profit and cash flow of ${S}`, "All three statements as filed, ten years of history, and what brokers assume next.", go("file", i, "books")],
         ["What could move the share?", "Oil, the rupee, rates, policy and more, each with how sure we are.", go("file", i, "factors")],
-        ["Who owns it, and what do brokers say?", "Funds against their benchmarks, promoters, and every public broker view.", go("file", i, "owners")],
+        [`Which promoters and funds hold ${S}, and what do brokers say?`, "Shareholding at each quarter end, each mutual fund's weight beside its benchmark, and every public broker view.", go("file", i, "owners")],
         ["What has the company said and filed?", "Earnings calls, annual reports, presentations and exchange filings.", go("file", i, "papers")],
         ["Find companies that fit my rules", "Screen the Nifty 500 with your fund's weight beside every figure.", go("screen")]],
       riv: [
         ["How am I doing against each rival, month by month?", "The whole fund, then the sector, then the share: weights, trades, and what each won or lost.", go("rivals")],
         ["What did my rivals just buy and sell?", "The newest month's trades of every fund of your kind.", go("money")],
         ["Which funds look most like mine?", "Shared holdings, and what they do differently.", () => this.dk?.key?.startsWith("s-") ? this.to("boat", this.dk.key) : this.to("boat")],
-        [`Which funds own ${S}?`, "Each one's weight against its own benchmark.", go("houses", "who", i)],
-        ["Which managers are really different?", "How far each strays from the index, and what it brought.", go("houses", "skill")],
+        [`Which mutual funds hold ${S}, and how much?`, "The share as a % of each fund's money, beside the weight in its own benchmark.", go("houses", "who", i)],
+        ["Which managers are really different?", "How different each portfolio is today, and how far ahead of its benchmark the fund finished over the past one, three and five years.", go("houses", "skill")],
         ["Open any house, manager or fund", this.dks ? `${this.dks.houses.length} fund houses.` : "Pick a house to see its funds.", go("houses")]],
       mkt: [
         ["How are the markets?", near || "India and the world, with charts.", go("markets")],

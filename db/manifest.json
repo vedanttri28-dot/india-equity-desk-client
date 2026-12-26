@@ -1,7 +1,7 @@
 {
- "built": "2026-12-26T02:03:17+05:30",
+ "built": "2026-12-26T12:26:11+05:30",
  "stamp": 1700000000,
- "code": "df4144f76d200d5f",
+ "code": "87a8f006d54c6bb9",
  "from": "https://github.com/vedanttri28-dot/india-equity-desk-client/releases/download/figures/",
  "rows": {
   "entity": 502,
@@ -20,7 +20,7 @@
   "concall_text_metric": 0,
   "disclosure_gap": 1278,
   "audio_prosody_metric": 1040,
-  "news_item": 53049,
+  "news_item": 52896,
   "vendor_fundamentals_snapshot": 318376,
   "company_classification": 502,
   "sector_member": 445,
@@ -47,7 +47,7 @@
   "gap_identity": 1274,
   "thesis": 27,
   "thesis_check": 274,
-  "pledge_snapshot": 371,
+  "pledge_snapshot": 383,
   "factor_summary": 80,
   "factor_leg": 128436,
   "exploratory_screen": 6,
@@ -77,7 +77,7 @@
  },
  "files": {
   "data/research.db": {
-   "bytes": 1009958912,
+   "bytes": 1009704960,
    "parts": [
     "data__research.db.00.xz",
     "data__research.db.01.xz",
@@ -118,7 +118,7 @@
    ]
   },
   "data/screener.db": {
-   "bytes": 3227648,
+   "bytes": 3244032,
    "parts": [
     "data__screener.db.00.xz"
    ]
@@ -142,10 +142,11 @@
    ]
   },
   "data/cache/boat.pkl": {
-   "bytes": 93205783,
+   "bytes": 96357442,
    "parts": [
     "data__cache__boat.pkl.00.xz",
-    "data__cache__boat.pkl.01.xz"
+    "data__cache__boat.pkl.01.xz",
+    "data__cache__boat.pkl.02.xz"
    ]
   },
   "data/cache/desk.pkl": {

@@ -191,19 +191,23 @@ def skill(con):
                 continue
             y = 3 if o["direct_3y"] is not None and o["bench_3y"] is not None else 1 if o["direct_1y"] is not None and o["bench_1y"] is not None else None
             if y:
-                out.append({"key": k, "name": s["name"], "house": hs[s["house"]], "who": ", ".join(nm[w] for w in s["who"][:2] if w in nm), "category": s["category"], "size": s["size"], "x": r1(a), "y": r1(o[f"direct_{y}y"] - o[f"bench_{y}y"]), "years": y})
+                at = {n: r1(o[f"direct_{n}y"] - o[f"bench_{n}y"]) for n in (1, 3, 5) if o[f"direct_{n}y"] is not None and o[f"bench_{n}y"] is not None}
+                out.append({"at": at, "key": k, "name": s["name"], "house": hs[s["house"]], "who": ", ".join(nm[w] for w in s["who"][:2] if w in nm), "category": s["category"], "size": s["size"], "x": r1(a), "y": r1(o[f"direct_{y}y"] - o[f"bench_{y}y"]), "years": y})
         mid = st.median(r["x"] for r in out)
         for r in out:
             r["spot"] = SPOT[int(r["x"] >= mid), int(r["y"] > 0)]
+            r["at"] = {n: [y, SPOT[int(r["x"] >= mid), int(y > 0)]] for n, y in r["at"].items()}
         out.sort(key=lambda r: -r["y"])
         n = defaultdict(int)
         for r in out:
             n[r["spot"]] += 1
         three = [r for r in out if r["years"] == 3]
         hi, lo = [r["y"] for r in three if r["x"] >= mid], [r["y"] for r in three if r["x"] < mid]
-        res = {"rows": out, "split": r1(mid), "count": dict(n), "say": f"Over three years, {sum(r['y'] > 0 for r in three)} of {len(three)} active equity funds beat their benchmark after costs. Among the more different half the middle lead was {st.median(hi):+.1f} points a year; among the closer half, {st.median(lo):+.1f}.",
-               "notes": [f"Different means more than {mid:.0f}% of the share money sits away from the benchmark, the middle of this group, in the newest portfolio. The lead is AMFI's three-year figure, or one year for younger funds, marked.", "Today's portfolio stands beside past returns, so this shows who has been lucky or good so far. It does not say who will be.", "Funds compared with a stand-in benchmark are left out."]}
-        T.assert_plain(res, skip=SKIP + ("spot", "count"))
+        to = date.fromisoformat(t["as_of"])
+        span = {n: [T.day(to.replace(year=to.year - n, day=min(to.day, 28) if to.month == 2 else to.day).isoformat()), T.day(t["as_of"])] for n in (1, 3, 5)}
+        res = {"rows": out, "span": span, "month": T.month(B.base(con)["newest"]), "split": r1(mid), "count": dict(n), "say": f"Over three years, {sum(r['y'] > 0 for r in three)} of {len(three)} active equity funds beat their benchmark after costs. Among the more different half the middle lead was {st.median(hi):+.1f} points a year; among the closer half, {st.median(lo):+.1f}.",
+               "notes": [f"Different means more than {mid:.0f}% of the share money sits away from the benchmark, the middle of this group, in the newest portfolio. The lead is the yearly return of the direct plan less that of the benchmark, as AMFI publishes both, over the one, three or five years you choose. A fund too young for the period you choose is left out of it.", "Today's portfolio stands beside past returns, so this shows who has been lucky or good so far. It is not a forecast and does not say who will be ahead next.", "Funds compared with a stand-in benchmark are left out."]}
+        T.assert_plain(res, skip=SKIP + ("spot", "count", "at"))
         return res
     return B.mem("mine_skill", build)
 

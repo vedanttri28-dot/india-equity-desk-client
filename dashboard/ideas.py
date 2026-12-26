@@ -28,7 +28,7 @@ import why as W
 HERE = Path(__file__).resolve().parent
 MOST = 130
 ORDER = ["holders", "rivals", "apart", "winners", "nonews", "alone", "owners", "brokers"]
-KIND = {"holders": "Big holders", "rivals": "Rival funds", "alone": "Rival funds", "winners": "Best long-run funds", "apart": "Price against profit", "nonews": "Moved without news", "owners": "Who owns it", "brokers": "Brokers"}
+KIND = {"holders": "Big holders", "rivals": "Rival funds", "alone": "Rival funds", "winners": "Best long-run funds", "apart": "Price against profit", "nonews": "Moved without news", "owners": "Shareholding change", "brokers": "Brokers"}
 SMALL = {"llp", "llc", "fzco", "plc", "huf", "fmr", "gqg", "sbi", "hdfc", "icici", "uti", "lic", "ii", "iii", "svf", "de", "fil", "amc", "jp", "bnp", "ubs"}
 
 

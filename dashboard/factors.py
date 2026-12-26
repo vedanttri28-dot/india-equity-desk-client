@@ -21,7 +21,7 @@ import smart as S                                                              #
 import supply as U                                                             # noqa: E402
 import today as T                                                              # noqa: E402
 
-GROUPS = ("Prices and money", "Policy and the economy", "Its business", "The company", "Who owns it", "How it trades")
+GROUPS = ("Prices and money", "Policy and the economy", "Its business", "The company", "Shareholding", "How it trades")
 POLICY = {"repo", "cpi", "gdp", "monsoon", "govt_capex", "gst_change", "geo_risk", "china_export_curbs", "air_travel", "fii_flows"}
 WORLD = {"brent": "m:BRENT_FUT", "inr_usd": "m:USDINR", "us10y": "m:US10Y_YIELD", "global_risk_off": "m:US_VIX", "dxy": "m:DXY", "gold": "m:GOLD_FUT", "natgas": "m:NATGAS_FUT", "copper": "m:COPPER_FUT", "aluminium": "m:ALUMINIUM_FUT"}
 RISE = {"brent": "Crude oil goes up", "inr_usd": "The rupee weakens", "us10y": "US bond yields rise", "global_risk_off": "World markets get nervous", "dxy": "The dollar strengthens worldwide", "gold": "Gold goes up", "natgas": "Gas goes up", "copper": "Copper goes up",

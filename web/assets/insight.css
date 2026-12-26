@@ -42,6 +42,7 @@ html[data-theme=dark]{--k1:#5B95E8;--k2:#D9743F;--k3:#2FA88F;--k4:#A66BD0;--k5:#
  .imv{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 11px} .imv>b{min-width:62px;font-size:17px;font-weight:650} .imv .mut{font-size:13.5px}
  .iwhy{font-size:14px;color:var(--soft)} .iwhy .tg{margin:0 3px;padding:1px 6px;font-size:12.5px;white-space:normal}
  .imvs>li>p,.imvs .iwhy{max-width:100ch}
+ .l2{columns:2;column-gap:44px} .l2>li{break-inside:avoid}
  .imv2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
  .irds>li{padding:11px 0} .irds .mut{font-size:13.5px} .irds p{color:var(--soft)}
  .ibl{margin:8px 0 14px;padding-left:19px;list-style:disc} .ibl li{margin:0 0 8px;max-width:84ch}
@@ -112,7 +113,7 @@ html[data-theme=dark]{--k1:#5B95E8;--k2:#D9743F;--k3:#2FA88F;--k4:#A66BD0;--k5:#
  .islide{margin:12px 0 14px} .islide label{font-weight:550} .islide b{color:var(--si)} .islide input{display:block;width:min(460px,100%);margin:10px 0 6px;accent-color:var(--sec)} .islide p{font-size:14px;margin:0}
 
  
- .idia{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:20px 30px;margin-top:16px} .idia h3{margin-bottom:2px} .idia p{margin:0 0 4px;font-size:13.5px} .itr{list-style:none;margin:0;padding:0} .itr li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:9px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px} .itr li.mut{display:block} .itr a.co1{font-weight:500} .itr .tg{justify-self:start;font-size:12.5px;padding:2px 6px}
+ .idia{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:20px 30px;margin-top:16px} @media (min-width:1320px){.idia{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px 24px}} .idia h3{margin-bottom:2px} .idia p{margin:0 0 4px;font-size:13.5px} .itr{list-style:none;margin:0;padding:0} .itr li{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:9px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px} .itr li.mut{display:block} .itr a.co1{font-weight:500} .itr .tg{justify-self:start;font-size:12.5px;padding:2px 6px}
 
  
  .ilib{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px} .ilib input[type=search]{flex:1 1 340px;min-height:52px;font-size:18px;padding:0 17px;border-radius:12px;border-color:var(--si)} .ilib .act{min-height:52px;padding:0 26px;font-size:16px} .ilib .ipick{flex:none}

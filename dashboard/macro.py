@@ -59,14 +59,14 @@ S = {x[0]: x for x in SUBJECTS}
 RX = {x[0]: re.compile(x[3], re.I) for x in SUBJECTS}
 GROUPS = ["World", "Oil and commodities", "Money and rates", "Growth and spending", "Government", "Markets"]
 # stock tips, single-company corporate actions and money advice are not macro news
-SMALL = re.compile(r"\brich(es|est)\b|\bipos?\b|\bgmp\b|listing gains?|\bdividends?\b|buy-?back|bonus (issue|share)|stock split|record date|target price|price target|broker.?s call|\bbuy or sell\b|should (you|investors)|stocks? (to|picks?)\b|top picks|\bshares? (of|price|jump|surge|fall|rise|slip|gain|drop|tank|rall|soar|decline|react|crash|down|up|hit|settle|close|end|retreat|zoom|plunge)|share price|stock (surg|jump|crash|rocket|fall|rall|ris|price|in focus|slip|drop|tank|zoom)|stocks (surg|flashing|that)|52-week|multibagger|upper circuit|lower circuit|\bq[1-4] (results?|profit|earnings)|net profit|block deals?|\bbags?\b.{0,40}\border|crore order|personal loan|credit card|\bfd rates?\b|mutual funds?|\bsips?\b|retire(ment|d)?\b|astrolog|horoscope|bank holiday|holiday list|trading hours|market open on|net worth|salary|box office|\bvideo$|quiz|bitcoin|crypto|smallcap|midcap|\bstake\b|cyberattack|cyber-attack|ncl[at]t?\b|warren buffett|relief fund|market holiday|\bprays?\b|in (pictures|photos)|(stock|commodity) markets? closed|holiday today|\bplots?\b|purity|goldsense|shares? pop|\bhero\b(?! motocorp)|check (fuel )?rates in", re.I)
+SMALL = re.compile(r"\brich(es|est)\b|\bipos?\b|\bgmp\b|listing gains?|\bdividends?\b|buy-?back|bonus (issue|share)|stock split|record date|target price|price target|broker.?s call|\bbuy or sell\b|should (you|investors)|stocks? (to|picks?)\b|top picks|\bshares? (of|price|jump|surge|fall|rise|slip|gain|drop|tank|rall|soar|decline|react|crash|down|up|hit|settle|close|end|retreat|zoom|plunge)|share price|stock (surg|jump|crash|rocket|fall|rall|ris|price|in focus|slip|drop|tank|zoom)|stocks (surg|flashing|that)|52-week|multibagger|upper circuit|lower circuit|\bq[1-4] (results?|profit|earnings)|net profit|block deals?|\bbags?\b.{0,40}\border|crore order|personal loan|credit card|\bfd rates?\b|mutual funds?|\bsips?\b|retire(ment|d)?\b|astrolog|horoscope|bank holiday|holiday list|trading hours|market open on|net worth|salary|box office|\bvideo$|quiz|bitcoin|crypto|smallcap|midcap|\bstake\b|cyberattack|cyber-attack|ncl[at]t?\b|warren buffett|relief fund|market holiday|\bprays?\b|in (pictures|photos)|(stock|commodity) markets? closed|holiday today|\bplots?\b|purity|goldsense|shares? pop|\bhero\b(?! motocorp)|check (fuel )?rates in|\btop \d+ [\w ]*(cars?|suvs?|bikes?|scooters?)\b|ski resort|on-the-spot fine|ticket checker|\bposters?\b|shoot \w+-year-old|speaks out over", re.I)
 FOREIGN = re.compile(r"\b(fed|ecb|european|us|u\.s\.|american?|uk|britain|bank of|japan\w*|china\w*|chinese|turkey|euro)\b", re.I)
 HOME = re.compile(r"\b(india\w*|rbi|mpc|repo|crore|lakh|rupee|nifty|sensex|sebi|malhotra|bharat)\b", re.I)
 AHEAD = re.compile(r"\b(may|could|might|likely|forecasts?|outlook|expect\w*|will|if|bets?|ahead of|to (rise|fall|reach|hit|stay|hover)|by 20\d\d|in 20(2[7-9]|3\d)|next year|why|how|can|calls? for|urges?|demands?|unlikely|link|sees|weighs|mulls)\b|\?", re.I)
 UP = re.compile(r"\b(ris(e|es|ing)|rose|surg\w+|jump\w*|climb\w*|gains?|gained|gaining|spik\w+|soar\w*|rall(y|ies|ied)|higher|hik(e|es|ed)|rais(e|es|ed|ing)|strengthen\w*|firms? up|rebound\w*|recover(s|ed|y)?|(?<!from )record high|accelerat\w+|picks? up|grow(s|n|ing)?|grew|top(s|ped)|eight-week high|expand\w*)\b", re.I)
-DOWN = re.compile(r"\b(falls?|fell|falling|fallen|drop(s|ped|ping)?|slips?|slipped|slid(e|es|ing)?|slump\w*|eas(e|es|ed|ing)|cuts?|lower(s|ed)?|declin\w+|weak(ens?|ened|er|ening)?|plung\w+|sinks?|sank|cool(s|ed|ing)?|dips?|dipped|retreat\w*|slow(s|ed|er|ing)?|loss(es)?|lost|tumbl\w+|trim(s|med)?|shrink\w*|contract(s|ed|ing)?|rout|lows?|down)\b", re.I)
+DOWN = re.compile(r"\b(falls?|fell|falling|fallen|drop(s|ped|ping)?|slips?|slipped|slid(e|es|ing)?|slump\w*|eas(e|es|ed|ing)|cuts?|lower(s|ed)?|declin\w+|weak(ens?|ened|er|ening)?|plung\w+|sinks?|sank|cool(s|ed|ing)?|dips?|dipped|retreat\w*|slow(s|ed|er|ing)?|loss(es)?|lost|tumbl\w+|trim(s|med)?|shrink\w*|contract(ed|ing)|contracts(?! (for|with|worth|to))|rout|lows?|down)\b", re.I)
 OWN = {      # subjects whose direction is not a price: words that push it up, words that push it down
-    "gulf": (r"attack\w*|strikes?\b|struck|seiz\w*|escalat\w*|closure|blockade|mines\b|hits?\b|threat\w*|lying|erratic", r"cease-?fire|truce|\beas(e|es|ing)\b|reced\w*|resum\w*|reopen\w*|rules? out|no immediate|little sign|offset|peace"),
+    "gulf": (r"attack\w*|strikes?\b|struck|seiz\w*|escalat\w*|closure|blockade|mines\b|hits?\b|threat(s|ens|ened)? (of|to)|lying|erratic", r"cease-?fire|truce|\beas(e|es|ing)\b|reced\w*|resum\w*|reopen\w*|rules? out|no immediate|little sign|offset|peace"),
     "war": (r"attack\w*|strikes?\b|invad\w*|escalat\w*|sanctions?\b(?! relief)|missile|closure|clash", r"cease-?fire|truce|peace|lifts?\b|eas(e|es|ing)\b|relief"),
     "magnets": (r"truce|resum\w*|eas(e|es|ing)\b|approv\w*|relax\w*|new sources|lifts?\b", r"curbs?|bans?\b|restrict\w*|controls?|snags?|shortage|scarc\w*|weapon"),
     "tariffs": (r"impos\w*|announces? \d+%|hik(e|es|ed)|raises?|threat\w*|slaps?|new dut(y|ies)", r"\brelief\b|cuts?\b|truce|lower\w*|remov\w*|scrap(s|ped)|sign(s|ed)?\b|duty-free|exempt\w*"),
@@ -76,6 +76,8 @@ OWN = {      # subjects whose direction is not a price: words that push it up, w
     "mood": (r"\bfall\w*|\bfell|slump\w*|drop\w*|crash\w*|slip\w*|sour\w*|sell-?off|caution", r"rebound\w*|ris(e|es|ing)|gain\w*|rall\w*|higher|boost|snap"),
 }
 OWN = {k: (re.compile(a, re.I), re.compile(b, re.I)) for k, (a, b) in OWN.items()}
+ENDED = re.compile(r"\b(cease-?fire|truce|peace (deal|talks))\b[^,;:]{0,20}\b((ends?|ended|breaks? down|broken|over)(?=\s*(as|after|when|with|amid|in|on|[,;:.]|$))|collaps\w*|expir\w*|violat\w*|shattered)", re.I)      # a truce that is over is the opposite of a truce
+STUCK = re.compile(r"\bno (serious|clear|sign|progress|breakthrough|real|major)\b|\bfail(s|ed)? to\b", re.I)
 CUT = re.compile(r"\b(?:as|while|after|amid|but|on|and|despite|since|because|over|with)\b|[;:,?!–—|]", re.I)
 # the words a headline uses for a part of the industry (names as in rivals.segments)
 SEG = {
@@ -88,7 +90,7 @@ SEG = {
     "Shipping": r"\btankers?\b|freight rates?|shipping (line|rate|cost|industry)|\bvessels?\b", "Shipbuilding": r"ship ?build\w*|shipyards?|\bbuild (\w+ )?(cargo )?(ships|vessels)",
     "Logistics": r"\blogistics\b|warehous\w+|freight (corridor|rate)|\btruckers?\b|e-?way bills?|express parcel|courier", "Rail": r"\brailways?\b|\bwagons?\b|freight corridor",
     "Online shopping": r"quick.commerce|e-?commerce|food delivery|online (shopping|retail)|gig workers?|10-minute", "Aerospace and defence": r"\bdefen[cs]e (order|spending|budget|export|ministry|deal)|aircraft manufactur\w*",
-    "Travel": r"\btourism\b|\btravel (demand|agents?)\b|\bvisas?\b", "Dealers": r"\bdealers?hips?\b|\bdealers\b",
+    "Travel": r"\btourism\b|\btravel (demand|agents?)\b|\bvisas\b|visa (rules?|waivers?|on arrival|applications?|fees?|curbs?)|visa-free", "Dealers": r"\bdealers?hips?\b|\bdealers\b",
 }
 WIDE = {      # rule sectors for funds outside transport (sector_member names)
     "banks": r"\bbanks\b|bank (credit|lending|deposits)|banking (sector|system)", "nbfc": r"\bnbfcs?\b|vehicle (loans?|finance)", "it_services": r"\bit (services|sector|firms|stocks)\b|outsourcing|offshoring|\bh-?1b\b",
@@ -111,6 +113,9 @@ def about(text):
     if "rates" in hit and FOREIGN.search(text) and not HOME.search(text):       # another country's rate decision is not the RBI's
         hit.setdefault("fed", hit["rates"])
         del hit["rates"]
+    if "inflation" in hit and FOREIGN.search(text) and not HOME.search(text):   # nor is its inflation India's
+        hit.setdefault("fed", hit["inflation"])
+        del hit["inflation"]
     if "fed" in hit and "rupee" in hit and not re.search(r"\b(fed|ecb|federal reserve)\b", text, re.I):      # 'rupee against the dollar' is about the rupee
         del hit["fed"]
     if "tariffs" in hit and re.search(r"telecom|airtel|\bjio\b|mobile (tariff|plan)|power tariff|electricity", text, re.I):
@@ -123,6 +128,8 @@ def about(text):
         del hit["metals"]
     if "growth" in hit and len(hit) > 1 and hit["growth"].group(0).lower() == "economy":
         del hit["growth"]
+    if "rain" in hit and re.search(r"\b(dead|killed|dies)\b", text, re.I) and not HOME.search(text):      # a flood abroad is not India's monsoon
+        del hit["rain"]
     if len(hit) > 1:
         hit.pop("policy", None)
         hit.pop("mood", None) if len(hit) > 2 else None
@@ -140,6 +147,13 @@ def way(k, text, m):
         return 0
     if k in ("rates", "fed") and (r := bool(re.search(r"rate hikes?|(hik|rais)(e|es|ed|ing) (interest |policy |repo )?rates?", text, re.I)) - bool(re.search(r"rate cuts?|(cut|cuts|cutting|lowers?|lowered) (interest |policy |repo )?rates?", text, re.I))):
         return 0 if re.search(r"\b(bets?|poised|outlook|may|could|might|expect\w*|likely|odds|hopes?|will|if|why|how)\b|\?", text, re.I) else r
+    if k in ("war", "gulf", "tariffs", "magnets"):
+        if ENDED.search(text):
+            return -1 if k == "magnets" else 1
+        if STUCK.search(text):
+            return 0
+    if k == "fed" and re.search(r"inflation|cpi|prices", m.group(0), re.I):
+        return 0                                                                # what another country's prices did is not yet what its rates did
     if k in OWN:
         up, down = (bool(r.search(text if k in ("gulf", "magnets") else near)) for r in OWN[k])
     else:
@@ -351,11 +365,14 @@ def _selftest(con=None):
                     ("European Central Bank follows Fed with rate hike after surprise UK hold", "fed", 1), ("Trump announces 100% tariff on anthracite coal imports", "tariffs", 1), ("Rare-Earth stocks retreat after US-China trade truce extension", "magnets", 1),
                     ("China Eyes Rare Earth Export Ban as U.S. Chip War Escalates", "magnets", -1), ("Core sector growth slows to 4.5% in November as output of fertilizer and cement contracts", "growth", -1), ("Rupee may trade at 92-94 per dollar as strong dollar, year-end demand weigh: UBI", "rupee", 0),
                     ("India and EU fail to conclude investment pact ahead of trade deal signing in Brussels", "tariffs", 0), ("GST Council cuts rate on small cars to 18%", "taxcut", 1), ("India bonds post first weekly loss in three on oil spike", "rates", 1), ("Coal stocks at power plants rise 49% to 26 MT within two months", "gas", 0),
-                    ("Gold rate down nearly 30% from record high: Experts unveil investment strategy for 2027", "gold", -1), ("FIIs sell ₹1,855 crore worth of equities on December 24; DIIs buy ₹2,211 crore", "flows", -1)):
+                    ("Gold rate down nearly 30% from record high: Experts unveil investment strategy for 2027", "gold", -1), ("FIIs sell ₹1,855 crore worth of equities on December 24; DIIs buy ₹2,211 crore", "flows", -1),
+                    ("Russia-Ukraine Christmas ceasefire ends as Kyiv hit by missiles, says mayor", "war", 1), ("Kyiv attacked by missiles as Christmas ceasefire ends", "war", 1), ("Iran war live: Tehran sees no serious US moves on ceasefire talks", "gulf", 0), ("Brent futures fall after Trump announces Russia-Ukraine Christmas ceasefire", "war", -1),
+                    ("Ceasefire ends two years of fighting in Ukraine", "war", -1), ("Solaris wins contract for 20 electric buses for Gdynia", "electric", 0), ("Syria’s Energy Comeback Threatens Russia’s Middle Eastern Ambitions", "gulf", 0), ("US-China truce fails to ease trade-war risks for stocks: Chip, rare-earth shares whipsaw", "magnets", 0)):
         assert Y(t).get(k) == w, (t, k, Y(t))
-    for t in ("Vedanta Aluminium announces share buyback at 23% premium", "Jio, Bharti Airtel look attractive at current valuations; 10% tariff hike likely: Axis Capital", "Stocks to Watch for December 23: Vedanta Aluminium, NSE, BSE", "House Q sees crude at $80", "AI stock frenzy puts Asia neck and neck with Americas for Wall Street’s hedge-fund riches", "Dr Reddy’s CEO Erez Israeli resigns, to step down on March 31, 2027", "Helios MF's Dinshaw Irani bullish on new-age companies", "Japan Stock Foreign Inflows Set for 13-Year High in 2026", "A Ukrainian soldier prays for peace on Christmas", "India to host World Travel & Tourism Council Global Summit in 2027 after 22 years", "Four IPOs list today: Carlsberg India jumps 20%"):
+    for t in ("Top 20 CNG Cars Nov 2026 – Ertiga, Brezza, Nexon, Aura", "North Korea’s leader attends opening of ski resort with daughter in tow", "Railways Bill proposes ₹3,000 on-the-spot fine for linen theft", "17 dead in Ecuador after El Nino-linked floods and landslides", "Vedanta Aluminium announces share buyback at 23% premium", "Jio, Bharti Airtel look attractive at current valuations; 10% tariff hike likely: Axis Capital", "Stocks to Watch for December 23: Vedanta Aluminium, NSE, BSE", "House Q sees crude at $80", "AI stock frenzy puts Asia neck and neck with Americas for Wall Street’s hedge-fund riches", "Dr Reddy’s CEO Erez Israeli resigns, to step down on March 31, 2027", "Helios MF's Dinshaw Irani bullish on new-age companies", "Japan Stock Foreign Inflows Set for 13-Year High in 2026", "A Ukrainian soldier prays for peace on Christmas", "India to host World Travel & Tourism Council Global Summit in 2027 after 22 years", "Four IPOs list today: Carlsberg India jumps 20%"):
         assert not A(t), (t, A(t))
     assert "rates" not in A("Europe’s major central banks poised to follow the Fed with year-end rate hikes") and "rates" in A("RBI minutes show governor Malhotra made strongest case for sharper rate hike")
+    assert "inflation" not in A("Core inflation accelerated to a three-year high, Fed’s preferred measure shows") and "inflation" in A("Retail inflation in India rises to 4.9% in November")
     assert touching("Two-wheeler exports hit a record")[0] == ["Two and three wheelers"] and "Cars and SUVs" not in touching("Cargo at major ports rises")[0]
     assert {x[2] for x in SUBJECTS} == set(GROUPS) and all(not x[4] or x[4] in {g["id"] for g in D.read()} for x in SUBJECTS)
     if con is None:

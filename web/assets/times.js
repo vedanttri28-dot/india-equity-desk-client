@@ -127,13 +127,14 @@ VIEW.times = {
 };
 /* ---------- blind spots ---------- */
 const TONE = {[-1]: ["Costing you", "bad"], 0: ["Worth knowing", ""], 1: ["Working for you", "good"]};
+const better = c => `<div class="mrb"><h3>How to do better</h3><p>${esc(c.better)}</p></div>`;
 VIEW.mirror = {
   load: o => ask("f_mirror", {f: o.f}),
   html(d, o) {
     if (!d.found) return `${asked(d, o)}${empty(esc(d.why || d.error || "This fund has too few monthly files to say anything about how it trades."))}`; const bad = d.cards.filter(c => c.tone < 0), good = d.cards.filter(c => c.tone > 0);
     return `${asked(d, o)}<p class="lead2">We read ${d.n + 1} monthly files, ${esc(d.span)}, and followed ${d.trades} trades ${esc(d.who)} chose to make. These are the patterns in them. ${bad.length} of ${d.cards.length} look like they cost money, ${good.length} ${good.length === 1 ? "is a strength" : "are strengths"}.</p>
     <ol class="mrl">${d.cards.map((c, i) => `<li><button type="button" class="link" data-act="go" data-k="${c.id}">${esc(c.h)}</button></li>`).join("")}</ol>
-    ${d.cards.map(c => `<article class="mrc" id="mr-${c.id}"><p class="itags">${tg(TONE[c.tone][0], TONE[c.tone][1])}</p><h2>${esc(c.h)}</h2><div class="${c.chart ? "i2" : ""}"><div><p class="lead2">${esc(c.say)}</p><ul class="ibl">${c.points.filter(Boolean).map(p => `<li>${esc(p)}</li>`).join("")}</ul>${c.replay ? `<p>${esc(c.replay)}</p>` : ""}<div class="mrb"><h3>How to do better</h3><p>${esc(c.better)}</p></div></div>${c.chart ? `<div>${pic(c.chart)}</div>` : ""}</div>${tbl(c.table)}${c.src ? srcs(c.src) : ""}<details class="chow"><summary>How this was worked out</summary><p>${esc(c.how)}</p></details></article>`).join("")}
+    ${d.cards.map(c => `<article class="mrc" id="mr-${c.id}"><p class="itags">${tg(TONE[c.tone][0], TONE[c.tone][1])}</p><h2>${esc(c.h)}</h2><div class="${c.chart ? "i2" : ""}"><div><p class="lead2">${esc(c.say)}</p><ul class="ibl">${c.points.filter(Boolean).map(p => `<li>${esc(p)}</li>`).join("")}</ul>${c.replay ? `<p>${esc(c.replay)}</p>` : ""}${c.chart ? "" : better(c)}</div>${c.chart ? `<div>${pic(c.chart)}${better(c)}</div>` : ""}</div>${tbl(c.table)}${c.src ? srcs(c.src) : ""}<details class="chow"><summary>How this was worked out</summary><p>${esc(c.how)}</p></details></article>`).join("")}
     <p class="mut">These come from month-end files, so trades opened and closed inside a month are invisible. The counts are small and luck plays a part: treat each one as a question to ask yourself, not a verdict.</p>${srcs(d.src)}`;
   },
   run: el => pics(el),

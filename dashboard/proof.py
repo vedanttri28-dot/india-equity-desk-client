@@ -28,6 +28,7 @@ import pm as P
 import reading as RD
 import rivals as R
 import said as SD
+import sales
 import statements as S
 import today as T
 
@@ -204,6 +205,8 @@ def growth(con, i, A):
                 pts.append(f"Of every ₹100 these companies sold, ₹{sh[-1]:.1f} was its own, " + ("the same as a year before." if abs(share) < .15 else f"against ₹{sh[ks.index(back(z))]:.1f} a year before. That shift is worth about {inr(worth)} crore of sales a quarter."))
             charts.append({"t": "lines", "h": f"Its share of all sales by listed {words(s)}, %", "x": [T.month(k) for k in ks], "s": [{"n": a["name"], "v": [round(x, 2) for x in sh]}], "u": "%"})
         charts.append({"t": "rank", "h": f"Sales growth, quarter to {T.month(z)} against a year before, %", "rows": [[n, round(x, 1), 0, j] for n, x, j in pick([[a["name"], g, i], *each], i, 13)], "me": a["name"], "u": "%"})
+    sold = sales.company(con, i)
+    pts += [s for s, _, _ in sold]                                             # what customers registered, which comes out months before the accounts
     old = [me(k) for k in q[-8:] if back(k) in a["q"]]
     old = [x for x in old if x is not None]
     if len(old) >= 4:
@@ -214,7 +217,7 @@ def growth(con, i, A):
         L = cagr(a["y"][back(ys[-1], 5)]["sales"], a["y"][ys[-1]]["sales"], 5)
         if L is not None:
             pts.append(f"Over the five years to {T.month(ys[-1])} its sales {updown(L, 'grew', 'shrank')} {pct(L)} a year." + (" That count starts from the Covid year, which flatters it." if ys[-1] == "2026-03" else ""))
-    return {"id": "growth", "six": "business", "q": "Is it winning business from its competitors?", "v": v, "line": line, "points": pts, "charts": charts, "src": src(a, [["Which companies count as competitors", "NSE's industry labels", "https://www.nseindia.com/products-services/industry-classification", "filed"]]),
+    return {"id": "growth", "six": "business", "q": "Is it winning business from its competitors?", "v": v, "line": line, "points": pts, "charts": charts, "src": src(a, [["Which companies count as competitors", "NSE's industry labels", "https://www.nseindia.com/products-services/industry-classification", "filed"], *([["Vehicles sold to customers", f"FADA, the dealers' body, release of {sold[0][2]}", sold[0][1], "outside"]] if sold else [])]),
             "how": f"Growth compares one quarter with the same quarter a year before, so seasons cancel out. The group is every listed company with the same industry label whose accounts we hold ({len(G)}). Group accounts include overseas arms and side businesses, so a share of the group's sales is not a share of vehicles sold. It speaks for the company when it beats the middle competitor by 3 points or more, against it when it trails by 3."}
 
 

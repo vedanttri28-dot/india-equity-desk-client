@@ -25,7 +25,7 @@ import why as W
 
 HERE = Path(__file__).resolve().parent
 NAMES = {"f_day", "f_ideas", "f_note", "f_rivals", "f_drivers", "f_driver", "f_chart", "f_what", "f_reading", "f_read", "f_sources", "f_news", "f_names", "f_market", "f_scan", "f_macro"}
-MORE = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener", "f_bonds"}      # answered by more.py
+MORE = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener", "f_bonds", "f_list", "f_sites", "f_sales"}      # answered by more.py
 NAMES |= MORE
 LEAD = ["costs-turned", "ev-capacity", "indigo-fuel", "maruti-fire", "quick-commerce", "tyres", "tractors", "tankers", "ports-shift", "trucks", "magnets", "rules-slip"]
 
@@ -275,6 +275,8 @@ def _sources(con, key):
     bv = spanof(con, "SELECT min(published_at), max(published_at), count(*) FROM broker_view")
     v = R.versus(con, key)
     months = f"{T.day(v['months'][0] + '-28')[3:]} to {T.day(v['months'][-1] + '-28')[3:]}"
+    import sales
+    vs = sorted(sales.load()["rows"]) or ["2026-11"]
     calls = len({(q["sym"], q.get("doc")) for n in N.read() + D.read() for q in n["proof"] if "page" in q})
     files = [[x["name"], x["house"], len(x["months"]), T.day(max(x["months"]) + "-28")[3:] if x["months"] else "returns only", ", ".join(T.day(m + "-28")[3:] for m in x["carried"]) or "none"] for x in v["funds"]]
     return {"found": True, "files": files, "data": [
@@ -293,6 +295,8 @@ def _sources(con, key):
         ["Broker targets", "Read from public headlines. Their estimates, on their assumptions, not ours", f"{day(bv[0])} to {day(bv[1])}", f"{bv[2]:,} headlines", "Daily", None, "outside"],
         ["Analyst averages", "Yahoo Finance consensus. Estimates by brokers, not facts", "From 15 Dec 2026; one copy a day", "NIFTY 500 companies", "Daily", "https://finance.yahoo.com", "outside"],
         ["Oil, metals, currencies", "Yahoo Finance front-month futures; European Central Bank fixing for the rupee", "From 2000 to 2007, by series", "11 series", "Daily", "https://finance.yahoo.com", "outside"],
+        ["Vehicles sold to customers, by maker", "FADA, the dealers' body, monthly releases counted from registrations", f"{T.month(vs[0])} to {T.month(vs[-1])}, each beside the same month a year before", "Cars, two-wheelers, trucks, three-wheelers, tractors", "Early each month", "https://www.fada.in/press-release-list.php", "outside"],
+        ["India's bond yields and policy rates", "Reserve Bank of India, Weekly Statistical Supplement and front page; the days between are worked out from the NSE's 10-year bond index", "2012 to now", "The 10-year yield since 2012; other lengths since Dec 2026", "Weekly from the RBI, daily from the NSE", "https://www.rbi.org.in/Scripts/WSSViewDetail.aspx?TYPE=Section&PARAM1=4", "filed"],
         ["World tension index", "Caldara and Iacoviello, Geopolitical Risk Index", "Jan 1985 to 14 Dec 2026", "Daily", "When published, about ten days late", "https://www.matteoiacoviello.com/gpr.htm", "outside"],
         ["Rules, rates and rain", "Reserve Bank, GST Council, China's commerce ministry and India's weather office, their own releases", "2019 to 2026", "One link beside each date", "When released", None, "filed"]],
         "metrics": [

@@ -85,11 +85,14 @@ window.ownPart = get => ({
   openHouse(k, tab = "fund") { if (!this.dks) return this.loadDesks().then(ok => ok && this.openHouse(k, tab)); this.setHouse(k); this.to(tab); },
   openFund(k, a) { if (!this.dks) return this.loadDesks().then(ok => ok && this.openFund(k, a)); this.setDesk(k); this.to("fund", a); },
   get skillcat() { return [...new Set((this.pg.skill?.rows || []).map(r => r.category))].sort(); },
-  get skrows() { const s = this.skw.trim().toLowerCase(); return (this.pg.skill?.rows || []).filter(r => (!this.mineOnly || !this.cat || this.cat.keys.includes(r.key)) && (!this.skc || r.category === this.skc) && (!s || `${r.name} ${r.who} ${r.house}`.toLowerCase().includes(s))); },
+  skn: "3",
+  skall() { return (this.pg.skill?.rows || []).filter(r => r.at[this.skn]).map(r => ({...r, y: r.at[this.skn][0], spot: r.at[this.skn][1]})).sort((a, b) => b.y - a.y); },
+  get sktime() { const S = this.pg.skill; return S ? `${this.skn === "1" ? "one year" : this.skn === "3" ? "three years" : "five years"}, ${S.span[this.skn].join(" to ")}` : ""; },
+  get skrows() { const s = this.skw.trim().toLowerCase(); return this.skall().filter(r => (!this.mineOnly || !this.cat || this.cat.keys.includes(r.key)) && (!this.skc || r.category === this.skc) && (!s || `${r.name} ${r.who} ${r.house}`.toLowerCase().includes(s))); },
   get skquad() {
     const S = this.pg.skill; if (!S) return null; const on = new Set(this.skrows.map(r => r.key)), mine = this.dkperson ? this.dkperson.funds : [this.dk?.key];
-    return {rows: S.rows.filter(r => on.has(r.key) || !(this.mineOnly && this.cat) && mine.includes(r.key)).map(r => ({x: r.x, y: r.y, n: r.name.replace(/ Fund$/, ""), k: r.key, me: mine.includes(r.key), t: `${r.name}, ${r.who || r.house}. ${r.x}% different, ${this.s1(r.y)} points a year against its benchmark over ${r.years} ${r.years > 1 ? "years" : "year"}`})),
-      sx: S.split, sy: 0, x: "How different from the benchmark, % of the money", y: "Points a year ahead", corner: ["Quiet winners", "Stars", "Passive and lagging", "Stubborn"], label: "Active funds by how different they are and how far ahead of their benchmark. The table beside it has the same figures.", go: k => this.openFund(k)};
+    return {rows: this.skall().filter(r => on.has(r.key) || !(this.mineOnly && this.cat) && mine.includes(r.key)).map(r => ({x: r.x, y: r.y, n: r.name.replace(/ Fund$/, ""), k: r.key, me: mine.includes(r.key), t: `${r.name}, ${r.who || r.house}. ${r.x}% different, ${this.s1(r.y)} points a year against its benchmark over the past ${this.sktime}`})),
+      sx: S.split, sy: 0, x: `How different its ${S.month} portfolio is from the benchmark, % of the money`, y: `Points a year ahead, past ${this.skn === "1" ? "year" : this.skn + " years"}`, corner: ["Quiet winners", "Stars", "Passive and lagging", "Stubborn"], label: "Active funds by how different they are and how far ahead of their benchmark. The table beside it has the same figures.", go: k => this.openFund(k)};
   },
   whoGo(x) { this.to("houses", "who", x); },
   get whorows() { const s = this.whoq.trim().toLowerCase(), l = (this.pg.who?.rows || []).filter(r => (!this.mineOnly || !this.cat || this.cat.keys.includes(r.key)) && (!this.wside || (this.wside === "over" ? r.a > .05 : this.wside === "under" ? r.a < -.05 && r.w > 0 : !r.w)) && (!s || `${r.name} ${r.house} ${r.who}`.toLowerCase().includes(s))); return this.so.who ? this.sorted("who", l) : l; },
