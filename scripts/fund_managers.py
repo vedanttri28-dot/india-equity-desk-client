@@ -37,6 +37,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 RAW = ROOT / "data" / "raw" / "fund_managers_source"
 DB = ROOT / "data" / "research.db"
 SRC = Path(r"fund_house_files")
+AUTO = Path(r"fund_house_updates")        # the copy its own daily updater works in (19:00): new months are parsed there first
+SHARES = re.compile(r"^data/([a-z0-9]+)/ratings_shares\.csv\.gz$")       # share counts as printed in the houses' public sheets; no rating is in it, whatever its name says
 IST = timezone(timedelta(hours=5, minutes=30))
 NEVER = re.compile(r"contact|pl_coverage|pl_rating|pl_public|research_notes|ratings|call_?s?_?log|valuation_data|equity_report|secrets|\.streamlit|\.env", re.I)
 NAMES = {"icici": "ICICI Prudential Life (ULIP funds)", "sbi": "SBI Life (ULIP funds)", "invesco": "Invesco Mutual Fund"}   # houses whose files carry no name
@@ -83,16 +85,14 @@ _private = {}
 def private(src):
     """Houses the source keeps off GitHub (its .gitignore names them): portfolio and advisory accounts, not public monthly disclosures. Never read here."""
     if src not in _private:
-        g = src / ".gitignore"
-        g = g if g.exists() else SRC / ".gitignore"
-        _private[src] = set(re.findall(r"(?m)^/([a-z0-9]+)_data\.csv\s*$", g.read_text(encoding="utf-8", errors="replace"))) if g.exists() else set()
+        _private[src] = {h for g in (src / ".gitignore", SRC / ".gitignore", AUTO / ".gitignore") if g.exists() for h in re.findall(r"(?m)^/([a-z0-9]+)_data\.csv\s*$", g.read_text(encoding="utf-8", errors="replace"))}
     return _private[src]
 
 
 def public(rel, src=SRC):
     """May this file of the source folder be read? rel uses forward slashes."""
     m = re.match(r"(?:data/)?([a-z0-9]+)(?:_(?:data|hybrid)\.csv$|/)", rel)
-    return not NEVER.search(rel) and not (m and m.group(1) in private(src))
+    return (not NEVER.search(rel) or bool(SHARES.match(rel))) and not (m and m.group(1) in private(src))
 
 
 def snapshot(src=SRC, day=None):

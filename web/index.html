@@ -228,6 +228,9 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
 <link rel="stylesheet" href="assets/insight.css">
 <link rel="stylesheet" href="assets/india.css">
 <link rel="stylesheet" href="assets/case.css">
+<link rel="stylesheet" href="assets/quant.css">
+<link rel="stylesheet" href="assets/ranks.css">
+<link rel="stylesheet" href="assets/guide.css">
 <link rel="stylesheet" href="assets/phone.css" media="(max-width:620px)">
 </head>
 <body x-data="app" x-effect="tint(hmSec)" :data-sec="hmSec" :class="[hue && 'wash', !rail && 'slim']" :style="hue ? `--house:${hue[0]}` : ''" @hashchange.window="route()" @keydown.window="keys($event)">
@@ -266,6 +269,8 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
 <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="trash" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="guide" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 10.5h7"/><path d="M8.5 14h4"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
 <symbol id="right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
 <symbol id="up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
@@ -315,7 +320,7 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
   </p>
   </div>
   <div class="hsb" role="group" aria-label="Pages you have been to"><button type="button" class="ib bk" @click="hist(-1)" :disabled="trl.i < 1" aria-label="Back" data-tip="Back"><svg class="i" aria-hidden="true"><use href="#right"/></svg></button><button type="button" class="ib" @click="hist(1)" :disabled="trl.i >= trl.a.length - 1" aria-label="Forward" data-tip="Forward"><svg class="i" aria-hidden="true"><use href="#right"/></svg></button></div>
-  <button class="find" @click="openAsk()" aria-label="Search companies, funds, pages and filings"><svg class="i" aria-hidden="true"><use href="#search"/></svg><span class="w">Type a word, a company or a market</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+  <button class="find" @click="openAsk()" aria-label="Search companies, funds, pages and filings"><svg class="i" aria-hidden="true"><use href="#search"/></svg><span class="w">Type a word, a company or a market</span><kbd aria-hidden="true">Ctrl K</kbd></button><button type="button" class="ib gdb" @click="gdOpen(!gdOn)" :aria-expanded="gdOn" aria-controls="gd" data-tip="Type what you want to do"><svg class="i" aria-hidden="true"><use href="#guide"/></svg>Chatbot</button>
   <div class="tools"><details class="vm" @click.outside="$el.open = false" @keydown.escape="$el.open = false"><summary aria-label="View settings" data-tip="View settings"><svg class="i" aria-hidden="true"><use href="#gear"/></svg></summary><div>
   <button class="ib" @click="setTheme()" :aria-label="theme === 'light' ? 'Use the dark theme' : 'Use the light theme'"><svg class="i" aria-hidden="true"><use :href="theme === 'light' ? '#moon' : '#sun'"/></svg>Dark theme<em x-text="theme === 'light' ? 'Off' : 'On'"></em></button>
   <button class="ib" @click="setCross()" :aria-pressed="cross" aria-label="Crosshair on charts"><svg class="i" aria-hidden="true"><use href="#cross"/></svg>Crosshair on charts<em x-text="cross ? 'On' : 'Off'"></em></button>
@@ -341,7 +346,7 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
 <template x-if="tab === 'home'"><section class="page hom" aria-label="Page 1">
   <div x-ins="insO('page1', [arg, sub])"></div>
   <div x-show="!arg">
-  <div class="hq hq2"><h2 id="hq1">What do you want to do today?</h2></div>
+  <div class="hq hq2"><h2 id="hq1">What do you want to do today?</h2><button type="button" class="hqc" x-show="!gdOn" @click="gdOpen()"><svg class="i" aria-hidden="true"><use href="#guide"/></svg>Type it to the chatbot</button></div>
   <div class="jts" role="tablist" aria-label="Jobs" @keydown="hmKeys($event)"><template x-for="t in hmTiles" :key="t.k"><button class="jt" role="tab" :id="'jt-' + t.k" :data-c="t.k" :aria-selected="hmJob === t.k" :tabindex="hmJob === t.k ? 0 : -1" aria-controls="jbx" @click="hmSet(t.k)"><svg class="i" aria-hidden="true"><use :href="'#' + t.icon"/></svg><b x-text="t.name"></b><span x-text="t.now"></span></button></template></div>
   <div class="jbx" id="jbx" role="tabpanel" :aria-labelledby="'jt-' + hmJob">
     <p class="warnline" x-show="pe.fund && ['fund', 'deal'].includes(hmJob)"><span x-text="pe.fund"></span></p>
@@ -387,9 +392,11 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
 </div></template></div>
 
 <div class="page" x-cloak x-show="tab === 'hedging'"><template x-if="tab === 'hedging'"><div>
-  <header class="hh" :style="hero1"><div class="h1r"><h1 x-text="arg === 'cover' ? 'Protecting the fund: what it would have saved and cost' : 'Hedge model: the shares it likes and the shares it would avoid'"></h1><p class="hsub" x-text="arg === 'cover' ? 'What each way saved in falling quarters, what it cost in rising ones, and what SEBI allows.' : 'Our own model reads the Nifty 500 every week. Every name it has put down stays here, with the reason, the result so far and what the mutual funds are doing in it.'"></p></div><div class="htb" role="group" aria-label="View"><button :aria-pressed="arg !== 'cover'" @click="to('hedging')">The model's list</button><button :aria-pressed="arg === 'cover'" @click="to('hedging', 'cover')">Protecting the fund with futures or cash</button></div></header><div class="gapb"></div>
+  <header class="hh" :style="hero1"><div class="h1r"><h1 x-text="arg === 'cover' ? 'Protecting the fund: what it would have saved and cost' : 'Hedge model: the shares it likes and the shares it would avoid'"></h1><p class="hsub" x-text="arg === 'cover' ? 'What each way saved in falling quarters, what it cost in rising ones, and what SEBI allows.' : 'Our own model reads the Nifty 500 every week. Every name it has put down stays here, with the reason, the result so far and what the mutual funds are doing in it.'"></p></div><div class="htb" role="group" aria-label="View"><button :aria-pressed="!['cover', 'team', 'edge'].includes(arg)" @click="to('hedging')">The model's list</button><button :aria-pressed="arg === 'team'" @click="to('hedging', 'team')">The committee</button><button :aria-pressed="arg === 'edge'" @click="to('hedging', 'edge')">Is there an edge?</button><button :aria-pressed="arg === 'cover'" @click="to('hedging', 'cover')">Protecting the fund with futures or cash</button></div></header><div class="gapb"></div>
   <template x-if="arg === 'cover'"><div x-ins="{...insO('hedging', [arg]), k: dk?.key || '', p: dk?.key === 'me' ? bp : up ? fp.p : ''}"></div></template>
-  <template x-if="arg !== 'cover'"><div x-ins="insO('hedge', [arg])"></div></template>
+  <template x-if="arg === 'team'"><div x-ins="insO('team', [sub])"></div></template>
+  <template x-if="arg === 'edge'"><div x-ins="insO('edge', [sub])"></div></template>
+  <template x-if="!['cover', 'team', 'edge'].includes(arg)"><div x-ins="insO('hedge', [arg])"></div></template>
 </div></template></div>
 
 <div class="page" x-cloak x-show="tab === 'moved'"><template x-if="tab === 'moved'"><div>
@@ -420,6 +427,35 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
 <div class="page" x-cloak x-show="tab === 'sales'"><template x-if="tab === 'sales'"><div>
   <header class="hh" :style="hero1"><div class="h1r"><h1>Vehicle sales</h1><p class="hsub">Which makers are taking market share from which, and how much of them you own beside your rivals.</p></div></header><div class="gapb"></div>
   <div x-ins="insO('sales')"></div>
+</div></template></div>
+
+<div class="page" x-cloak x-show="tab === 'assume'"><template x-if="tab === 'assume'"><div>
+  <header class="hh" :style="hero1"><div class="h1r"><h1 x-text="arg ? 'What if sales of ' + (nameOf(arg) || 'this company') + ' go up or down?' : 'What if sales go up or down?'"></h1><p class="hsub">Raise or cut sales, prices and costs by any per cent. See the profit, the share price and the effect on your fund at once.</p></div><p x-show="arg"><button class="link" @click="to('assume')">All companies</button> <button class="link" @click="to('file', arg)">Its company page</button></p></header>
+  <div x-ins="insO(arg ? 'assume' : 'assumes', arg ? [arg] : [])"></div>
+</div></template></div>
+<div class="page" x-cloak x-show="tab === 'quant'"><template x-if="tab === 'quant'"><div>
+  <header class="hh" :style="hero1"><h1>Quant: the whole category measured</h1><p class="hsub">What the accounts say about each company, set against how its share has behaved and what it does to your fund.</p></header><div class="gapb"></div>
+  <div x-ins="insO('quants', [])"></div>
+</div></template></div>
+
+<div class="page" x-cloak x-show="tab === 'ranks'"><template x-if="tab === 'ranks'"><div>
+  <header class="hh" :style="hero1"><h1>Rankings and NAV</h1><p class="hsub">Your place among funds of your kind over ten spans, the newest NAV of each, and what the ride was like.</p></header><div class="gapb"></div>
+  <div x-ins="insO('ranks', [])"></div>
+</div></template></div>
+
+<div class="page" x-cloak x-show="tab === 'ipo'"><template x-if="tab === 'ipo'"><div>
+  <header class="hh" :style="hero1"><h1>New listings</h1><p class="hsub">Every share sale that is open, coming or just listed: price, demand, grey market premium, and where the money really goes.</p></header><div class="gapb"></div>
+  <div x-ins="insO('ipo', [arg])"></div>
+</div></template></div>
+
+<div class="page" x-cloak x-show="tab === 'calls'"><template x-if="tab === 'calls'"><div>
+  <header class="hh" :style="hero1"><h1>Earnings calls: how sure did management sound?</h1><p class="hsub">Each chief is compared with their own earlier calls: how much they hedged, whether they answered with a number, and what they would not say.</p></header><div class="gapb"></div>
+  <div x-ins="insO('calls', [arg])"></div>
+</div></template></div>
+
+<div class="page" x-cloak x-show="tab === 'checks'"><template x-if="tab === 'checks'"><div>
+  <header class="hh" :style="hero1"><h1>Where the numbers don't add up</h1><p class="hsub">Places in the filed accounts where one figure does not fit another. Each is a question to ask the company, not proof that anything is wrong.</p></header><div class="gapb"></div>
+  <div x-ins="insO('checks', [arg])"></div>
 </div></template></div>
 
 <div class="page" x-cloak x-show="tab === 'sites'"><template x-if="tab === 'sites'"><div>
@@ -1181,11 +1217,13 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
     <template x-if="pg.fund?.rows"><div><p class="mh" x-text="'Largest in ' + dk.name"></p><p class="sug"><template x-for="r in [...pg.fund.rows].filter(r => r.isin && r.w).sort((a, b) => b.w - a.w).slice(0, 24)" :key="r.isin"><button class="chip" @click="to('file', r.isin)" x-text="r.symbol + ' ' + p1(r.w)"></button></template></p></div></template></div></template>
   <template x-if="arg"><div>
     <header class="hh" :style="hero1"><p class="hk" x-text="[pg.tech ? pg.tech.sector : '', mine1 ? (mine1.w ? dk.name + ' holds ' + p2(all1(mine1)) + (mine1.n ? ', ' + shn(mine1.n) : '') : 'Not in ' + dk.name) + (mine1.b ? ', benchmark ' + p2(mine1.b) : '') : ''].filter(Boolean).join('. ')"></p><div class="hrw"><div><h1 x-text="pg.tech?.name || pg.bro?.name || pg.fac?.name || nameOf(arg) || 'Stock file'"></h1><p class="hpl"><span x-text="symOf(arg) || pg.tech?.symbol"></span><span x-show="pg.tech" x-text="pg.tech ? '₹' + inr(pg.tech.price) + ' on ' + pg.tech.on : ''"></span></p></div>
-      <div class="fha"><button class="act" @click="setTr({isin: arg, side: 'buy'})">Check a buy</button><button class="act" @click="setTr({isin: arg, side: 'sell'})">Check a sale</button><button class="act" @click="setVs(vs.a && vs.a !== arg ? {b: arg} : {a: arg}); to('trade', 'versus')">Compare</button><button class="act" @click="go('stock', arg)">Full record</button><span class="pk nar" x-data="picker('stocks', function(id) { this.fileGo(id) })"><input type="search" class="mini" x-model="w" @input="shown = true; i = 0" @focus="shown = true" @blur.debounce.150ms="shown = false" @keydown="key($event)" placeholder="Another company" aria-label="Open another company" role="combobox" :aria-expanded="shown && hits.length > 0" :aria-controls="uid"><ul x-show="shown && hits.length" :id="uid" role="listbox"><template x-for="(h, n) in hits" :key="h.id"><li role="option" :aria-selected="n === i" @mousedown.prevent="take(h)"><b x-text="h.t"></b><span x-text="h.s"></span></li></template></ul></span></div></div>
-      <div class="htb" role="group" aria-label="View"><template x-for="k in [['why', 'What happened'], ['proof', 'The proof'], ['chart', 'Chart'], ['numbers', 'Business'], ['books', 'Statements'], ['factors', 'What moves it'], ['owners', 'Shareholders and brokers'], ['papers', 'Calls and reports'], ['screener', 'Screener and sites']]" :key="k[0]"><button :aria-pressed="fv === k[0]" @click="to('file', arg, k[0] === 'why' ? '' : k[0])" x-text="k[1]"></button></template></div></header>
+      <div class="fha"><button class="act hot" x-show="fv !== 'assume'" @click="to('file', arg, 'assume')">What if sales move?</button><button class="act" @click="setTr({isin: arg, side: 'buy'})">Check a buy</button><button class="act" @click="setTr({isin: arg, side: 'sell'})">Check a sale</button><button class="act" @click="setVs(vs.a && vs.a !== arg ? {b: arg} : {a: arg}); to('trade', 'versus')">Compare</button><button class="act" @click="go('stock', arg)">Full record</button><span class="pk nar" x-data="picker('stocks', function(id) { this.fileGo(id) })"><input type="search" class="mini" x-model="w" @input="shown = true; i = 0" @focus="shown = true" @blur.debounce.150ms="shown = false" @keydown="key($event)" placeholder="Another company" aria-label="Open another company" role="combobox" :aria-expanded="shown && hits.length > 0" :aria-controls="uid"><ul x-show="shown && hits.length" :id="uid" role="listbox"><template x-for="(h, n) in hits" :key="h.id"><li role="option" :aria-selected="n === i" @mousedown.prevent="take(h)"><b x-text="h.t"></b><span x-text="h.s"></span></li></template></ul></span></div></div>
+      <div class="htb" role="group" aria-label="View"><template x-for="k in [['why', 'What happened'], ['proof', 'The proof'], ['assume', 'What if sales move'], ['quant', 'Quant'], ['chart', 'Chart'], ['numbers', 'Business'], ['books', 'Statements'], ['factors', 'What moves it'], ['owners', 'Shareholders and brokers'], ['papers', 'Calls and reports'], ['screener', 'Screener and sites']]" :key="k[0]"><button :aria-pressed="fv === k[0]" @click="to('file', arg, k[0] === 'why' ? '' : k[0])" x-text="k[1]"></button></template></div></header>
 
     <template x-if="fv === 'why'"><div style="margin-top:18px" x-ins="insO('why', [arg])"></div></template>
     <template x-if="fv === 'proof'"><div style="margin-top:18px" x-ins="insO('proof', [arg])"></div></template>
+    <template x-if="fv === 'quant'"><div style="margin-top:18px" x-ins="insO('quant', [arg])"></div></template>
+    <template x-if="fv === 'assume'"><div style="margin-top:18px" x-ins="insO('assume', [arg])"></div></template>
     <template x-if="fv === 'screener'"><div style="margin-top:18px" x-ins="insO('shelf', [arg])"></div></template>
     <template x-if="fv === 'chart'"><div style="margin-top:18px" x-ins="insO('chart', [arg])"></div></template>
     <template x-if="fv === 'numbers'"><div id="at-numbers"><p class="warnline" x-show="pe.num"><span x-text="pe.num"></span> <button class="link" @click="again('num')" x-show="agl(pe.num)" x-text="agl(pe.num)"></button></p><template x-if="!pg.num && !pe.num"><div class="sk" style="height:520px"></div></template><template x-if="pg.num"><div class="board" data-board="numbers">
@@ -1226,7 +1264,7 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
             <template x-if="pg.books.ahead.brokers.length"><div><h3>Each broker's target, and what it assumes</h3><div class="scroll"><table class="t d"><thead><tr><th>Broker</th><th class="num">Target</th><th class="num">From today</th><th class="num" data-tip="The target divided by the average estimate of next year's profit a share. Our arithmetic; the broker may use its own profit figure.">Price for ₹1 of profit</th></tr></thead><tbody><template x-for="b in pg.books.ahead.brokers" :key="b.broker"><tr><td><a :href="b.url" target="_blank" rel="noopener noreferrer" x-text="b.broker"></a><span class="s2" x-text="b.on + ', ' + b.source"></span></td><td class="num es" x-text="'₹' + inr(b.target)"></td><td class="num" :class="cls(b.gap)" x-text="s1(b.gap) + '%'"></td><td class="num" x-text="b.pe == null ? '–' : '₹' + b.pe"></td></tr></template></tbody></table></div></div></template></div></template>
           <p x-show="!pg.books.ahead?.rows?.length">No broker estimates are published for this company.</p>
           <p class="src ownv" x-show="pg.books.ahead?.own" x-text="pg.books.ahead?.own ? 'Our own estimate: today\'s price only makes sense if cash profit grows about ' + pg.books.ahead.own.g + '% a year for ten years. That assumes a buyer who wants 12% a year, 5% growth after that, and a start from the three-year average cash profit' + (pg.books.ahead.own.base ? ' of ₹' + inr(pg.books.ahead.own.base) + ' crore.' : '.') : ''"></p></div></section>
-        <section class="pan" data-p="look" data-t="Change the assumptions yourself" data-i="n_trade" data-w="5" data-h="12"><div class="pb"><template x-if="wif"><div class="wif"><p class="hint tln">Starts from the brokers' averages. Move a slider and see what the share would be worth on your numbers.</p>
+        <section class="pan" data-p="look" data-t="Change the assumptions yourself" data-i="n_trade" data-w="5" data-h="12"><div class="pb"><template x-if="wif"><div class="wif"><p class="hint tln">Starts from the brokers' averages. Move a slider and see what the share would be worth on your numbers. <a :href="'#/file/' + arg + '/assume'">Open the full version</a></p>
             <template x-for="k in wif.keys" :key="k.k"><label><span x-text="k.name"></span><output x-text="k.say(wi[k.k])"></output><input type="range" :min="k.lo" :max="k.hi" :step="k.step" :value="wi[k.k]" @input="wi = {...wi, [k.k]: +$event.target.value}"><small x-text="k.was"></small></label></template>
             <p class="bigv"><b x-text="'₹' + inr(wif.value)"></b> <span x-text="'a share in ' + wif.when + ', ' + s1(wif.gap) + '% from today, or ' + s1(wif.pa) + '% a year before tax.'"></span></p>
             <p class="src">Your assumptions, our arithmetic: sales, times the share kept as profit, divided by today's number of shares, times the price paid for ₹1 of profit. It shows what your numbers would mean and does not predict the price. Dividends are left out.</p><button class="act" @click="wi = {...wif.start}">Back to the brokers' averages</button></div></template><p x-show="!wif">This needs sales and profit estimates, which nobody publishes for this company.</p></div></section></div>
@@ -1649,6 +1687,23 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
   </div>
 </dialog>
 
+<!-- THE GUIDE: type what you want to do -->
+<aside class="gd" id="gd" x-cloak x-show="gdOn" aria-label="Chatbot" @keydown.escape="gdOpen(false)">
+  <header><h2>Chatbot</h2><button type="button" class="link" x-show="gdLog.length" @click="gdNew()">Start again</button><button type="button" class="ib" @click="gdOpen(false)" aria-label="Close the chatbot"><svg class="i" aria-hidden="true"><use href="#x"/></svg></button></header>
+  <div class="gdl" role="log" aria-live="polite">
+    <template x-if="!gdLog.length"><div class="gd0"><h3>What do you want to do?</h3><p>Ask in your own words. You get a short answer from the figures on this site and the page that shows it.</p></div></template>
+    <template x-for="(m, n) in gdLog" :key="n"><div :class="m.q ? 'gdq' : 'gda'"><template x-if="m.q"><span x-text="m.q"></span></template><template x-if="!m.q"><div>
+      <p class="mut" x-show="m.fixed" x-text="'Read as: ' + m.fixed"></p><template x-for="s in m.say" :key="s"><p x-text="s"></p></template>
+      <div class="gdg" x-show="m.go?.length || m.pick || m.fund || m.search"><template x-if="m.fund"><button type="button" class="gd1" @click="gdFund(m.fund)"><span x-text="'Switch to ' + m.fund[1]"></span><svg class="i" aria-hidden="true"><use href="#right"/></svg></button></template><template x-for="f in m.alt || []" :key="f[0]"><button type="button" @click="gdFund(f)"><span x-text="f[1]"></span><svg class="i" aria-hidden="true"><use href="#right"/></svg></button></template>
+        <template x-for="p in m.pick || []" :key="p[0]"><button type="button" @click="gdPick(p, m.rest)"><span x-text="p[1]"></span><svg class="i" aria-hidden="true"><use href="#right"/></svg></button></template>
+        <template x-if="m.search"><button type="button" class="gd1" @click="gdFind(m.search)"><span x-text="'Search every document for “' + m.search + '”'"></span><svg class="i" aria-hidden="true"><use href="#right"/></svg></button></template>
+        <template x-for="(g, k) in m.go || []" :key="g[0]"><button type="button" :class="!k && !m.search && 'gd1'" @click="gdGo(g[0], m.put)"><span x-text="g[1]"></span><svg class="i" aria-hidden="true"><use href="#right"/></svg></button></template></div></div></template></div></template>
+    <div class="gdw" x-show="gdBusy" role="status" aria-label="Looking it up"><i></i><i></i><i></i></div>
+  </div>
+  <div class="gdt" x-show="!gdBusy"><template x-for="t in gdTry" :key="t"><button type="button" @click="gdAsk(t)" x-text="t"></button></template></div>
+  <form class="gdf" @submit.prevent="gdAsk()"><input id="gdq" type="text" x-model="gdQ" maxlength="240" autocomplete="off" placeholder="Why did Bosch fall?" aria-label="What do you want to do?"><button :disabled="!gdQ.trim() || gdBusy" aria-label="Ask"><svg class="i" aria-hidden="true"><use href="#send"/></svg></button></form>
+  <small class="mut">Fixed rules, not a language model. What you type is not kept.</small>
+</aside>
 <dialog id="ask" aria-label="Search" @keydown="palKey($event)" @click="$event.target.id === 'ask' && $event.target.close()">
   <form class="q" @submit.prevent="askGo()">
     <input type="search" x-model="q" @input.debounce.450ms="library()" placeholder="Any word, company, market, fund or page" aria-label="Any word, company, market, fund or page" autocomplete="off" autofocus>
@@ -1683,6 +1738,13 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--info);outline-o
 <script src="assets/case.js"></script>
 <script src="assets/times.js"></script>
 <script src="assets/ahead.js"></script>
+<script src="assets/quant.js"></script>
+<script src="assets/desks.js"></script>
+<script src="assets/assume.js"></script>
+<script src="assets/reveal.js"></script>
+<script src="assets/ipo.js"></script>
+<script src="assets/ranks.js"></script>
+<script src="assets/guide.js"></script>
 <script src="assets/app.js"></script>
 <script defer src="vendor/alpine-3.14.9.min.js"></script>
 </body>

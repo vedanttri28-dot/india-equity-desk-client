@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "2")                              # numpy and scipy each set memory aside for every core: 2.2 GB for this program instead of 0.7 (26 Dec 2026)
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "research.db"
 OUT = ROOT / "outputs"
@@ -519,7 +520,8 @@ def waiting(confirm=None, queue=None, now=None):
 PLAIN = front.NAMES | markets.NAMES | OWN | {"sync", "desks", "fund", "ship", "next", "trade", "versus", "outcome", "tech", "factors", "ffactors", "fgrid", "brokers", "supply", "boats", "tape", "fundstock", "boat", "xray", "combine", "portfolio", "alerts", "brief", "manager", "ideas", "crowd", "compliance", "starter", "saved", "smart", "overlap", "map", "candor", "longterm", "page", "names", "ask", "stock", "sector", "graduation", "drivers", "driver", "sectors", "flow", "method", "blockers"}
 HOSTS = re.compile(r"(127\.0\.0\.1|localhost|\[::1\]|[a-z0-9-]+\.[a-z0-9-]+\.ts\.net)(:\d+)?$", re.I)      # this PC, and its private Tailscale name
 ASSETS = {"app.js": "text/javascript", "keep.js": "text/javascript", "deep.js": "text/javascript", "deep.css": "text/css", "desk.js": "text/javascript", "desk.css": "text/css", "term.js": "text/javascript", "supply.js": "text/javascript", "pm.js": "text/javascript", "update.js": "text/javascript", "own.js": "text/javascript", "home.js": "text/javascript", "books.js": "text/javascript", "pm.css": "text/css", "term.css": "text/css", "calm.css": "text/css", "phone.css": "text/css",
-          "insight.css": "text/css", "insight.js": "text/javascript", "india.js": "text/javascript", "india.css": "text/css", "case.css": "text/css", "case.js": "text/javascript", "times.js": "text/javascript", "ahead.js": "text/javascript"}
+          "insight.css": "text/css", "insight.js": "text/javascript", "india.js": "text/javascript", "india.css": "text/css", "case.css": "text/css", "case.js": "text/javascript", "times.js": "text/javascript", "ahead.js": "text/javascript",
+          "quant.js": "text/javascript", "quant.css": "text/css", "desks.js": "text/javascript", "assume.js": "text/javascript", "reveal.js": "text/javascript", "ipo.js": "text/javascript", "ranks.js": "text/javascript", "ranks.css": "text/css", "guide.css": "text/css", "guide.js": "text/javascript"}
 FONTS = ("fraunces", "plus-jakarta-sans", "ibm-plex-mono-400", "ibm-plex-mono-500", "ibm-plex-sans", "overpass", "overpass-mono")
 VENDOR = {"alpine-3.14.9.min.js": "text/javascript", "app.webmanifest": "application/manifest+json", **{f"icon-{s}.png": "image/png" for s in (180, 192, 512)}, **{f"{n}-{s}.woff2": "font/woff2" for n in FONTS for s in ("latin", "latin-ext")}}   # nothing else is served from disk
 
@@ -735,7 +737,7 @@ def warm_loop():
 
 
 # ---------- answers kept for a moment ----------
-HOT, HOTL, AGE = {}, threading.Lock(), {"page": 30, "pulse": 20, "alerts": 60, "fnews": 60, "sync": 0, "f_day": 60, "f_news": 60, "f_macro": 60}      # seconds an answer counts as new; others 120
+HOT, HOTL, AGE = {}, threading.Lock(), {"page": 30, "pulse": 20, "alerts": 60, "fnews": 60, "sync": 0, "f_guide": 0, "f_day": 60, "f_news": 60, "f_macro": 60}      # seconds an answer counts as new; others 120
 LIVE = {"board", "chart", "find", "wire", "talk", "lookup", "comove", "world", "heat"}                        # markets.py keeps its own
 
 

@@ -25,7 +25,7 @@ import why as W
 
 HERE = Path(__file__).resolve().parent
 NAMES = {"f_day", "f_ideas", "f_note", "f_rivals", "f_drivers", "f_driver", "f_chart", "f_what", "f_reading", "f_read", "f_sources", "f_news", "f_names", "f_market", "f_scan", "f_macro"}
-MORE = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener", "f_bonds", "f_list", "f_sites", "f_sales"}      # answered by more.py
+MORE = set(re.findall(r'"(f_\w+)"', re.search(r"^NAMES = .*", (HERE / "more.py").read_text(encoding="utf-8"), re.M)[0]))      # answered by more.py, which holds the list: a new page there leaves this file, and so the desk's prepared figures, alone
 NAMES |= MORE
 LEAD = ["costs-turned", "ev-capacity", "indigo-fuel", "maruti-fire", "quick-commerce", "tyres", "tractors", "tankers", "ports-shift", "trucks", "magnets", "rules-slip"]
 

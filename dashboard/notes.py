@@ -66,7 +66,10 @@ def ids(con):
 
 def person(i, con):
     f = B.facts(con).get(i) or {}
-    return BY_ISIN.get(i) or CALL.get(f.get("symbol")) or re.sub(r"\b([A-Z])\.([a-z])\.([a-z])\b", lambda m: "".join(m.groups()).upper(), re.sub(r"\b(Beml|Itc|Dlm|Tci|Ktm|Rk|Vst|Mrf|Vrl|Lg|Bls|Cie|Zf|Jk|Jsw|Gmr|Hal|Ksb|Tvs)\b", lambda m: m.group(0).upper(), B.nice(f.get("name") or "").replace("UNO Minda", "Uno Minda")))
+    if i in BY_ISIN or f.get("symbol") in CALL:
+        return BY_ISIN.get(i) or CALL[f["symbol"]]
+    n = re.sub(r"\b([A-Z])\.([a-z])\.([a-z])\b", lambda m: "".join(m.groups()).upper(), re.sub(r"\b(Beml|Itc|Dlm|Tci|Ktm|Rk|Vst|Mrf|Vrl|Lg|Bls|Cie|Zf|Jk|Jsw|Gmr|Hal|Ksb|Tvs)\b", lambda m: m.group(0).upper(), B.nice(f.get("name") or "").replace("UNO Minda", "Uno Minda")))
+    return re.sub(r"\b(?!Dr\b|Mr\b|St\b|Lt\b|Ltd\b|Pvt\b)[B-DF-HJ-NP-TV-XZ][b-df-hj-np-tv-xz]{1,4}\b", lambda m: m[0].upper(), n)      # a short word without a vowel is a set of initials: NTPC, DLF, SRF
 
 
 def all(con, key):

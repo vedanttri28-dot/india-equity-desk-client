@@ -10,12 +10,21 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import assume
 import boat as B
 import bonds
+import calls
+import checks
+import committee
+import edge
+import guide
+import ipo
 import lab
 import mirror
 import notes as N
 import proof as P
+import quant
+import ranks
 import reading as X
 import rivals as R
 import sales
@@ -28,7 +37,7 @@ from core import mechanical
 
 ROOT = Path(__file__).resolve().parents[1]
 OWN = N.mark(Path(__file__))
-NAMES = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener", "f_bonds", "f_list", "f_sites", "f_sales"}
+NAMES = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener", "f_bonds", "f_list", "f_sites", "f_sales", "f_quant", "f_edge", "f_team", "f_assume", "f_calls", "f_checks", "f_ipo", "f_ranks", "f_guide"}
 BOOK = ROOT / "data/screener.db"
 PARTS = [("analysis", "Pros, cons and growth"), ("peers", "Peers"), ("quarters", "Quarterly results"), ("profit-loss", "Profit and loss"), ("balance-sheet", "Balance sheet"), ("cash-flow", "Cash flow"), ("ratios", "Ratios"), ("shareholding", "Shareholding"), ("documents", "Documents"), ("chart", "Price chart")]
 
@@ -127,6 +136,21 @@ def route(con, name, key, one):
         return sites.page(con, i)
     if name == "f_list":
         return shortlist.page(con, key)
+    if name in ("f_assume", "f_calls", "f_checks"):
+        return {"f_assume": assume, "f_calls": calls, "f_checks": checks}[name].page(con, key, i if ok else None)
+    if name == "f_guide":
+        return guide.page(con, key, one("q") or "", one("c"), one("t"))
+    if name == "f_ipo":
+        a = one("a") or ""
+        return ipo.page(con, key, a if re.fullmatch(r"[A-Za-z0-9&-]{1,24}", a) else None)
+    if name == "f_ranks":
+        return ranks.page(con, key)
+    if name == "f_quant":
+        return quant.page(con, key, i if ok else None)
+    if name == "f_edge":
+        return edge.page(con, key)
+    if name == "f_team":
+        return committee.page(con, key, i if ok else None)
     if name == "f_next":
         return whatif.page(con, key)
     if name == "f_bonds":
@@ -143,6 +167,14 @@ def warm(con, key):
     whatif.page(con, key)
     bonds.felt(con, key)
     shortlist.page(con, key)
+    quant.warm(con, key)
+    committee.page(con, key)
+    edge.page(con, key)
+    assume.page(con, key)
+    calls.page(con, key)
+    checks.page(con, key)
+    ipo.page(con, key)
+    ranks.page(con, key)
 
 
 def _selftest(con=None):

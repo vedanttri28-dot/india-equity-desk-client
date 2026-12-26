@@ -56,7 +56,7 @@ document.addEventListener("alpine:init", () => Alpine.directive("candle", (el, {
   effect(() => ev(o => { el._o = o ? Alpine.raw(o) : null; was = ""; o ? requestAnimationFrame(go) : el.innerHTML = ""; })); cleanup(() => ro.disconnect());
 }));
 
-const INS = ["times", "mirror", "lab", "ahead", "hedging", "ideas", "houses", "money", "moved", "read", "gaps", "charts", "rivals", "drivers", "library", "sources"], DESK = ["home", "today", "fund", "next", "trade", "file", "screen", "stuck", "alerts", ...INS];      // pages that follow the fund chosen at the top
+const INS = ["times", "mirror", "lab", "ahead", "hedging", "ideas", "houses", "money", "moved", "read", "gaps", "charts", "rivals", "drivers", "library", "sources", "quant", "assume", "calls", "checks", "ipo", "ranks"], DESK = ["home", "today", "fund", "next", "trade", "file", "screen", "stuck", "alerts", ...INS];      // pages that follow the fund chosen at the top
 const UNDER = {stuck: "next"}, SAME = {time: "ship", moves: "risk", season: "ahead", news: "ahead", rules: ""}, PART = {peers: "numbers", results: "numbers", brokers: "owners"};      // old addresses still open the page that took them in
 /* ---------- the light that follows the cursor: moved with transforms only, asleep when the cursor rests ---------- */
 let on = false, due = 0, at = null, spots = [], found = -1e9;
@@ -239,7 +239,7 @@ window.pmPart = get => ({
   get jsum() { const r = this.journal.map(e => this.jout(e)?.net).filter(v => v != null); return r.length ? {n: r.length, ok: r.filter(v => v > 0).length, mid: [...r].sort((a, b) => a - b)[Math.floor(r.length / 2)]} : null; },
 
   // ---------- one file per share ----------
-  get fv() { const s = PART[this.sub] || this.sub; return ["proof", "screener", "chart", "numbers", "books", "owners", "factors", "papers"].includes(s) ? s : "why"; },
+  get fv() { const s = PART[this.sub] || this.sub; return ["proof", "quant", "assume", "screener", "chart", "numbers", "books", "owners", "factors", "papers"].includes(s) ? s : "why"; },
   fileGo(i, v) { this.to("file", i, v || (this.fv === "why" ? "" : this.fv)); },
   loadFile() {
     const isin = this.arg, v = this.fv; this.recentf = [isin, ...this.recentf.filter(x => x !== isin)].slice(0, 10); ls.set("files", this.recentf);

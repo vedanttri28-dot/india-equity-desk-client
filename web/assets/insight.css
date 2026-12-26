@@ -122,7 +122,7 @@ html[data-theme=dark]{--k1:#5B95E8;--k2:#D9743F;--k3:#2FA88F;--k4:#A66BD0;--k5:#
  
  .iplot{position:relative;outline-offset:3px;touch-action:pan-y;cursor:crosshair} .iplot svg{display:block;overflow:visible;font:12.5px var(--sans)} .iplot text{fill:var(--dim)} .iplot .nm1{fill:var(--ink);font-weight:550;font-size:13px} .iplot .pn1{fill:var(--soft);font-weight:550}
  .iplot .gl{stroke:var(--line);stroke-width:1;opacity:.65} .iplot .zl{stroke:var(--ink);stroke-width:1.2} .iplot .xl{stroke:var(--ink);stroke-width:1;opacity:.45} .iplot .bnd1{fill:var(--dim);opacity:.09}
- .iread{display:flex;flex-wrap:wrap;gap:2px 16px;min-height:46px;align-content:flex-end;font-size:14px;margin:6px 0 4px} .iread span{display:inline-flex;align-items:center;gap:6px} .iread i{width:10px;height:10px;border-radius:3px;flex:none}
+ .iread{display:flex;flex-wrap:wrap;gap:2px 16px;min-height:46px;align-content:flex-end;font-size:14px;margin:6px 0 4px} .iread span{display:inline-flex;align-items:center;gap:6px} .iread i{width:10px;height:10px;border-radius:3px;flex:none} td[style*="background"] .s2{color:inherit}
 }
 @media (max-width:1180px){.ins{.i2,.p1s{grid-template-columns:minmax(0,1fr)} .p1t{display:block} .p1p{grid-template-columns:minmax(0,1fr)} .p1p[data-show=shares]>:not([data-k=shares]),.p1p[data-show=goods]>:not([data-k=goods]),.p1p[data-show=index]>:not([data-k=index]){display:none}}}
 @media (max-width:860px){.ins{.ih,.iqs{grid-template-columns:minmax(0,1fr)}}}

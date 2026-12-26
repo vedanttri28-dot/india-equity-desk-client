@@ -1,0 +1,4 @@
+Copied unchanged from https://github.com/DipperPol/quant-formulas-trading
+commit 1c143fba0d5ceb7d5d14e23d6aaeaa6f0b4efb23 (10 Dec 2026), MIT licence (LICENSE).
+Read in full on 26 Dec 2026: numpy and scipy only, no network, no file access. Its 42 tests pass here.
+Used by dashboard/quant.py. Do not edit; a newer version is read again before it replaces this one.

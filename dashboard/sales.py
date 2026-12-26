@@ -11,6 +11,7 @@ import json
 import re
 import sqlite3
 import statistics as st
+from functools import lru_cache
 from pathlib import Path
 
 import notes as N
@@ -51,6 +52,11 @@ def load():
 
 
 def table():
+    return _table(FILE.stat().st_mtime_ns if FILE.exists() else 0)
+
+
+@lru_cache(maxsize=1)
+def _table(mark):
     """{kind: {maker: {isin, m: {month: [sold, a year before]}}}} and each month's totals."""
     out = {k: {} for k in KIND}
     for p, r in load()["rows"].items():

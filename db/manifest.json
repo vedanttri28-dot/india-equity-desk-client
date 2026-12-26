@@ -1,7 +1,7 @@
 {
- "built": "2026-12-26T12:26:11+05:30",
+ "built": "2026-12-26T19:33:35+05:30",
  "stamp": 1700000000,
- "code": "87a8f006d54c6bb9",
+ "code": "c0e9a03f3cb49143",
  "from": "https://github.com/vedanttri28-dot/india-equity-desk-client/releases/download/figures/",
  "rows": {
   "entity": 502,
@@ -15,19 +15,19 @@
   "universe_tier": 1004,
   "mechanical_event": 5118,
   "event": 13367,
-  "event_reaction": 63904,
+  "event_reaction": 63905,
   "concall": 75,
   "concall_text_metric": 0,
   "disclosure_gap": 1278,
   "audio_prosody_metric": 1040,
-  "news_item": 52896,
+  "news_item": 53109,
   "vendor_fundamentals_snapshot": 318376,
   "company_classification": 502,
   "sector_member": 445,
   "company_document": 34870,
   "index_daily": 213631,
-  "news_link": 3318,
-  "forward_prediction": 2145,
+  "news_link": 3347,
+  "forward_prediction": 2160,
   "market_snapshot": 24325,
   "text_metric": 27551,
   "text_flag": 620,
@@ -54,30 +54,30 @@
   "exploratory_log": 3,
   "exploratory_outcome": 3,
   "one_step_away": 6,
-  "fund_manager_holding": 692462,
-  "fund_benchmark_weight": 30113,
-  "fund_manager_performance": 10260,
-  "fund_manager_disclosure_log": 1606,
+  "fund_manager_holding": 858686,
+  "fund_benchmark_weight": 30264,
+  "fund_manager_performance": 12822,
+  "fund_manager_disclosure_log": 1868,
   "fund_scheme_month": 10763,
   "fund_position": 612468,
-  "fund_position_file": 1050,
+  "fund_position_file": 1051,
   "fund_nav": 41242,
   "amfi_cap_rank": 21054,
-  "fund_nav_scheme": 678,
   "scheme_official": 1632,
   "scheme_benchmark": 951,
   "index_weight": 125115,
-  "fund_manager_role": 2605,
+  "fund_manager_role": 3071,
   "broker_view": 738,
   "holder_trade": 10766,
   "fund_mandate": 788,
   "fund_hedge_q": 571,
   "fund_hedge_q_score": 0,
-  "valuation_snapshot": 501
+  "valuation_snapshot": 501,
+  "fund_nav_scheme": 678
  },
  "files": {
   "data/research.db": {
-   "bytes": 1009704960,
+   "bytes": 1088950272,
    "parts": [
     "data__research.db.00.xz",
     "data__research.db.01.xz",
@@ -100,7 +100,8 @@
     "data__research.db.18.xz",
     "data__research.db.19.xz",
     "data__research.db.20.xz",
-    "data__research.db.21.xz"
+    "data__research.db.21.xz",
+    "data__research.db.22.xz"
    ]
   },
   "data/ohlc.db": {
@@ -123,6 +124,12 @@
     "data__screener.db.00.xz"
    ]
   },
+  "data/nav.db": {
+   "bytes": 593920,
+   "parts": [
+    "data__nav.db.00.xz"
+   ]
+  },
   "data/statements.db": {
    "bytes": 11247616,
    "parts": [
@@ -142,7 +149,7 @@
    ]
   },
   "data/cache/boat.pkl": {
-   "bytes": 96357442,
+   "bytes": 118405236,
    "parts": [
     "data__cache__boat.pkl.00.xz",
     "data__cache__boat.pkl.01.xz",
@@ -150,7 +157,7 @@
    ]
   },
   "data/cache/desk.pkl": {
-   "bytes": 7715254,
+   "bytes": 9804126,
    "parts": [
     "data__cache__desk.pkl.00.xz"
    ]

@@ -45,6 +45,9 @@ rnd = lambda x, d=1: None if x is None else round(float(x), d)
 rs = lambda x: f"\u20b9{x:,.0f}" if x >= 100 else f"\u20b9{x:,.1f}"
 
 
+pn = lambda q: "net profit" if q.get("lender") else "operating profit"
+
+
 def quarter(con, i):
     """Newest quarter against the same quarter a year before: sales, operating profit, margin then and now."""
     s, o, on, _ = C.pages(con, i)
@@ -55,7 +58,7 @@ def quarter(con, i):
     a, z = C.year_before(qs[-1]), qs[-1]
     qs = qs if qs.index(z) - qs.index(a) == 4 else []                          # the last four add up to a year only when none is missing
     g = lambda k, p: (q.get(k) or {}).get(p)
-    k = "Operating Profit" if "Operating Profit" in q else "Financing Profit"
+    k = "Operating Profit" if "Operating Profit" in q else "Net Profit"          # a lender: Screener's "financing profit" leaves out other income and is often below zero, so it says nothing
     m = "OPM %" if "OPM %" in q else "Financing Margin %"
     top = "Sales" if "Sales" in q else "Revenue"
     return {"q": z, "sales": C.grow(g(top, a), g(top, z)), "op": C.grow(g(k, a), g(k, z)), "opv": g(k, z), "opw": g(k, a), "m0": g(m, a), "m1": g(m, z), "year": sum(x for x in (g(top, p) for p in qs[-4:]) if x) or None, "net": sum(x for x in (g("Net Profit", p) for p in qs[-4:]) if x) or None, "lender": k != "Operating Profit", "on": on}
@@ -67,11 +70,11 @@ def business(m, q):
     if q.get("sales") is not None:
         op, s = q.get("op"), q["sales"]
         x = f"Sales {'rose' if s >= 0 else 'fell'} {pc(s)} in the quarter to {q['q']}"
-        what = "profit before provisions" if q["lender"] else "operating profit"
+        what = pn(q)
         if op is not None:
             x += (f" and {what} {'rose' if op >= 0 else 'fell'} {pc(op)}" if (op >= 0) == (s >= 0) else f" but {what} {'rose' if op >= 0 else 'fell'} {pc(op)}") + (", so costs grew faster than sales" if s > 0 and op < s - 5 else ", so it kept more of each rupee" if s > 0 and op > s + 5 else "")
         elif (q.get("opv") or 0) < 0:
-            x += f", with an operating loss of \u20b9{-q['opv']:,.0f} crore"
+            x += f", with {'a net' if q['lender'] else 'an operating'} loss of \u20b9{-q['opv']:,.0f} crore"
         elif (q.get("opw") or 0) < 0 < (q.get("opv") or 0):
             x += ", and it moved from an operating loss to a profit"
         say.append(x + ".")
@@ -344,7 +347,7 @@ def ways(m, u, q, est):
             (ok3(fac, lambda v: v <= 1.1), "is no costlier than usual", f"costs {m.get('pe') or 0:.0f} times earnings against its usual {m.get('pe_usual') or 0:.0f}")]),
         ("Growth at a fair price", "Pays up for growth, within reason", [
             (ok3(g("eps5"), lambda v: v >= 15), f"has grown profit {g('eps5') or 0:.0f}% a year for five years", f"has grown profit only {g('eps5') or 0:.0f}% a year for five years" if (g("eps5") or 0) >= 0 else "has seen profit shrink over five years"),
-            (ok3(q.get("op"), lambda v: v >= 12), f"grew operating profit {q.get('op') or 0:.0f}% last quarter", f"{'grew operating profit only' if (q.get('op') or 0) >= 0 else 'saw operating profit fall'} {abs(q.get('op') or 0):.0f}% last quarter"),
+            (ok3(q.get("op"), lambda v: v >= 12), f"grew {pn(q)} {q.get('op') or 0:.0f}% last quarter", f"{f'grew {pn(q)} only' if (q.get('op') or 0) >= 0 else f'saw {pn(q)} fall'} {abs(q.get('op') or 0):.0f}% last quarter"),
             (ok3(q.get("sales"), lambda v: v >= 12), f"grew sales {q.get('sales') or 0:.0f}% last quarter", f"{'grew sales only' if (q.get('sales') or 0) >= 0 else 'saw sales fall'} {abs(q.get('sales') or 0):.0f}% last quarter"),
             (ok3(g("peg"), lambda v: v <= 1.5), f"has a P/E only {g('peg') or 0:.1f} times its growth rate", f"has a P/E {g('peg') or 0:.1f} times its growth rate"),
             (ok3(g("loss"), lambda v: v == 0), "has not lost money in ten years", f"lost money in {g('loss') or 0} of the last ten years")]),
@@ -446,7 +449,7 @@ def asks(a, m, q, u, events, drv, notes, name):
     if e:
         out.append([f"The share {'rose' if e['move'] > 0 else 'fell'} {pc(e['move'], 1)} on {e['on']} and nothing was published. What happened?", "NSE closing prices; no filing or headline found"])
     if op is not None and sl is not None and sl > 0 and op < sl - 5:
-        out.append([f"Sales grew {pc(sl)} but operating profit {'grew only ' + pc(op) if op >= 0 else 'fell ' + pc(op)} in the quarter to {q['q']}. Which cost rose, and how much of it can you pass on?", f"Quarterly results, {q['q']}"])
+        out.append([f"Sales grew {pc(sl)} but {pn(q)} {'grew only ' + pc(op) if op >= 0 else 'fell ' + pc(op)} in the quarter to {q['q']}. Which cost rose, and how much of it can you pass on?", f"Quarterly results, {q['q']}"])
     if q.get("m0") is not None and q.get("m1") is not None and not q.get("lender") and q["m1"] >= q["m0"] + 3:
         out.append([f"The margin went from {q['m0']:.0f}% to {q['m1']:.0f}% in a year. How much of that is cheaper material, and how much will stay?", f"Quarterly results, {q['q']}"])
     if m.get("cash") is not None and 0 < m["cash"] < 60 and not m.get("arm"):

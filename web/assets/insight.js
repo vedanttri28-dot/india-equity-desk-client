@@ -63,6 +63,7 @@ document.addEventListener("alpine:init", () => Alpine.directive("ins", (el, {exp
     const x = JSON.stringify([w ? Object.keys(w).length : 0, g?.gap ?? 0, al || 0]);
     if (k !== B.key) { B.key = k; B.x = x; B.load(); } else if (x !== B.x) { B.x = x; if (B.d) B.draw(); }
   }));
+  const re = () => B.d && !B.dead && B.draw(); addEventListener("insredraw", re); cleanup(() => removeEventListener("insredraw", re));      // the Guide has moved this page's sliders
   el.addEventListener("click", e => {
     const a = e.target.closest("[data-set]"); if (a) { put(a.dataset.set, a.dataset.v); if (VIEW[B.o.v].again?.test(a.dataset.set)) return B.load(); B.draw(); el.querySelector(`[data-set="${CSS.escape(a.dataset.set)}"][data-v="${CSS.escape(a.dataset.v)}"]`)?.focus({preventScroll: true}); return; }
     const b = e.target.closest("[data-act]"); if (b) b.dataset.act === "again" ? B.load() : VIEW[B.o.v].act?.[b.dataset.act]?.(b, B);
