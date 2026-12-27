@@ -149,7 +149,7 @@ def route(con, name, key, one):
         return guide.page(con, key, one("q") or "", one("c"), one("t"))
     if name == "f_ask":
         import desk
-        return brain.page(con, key, one("q") or "", one("c") or "", one("t") or "", span.ask(one)[0], one("h") or "", desk.parse(one("p")) if one("p") else None)
+        return brain.page(con, key, one("q") or "", one("c") or "", one("t") or "", span.ask(one)[0], one("h") or "", desk.parse(one("p")) if one("p") else None, one("w") or "")
     if name == "f_ipo":
         a = one("a") or ""
         return ipo.page(con, key, a if re.fullmatch(r"[A-Za-z0-9&-]{1,24}", a) else None)

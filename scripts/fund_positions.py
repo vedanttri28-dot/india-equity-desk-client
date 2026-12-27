@@ -120,7 +120,7 @@ def load(con):
                 mg = s.get("managers") or []
                 mg = " & ".join(x if isinstance(x, str) else str(x.get("name") or "") for x in mg) if isinstance(mg, list) else str(mg)
                 con.execute("INSERT OR REPLACE INTO fund_scheme_month VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                            (*key[:2], s.get("fund") or s["scheme"], f["period"], s.get("as_of"), j.get("house") or FM.NAMES.get(f["house"], f["house"]), s.get("classification"),
+                            (*key[:2], s.get("fund") or s["scheme"], f["period"], s.get("as_of"), FM.NAMES.get(f["house"]) or j.get("house") or f["house"], s.get("classification"),
                              s.get("aum_cr"), round(val, 2), round(listed, 3), len(L), mg, s.get("benchmark"), j.get("source_page") or s.get("holdings_url"), f["sha256"], ann, basis, "unverified"))
                 old = {i: (d, q, v, w) for d, i, q, v, w in con.execute(
                     "SELECT id, isin, quantity, value_cr, weight_pct FROM fund_position WHERE house = ? AND scheme = ? AND period = ? AND superseded_by IS NULL", key)}

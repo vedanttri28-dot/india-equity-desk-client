@@ -1,7 +1,7 @@
 {
- "built": "2026-12-27T05:34:14+05:30",
+ "built": "2026-12-27T12:13:53+05:30",
  "stamp": 1700000000,
- "code": "7e51550e9f4dc242",
+ "code": "7124ca82ea94a387",
  "from": "https://github.com/vedanttri28-dot/india-equity-desk-client/releases/download/figures/",
  "rows": {
   "entity": 502,
@@ -12,7 +12,7 @@
   "company_financials": 22958,
   "exposure_registry": 15,
   "exposure_estimate": 1022,
-  "universe_tier": 1004,
+  "universe_tier": 1506,
   "mechanical_event": 5118,
   "event": 13367,
   "event_reaction": 63905,
@@ -20,13 +20,13 @@
   "concall_text_metric": 0,
   "disclosure_gap": 1278,
   "audio_prosody_metric": 1040,
-  "news_item": 52964,
+  "news_item": 53820,
   "vendor_fundamentals_snapshot": 318376,
   "company_classification": 502,
   "sector_member": 445,
   "company_document": 34870,
   "index_daily": 213631,
-  "news_link": 3369,
+  "news_link": 3373,
   "forward_prediction": 2196,
   "market_snapshot": 24325,
   "text_metric": 27551,
@@ -54,14 +54,14 @@
   "exploratory_log": 3,
   "exploratory_outcome": 3,
   "one_step_away": 6,
-  "fund_manager_holding": 905469,
+  "fund_manager_holding": 906337,
   "fund_benchmark_weight": 30264,
-  "fund_manager_performance": 13517,
-  "fund_manager_disclosure_log": 1968,
-  "fund_scheme_month": 10763,
-  "fund_position": 612468,
-  "fund_position_file": 1051,
-  "fund_nav": 41242,
+  "fund_manager_performance": 13529,
+  "fund_manager_disclosure_log": 2062,
+  "fund_scheme_month": 12706,
+  "fund_position": 737760,
+  "fund_position_file": 1193,
+  "fund_nav": 45158,
   "amfi_cap_rank": 21054,
   "scheme_official": 1632,
   "scheme_benchmark": 951,
@@ -73,18 +73,18 @@
   "fund_hedge_q": 571,
   "fund_hedge_q_score": 0,
   "valuation_snapshot": 501,
-  "fund_nav_scheme": 678,
   "learner_week": 1,
   "council_week": 1,
   "council_vote": 501,
   "trade_idea": 37,
   "index_weight_official": 0,
-  "list_change": 162
+  "list_change": 162,
+  "fund_nav_scheme": 742
  },
  "part": 48000000,
  "files": {
   "data/research.db": {
-   "bytes": 1123045376,
+   "bytes": 1167122432,
    "parts": [
     "data__research.db.00.zst",
     "data__research.db.01.zst",
@@ -109,7 +109,8 @@
     "data__research.db.20.zst",
     "data__research.db.21.zst",
     "data__research.db.22.zst",
-    "data__research.db.23.zst"
+    "data__research.db.23.zst",
+    "data__research.db.24.zst"
    ]
   },
   "data/ohlc.db": {
@@ -128,7 +129,7 @@
    ]
   },
   "data/screener.db": {
-   "bytes": 3244032,
+   "bytes": 3252224,
    "parts": [
     "data__screener.db.00.zst"
    ]
@@ -140,10 +141,11 @@
    ]
   },
   "data/fund_history.db": {
-   "bytes": 55545856,
+   "bytes": 119771136,
    "parts": [
     "data__fund_history.db.00.zst",
-    "data__fund_history.db.01.zst"
+    "data__fund_history.db.01.zst",
+    "data__fund_history.db.02.zst"
    ]
   },
   "data/statements.db": {
@@ -153,7 +155,7 @@
    ]
   },
   "data/library.db": {
-   "bytes": 325484544,
+   "bytes": 326979584,
    "parts": [
     "data__library.db.00.zst",
     "data__library.db.01.zst",
@@ -165,72 +167,78 @@
    ]
   },
   "data/cache/boat.pkl": {
-   "bytes": 137980576,
+   "bytes": 206028790,
    "parts": [
     "data__cache__boat.pkl.00.zst",
     "data__cache__boat.pkl.01.zst",
-    "data__cache__boat.pkl.02.zst"
+    "data__cache__boat.pkl.02.zst",
+    "data__cache__boat.pkl.03.zst",
+    "data__cache__boat.pkl.04.zst"
    ]
   },
   "data/cache/desk.pkl": {
-   "bytes": 9811588,
+   "bytes": 9812229,
    "parts": [
     "data__cache__desk.pkl.00.zst"
    ]
   },
   "data/cache/front.json": {
-   "bytes": 1253916,
+   "bytes": 1507317,
    "parts": [
     "data__cache__front.json.00.zst"
    ]
   }
  },
  "sha": {
-  "data__research.db.00.zst": "8ccaece230cd1e820bc8a592dfda9969fa049e5e6a58f7c36cf9eaea930daef9",
+  "data__research.db.00.zst": "2c787275090c5577617ac05dfcb8ca8ce9b6f9782c7844184d4303626bf7eb30",
   "data__research.db.01.zst": "28d0e247a00a2a44ebca0aab98f0c135a3cb1241a0b6d18e47fb31012b59671d",
   "data__research.db.02.zst": "431c1f01bd56e6cbe4b4eb281ea47fca4e9b11b1d2ab7cf35d17b3e120e6b768",
-  "data__research.db.03.zst": "8902146e1afb378e1c74fb4eebe8372dcc3cfa6c09df62d0038feffbfda03ea4",
-  "data__research.db.04.zst": "3f43326922a2896c61aa59b2be46107a98602cd9b8b2c5ac616ecb7123383f5a",
-  "data__research.db.05.zst": "b665f5bc606b875d0169e027d889d139bda50ad6adb61d262c01596f2180e01d",
-  "data__research.db.06.zst": "73c768c5eb0bc3a1e8c449ee81316b44ee156db197809a39cd8dba2e446baca5",
-  "data__research.db.07.zst": "b3680882b4e9ee6a8549059ab06df118600b7ed3d09ae79ad8cca32be99c12a3",
-  "data__research.db.08.zst": "fe9f4ef5ed975224b2d6c416012ecd2c23cea35ff9cca94157c821a90c893c7d",
-  "data__research.db.09.zst": "bb763ddedbc98712f78cf2a87bdd262f743c5eccb651c210e29b86c6f0a5c569",
-  "data__research.db.10.zst": "b63767617094667da618e784c55b5f180383f56b01b7c2c5619a3781840e0d04",
-  "data__research.db.11.zst": "5c83fe5774c1ab4c8b959170b32e21b1d7bd66b0a8a2ab9adbf6e60dcc8c1575",
-  "data__research.db.12.zst": "9b97e7d3285911ca04ec33ad92605f0f4c6c26d0870cf0a65121db87ee678df0",
-  "data__research.db.13.zst": "b9f6a3234391d974eca2503f4942e799cc9b1684d89f2882c65184c64017db2d",
-  "data__research.db.14.zst": "71ddc155116bed890a7c7d0f3ecacf492a8144a82182593f4c1cad0a0c84f017",
-  "data__research.db.15.zst": "86fe8c81add33d1eeb7c45b6b02c5d1f21d12be4718b11823ed9955f3c26d1f4",
-  "data__research.db.16.zst": "2cec90ef2dcca29198d981c886e5a4e211ee680a449dd8d9464fc4d23cf7fb46",
-  "data__research.db.17.zst": "c08908233720c195da762dbdeca6d50c7cbf0d5b77f8b96f5b6cbbffacd9423b",
-  "data__research.db.18.zst": "036c53d53782293429ea8f22e0eeaa7c750d7920e15f74be4c25c58fcffb4360",
-  "data__research.db.19.zst": "95950767336c82fdc3cd55fa9036c0b27dccb268aed1f2ba179199436cf721a4",
-  "data__research.db.20.zst": "d39c454486638290d2dc46b04d2ed382b0b8933c548cee9c7c73d23e27527fd5",
-  "data__research.db.21.zst": "1deddb7ed858a04163ae348e72e8c143a34b875a319ac6bfed042fcc74bb746b",
-  "data__research.db.22.zst": "a517ff618bf28cadcace4e9d034ca47875c3858c84d6efeeeb7cb823ff8441e1",
-  "data__research.db.23.zst": "6082b32ee5047da5eb215243292ee46ccf48c48585c6a8de4f4337aa0735862a",
+  "data__research.db.03.zst": "a692fcb1f628e231563c634ce9375933f3a377e13a8fd290c77f526a9e582e3f",
+  "data__research.db.04.zst": "68428b16c58ea82f79b9874b934187c048673ab3d7a82538f05ad587ca1149ec",
+  "data__research.db.05.zst": "19b20ef35a9f3ec198c6447b8f71726aece36c5a5c7c8d9f15d94a69fb4785f5",
+  "data__research.db.06.zst": "7de175469213a502309a5e63156ec417eae482dbee605a134dc05b5b8bdae519",
+  "data__research.db.07.zst": "929acc8d1a8b77ef489fba2aa428a4f8e54fdb760bc466134574130e35d09ae8",
+  "data__research.db.08.zst": "bebe613214d461ab1e8fd25f3238c3e618795d5d28c53c1d07916487320b39d2",
+  "data__research.db.09.zst": "2b55083e5117afb7610bca8b22e513530a8a2ca4ea1ed1c2c99af41de673149e",
+  "data__research.db.10.zst": "8b05e03f87dc63955c06ec68008ed65dde497b9d6104ec298ca42760aece085a",
+  "data__research.db.11.zst": "97c8ca64af5fb1f8e24c32a20133d66477abf1a07b4cb26aaac4ab7536fcecfb",
+  "data__research.db.12.zst": "bd8ff75e0705a326e7bf4fec7843620ae826fb0243beaafca1a40b17d681835c",
+  "data__research.db.13.zst": "0683d98e0a95d347e350dd74d82786fa293eedeab2cb1c43995ad505cdd944c0",
+  "data__research.db.14.zst": "0a57a4a06a942ec397a849e6f80dc14112bf386714ad02e5cac623e65249cda7",
+  "data__research.db.15.zst": "48d5006dea53599abf3d584d7a1a6bde3873e442540537d69e002e89113acff3",
+  "data__research.db.16.zst": "cc79a8fa8f7d42f49a5781a01bd695d9305a3e770f4d77e58bc071ca91f295ce",
+  "data__research.db.17.zst": "c157b8d44df570b2f2c16b8abac89e5bdfeba4abf2358cf3bea464c0dae8a041",
+  "data__research.db.18.zst": "02836898d0e50fe3592e5ce2a08babf16e1a2a9be252cacb1750ed32118a7285",
+  "data__research.db.19.zst": "85900159e59af777ec5419c074a93e70e3e8999bd16bf17be71aaeb6f6efdbb3",
+  "data__research.db.20.zst": "94223a5f73f370751250b46f9d8d7513db2cccfb712b3574299865ebffb6f715",
+  "data__research.db.21.zst": "b77dc2cc7f8326252f2aa884392a258e5d3543a6a25fed9a6b13cbc6b11f5b79",
+  "data__research.db.22.zst": "7c59a5f44c358b739e36fca235b2a88ef5a58a7a57f6e09d849dc7789bff19e7",
+  "data__research.db.23.zst": "6207eee625b542dca556ef18174d7cf059b98c86123634cef1f416351c92313a",
+  "data__research.db.24.zst": "9c89c043d5902e9c1fdb395d9cbe784c2fb49ced7fa18f410d6f35ec7f02649f",
   "data__ohlc.db.00.zst": "eb5eeab1f1ec664ce7a1b5cf523cb41a50b31462989b7764dbe81ff972ddacb9",
   "data__ohlc.db.01.zst": "048e2c770c64d59f90572b6e95b256c802258270452772fdb31330c4ec9ebd72",
   "data__ohlc.db.02.zst": "84e9529e6e0776c038131ead8b26e5be98a6bdda112f50c1a1b078d133a2333b",
   "data__ohlc.db.03.zst": "87202e5eefa0af06f0ddda808f2900bb8f0ba69e573edde1a180b2ba1dcb3c72",
   "data__long.db.00.zst": "82573f0ef0e99b1e627caf6d77573491a392bfbca10ddf5f4c3d32ad7d3e2cb3",
-  "data__screener.db.00.zst": "fb6662dbd7042e8b3cfe9a42c9e48688989ac5835ebbabb99a05734d76fc087c",
+  "data__screener.db.00.zst": "9239498d42f5c08bce70183f98ad9d19d79988656105305e8907758c6f67d9e7",
   "data__nav.db.00.zst": "bc5f3c50355ab0e2276c5af43942f0544e89ec5b9171657408b97cde6992a837",
-  "data__fund_history.db.00.zst": "b0f9c361626a32d0e4df6777649b1841387d5c8c0b459b247014058fbc1cb81e",
-  "data__fund_history.db.01.zst": "7b16ee9f02ac23984adb62c238885f9f4b6d34b88661939751870fb8fa3033c8",
+  "data__fund_history.db.00.zst": "fc95aa77631e679847aed4a5603c36ebab5a0c5670d44f2015a2bb9d113f7f63",
+  "data__fund_history.db.01.zst": "2c59b952a12121bc54659e878623a1ec058e88420b22526e8fff9ddc255e958e",
+  "data__fund_history.db.02.zst": "5fc1dce0b0905abf4944178c8cca4c9ebe0fd3b24da8bdef489ec69f1d3e31b7",
   "data__statements.db.00.zst": "00118f12fd9e29889749cfa17e1948a50c0f2fc5943da9d44f64defcfe0105b7",
-  "data__library.db.00.zst": "654e71cc332237a8d550ed2cb9914a29764145194370e0b95b3c09fc602ded8d",
-  "data__library.db.01.zst": "1cb1b755249c2d2c02cee5ff16181abe718bdd8ad6d6a12eedb8cb0c84d6c5d2",
-  "data__library.db.02.zst": "dd0355f0bdcdfdbf48608f0fa7a07b11d9a107ecc2307e9d1277869322054c41",
-  "data__library.db.03.zst": "27c28a985c2ffe2bcfdad7ab86412cd3b31685154e41f3ce367d922d2932a103",
-  "data__library.db.04.zst": "2b19aeb09b9e5e85711bf67d51463d7e6a31b038c8a005deccbb7277ed71c6a2",
-  "data__library.db.05.zst": "c7ec95462720fcf243f024b9c0d091800a80be422a612a03eb3d3bdb71aaa65d",
-  "data__library.db.06.zst": "4234e5873af1e46c6f148d134823ba32414386e0325647c007a50e0742ca4777",
-  "data__cache__boat.pkl.00.zst": "d91947a6063970821e08e3bed5b7c40484fea5bf9fe09868b50a86fe1f04dcf9",
-  "data__cache__boat.pkl.01.zst": "543f253100535c1658060a10cf7c6c9499db634e78998c2d5f3733bc89569425",
-  "data__cache__boat.pkl.02.zst": "f7553176fd598f353a89848993f9cc53128419fc3be319914930920388ab4798",
-  "data__cache__desk.pkl.00.zst": "ed7e26f2e28ed7dd865039ef99445ff25b6c07f33a6bcf5fc3c6925f7e5deb34",
-  "data__cache__front.json.00.zst": "0785d62d35a600e54b27e7fb65d8dc513b2435493ecae70631d086c5de15fe84"
+  "data__library.db.00.zst": "431056e3a8c4ab588e679f171fb67b88fc09a28451a442571c996374897dee61",
+  "data__library.db.01.zst": "8a5bfae3444ec4716e97ddeaa5a3275e6f175a8b7c4d42ed52f51d296d580817",
+  "data__library.db.02.zst": "3c73bf74354b451a95f4d2f1fec3e4e84de14cbdf02b119daa80d500fa9bf87d",
+  "data__library.db.03.zst": "4307316cbfa6e8eb6ea91fcbca2ad187efddf681f36ec7a50e2bf78b988d45a6",
+  "data__library.db.04.zst": "86da4f13193c0234ce328a2fbf96da64592e9209480ccfaee2e56e5759656c6b",
+  "data__library.db.05.zst": "a8ba16bc5ccd84f783f24279f41196869de85e7649b20cdc3bec6168669cf756",
+  "data__library.db.06.zst": "7307be76f5d7c49316b791ca91f7c010130cb9427e79d668a2bb371cdf2f1962",
+  "data__cache__boat.pkl.00.zst": "493448a2e5aed398f89a982f4abdb86ba551f0d1f31ebcb671c6fec58abb981f",
+  "data__cache__boat.pkl.01.zst": "d26d49bea0418423af7d808b8a3721b63275e962032500a301208d74ae9f4f74",
+  "data__cache__boat.pkl.02.zst": "592090237b20a8f64d302a1f7441dc3057b164a4db6cb882d4bb62f8ddc33416",
+  "data__cache__boat.pkl.03.zst": "2bedb99125ef1cc6cd60e0a9366d577c0298208e14c504f9b30b0736bc6a896c",
+  "data__cache__boat.pkl.04.zst": "be116ec52a206b56586855ec97dc78d809c95701a0f40903b0eac048e3b00b58",
+  "data__cache__desk.pkl.00.zst": "47a2c42efcced7b8e8e06cc5abdc1bc2b6d95090aef1e5fbe300866cf63d1fa2",
+  "data__cache__front.json.00.zst": "8cda9c2db749862ca2b29af29dd70eefd9246bd38c9e721bc82a010738ddacc0"
  }
 }

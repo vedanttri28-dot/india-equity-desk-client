@@ -192,11 +192,9 @@ def get_json(url, key):
 
 
 def figures_key():
-    """Only for a private project: [figures] token in the app's Secrets, a GitHub key that can read this one repository."""
-    try:
-        return str(st.secrets["figures"]["token"]).strip() if "figures" in st.secrets else None
-    except (FileNotFoundError, KeyError, TypeError, st.errors.StreamlitSecretNotFoundError):
-        return None
+    """Only for a private project: a GitHub key from the app's Secrets that can read this one repository. [figures] token, or else the one key of [ledger], which may cover both."""
+    S = secret()
+    return S["figures"].get("token") or S["ledger"].get("token") or None
 
 
 def fetch(H, new, rels):
@@ -338,15 +336,16 @@ def pack(code, out, kind="application/json"):
     return {"s": code, "t": kind, "z": z, "b": base64.b64encode(gzip.compress(b, 4)).decode() if z else b.decode()}
 
 
-PARTS = ("ledger", "users", "codes", "writers", "admins", "gemini")
+PARTS = ("figures", "ledger", "users", "codes", "writers", "admins", "gemini")
 
 
 def mind(C):
-    """The Chatbot's AI key, from the app's Secrets. Only for people who signed in: on an open link anybody could spend the owner's money."""
+    """The Chatbot's AI key, from the app's Secrets. Only for people who signed in: on an open link anybody could spend the owner's money.
+    free = true in [gemini] says that the key has no billing behind it; then an open link may use it too."""
     b = sys.modules.get("brain")
     if b:
         g = secret()["gemini"]
-        b.WEB, b.KEY = True, (g.get("key") or None) if C else None
+        b.WEB, b.KEY = True, (g.get("key") or None) if C or g.get("free", "").lower() == "true" else None
         b.A_DAY = int(g["a_day"]) if str(g.get("a_day", "")).isdigit() else 300
 
 

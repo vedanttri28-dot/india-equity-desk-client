@@ -364,7 +364,7 @@ const spanOf = v => TS.cut(v.months);                    // the months chosen wi
 const SAYFILES = "from month-end portfolio files";
 const race = (v, ps) => v.funds.map((f, i) => { let a = 1, b = 1, on = false; const y = [0, ...ps.map(p => { const x = f.nav?.[p], m = v.bench.month[p]; if (x == null || m == null) return null; on = true; a *= 1 + x / 100; b *= 1 + m / 100; return 100 * (a / b - 1); })]; return {f, i, y, n: y.filter(x => x != null).length - 1, end: y.at(-1), own: 100 * (a - 1), bm: 100 * (b - 1), on}; }).filter(x => x.n > 0);
 const YOU = f => f.me ? `You (${f.name})` : f.name, fnd = (f, i) => `<span class="ifn" style="--c:${fc(i)}">${esc(YOU(f))}</span>`;
-const nameIn = async (v, f) => { if (!v.nm) { const n = await ask("f_names", {f}), m = new Map(n.rows.map(r => [r[2], r[1]])); v.nm = v.rows.map(r => m.get(r[3]) || r[1]); } return v; };
+const nameIn = async (v, f) => { if (!v.nm) { const n = await ask("f_names", {f}), m = new Map(n.rows.map(r => [r[2], r[1]])); v.nm = v.rows.map(r => (m.get(r[3]) || r[1]) + (r[3]?.slice(7, 9) === "04" ? " preference shares" : "")); } return v; };
 function rivalText(v, ps, R) {                         // the sentences a manager reads first
   const me = R.find(x => x.f.me), best = by(R.filter(x => !x.f.me && x.n === ps.length && x.f.files), x => -x.end)[0], out = [], nm = i => sh(v.rows[i][3], v.nm[i]); if (!me) return "";
   const t = total(v, me.f.key, ps), top = Object.entries(t.m).sort((a, b) => b[1] - a[1]), per = ps.length === 1 ? "Last month" : `Over ${ps.length} months to ${mon(ps.at(-1))}`, L = a => list(a.map(([i, x]) => `${nm(i)} (${sg(x / 100, 2)}%)`));

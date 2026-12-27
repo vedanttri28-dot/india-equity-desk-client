@@ -61,7 +61,7 @@ CODE = [Path(__file__).with_name(n + ".py") for n in ("boat", "pm", "tech", "fac
 
 def stamp(con):
     ixo = con.execute("SELECT max(announced_at) FROM index_weight_official").fetchone()[0] if con.execute("SELECT 1 FROM sqlite_master WHERE name = 'index_weight_official'").fetchone() else None
-    return (ixo, max(p.stat().st_mtime_ns for p in CODE if p.exists()), T.now().date().isoformat(), *con.execute("SELECT (SELECT max(id) FROM fund_position), (SELECT count(*) FROM fund_nav), (SELECT max(rowid) FROM price_daily), (SELECT max(id) FROM fund_manager_holding), (SELECT max(rowid) FROM valuation_snapshot), (SELECT max(date) FROM index_daily), (SELECT max(rowid) FROM event_reaction), (SELECT max(rowid) FROM company_financials), (SELECT max(computed_at) FROM selective_long_screen), (SELECT count(*) FROM exploratory_log)").fetchone(), *(old("SELECT at FROM made") or [(None,)])[0])
+    return (ixo, (old("SELECT at FROM made")[:1] or [(None,)])[0][0], max(p.stat().st_mtime_ns for p in CODE if p.exists()), T.now().date().isoformat(), *con.execute("SELECT (SELECT max(id) FROM fund_position), (SELECT count(*) FROM fund_nav), (SELECT max(rowid) FROM price_daily), (SELECT max(id) FROM fund_manager_holding), (SELECT max(rowid) FROM valuation_snapshot), (SELECT max(date) FROM index_daily), (SELECT max(rowid) FROM event_reaction), (SELECT max(rowid) FROM company_financials), (SELECT max(computed_at) FROM selective_long_screen), (SELECT count(*) FROM exploratory_log)").fetchone(), *(old("SELECT at FROM made") or [(None,)])[0])
 
 
 def fresh(con):

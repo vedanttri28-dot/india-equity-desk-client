@@ -41,7 +41,8 @@ AUTO = Path(r"fund_house_updates")        # the copy its own daily updater works
 SHARES = re.compile(r"^data/([a-z0-9]+)/ratings_shares\.csv\.gz$")       # share counts as printed in the houses' public sheets; no rating is in it, whatever its name says
 IST = timezone(timedelta(hours=5, minutes=30))
 NEVER = re.compile(r"contact|pl_coverage|pl_rating|pl_public|research_notes|ratings|call_?s?_?log|valuation_data|equity_report|secrets|\.streamlit|\.env", re.I)
-NAMES = {"icici": "ICICI Prudential Life (ULIP funds)", "sbi": "SBI Life (ULIP funds)", "invesco": "Invesco Mutual Fund"}   # houses whose files carry no name
+NAMES = {"icici": "ICICI Prudential Life (ULIP funds)", "sbi": "SBI Life (ULIP funds)", "invesco": "Invesco Mutual Fund",
+         "kotak": "Kotak Mahindra Mutual Fund", "jm": "JM Financial Mutual Fund", "edelweiss": "Edelweiss Mutual Fund", "navi": "Navi Mutual Fund", "trust": "Trust Mutual Fund"}   # houses whose files carry no name
 KIND = {"icici": "Life insurer (ULIP funds)", "sbi": "Life insurer (ULIP funds)", "icicipension": "Pension fund"}
 SEBI_RULE = "SEBI: mutual funds publish month-end portfolios within 10 days of month end (deadline, not the actual time)"
 DEFINITION = ("Each month, the scheme's largest overweight against its benchmark; Hit if that stock's return to the next portfolio date "
