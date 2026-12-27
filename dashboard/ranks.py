@@ -435,6 +435,9 @@ def _selftest(con=None):
     assert worst < .1 and wb < .15, (worst, wb)
     n = len(r["funds"])
     assert all(abs(f["risk"][w]["ret"] - f["ret"][w]) < .02 for f in r["funds"] for w in ("1y", "3y", "5y") if f["risk"][w])
+    for n_, e_ in ((0, ""), (36, ""), (1, ""), (0, "2024-02"), (12, "2024-02"), (120, "")):      # every span the slider can ask for, "All" among them
+        w = page(con, key, n_, e_)["win"]
+        assert w["a"] < w["z"] and date.fromisoformat(w["a"]) and w["ret"][key] is not None, (n_, e_, w)
     for s, z in r["why"].items():                                              # the shares must explain most of the gap between the two NAVs, or the list is not worth reading
         for k, x in z.items():
             assert x["lost"] and x["won"] and abs(x["sum"] - x["gap"]) < 1.5 + .5 * x["n"], (s, k, x["sum"], x["gap"], x["n"])

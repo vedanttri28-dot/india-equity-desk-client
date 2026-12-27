@@ -16,6 +16,7 @@ it their lists stay in their own browser, and the page says so. Users see and ch
 The older parts [codes] and [writers] still work: [codes] is the same as [users]; [writers] on its own lets people save while looking stays open.
 """
 import base64
+import ctypes
 import gc
 import gzip
 import hashlib
@@ -81,6 +82,8 @@ def bring(H, man):
     """Fetch, open, and only then let go of the old. From cold the first page does not wait for the big files it does not need."""
     try:
         cold = not H["open"].is_set()
+        if cold:                                                               # nobody is shown the old figures any more: let go of them before the new ones are fetched, not after (27 Dec 2026: 500 MB less at the worst moment)
+            shut(H)
         code = threading.Thread(target=lambda: (paths(), __import__("server")), daemon=True) if cold and "server" not in sys.modules else None
         if code:
             code.start()                                                       # numpy and the pages' code take seconds too: read them while the figures come in
@@ -120,6 +123,7 @@ def bring(H, man):
         print("figures not taken:", type(e).__name__, str(e)[:200], flush=True)
     finally:
         shutil.rmtree(HERE / "next", ignore_errors=True)
+        give_back()
         H["busy"] = False
 
 
@@ -133,7 +137,17 @@ def shut(H):
         if str(getattr(m, "__file__", None) or "").startswith((str(HERE / "dashboard"), str(HERE / "scripts"))):
             del sys.modules[k]
             m.__dict__.clear()                                                 # idle threads still point at the old code; without this every update kept 280 MB
+    gc.unfreeze()                                                              # boat.load froze them: a frozen object is never collected
     gc.collect()
+    give_back()
+
+
+def give_back():
+    """Linux keeps freed memory for the program itself. Handed back here, so that the new figures have room: on 27 Dec 2026 the app was stopped in the middle of an update for want of it."""
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):                                          # not Linux
+        pass
 
 
 def there(man, rel):
@@ -223,8 +237,8 @@ def fetch(H, new, rels):
             f.write(b)
         with H["lock"]:
             H["done"] += len(b)
-    with ThreadPoolExecutor(4) as four:                                        # never more than four parts in memory
-        list(four.map(one, jobs))
+    with ThreadPoolExecutor(2 if H.get("pool") else 4) as some:                # never more than four parts in memory, and two while the old figures are still open beside them
+        list(some.map(one, jobs))
 
 
 def place(new, rels):

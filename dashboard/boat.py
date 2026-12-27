@@ -5,6 +5,7 @@ value / share count matches our own closes. NAVs are AMFI's. Descriptive only: n
 """
 import gc
 import math
+import os
 import pickle
 import re
 import sqlite3
@@ -53,6 +54,7 @@ def back(p, n=1):
 STORE = {"now": {}, "stamp": None, "lock": threading.RLock()}
 BUILD = threading.local()                                  # set only in the thread that is building the next store
 FILE = E.ROOT / "data/cache/boat.pkl"
+RAW = {"hist"}                                             # plain copies of the portfolio files, one fund each: never kept on disk
 
 
 EXTRA = []                                                 # slow figures of the pages built on top of this one, worked out in the same quiet run
@@ -948,7 +950,8 @@ def load(con):
         return False
     gc.disable()                                           # collecting while five thousand tables are read in doubles the pause
     try:
-        at, m = pickle.loads(FILE.read_bytes())            # written by build() only
+        with FILE.open("rb") as f:                         # straight from the file, never the whole file in memory beside what comes out of it
+            at, m = pickle.load(f)                         # written by build() only
         if at[0] != now[0]:                                # made by other code: its tables may look different
             return False
         if STORE["stamp"] != at or ("warm",) not in STORE["now"]:
@@ -977,12 +980,27 @@ def build(con):
         except Exception:                                  # one page's figures must not cost the others theirs
             traceback.print_exc()
     m = STORE["now"]
+    for k in [k for k in m if k[0] in RAW]:                # read again in a moment when a page asks; 83 of 206 MB on 27 Dec 2026, when the clients' app ran out of memory
+        del m[k]
     m[("warm",)] = True
     STORE["stamp"] = now
     FILE.parent.mkdir(exist_ok=True)
-    tmp = FILE.with_suffix(".tmp")
-    tmp.write_bytes(pickle.dumps((now, m), protocol=5))
-    tmp.replace(FILE)
+    tmp = FILE.with_suffix(f".{os.getpid()}.tmp")          # its own name: two programs saving at once must not write into one file
+    with tmp.open("wb") as f:
+        pickle.dump((now, m), f, protocol=5)
+    settle(tmp, FILE)
+
+
+def settle(tmp, dst, tries=40):
+    """Put a finished file in place. Windows refuses while another program is reading the old one, so wait for it: a second or two."""
+    for k in range(tries):
+        try:
+            return tmp.replace(dst)
+        except PermissionError:
+            if k == tries - 1:
+                tmp.unlink(missing_ok=True)
+                raise
+            time.sleep(.5)
 
 
 def warm(con):

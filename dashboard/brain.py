@@ -48,7 +48,7 @@ def key():
     if KEY or os.environ.get("GEMINI_API_KEY"):
         return (KEY or os.environ["GEMINI_API_KEY"]).strip()
     try:
-        m = re.search(r"^\s*GEMINI_API_KEY\s*=\s*[\"']?([\w-]{20,200})", (ROOT / ".env").read_text(encoding="utf-8-sig"), re.M)
+        m = re.search(r"^\s*GEMINI_API_KEY\s*=\s*[\"']?([A-Za-z0-9_.-]{20,400})", (ROOT / ".env").read_text(encoding="utf-8-sig"), re.M)
         return m[1] if m else None
     except OSError:
         return None
@@ -416,12 +416,12 @@ def rest(model, code, body):
     elif code in (400, 401, 403, 404):
         OUT[model] = time.time() + 900
     else:
-        OUT[model] = time.time() + 20
+        OUT[model] = time.time() + 300
 
 
 def post(model, body, left):
     r = urllib.request.Request(URL.format(model), json.dumps(body, ensure_ascii=False, default=str).encode(), {"Content-Type": "application/json", "x-goog-api-key": key() or "", "User-Agent": "research-desk/1.0"})
-    with urllib.request.urlopen(r, timeout=max(3, min(40, left))) as f:
+    with urllib.request.urlopen(r, timeout=max(3, min(14, left))) as f:
         return json.loads(f.read())
 
 
@@ -431,7 +431,10 @@ def talk(contents, system, until, plain=False, own=False, tools=True):
             "generationConfig": {"maxOutputTokens": 6000, "thinkingConfig": {"thinkingLevel": "LOW"}}}
     if not tools:
         del body["tools"], body["toolConfig"]
-    why = None
+    why, k = None, hash(key())
+    if WHY.get("for", k) != k:                                                 # a new key was saved: what Google said to the old one no longer counts
+        OUT.clear(), WHY.clear()
+    WHY["for"] = k
     for m in MODELS:
         if OUT.get(m, 0) > time.time():
             why = why or WHY.get(m)
@@ -456,7 +459,7 @@ def talk(contents, system, until, plain=False, own=False, tools=True):
                 break
             except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as e:
                 print("brain:", m, type(e).__name__, file=sys.stderr)
-                OUT[m], why = time.time() + 20, "down"
+                OUT[m], why = time.time() + 300, "down"
                 WHY[m] = why
                 break
     raise Spent(why or "spent")
@@ -789,5 +792,30 @@ def _selftest(con=None):
     return big
 
 
+def check():
+    """One small real question to each model with the saved key. Says in plain words what Google answered; the key itself is never printed. True when at least one model answers."""
+    if not key():
+        print("No key is saved yet. Double-click set_ai_key.cmd and paste one.")
+        return False
+    good, bad = [], {}
+    for m in MODELS:
+        try:
+            r = post(m, {"contents": [{"role": "user", "parts": [{"text": "Reply with the single word: ready"}]}]}, 30)
+            t = "".join(p.get("text", "") for p in ((r.get("candidates") or [{}])[0].get("content") or {}).get("parts", [])).strip()
+            good.append(m) if t else bad.update({m: "gave an empty answer"})
+        except urllib.error.HTTPError as e:
+            t = e.read().decode("utf-8", "replace")
+            why = re.search(r'"message"\s*:\s*"([^"]{1,220})', t)
+            bad[m] = f"error {e.code}: {why[1] if why else 'no reason given'}".replace(key(), "(the key)")
+        except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as e:
+            bad[m] = f"not reached ({type(e).__name__})"
+    print(f"Google accepted the key. {len(good)} of {len(MODELS)} models answered: {', '.join(good)}." if good else "Google did not answer with this key, so the Chatbot keeps to the site's own rules.")
+    for m, w in bad.items():
+        print(f"  {m}: {w}")
+    return bool(good)
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["check"]:
+        sys.exit(0 if check() else 1)
     print("brain: ok", _selftest())

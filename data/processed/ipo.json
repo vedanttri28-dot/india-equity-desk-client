@@ -1,6 +1,6 @@
 {
-"mark": "7e93b47cc49a",
-"made": "2026-12-26T19:05:38",
+"mark": "3ad1d60b4742",
+"made": "2026-12-27T20:04:45",
 "issues": {
 "https://www.sebi.gov.in/filings/public-issues/dec-2026/appl-containers-limited-prospectus_106472.html": {
 "name": "APPL Containers Limited",
@@ -2305,7 +2305,7 @@ null,
 "https://www.sebi.gov.in/filings/public-issues/sep-2026/manika-plastech-limited-prospectus_104534.html": {
 "name": "Manika Plastech Limited",
 "on": "2026-09-17",
-"isin": null,
+"isin": "INE0KWF01020",
 "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789624812439.pdf",
 "pages": 504,
 "cover": {
@@ -2347,7 +2347,7 @@ null,
 "https://www.sebi.gov.in/filings/public-issues/sep-2026/lcc-projects-limited-prospectus_104530.html": {
 "name": "LCC Projects Limited",
 "on": "2026-09-17",
-"isin": null,
+"isin": "INE1FPN01026",
 "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789624386740.pdf",
 "pages": 486,
 "cover": {
@@ -3596,7 +3596,7 @@ null,
 "https://www.sebi.gov.in/filings/public-issues/aug-2026/mv-electrosystems-limited-prospectus_103331.html": {
 "name": "MV Electrosystems Limited​",
 "on": "2026-08-03",
-"isin": null,
+"isin": "INE0OWZ01020",
 "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785823205427.pdf",
 "pages": 512,
 "cover": {
@@ -4440,7 +4440,7 @@ null,
 "https://www.sebi.gov.in/filings/public-issues/may-2026/onemi-technology-solutions-limited-prospectus_102192.html": {
 "name": "OnEMI Technology Solutions Limited",
 "on": "2026-05-06",
-"isin": "INE12F80PREF",
+"isin": "INE12F801023",
 "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1781763357383.pdf",
 "pages": 464,
 "cover": {
@@ -7102,6 +7102,19 @@ null,
 "at": 153,
 "net": 469.71
 },
+"https://www.sebi.gov.in/filings/public-issues/jul-2025/shanti-gold-international-limited-prospectus_98142.html": {
+"name": "Shanti Gold International Limited",
+"on": "2025-07-29",
+"isin": "INE06ZD01017",
+"pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2025/1764762734098.pdf",
+"pages": 393,
+"cover": {
+"fresh": 360.11,
+"sale": 0,
+"total": 360.11
+},
+"price": null
+},
 "https://www.sebi.gov.in/filings/public-issues/jul-2025/anthem-biosciences-limited-prospectus_95393.html": {
 "name": "Anthem Biosciences Limited",
 "on": "2025-07-18",
@@ -7931,6 +7944,43 @@ null,
 ],
 "at": 175,
 "net": 128.17
+},
+"https://www.sebi.gov.in/filings/public-issues/jan-2025/quadrant-future-tek-limited-prospectus_90708.html": {
+"name": "Quadrant Future Tek Limited",
+"on": "2025-01-10",
+"isin": "INE0LRY01011",
+"pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2025/1736744050781.pdf",
+"pages": 515,
+"cover": {
+"fresh": 290.0,
+"sale": 0,
+"total": 290.0
+},
+"price": null,
+"uses": [
+[
+"Funding long-term working capital requirements of our Company (Specialty Cable Division)",
+149.72,
+"working"
+],
+[
+"Capital expenditure for development for Electronic Interlocking System",
+24.38,
+"build"
+],
+[
+"Prepayment or repayment of all or a portion of outstanding working capital term loan availed by our Company",
+23.62,
+"loans"
+],
+[
+"General Corporate Purpose",
+63.06,
+"open"
+]
+],
+"at": 125,
+"net": 260.78
 },
 "https://www.sebi.gov.in/filings/public-issues/dec-2024/unimech-aerospace-and-manufacturing-limited-prospectus_90272.html": {
 "name": "Unimech Aerospace and Manufacturing Limited",
@@ -8939,6 +8989,48 @@ null,
 "shown": 1.0,
 "price": null
 },
+"https://www.sebi.gov.in/filings/public-issues/sep-2024/western-carriers-india-limited-prospectus_86886.html": {
+"name": "Western Carriers (India) Limited",
+"on": "2024-09-23",
+"isin": "INE0CJF01024",
+"pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2024/1727066817456.pdf",
+"pages": 424,
+"cover": {
+"fresh": 400.0,
+"sale": 92.88,
+"total": 492.88
+},
+"sellers": [
+[
+"Rajendra Sethia",
+"promoter",
+92.88,
+5.0,
+5400000
+]
+],
+"shown": 1.0,
+"price": null,
+"uses": [
+[
+"Prepayment or scheduled re-payment of a portion of certain outstanding borrowings availed by our Company",
+163.5,
+"loans"
+],
+[
+"Funding of capital expenditure requirements of our Company towards purchase of (i) commercial vehicles; (ii) 40 feet specialised containers and 20 feet normal shipping containers; and (iii) reach stackers",
+151.71,
+"build"
+],
+[
+"General corporate purposes",
+47.73,
+"open"
+]
+],
+"at": 102,
+"net": 362.94
+},
 "https://www.sebi.gov.in/filings/public-issues/sep-2024/arkade-developers-limited-prospectus_87235.html": {
 "name": "Arkade Developers Limited",
 "on": "2024-09-20",
@@ -9937,6 +10029,29 @@ null,
 "at": 125,
 "net": 37.52
 },
+"https://www.sebi.gov.in/filings/public-issues/mar-2024/exicom-tele-systems-limited-prospectus_81907.html": {
+"name": "Exicom Tele-Systems Limited",
+"on": "2024-03-01",
+"isin": "INE777F01014",
+"pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2024/1709275928947.pdf",
+"pages": 495,
+"cover": {
+"fresh": 329.0,
+"sale": 99.999,
+"total": 428.999
+},
+"sellers": [
+[
+"NextWave Communications Private Limited",
+"promoter",
+100.0,
+31.43,
+7042200
+]
+],
+"shown": 1.0,
+"price": 135.0
+},
 "https://www.sebi.gov.in/filings/public-issues/feb-2024/juniper-hotels-limited-prospectus_81725.html": {
 "name": "Juniper Hotels Limited",
 "on": "2024-02-26",
@@ -10011,6 +10126,50 @@ null,
 ],
 "at": 116,
 "net": 951.2
+},
+"https://www.sebi.gov.in/filings/public-issues/feb-2024/jana-small-finance-bank-limited-prospectus_81424.html": {
+"name": "Jana Small Finance Bank Limited",
+"on": "2024-02-14",
+"isin": "INE953L01027",
+"pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2024/1707914844482.pdf",
+"pages": 602,
+"cover": {
+"fresh": 462.0,
+"sale": 107.998,
+"total": 569.998
+},
+"sellers": [
+[
+"Client Rosehill Limited",
+"investor",
+37.52,
+366.43,
+906277
+],
+[
+"CVCIGP II Employee Rosehill Limited",
+"investor",
+38.49,
+null,
+929656
+],
+[
+"Global Impact Funds, S.C.A., SICAR, sub-fund Global Financial Inclusion Fund",
+"investor",
+5.85,
+800.0,
+141285
+],
+[
+"million 362.76 Hero Enterprise Partner Ventures",
+"investor",
+26.08,
+141.14,
+630000
+]
+],
+"shown": 0.999,
+"price": 10.0
 },
 "https://www.sebi.gov.in/filings/public-issues/feb-2024/capital-small-finance-bank-limited-prospectus_81354.html": {
 "name": "Capital Small Finance Bank Limited",
@@ -11034,7 +11193,7 @@ null,
 "https://www.sebi.gov.in/filings/public-issues/sep-2023/jupiter-life-line-hospitals-limited-prospectus_76764.html": {
 "name": "Jupiter Life Line Hospitals Limited",
 "on": "2023-09-12",
-"isin": "INE682M01020",
+"isin": "INE682M01012",
 "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2023/1694502977062.pdf",
 "pages": 442,
 "cover": {
@@ -12448,7 +12607,7 @@ null,
 "https://www.sebi.gov.in/filings/public-issues/sep-2021/paras-defence-and-space-technologies-limited_70271.html": {
 "name": "Paras Defence and Space Technologies Limited",
 "on": "2021-09-25",
-"isin": "INE045601023",
+"isin": "INE045601015",
 "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2023/1687843975673.pdf",
 "pages": 307,
 "cover": null,
@@ -12493,7 +12652,7 @@ null,
 "https://www.sebi.gov.in/filings/public-issues/aug-2021/rolex-rings-limited-prospectus_51649.html": {
 "name": "Rolex Rings Limited",
 "on": "2021-08-05",
-"isin": "INE645S01024",
+"isin": "INE645S01016",
 "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2023/1681710521634.pdf",
 "pages": 351,
 "cover": null,
@@ -12538,7 +12697,7 @@ null,
 "https://www.sebi.gov.in/filings/public-issues/mar-2021/nazara-technologies-limited_49641.html": {
 "name": "Nazara Technologies Limited",
 "on": "2021-03-25",
-"isin": "INE418L01047",
+"isin": "INE418L01021",
 "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2023/1684484417347.pdf",
 "pages": 420,
 "cover": null,

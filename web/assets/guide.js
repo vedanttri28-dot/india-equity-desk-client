@@ -24,7 +24,7 @@ window.guidePart = get => {
     get gdLog() { return this.gdLogs[this.gdWay] || []; },
     gdPush(w, x) { this.gdLogs[w] = [...this.gdLogs[w], x].slice(-24); },
     gdKeep() { try { sessionStorage.setItem("guide", JSON.stringify({on: this.gdOn, logs: this.gdLogs, way: this.gdWay, c: this.gdC, t: this.gdT})); } catch { /* the talk is then forgotten on reload */ } if (document.body.classList.contains("gdon") !== this.gdOn) { document.body.classList.toggle("gdon", this.gdOn); setTimeout(() => dispatchEvent(new Event("resize")), 60); } },
-    async gdMode() { if (this.gdAi !== null || !this.insF) return; try { const r = await get("f_ask", {q: "", f: this.insF}); this.gdAi = !!r.ai; this.gdWeb = !!r.web; this.gdHow = r.how || ""; } catch { /* asked again when the panel opens next */ } },      // no key on the clients' app: nothing to choose
+    async gdMode() { if (this.gdAi || !this.insF) return; try { const r = await get("f_ask", {q: "", f: this.insF}); this.gdAi = !!r.ai; this.gdWeb = !!r.web; this.gdHow = r.how || ""; } catch { /* asked again when the panel opens next */ } },      // no key on the clients' app: nothing to choose
     gdPick2(w) { this.gdWay = w; this.gdKeep(); this.$nextTick(() => { document.getElementById("gdq")?.focus(); this.gdDown(); }); },
     get gdMine() { return !!this.bp; },                                       // holdings typed on this site: they go to Google only while the reader's own switch is on
     get gdFoot() {

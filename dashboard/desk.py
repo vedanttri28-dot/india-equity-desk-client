@@ -5,6 +5,7 @@ graduation check. Weights are typed in by the reader and never suggested. Every 
 """
 import re
 import sqlite3
+import os
 import sys
 import textwrap
 from datetime import date, timedelta
@@ -715,7 +716,8 @@ def load(con):
     now = tag(con)
     if _was["tag"] != now and SAVED.exists():
         try:
-            was, got = pickle.loads(SAVED.read_bytes())    # written by build() only
+            with SAVED.open("rb") as f:
+                was, got = pickle.load(f)                  # written by build() only
             if was[0] == now[0]:
                 E.put(got, 1500)
                 _was["tag"] = was
@@ -728,6 +730,7 @@ def load(con):
 
 def build(con):
     import pickle
+    import boat as B
     import views
     now = tag(con)
 
@@ -739,9 +742,10 @@ def build(con):
         E.cached("longterm", 1500, lambda: views._all(con))
     got = E.renew(SLOW, 1500, work)
     SAVED.parent.mkdir(exist_ok=True)
-    tmp = SAVED.with_suffix(".tmp")
-    tmp.write_bytes(pickle.dumps((now, got), protocol=5))
-    tmp.replace(SAVED)
+    tmp = SAVED.with_suffix(f".{os.getpid()}.tmp")
+    with tmp.open("wb") as f:
+        pickle.dump((now, got), f, protocol=5)
+    B.settle(tmp, SAVED)
 
 
 # ---------- written briefs ----------

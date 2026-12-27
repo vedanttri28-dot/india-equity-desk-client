@@ -52,11 +52,12 @@ def first(con, key):
 
 
 def sessions_end(con, m):
-    return max((d for d in sessions(con) if d[:7] <= m), default=m + "-30")
+    """The last session of month m. Before our first session, the last day of the month: never a date that does not exist (30 February stopped Rankings on 27 Dec 2026)."""
+    return max((d for d in sessions(con) if d[:7] <= m), default=f"{m}-{monthrange(int(m[:4]), int(m[5:]))[1]}")
 
 
 def sessions(con):
-    return B.mem(("spandays",), lambda: [r[0] for r in con.execute("SELECT DISTINCT date FROM index_daily WHERE index_name = 'NIFTY 500' AND date >= '2019-01-01' ORDER BY date")] or [r[0] for r in con.execute("SELECT DISTINCT date FROM index_daily WHERE date >= '2025-03-20' ORDER BY date")])
+    return B.mem(("alldays",), lambda: [r[0] for r in con.execute("SELECT DISTINCT date FROM index_daily WHERE index_name = 'Nifty 500' AND date >= '2019-01-01' ORDER BY date")] or [r[0] for r in con.execute("SELECT DISTINCT date FROM index_daily WHERE date >= '2025-03-20' ORDER BY date")])
 
 
 def level(con, name, a, z):
@@ -102,6 +103,8 @@ def _selftest(con):
     assert c["months"] == v["months"][-3:] and c["start"] == v["months"][-4] and c["late"] and all(set(f["months"]) <= set(c["months"]) for f in c["funds"])
     c = cut(v, 2, v["months"][5])
     assert c["months"] == v["months"][4:6] and c["start"] == v["months"][3] and not c["late"] and cut(v, 0)["start"] == v["start"]
+    assert sessions(con)[0] < "2019-02" or not con.execute("SELECT 1 FROM index_daily WHERE index_name = 'Nifty 500' AND date < '2019-02'").fetchone()      # the whole list of days, not the short fallback
+    assert sessions_end(con, "2016-02") == "2016-02-29" and sessions_end(con, "2017-02") == "2017-02-28"
     D = ["2026-08-31", "2026-09-30", "2026-10-30", "2026-11-24", "2026-11-30", "2026-12-24"]
     assert dates(D, 1) == ("2026-11-24", "2026-12-24") and dates(D, 1, "2026-10") == ("2026-09-30", "2026-10-30") and dates(D, 2, "2026-10") == ("2026-08-31", "2026-10-30") and dates(D, 0) == (D[0], D[-1])
     one = lambda d: lambda k: d.get(k, "")

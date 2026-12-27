@@ -94,6 +94,9 @@ def tables(con):
             for k, f in e["funds"].items():
                 if f["now"]:
                     out["who"].setdefault(k, []).append({"key": pk, "name": e["name"], "since": f["since"], "loose": f["loose"], "sole": f["sole"], "role": f["role"]})
+        for k, L in out["who"].items():                                        # the order the house itself prints: the person who picks the shares comes before the one who runs the bonds
+            team = (B.base(con)["schemes"].get(k, {}).get("team") or "").lower()
+            L.sort(key=lambda w: team.find(w["name"].split()[-1].lower()) % 10 ** 6)
         return out
     return mem("pm_tables", build)
 
