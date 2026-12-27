@@ -1,26 +1,27 @@
 """The clients' copy of the fund desk, inside Streamlit. Read-only: it answers questions from a packed database and stores nothing about the reader.
 
-Anyone with the link can read it. To make the app ask for a code, put codes into its Secrets on Streamlit, never in this repository:
-    [codes]
-    "Client name" = "a long code you made up"
+Logins live in the app's Secrets on Streamlit, never in this repository. With one login there, nobody sees anything before signing in; with none,
+anyone with the link can read the desk:
+    [users]
+    "Fund house or person" = "a long password you made up"
+    [admins]
+    "Your name" = "another long password"
 
-What a reader types stays in their browser. To let people save it for good as well, add a private GitHub repository and one code a person. Looking
-stays open to everyone; saving never is. Writers see and change their own lists, admins everybody's:
+What people type is saved on the server, each person's lists apart from everybody else's, once a private GitHub repository is named as well. Without
+it their lists stay in their own browser, and the page says so. Users see and change their own lists, admins can read everybody's:
     [ledger]
     repo = "owner/name-of-the-private-repository"
     token = "a GitHub key that can write to that one repository and nothing else"
-    [writers]
-    "Client name" = "a long code"
-    [admins]
-    "Your name" = "another long code"
+
+The older parts [codes] and [writers] still work: [codes] is the same as [users]; [writers] on its own lets people save while looking stays open.
 """
 import base64
 import gc
 import gzip
 import hashlib
 import hmac
+import http.client
 import json
-import lzma
 import os
 import re
 import shutil
@@ -28,12 +29,18 @@ import sys
 import threading
 import time
 import traceback
+import urllib.error
 import urllib.request
 import zipfile
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")                              # one small machine: more threads only cost memory
+try:
+    from compression import zstd
+except ImportError:                                                            # Python before 3.14
+    from backports import zstd
 import streamlit as st
 from streamlit.components.v1 import declare_component
 
@@ -42,63 +49,91 @@ DAYS, KEEP = 14, 180                                                           #
 EVERY = 900                                                                    # seconds between two looks for newer figures
 SHORT = 10                                                                     # a code shorter than this is not accepted as set up
 DAYLONG = {"lab", "labusual", "labpage", "labs", "mirror", "claims", "proof", "proofweeks", "whatif", "bonds", "bondfelt", "ffund", "hrisk", "hfield", "company_universe", "caps", "assume", "assumepe", "edge"}
+shelf_ = {}
 OWNER = {"sync", "method", "graduation", "blockers", "compliance"}                       # pages that are not in this copy
 st.set_page_config(page_title="Fund desk", page_icon=str(HERE / "web/vendor/icon-192.png"), layout="wide", initial_sidebar_state="collapsed")
 
 
+FRONT = "data/cache/front.json"
+LATE = ("data/library.db", "data/ohlc.db", "data/statements.db", "data/long.db")          # opened behind the first page: the word search, chart bars, statements, prices before 2019
+
+
 @st.cache_resource(show_spinner=False)
 def shelf():
-    return {"lock": threading.Lock(), "built": None, "repo": None, "ready": None, "looking": False, "looked": 0, "tries": {}}
+    return {"lock": threading.Lock(), "open": threading.Event(), "late": threading.Event(), "built": None, "code": None, "busy": False, "looked": 0, "tries": {}, "said": "", "done": 0, "all": 1}
 
 
-def desk():
-    """The open desk, shared by every visitor. Newer figures replace it while the app keeps running: from a new upload of the project, or from its release page every night."""
+def desk(patience=1.2):
+    """The open desk, shared by every visitor, or None while its figures are still on the way: the page then shows how far they are and asks again.
+    Figures come from the project's release page, or from db/ when they lie there. A look for newer ones follows every 15 minutes, behind everybody's back."""
     H, man = shelf(), json.loads((HERE / "db/manifest.json").read_text(encoding="utf-8"))
-    if H["repo"] != man["built"]:                                              # the first visit after a start, or a new version of the project
-        with st.spinner("Opening the desk. The first visit takes a minute or two."), H["lock"]:
-            if H["repo"] != man["built"]:
-                H.update(ready=None, looked=time.time())
-                take(H, look(man), man)
-                H["repo"] = man["built"]
-    elif H["ready"]:
-        with st.spinner("Loading tonight's figures. This takes a few seconds."), H["lock"]:
-            if H["ready"]:
-                new, H["ready"] = H["ready"], None
-                take(H, new, man)
-    elif time.time() - H["looked"] > EVERY and not H["looking"]:
-        H.update(looking=True, looked=time.time())
-
-        def later(now=H["man"], repo=man["built"]):
-            try:
-                new = look(now)
-                if new and H["repo"] == repo:
-                    H["ready"] = new
-            finally:
-                H.update(looking=False, looked=time.time())
-        threading.Thread(target=later, daemon=True).start()
-    return H
+    with H["lock"]:
+        new = H["code"] not in (None, man["code"])                             # a new version of the pages: its own figures have to come first
+        if new and not H["busy"]:
+            H["open"].clear()
+        if not H["busy"] and (not H["open"].is_set() or time.time() - H["looked"] > EVERY) and time.time() - H["looked"] > 20:
+            H.update(busy=True, looked=time.time())
+            threading.Thread(target=bring, args=(H, man), daemon=True).start()
+    return H if H["open"].wait(patience) else None
 
 
-def take(H, new, man):
-    """Open the newer figures; if they do not open, go back to the ones that came with the project."""
-    if new:
-        try:
-            return swap(H, new)
-        except Exception:
-            traceback.print_exc()
-    swap(H, man)
+def bring(H, man):
+    """Fetch, open, and only then let go of the old. From cold the first page does not wait for the big files it does not need."""
+    try:
+        cold = not H["open"].is_set()
+        code = threading.Thread(target=lambda: (paths(), __import__("server")), daemon=True) if cold and "server" not in sys.modules else None
+        if code:
+            code.start()                                                       # numpy and the pages' code take seconds too: read them while the figures come in
+        new = newest(man)
+        if not new or not cold and new["built"] <= H["built"]:
+            if cold:
+                raise RuntimeError("there are no figures for this version of the pages yet")
+            return
+        first, late = [f for f in new["files"] if f not in LATE], [f for f in new["files"] if f in LATE]
+        H.update(done=0, all=sum(new["files"][f]["bytes"] for f in (first if cold else new["files"]) if not there(new, f)) or 1)
+        if cold and FRONT in first and not there(new, FRONT):                  # a small file with ready answers: the home page shows at once, the databases follow
+            fetch(H, new, [FRONT])
+            place(new, [FRONT])
+        if cold and FRONT in first:
+            H["front"] = json.loads((HERE / FRONT).read_text(encoding="utf-8"))
+        fetch(H, new, first if cold else [*first, *late])
+        if code:
+            code.join()
+        if cold:
+            H["late"].clear()
+        else:
+            H["open"].clear()                                                  # a few seconds in which the page says that new figures are being opened
+        shut(H)
+        place(new, first if cold else [*first, *late])
+        for f in late if cold else ():
+            if not there(new, f):
+                (HERE / f).unlink(missing_ok=True), (HERE / f).touch()         # it is on its way: whoever opens it waits for it (see connect in opened)
+        H.update(answer=opened(H, man), pool=ThreadPoolExecutor(10), built=new["built"], code=man["code"], said="", front={})
+        H["open"].set()
+        if cold:
+            fetch(H, new, late)
+            place(new, late)
+        H["late"].set()
+    except Exception as e:                                                     # no connection, or an upload is under way: tried again in 20 seconds while nothing is open, else at the next look
+        traceback.print_exc()
+        H["said"] = "The figures could not be fetched just now. Trying again." if not H["open"].is_set() else ""
+        print("figures not taken:", type(e).__name__, str(e)[:200], flush=True)
+    finally:
+        shutil.rmtree(HERE / "next", ignore_errors=True)
+        H["busy"] = False
 
 
-def swap(H, man):
-    if H.get("pool"):                                                             # let go of the old figures and code first, so the two are never in memory together
-        H.pop("pool").shutdown(wait=True)
-        H.pop("answer", None)
-        for k, m in list(sys.modules.items()):
-            if str(getattr(m, "__file__", None) or "").startswith((str(HERE / "dashboard"), str(HERE / "scripts"))):
-                del sys.modules[k]
-                m.__dict__.clear()                                             # idle threads still point at the old code; without this every update kept 280 MB
-        gc.collect()
-    H.update(answer=opened(man), pool=ThreadPoolExecutor(4), built=man["built"], man=man)
+def shut(H):
+    """Let go of the old figures and code, so that the two are never in memory together."""
+    if not H.get("pool"):
+        return
+    H.pop("pool").shutdown(wait=True)
+    H.pop("answer", None)
+    for k, m in list(sys.modules.items()):
+        if str(getattr(m, "__file__", None) or "").startswith((str(HERE / "dashboard"), str(HERE / "scripts"))):
+            del sys.modules[k]
+            m.__dict__.clear()                                                 # idle threads still point at the old code; without this every update kept 280 MB
+    gc.collect()
 
 
 def there(man, rel):
@@ -108,74 +143,137 @@ def there(man, rel):
     return dst.exists() and dst.stat().st_size == man["files"][rel]["bytes"] and mark.exists() and mark.read_text() == man["built"]
 
 
-def look(man):
-    """Newer figures from the project's release page, downloaded, checked and unpacked beside the ones in use. None when there are none, when they
-    belong to another version of the pages, or when anything about them is wrong: the desk then stays with what it has."""
-    box = HERE / "next"
-    try:
-        def get(name):
-            with urllib.request.urlopen(urllib.request.Request(man["from"] + name, headers={"User-Agent": "fund-desk"}), timeout=60) as r:
-                return r.read()
-        new = json.loads(get("manifest.json"))
-        if new["code"] != man["code"] or new["built"] <= man["built"]:
-            return None
-        if all(there(new, rel) for rel in new["files"]):
-            return new
-        shutil.rmtree(box, ignore_errors=True)
-        for rel, f in new["files"].items():
-            dst = box / rel
-            if box.resolve() not in dst.resolve().parents:
-                raise ValueError(f"{rel} points outside the app")
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            with dst.open("wb") as out:
-                for p in f["parts"]:
-                    b = get(new["tag"] + p)
-                    if hashlib.sha256(b).hexdigest() != new["sha"][p]:
-                        raise ValueError(f"{p} did not arrive whole")
-                    out.write(lzma.decompress(b) if p.endswith(".xz") else b)
-            if dst.stat().st_size != f["bytes"]:
-                raise ValueError(f"{rel} has the wrong size")
-        return new
-    except Exception as e:                                                     # no connection, or an upload is under way: the next look settles it
-        print("newer figures not taken:", type(e).__name__, str(e)[:200], flush=True)
-        shutil.rmtree(box, ignore_errors=True)
+class Stay(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a):                                            # GitHub answers with another address; the key must not travel there
         return None
 
 
-def opened(man):
-    """Put the figures in place, load the pages' own code, and switch off what only makes sense on the owner's PC."""
-    with ThreadPoolExecutor(3) as three:
-        for rel, f in man["files"].items():
-            dst, came = HERE / rel, HERE / "next" / rel
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            mark = dst.with_name(dst.name + ".from")
-            if there(man, rel):
-                continue
-            if man.get("tag"):                                                     # from the release page: unpacked already
-                mark.unlink(missing_ok=True)
-                came.replace(dst)
-                if rel.endswith(".zip"):
-                    with zipfile.ZipFile(dst) as z:
-                        z.extractall(HERE)
-                mark.write_text(man["built"])
-                continue
-            tmp = dst.with_name(dst.name + ".new")
-            with tmp.open("wb") as out:
-                for i in range(0, len(f["parts"]), 3):                             # three at a time: about twice as fast, and never more than three in memory
-                    for b in three.map(lambda p: lzma.decompress((HERE / "db" / p).read_bytes()), f["parts"][i:i + 3]):
-                        out.write(b)
-            tmp.replace(dst)
-            mark.write_text(man["built"])
+def get(url, key=None, tries=5):
+    """One file from GitHub. With a key the project may be private. A line that drops on the way is tried again; an answer of 'no such file' is not."""
+    ask = urllib.request.Request(url, headers={"User-Agent": "fund-desk", **({"Authorization": f"Bearer {key}", "Accept": "application/octet-stream"} if key else {})})
+    try:
+        with (urllib.request.build_opener(Stay).open if key else urllib.request.urlopen)(ask, timeout=30) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        if key and e.code in (301, 302, 307) and e.headers.get("Location", "").startswith("https://"):
+            return get(e.headers["Location"])
+        if e.code < 500 or tries < 2:
+            raise
+    except (OSError, http.client.HTTPException):
+        if tries < 2:
+            raise
+    time.sleep(.4 * (6 - tries))
+    return get(url, key, tries - 1)
+
+
+def newest(man):
+    """The list of the newest figures made for this version of the pages. Each file in it has its address and its check sum."""
+    if all((HERE / "db" / p).exists() for f in man["files"].values() for p in f["parts"]) and man["files"]:
+        return {**man, "at": {p: (HERE / "db" / p, None) for f in man["files"].values() for p in f["parts"]}}
+    key = figures_key()
+    if key:
+        slug = re.search(r"github\.com/([^/]+/[^/]+)/", man["from"])[1]
+        have = {a["name"]: a["url"] for a in json.loads(get_json(f"https://api.github.com/repos/{slug}/releases/tags/figures", key))["assets"]}
+        at = lambda n: (have.get(n, ""), key)
+    else:
+        at = lambda n: (man["from"] + n, None)
+    try:
+        new = json.loads(get(*at(f"manifest.{man['code']}.json")))
+    except (urllib.error.HTTPError, ValueError):
+        return None
+    if new["code"] != man["code"]:
+        return None
+    return {**new, "at": {p: at(new["tag"] + p) for f in new["files"].values() for p in f["parts"]}}
+
+
+def get_json(url, key):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "fund-desk", "Authorization": f"Bearer {key}", "Accept": "application/vnd.github+json"}), timeout=30) as r:
+        return r.read()
+
+
+def figures_key():
+    """Only for a private project: [figures] token in the app's Secrets, a GitHub key that can read this one repository."""
+    try:
+        return str(st.secrets["figures"]["token"]).strip() if "figures" in st.secrets else None
+    except (FileNotFoundError, KeyError, TypeError, st.errors.StreamlitSecretNotFoundError):
+        return None
+
+
+def fetch(H, new, rels):
+    """Download, check and unpack into next/, several parts side by side; each part knows its place in the file."""
+    box, jobs = HERE / "next", []
+    for rel in rels:
+        if there(new, rel):
+            continue
+        dst = box / rel
+        if box.resolve() not in dst.resolve().parents:
+            raise ValueError(f"{rel} points outside the app")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with dst.open("wb") as f:
+            f.truncate(new["files"][rel]["bytes"])
+        jobs += [(dst, k * new["part"], p) for k, p in enumerate(new["files"][rel]["parts"])]
+
+    def one(job):
+        dst, at, p = job
+        where, key = new["at"][p]
+        b = where.read_bytes() if isinstance(where, Path) else get(where, key)
+        if hashlib.sha256(b).hexdigest() != new["sha"][p]:
+            raise ValueError(f"{p} did not arrive whole")
+        b = zstd.decompress(b) if p.endswith(".zst") else b
+        with dst.open("r+b") as f:
+            f.seek(at)
+            f.write(b)
+        with H["lock"]:
+            H["done"] += len(b)
+    with ThreadPoolExecutor(4) as four:                                        # never more than four parts in memory
+        list(four.map(one, jobs))
+
+
+def place(new, rels):
+    for rel in rels:
+        dst, came = HERE / rel, HERE / "next" / rel
+        if there(new, rel):
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        mark = dst.with_name(dst.name + ".from")
+        mark.unlink(missing_ok=True)
+        came.replace(dst)
+        if rel.endswith(".zip"):
+            with zipfile.ZipFile(dst) as z:
+                z.extractall(HERE)
+        mark.write_text(new["built"])
+
+
+def paths():
+    sys.path[:0] = [p for p in (str(HERE / "dashboard"), str(HERE / "scripts")) if p not in sys.path]
+
+
+def same(url):
+    """One name for a question, whatever the order of its parts."""
+    path, _, q = url.partition("?")
+    return path + "?" + urlencode(sorted(parse_qsl(q)))
+
+
+def opened(H, man):
+    """Load the pages' own code on the figures in place, and switch off what only makes sense on the owner's PC."""
     for p in [*(HERE / "dashboard").glob("*.py"), *(HERE / "scripts").rglob("*.py"), *(HERE / "config").glob("*.json")]:      # all that boat.stamp counts
         os.utime(p, (man["stamp"], man["stamp"]))
-    sys.path[:0] = [p for p in (str(HERE / "dashboard"), str(HERE / "scripts")) if p not in sys.path]
+    paths()
     import sqlite3
+    if not hasattr(sqlite3, "real"):
+        sqlite3.real = sqlite3.connect
 
+        def connect(db, *a, **k):
+            if str(db).split("?")[0].endswith(tuple(LATE)):
+                shelf_.get("late").wait(240)
+            return sqlite3.real(db, *a, **k)
+        sqlite3.connect = connect
+    shelf_.update(late=H["late"])
     import server
     import markets
     import statements
     import today
-    built = man["built"]
+    built = (HERE / "data/research.db.from").read_text() if (HERE / "data/research.db.from").exists() else man["built"]
 
     def status(con, t):
         px = today.one(con, "SELECT max(date) FROM price_daily WHERE kind = 'stock'")
@@ -212,7 +310,7 @@ def opened(man):
     server.boat.mem = kept
     names = set(server.PLAIN) - OWNER
     sys.setswitchinterval(0.002)
-    shelf()["ledger"] = None                                                   # new code: the store is opened again with it
+    H["ledger"] = None                                                         # new code: the store is opened again with it
 
     def answer(url):
         path, _, q = url.partition("?")
@@ -240,45 +338,62 @@ def pack(code, out, kind="application/json"):
     return {"s": code, "t": kind, "z": z, "b": base64.b64encode(gzip.compress(b, 4)).decode() if z else b.decode()}
 
 
+PARTS = ("ledger", "users", "codes", "writers", "admins", "gemini")
+
+
+def mind(C):
+    """The Chatbot's AI key, from the app's Secrets. Only for people who signed in: on an open link anybody could spend the owner's money."""
+    b = sys.modules.get("brain")
+    if b:
+        g = secret()["gemini"]
+        b.WEB, b.KEY = True, (g.get("key") or None) if C else None
+        b.A_DAY = int(g["a_day"]) if str(g.get("a_day", "")).isdigit() else 300
+
+
+def secret():
+    """The parts of the app's Secrets this app knows, each as name -> value. Empty parts when there are no Secrets at all."""
+    try:
+        return {k: {str(a): str(b).strip() for a, b in dict(st.secrets[k]).items()} if k in st.secrets else {} for k in PARTS}
+    except (FileNotFoundError, st.errors.StreamlitSecretNotFoundError, TypeError, ValueError):
+        return {k: {} for k in PARTS}
+
+
 def savers():
     """{"repo", "token", "codes": name -> code, "admins"} from Secrets, or None when saving online is not set up."""
-    try:
-        s = {k: {str(a): str(b).strip() for a, b in dict(st.secrets[k]).items()} if k in st.secrets else {} for k in ("ledger", "writers", "admins")}
-    except (FileNotFoundError, st.errors.StreamlitSecretNotFoundError, TypeError, ValueError):
-        return None
-    C = {k: v for k, v in {**s["writers"], **s["admins"]}.items() if len(v) >= SHORT}
+    s = secret()
+    C = {k: v for k, v in {**s["users"], **s["codes"], **s["writers"], **s["admins"]}.items() if len(v) >= SHORT}
     return {**s["ledger"], "codes": C, "admins": set(s["admins"])} if s["ledger"].get("repo") and s["ledger"].get("token") and C else None
 
 
-def typed(what, body, S, D):
-    """Save or read back what a person typed. The code or sign-in is checked on every request, and the name on a save comes from it."""
+def typed(what, body, S, D, name=None):
+    """Save or read back what a person typed. name = who is signed in, checked on this very request; without a sign-in at the door the saving code is checked here."""
     try:
         import ledger
         ask = json.loads(body) if isinstance(body, str) and len(body) <= 400_000 else None
         if not isinstance(ask, dict):
             return pack(400, {"error": "Nothing to save, or too large to save."})
         if not S:
-            return pack(200, {"on": False})
+            return pack(200, {"on": False, "gate": name})
         if what == "join":
             new, say = enter(ask.get("code") or "", S["codes"], D, KEEP)
             return pack(200, {"on": True, "who": None, "pass": new, "say": say})
         with D["lock"]:
             if not D.get("ledger") or D["ledger"][0] != (S["repo"], S["token"]):
                 D["ledger"] = ((S["repo"], S["token"]), ledger.Ledger(ledger.GitHub(S["repo"], S["token"])))
-        name = who(str(ask.get("pass") or ""), S["codes"])
-        return pack(*ledger.answer(D["ledger"][1], what, ask, name, "admin" if name in S["admins"] else "contributor", "clients' app"))
+        door, name = name, name or who(str(ask.get("pass") or ""), S["codes"])
+        code, out = ledger.answer(D["ledger"][1], what, ask, name, "admin" if name in S["admins"] else "contributor", "clients' app")
+        return pack(code, {**out, "gate": door} if door else out)
     except Exception:
         traceback.print_exc()
         return pack(500, {"error": "Not saved online yet: the app had a fault. The change stays in this browser and is tried again."})
 
 
 def codes():
-    """name -> code, from the app's Secrets. None when there is no [codes] part: then the link alone is enough (the owner's choice, 24 Dec 2026)."""
-    try:
-        c = {str(k): str(v).strip() for k, v in dict(st.secrets["codes"]).items()}
-    except (KeyError, FileNotFoundError, st.errors.StreamlitSecretNotFoundError):
+    """name -> password of everyone who may come in. None when the Secrets hold no [users] (or [codes]): then the link alone is enough."""
+    s = secret()
+    if not s["users"] and not s["codes"]:
         return None
-    return {k: v for k, v in c.items() if len(v) >= SHORT}
+    return {k: v for k, v in {**s["users"], **s["codes"], **s["writers"], **s["admins"]}.items() if len(v) >= SHORT}
 
 
 def sign(name, code, until):
@@ -298,47 +413,55 @@ def who(token, C, now=None):
     return next((k for k, v in C.items() if hmac.compare_digest(sign(k, v, int(m[1])), m[2])), None)
 
 
-def enter(code, C, D, days=DAYS):
-    """Check a typed code. Ten wrong ones in ten minutes, from anyone, and the door rests."""
+def enter(code, C, D, days=DAYS, name=None):
+    """Check a typed password, and the name with it when one was typed. Ten wrong ones in ten minutes, from anyone, and the door rests. The answer never says which of the two was wrong."""
     now = time.time()
     with D["lock"]:
         D["tries"] = {t: 1 for t in D["tries"] if now - t < 600}
         if len(D["tries"]) >= 10:
-            return None, "Too many wrong codes. Try again in ten minutes."
-        hit = [k for k, v in C.items() if hmac.compare_digest(v.encode(), str(code)[:200].encode())]
+            return None, "Too many wrong tries. Try again in ten minutes."
+        same = lambda k: name is None or " ".join(str(name)[:200].split()).casefold() == " ".join(k.split()).casefold()
+        hit = [k for k, v in C.items() if hmac.compare_digest(v.encode(), str(code)[:200].encode()) and same(k)]
         if not hit:
             D["tries"][now] = 1
     if not hit:
         time.sleep(.6)
-        return None, "That code is not right."
+        return None, "That code is not right." if name is None else "That name and password do not go together."
     return make_pass(hit[0], C[hit[0]], days=days), ""
 
 
 def reply(v):
     C, n = codes(), v.get("n", 0)
     if C == {}:
-        return {"ok": False, "n": n, "say": f"The access codes in the app's Secrets are too short. Each needs at least {SHORT} characters."}
+        return {"ok": False, "n": n, "say": f"The passwords in the app's Secrets are too short. Each needs at least {SHORT} characters."}
     new, say = None, ""
     if C and v.get("code"):
-        new, say = enter(v["code"], C, desk())
+        new, say = enter(v["code"], C, shelf(), name=str(v.get("name") or ""))      # shelf, not desk: a wrong password never makes the app unpack anything
         if not new:
             return {"ok": False, "n": n, "say": say}
-    if C and not who(new or v.get("pass"), C):
+    me = who(new or v.get("pass"), C) if C else None
+    if C and not me:
         return {"ok": False, "n": n, "say": say}
     D, jobs = desk(), st.session_state.setdefault("jobs", {})
+    if not D:
+        H = shelf()
+        front = H.get("front") or {}
+        got = {str(a[0]): front[same(a[1])] for a in (v.get("ask") or [])[:80] if len(a) == 2 and isinstance(a[1], str) and same(a[1]) in front}
+        return {"ok": True, "n": n, "pass": new, "who": me, "got": got, "left": 1, "wait": {"said": H["said"], "done": round(100 * min(1, H["done"] / H["all"]))}}
+    mind(C)
     ask = {str(a[0]): a[1:] for a in (v.get("ask") or [])[:80] if len(a) > 1 and isinstance(a[1], str) and len(a[1]) < 20000}
     S = savers() if any(a[0].startswith("/api/ledger/") for a in ask.values()) else None
     for k in [k for k in jobs if k not in ask]:
         jobs.pop(k)                                                            # the page has it, or no longer wants it
     for k, (u, *body) in ask.items():
         if k not in jobs:
-            jobs[k] = D["pool"].submit(typed, u[12:], body[0] if body else None, S, D) if u.startswith("/api/ledger/") else D["pool"].submit(D["answer"], u)
+            jobs[k] = D["pool"].submit(typed, u[12:], body[0] if body else None, S, D, me) if u.startswith("/api/ledger/") else D["pool"].submit(D["answer"], u)
     if jobs:
         wait(jobs.values(), timeout=.12)                                       # answers that are ready travel together
         if not any(j.done() for j in jobs.values()):
             wait(jobs.values(), timeout=20, return_when=FIRST_COMPLETED)
     got = {k: j.result() for k, j in jobs.items() if j.done()}
-    return {"ok": True, "n": n, "pass": new, "got": got, "left": len(jobs) - len(got)}
+    return {"ok": True, "n": n, "pass": new, "who": me, "got": got, "left": len(jobs) - len(got)}
 
 
 def main():

@@ -37,10 +37,9 @@ TOPICS = [
     ("papers", "library", "file/{i}/papers", "Filings", r"filings?|annual reports?|documents?|announcements?|presentations?|papers|pdf", r"reports?", "The company's own papers, with links."),
     ("screener", "sites", "file/{i}/screener", "Screener and other sites", r"screener|websites?|sites?|links?|moneycontrol|trendlyne|tickertape", r"external", "One press to this company's page on nine other sites, and 23 useful public ones."),
     ("versus", "trade/versus", "trade/versus", "Two companies side by side", r"compare|versus|\bvs\b|better than|or which|between .* and", r"either|choose", "Two companies through the same checks. The answer can also be neither."),
-    ("list", "hedging", "hedging", "The model's list", r"hedg\w*|(which|what) .{0,30}avoid|should i avoid|model('?s)? (list|picks?|likes?|avoids?)|avoid|picks|liked|short ?list|loved", r"model|background", "The shares our model likes and the ones it would avoid, with what happened since."),
+    ("trades", "hedging", "hedging", "Hedging: trades found for my fund", r"hedg\w*|trades? (ideas?|found|for me|for my|did)|switch(es)?|swap|which (shares?|stocks?|holdings?) (should|could) i (sell|cut|swap)|(does|is|has) (it|this|the model) (work|working|worked|any good)|(model|your) (record|track record)|edge|backtest\w*|win rate|committee", r"tested|luck(y)?|prove(n|s)?|trades?", "What to sell, what to buy instead, why, and what would prove it wrong."),
+    ("list", "hedging/list", "hedging/list", "The model's list", r"(which|what) .{0,30}avoid|should i avoid|model('?s)? (list|picks?|likes?|avoids?)|avoid|picks|liked|short ?list|loved", r"model|background", "The shares our model likes and the ones it would avoid, with what happened since."),
     ("cover", "hedging/cover", "hedging/cover", "Protecting the fund", r"protect\w*( my| the| our)?( fund| portfolio| money| gains)?|cover|futures?|insur\w*|puts?|downside|hedge (my|the) fund|cushion", r"safety", "What protection would have saved, what it costs and why it can be bad."),
-    ("team", "hedging/team", "hedging/team/{i}", "The committee", r"committee|agents?|tradingagents?|dexter|ai hedge|debate|bull (case|and)|bear case", r"desks?|vote", "Six desks argue for and against each share on the model's list."),
-    ("edge", "hedging/edge", "hedging/edge", "Is there an edge?", r"edge|backtest\w*|does (it|this|the model) work|prove(n|s)?|luck(y)?|skill or|monday|win rate|expectancy", r"tested|rules?", "Trading rules tested against chance, the failures included."),
     ("ranks", "ranks", "ranks", "Rankings and NAV", r"rank(s|ed|ing|ings)?|navs?|net asset value|league( table)?|expense ratios?|\bter\b|\bsips?\b|rolling returns?|cagr|(which|what) (place|position) (am i|are we|is my fund)|\d+.?(day|week|month|year|yr)s? returns?|since (inception|launch)|top (performing )?funds?|best (performing )?funds?", r"returns?|performance|place", "The newest NAV of each fund and your place over a week, a year and up to ten years."),
     ("rivals", "rivals", "rivals", "You and your rivals, month by month", r"rivals?|competit\w*|peers?|other (funds|managers)|month by month|ahead|behind|beat(ing)?|benchmark|(my|the|our) fund (is )?(ahead|behind|lagging|winning|losing|doing|performing|beating)|how am i doing|how (is|has|are|did) (my|the|our) (fund|portfolio)s? \w+|performance|returns?|perform\w*|doing", r"against|compare", "Every fund of your category beside yours: fund, sector, share."),
     ("times", "times", "times", "Hits and misses", r"hits?|misses|missed|timeline|overweight|underweight|my bets|mistakes?|track record|past bets|(hurt|helped|cost|dragged) (me|us|my fund)|which .{0,20}(hurt|helped)", r"history|bets", "Every bet by month and what it earned, beside one rival."),
@@ -87,7 +86,7 @@ HOW = [(r"\bhow (do|can|to) ?i? ?(change|switch|pick|choose) (my |the |a |anothe
 
 
 def clean(q):
-    q = (q or "").replace("’", "'").replace("₹", " rs ").replace("'", "")
+    q = re.sub(r"\b(?!(?:what|that|it|who|today|model|let|here|there|how|where|when|he|she)')(\w{3,})'s\b", r"\1", (q or "").replace("’", "'").replace("₹", " rs "), flags=re.I).replace("'", "")      # "Eicher's plan" names Eicher
     return re.sub(r"\s+", " ", re.sub(r"[^\w&%./+\-| ]", " ", q)).strip()[:240]
 
 
@@ -244,6 +243,26 @@ def two(s, n=2):
     return " ".join(re.split(r"(?<=[.?!]) +(?=[A-Z₹])", (s or "").strip())[:n])
 
 
+def beside(con, ids, names):
+    """Two companies on the same few figures, the reading of this site last."""
+    import company as C
+    import reading as X
+    U, E = C.universe(con), X.every(con)
+    a, b = (U.get(i) or {} for i in ids)
+    num = lambda x, u: f"{x:,.1f}{u}" if u else f"{x:,.1f}"
+    out = [f"{t}: {names[0]} {num(a[k], u)}, {names[1]} {num(b[k], u)}." for t, k, u in (("Price to a year's earnings", "pe", ""), ("Sales growth in the last quarter", "yoy", "%"), ("Return on capital", "roce", "%"), ("Share price over a year", "y1", "%")) if a.get(k) is not None and b.get(k) is not None]
+    w = [(E.get(i) or {}).get("word") for i in ids]
+    return [" ".join(out)] + ([f"This site's six questions say: {names[0]}, {w[0].lower()}; {names[1]}, {w[1].lower()}. Prices are the last close, sales as filed."] if all(w) else []) if out else [f"{names[0]} and {names[1]} go through the same checks."]
+
+
+def across(con, key, f, v):
+    """What one change does to the profit of the fund's largest holdings: the sum of assume.py, nothing predicted."""
+    import assume as A
+    L = [(r["name"], 100 * (A.after(r, **{f: v})[2] / r["np"] - 1)) for r in A.category(con, key)["rows"] if r["w"] and r["np"] > 0][:5]
+    what = {"u": f"sell {abs(v):g}% {'more' if v > 0 else 'less'} at the same prices", "p": f"{'raise' if v > 0 else 'cut'} their prices by {abs(v):g}%", "m": f"pay {abs(v):g}% {'more' if v > 0 else 'less'} for materials"}[f]
+    return [f"If your largest holdings {what}, a year's net profit changes like this: " + ", ".join(f"{n} {g:+.0f}%" for n, g in L).replace("-", "\u2212") + ".", "Worked out from the last four filed quarters. Materials move with volume; staff, interest and depreciation stay. It is a sum, not a forecast."] if L else ["Here is what that does to the profit of every company you hold."]
+
+
 def firm_fact(con, key, i, name, t, q):
     """One or two sentences about one company, taken from the page the reader is sent to. Returns (sentences, address, slider settings)."""
     import front as F
@@ -327,10 +346,6 @@ def firm_fact(con, key, i, name, t, q):
         o = quant.page(con, key, i, chart=False)
         W = {"for": "The mathematics leans for it", "against": "The mathematics leans against it", "split": "The mathematics does not lean either way"}
         return [W.get(o.get("verdict"), "Six measures of the share beside your fund") + ".", two(o["votes"][0][2], 1) if o.get("votes") else ""], None, None
-    if t == "team":
-        import committee
-        o = committee.page(con, key, i).get("one")
-        return [f"{o['word']}: {o['yes']} desks for, {o['no']} against, of {len(o['votes'])}."] if o else [], None, None
     return [], None, None
 
 
@@ -364,7 +379,7 @@ def fund_fact(con, key, t, q):
         if t == "fund":
             m = r["months"][-1]
             W = sorted(((w, r["rows"][int(n)]) for n, w in r["w"][me["key"]].get(m, {}).items()), key=lambda x: -x[0])[:3]
-            return [f"{me['full']} holds ₹{me['size']:,} crore. Its three largest shares in the {T.day(m + '-01')[2:]} file: " + ", ".join(f"{x[1]} {w:.1f}%" for w, x in W) + "."] if W else [], None
+            return [f"{me['full']} runs ₹{me['size']:,} crore ({me['size_on']}, {me['size_src']}). Its three largest shares in the {T.day(m + '-01')[2:]} file: " + ", ".join(f"{x[1]} {w:.1f}%" for w, x in W) + "."] if W else [], None
         g = lambda f, k: (f.get("ret") or {}).get(k, (f.get("ret") or {}).get(str(k)))
         a, b = g(me, 3), g(r["bench"], 3)
         L = sorted((g(f, 3) for f in r["funds"] if g(f, 3) is not None), reverse=True)
@@ -408,10 +423,14 @@ def fund_fact(con, key, t, q):
         buy = [x["name"] for x in r["rows"] if x["case"] == "buy"][:4]
         sell = [x["name"] for x in r["rows"] if x["case"] == "sell" and x.get("me")][:3]
         return [f"The six questions lean towards buying {', '.join(buy)}." if buy else "Nothing has a case to buy today.", f"Among your holdings they lean towards selling {', '.join(sell)}." if sell else ""], None
-    if t == "edge":
-        import edge
-        r = edge.page(con, key)
-        return [f"{r['passed']} of {len(r['rows'])} rules and fund records passed all five checks. That is the honest answer so far."], None
+    if t == "trades":
+        import trades
+        r = trades.page(con, key)
+        W = {"buy": "buy", "add": "buy more of", "trim": "cut", "sell": "sell"}
+        L = [f"sell {x['out']['name']} and buy {x['in']['name']}" if x["act"] == "switch" else f"{W[x['act']]} {x['name']}" for x in r.get("trades", [])]
+        k = r.get("skill")
+        return [f"The model found {len(L)} trades for this fund: {'; '.join(L[:4])}{' and more' if len(L) > 4 else ''}." if L else "No trade had enough separate reasons behind it this week.",
+                f"On the past, the shares it ranked lowest beat the Nifty 500 {k['bands'][-1]['won']:.0f}% of the time, those it ranked highest {k['bands'][0]['won']:.0f}%. It is better at what to sell, and not proven." if k else ""], None
     if t == "calls":
         import calls
         r = calls.page(con, key)
@@ -471,7 +490,7 @@ def page(con, key, q, c=None, t=None):
     if re.fullmatch(r"(hi|hello|hey|thanks|thank you|ok|okay|good morning|namaste|yo)( .{0,12})?", low):
         return {"found": True, "say": ["Ask about a company, your fund, a rival, the market or an outside force. I answer from this site and open the page."], "go": [], "c": c, "t": t}
     if re.search(r"what can (you|i)|how (do|does) (you|this|it) work|who are you|^help$", low) and not H:
-        return {"found": True, "say": ["Type what you want to do in your own words. I follow fixed rules, answer from the figures on this site and take you to the page. I am not a language model, and what you type stays here."], "go": [["stuck", "Common questions"], ["library", "Search every document"]], "c": c, "t": t}
+        return {"found": True, "say": ["Type what you want to do in your own words. You get a short answer from the figures on this site and the page that shows it."], "go": [["stuck", "Common questions"], ["library", "Search every document"]], "c": c, "t": t}
     for rx, said, go in HOW:
         if re.search(rx, low) and not H:
             if said == "FLOWS":
@@ -545,14 +564,14 @@ def page(con, key, q, c=None, t=None):
     say, where, put = [], None, None
     try:
         if k[0] == "versus":
-            say = [f"{F['row'][ids[0]][1]} and {F['row'][ids[1]][1]} go through the same checks."] if len(ids) > 1 else []
+            say = beside(con, ids[:2], [F["row"][x][1] for x in ids[:2]]) if len(ids) > 1 else []
             put = {"versus": ids[:2]} if len(ids) > 1 else None
         elif i:
             say, where, put = firm_fact(con, key, i, name, k[0], low)
         elif k[0] == "assume" and pct_(low) is not None:
             f = "m" if re.search(r"material", low) else "p" if re.search(r"\bprices?\b", low) and not re.search(r"sales|volume|revenue", low) else "u"
             put = {"as.u": 0, "as.p": 0, "as.m": 0, "as.w": 0, f"as.{f}": max(-40, min(40, pct_(low)))}
-            say = ["Here is what that does to the profit of every company you hold."]
+            say = across(con, key, f, put[f"as.{f}"])
         else:
             say, where = fund_fact(con, key, k[0], low)
     except (KeyError, TypeError, ValueError, IndexError, StopIteration, AttributeError) as e:   # a page without its figures still has an address
@@ -580,7 +599,7 @@ SAID = [("what is my nav", "ranks"), ("where do i rank", "ranks"), ("nav of my f
         ("why did bosch fall today", "file/INE323A01026/why"), ("bosh crash", "file/INE323A01026/why"), ("should i buy maruti", "file/INE585B01010"), ("is indigo a good stock", "file/INE646L01027"), ("what if bosch sales go up 10%", "assume/INE323A01026"), ("what happens if sales fall by 5 percent", "assume"),
         ("increase revenue by 5% for eicher", "assume/INE066A01021"), ("does the ceo of tvs sound confident", "calls/INE494B01023"), ("numbers that dont add up", "checks"), ("any fraud at ola electric", "checks/"), ("ipo", "ipo"), ("grey market premium", "ipo"), ("what is the grey market premium of oswal cables", "ipo/OSWALCABLE"), ("oswal cables", "ipo/OSWALCABLE"), ("which ipo is open", "ipo"), ("is anything wrong in the accounts of adani enterprises", "checks/"), ("how do i change my fund", "fund"), ("upcoming ipos", "ipo"), ("show me my portfolio", "fund"), ("how am i doing against the benchmark", "rivals"),
         ("am i ahead of my rivals", "rivals"), ("open the library", "library"), ("price of gold", "markets"), ("indian bond yield", "drivers/f/rates"), ("what if oil goes up 10%", "ahead"), ("rupee", "drivers/f/rupee"), ("tractor sales", "sales"), ("who is the promoter of bosch", "file/INE323A01026/owners"), ("bosch rsi", "file/INE323A01026/chart"), ("compare maruti and hyundai", "trade/versus"),
-        ("maruti vs mahindra", "trade/versus"), ("hedging", "hedging"), ("which stocks should i avoid", "hedging"), ("the committee", "hedging/team"), ("does the model work", "hedging/edge"), ("my blind spots", "mirror"), ("hits and misses", "times"), ("excel", "excel"), ("where does the data come from", "sources"), ("sharpe ratio of eicher", "file/INE066A01021/quant"), ("quant", "quant"),
+        ("maruti vs mahindra", "trade/versus"), ("hedging", "hedging"), ("which stocks should i avoid", "hedging/list"), ("the committee", "hedging"), ("does the model work", "hedging"), ("which trades did you find for me", "hedging"), ("which shares should i sell", "read"), ("what does the model like", "hedging/list"), ("my blind spots", "mirror"), ("hits and misses", "times"), ("excel", "excel"), ("where does the data come from", "sources"), ("sharpe ratio of eicher", "file/INE066A01021/quant"), ("quant", "quant"),
         ("how much bosch can i buy", "trade/INE323A01026/buy"), ("i have cash where to invest", "next"), ("results dates", "fund/ahead"), ("what should i do next", "next"), ("bosch annual report", "file/INE323A01026/papers"), ("open bosch on screener", "file/INE323A01026/screener"), ("rare earth magnets", "drivers/f/magnets"), ("monsoon", "drivers/f/rain"), ("gst", "drivers/f/taxcut"), ("what moved today", "moved"),
         ("maruti margins", "file/INE585B01010/numbers"), ("who holds eicher", "file/INE066A01021/owners"), ("protect my fund", "hedging/cover"), ("marutti results", "file/INE585B01010/numbers"), ("hero motocorp technical analysis", "file/INE158A01026/chart"), ("find companies with low debt", "screen"), ("competitors", "rivals"), ("overweight and underweight", "times"),
         ("asdf qwer zxcv", None), ("what is the meaning of life", None), ("bharat forge", "file/INE465A01025"), ("which of my shares fell the most", "moved"), ("what did other funds buy last month", "money"), ("my worst mistakes", "times"), ("how risky is my portfolio", "fund/risk"), ("i want to upload my holdings", "book"), ("does indigo gain if oil falls", "file/INE646L01027/factors"), ("rbi rate hike effect on my fund", "drivers/f/rates"), ("show me something interesting", "gaps"), ("why is my fund behind", "rivals"), ("which holding hurt me most", "times"), ("raise prices by 3%", "assume"), ("what are fiis doing", "home/t/flows"), ("ril price", "file/INE002A01018/chart"), ("what if the market crashes 20%", "ahead"), ("oswal cables ipo", "ipo/OSWALCABLE")]

@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path[:0] = [p for p in (str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1] / "scripts")) if p not in sys.path]
 import broker_views as BV                                                      # noqa: E402
 import company as C                                                            # noqa: E402
+import edition                                                                 # noqa: E402
 import explore as E                                                            # noqa: E402
 import today as T                                                              # noqa: E402
 
@@ -682,13 +683,15 @@ def books(con, isin):
     p = QU / f"{sym}.json"
     f = filed(sym, p.stat().st_mtime_ns if p.exists() else 0)
     lg = long_run(con, isin)
+    if edition.hides("screener"):                                              # the paid version leaves Screener's own tables out
+        lg = {**lg, "url": "", **{s: {**lg[s], "rows": []} for s in ("pl", "bs", "cf")}}
     if not f and not lg["pl"]["rows"]:
         return {"found": False, "error": "No statements on file for this company."}
     older = [{"name": n, "url": u} for n, u in con.execute("SELECT DISTINCT period_label, url FROM company_document WHERE isin = ? AND doc_type = 'annual_report' ORDER BY period_label DESC LIMIT 12", (isin,))]
     out = {"found": True, "isin": isin, "symbol": sym, "filed": f, "long": lg, "report": report_pages(isin), "older": older, "ahead": ahead(con, isin, sym, f),
            "notes": ["Company filings: figures as the company filed them with the exchange, from the first original filing of each period. A later restatement is not shown.",
                      "A balance sheet and a cash flow are filed twice a year, for March and September. The half-year cash flow covers six months.",
-                     "Ten years: Screener's tables, restated, so they are not what was known at the time.",
+                     *([] if edition.hides("screener") else ["Ten years: Screener's tables, restated, so they are not what was known at the time."]),
                      "Money going out is shown with a minus. Lines the company left at zero are hidden.",
                      "Broker estimates are assumptions made by analysts, averaged by Yahoo. Nobody has filed them. Profit in crore is their profit a share times today's number of shares, and the price a target puts on ₹1 of profit is our arithmetic."]}
     T.assert_plain(out, skip=C.SKIP + ("url", "sub", "k", "source"))

@@ -262,7 +262,7 @@ def causes(con, key, F, start, E):
     return out
 
 
-def page(con, key):
+def page(con, key, n=None, e=""):
     B.fresh(con)
     if key not in B.base(con)["schemes"]:
         return {"found": False, "why": "Choose a mutual fund at the top of the page, and its rankings appear here."}
@@ -271,7 +271,26 @@ def page(con, key):
         o = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
         mark = (*o.execute("SELECT count(*), max(d) FROM nav").fetchone(), *o.execute("SELECT count(*), max(d) FROM ter").fetchone())
         o.close()
-    return B.mem(("ranks", OWN, key, mark), lambda: _page(con, key))
+    p = B.mem(("ranks", OWN, key, mark), lambda: _page(con, key))
+    if n is None or not p["found"]:
+        return p
+    return p | {"win": B.mem(("ranks_win", OWN, key, mark, n, e, p["at"]), lambda: window(con, key, n, e, p["at"]))}
+
+
+def window(con, key, n, e, E):
+    """Every fund's return over the months chosen with the slider: to the day if they end now, else between month-ends. Total, never a yearly rate."""
+    import span
+    ks, only, _ = R.rivals(con, key)
+    L = lines_of(con, ks + only)[0]
+    if e:
+        z = (date(int(e[:4]) + (e[5:] == "12"), int(e[5:]) % 12 + 1, 1) - timedelta(days=1)).isoformat()
+        E = min(E, z)
+    first = span.first(con, key)
+    a = first if not n else (date.fromisoformat(B.back(e, n - 1) + "-01") - timedelta(days=1)).isoformat() if e else back(date.fromisoformat(E), n).isoformat()
+    a = max(a, first)
+    ix = index_line(con, key)[0]
+    ret = {k: r2(L[k].ret(a, E, None, 10)) for k in ks + only if k in L}
+    return {"from": T.day(a), "to": T.day(E), "a": a, "z": E, "ret": ret, "bench": r2(ix.ret(a, E, None, 10)) if ix else None}
 
 
 def _page(con, key):
@@ -306,13 +325,13 @@ def _page(con, key):
     rets = lambda x: {s: r2(x.ret(start[s], E, YEARS.get(s), slack)) for s, _, _ in spans}
     F = []
     for k in ks:
-        s, o, x = schemes.get(k) or {}, t["official"].get(k) or {}, L[k]
+        s, o, x, z = schemes.get(k) or {}, t["official"].get(k) or {}, L[k], P.fund_size(con, k)
         n0 = x.at(E)
         j = bisect_right(x.d, E) - 1
         f = {"key": k, "name": R.short(s.get("name") or o.get("scheme") or k), "full": s.get("name") or o.get("scheme"), "me": k == key, "files": bool(s.get("last")), "nav": n0[1], "on": T.day(n0[0]), "day": r2(100 * (x.v[j] / x.v[j - 1] - 1)) if daily and j else None,
              "reg": [reg[k][1], T.day(reg[k][0])] if reg.get(k) else None, "from": x.d[0], "since": T.day(x.d[0]), "ret": rets(x), "life": r2(x.ret(x.d[0], E, y)) if (y := (e - date.fromisoformat(x.d[0])).days / 365.25) >= 1 else None,
              "risk": {w: risk(x, ix, back(e, m).isoformat(), E, daily, m // 12) for w, m in (("1y", 12), ("3y", 36), ("5y", 60))}, "roll": stretches(x, ix, back(e, 36).isoformat(), E), "plan": {str(y): monthly_plan(x, E, y) for y in (1, 3, 5, 10)},
-             "size": round(o["aum_cr"]) if o.get("aum_cr") else None, "ter": ter.get(k) and [T.day(ter[k][0]), ter[k][1], ter[k][2]], "who": [{"name": w["name"], "since": T.month(w["since"]) if w.get("since") else None} for w in (t["who"].get(k) or [])[:3]]}
+             "size": z["cr"], "size_on": z["on"], "size_src": z["src"], "ter": ter.get(k) and [T.day(ter[k][0]), ter[k][1], ter[k][2]], "who": [{"name": w["name"], "since": T.month(w["since"]) if w.get("since") else None, "loose": w["loose"]} for w in (t["who"].get(k) or [])[:3]]}
         m = s.get("months") or {}
         ps = sorted(m)
         if ps:
@@ -387,7 +406,7 @@ def _page(con, key):
             "x": axis, "y": [draw(L[f["key"]], 12 if daily else 45) for f in F], "b": draw(ix, 12) if ix else None, "safe": round(100 * POLICY["liquid_fund_yield"], 2),
             "sites": [[w, [[f["name"], q(d, f)] for f in F]] for w, d in (("Moneycontrol", "moneycontrol.com"), ("Value Research", "valueresearchonline.com"), ("Morningstar India", "morningstar.in"))],
             "src": [["NAVs", f"AMFI, direct plan, growth option, to {T.day(E)}", "https://www.amfiindia.com/net-asset-value", "filed"], ["Benchmark", f"{stand or bname}: NSE's daily close with the index's own dividend yield added", "https://www.nseindia.com/all-reports", "ours"],
-                    ["Size and official returns", f"AMFI's performance tables, {T.day(t['as_of'])}" if t.get("as_of") else "AMFI's performance tables", "https://www.amfiindia.com/otherdata/fund-performance", "filed"],
+                    ["Fund size", "Each fund house's month-end portfolio file; AMFI's table for a fund without one", None, "filed"], ["Official returns", f"AMFI's performance tables, {T.day(t['as_of'])}" if t.get("as_of") else "AMFI's performance tables", "https://www.amfiindia.com/otherdata/fund-performance", "filed"],
                     ["Expense ratios", "AMFI, as each fund house files them", "https://www.amfiindia.com/ter-of-mf-schemes", "filed"], ["Holdings and managers", "the fund houses' own monthly files", None, "filed"]]}
 
 

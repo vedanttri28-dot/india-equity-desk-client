@@ -273,16 +273,24 @@ def read(path):
 
 def offer(text, top):
     """Fresh money and sale by holders in Rs crore from the exchange's one-line description; share counts are taken at the top of the price band."""
-    t = re.sub(r"\s+", " ", text or "").split("Anchor")[0]
+    t = re.sub(r"\s+", " ", text or "")
+    t = re.split(r"(?i)\(? ?\b(?:including|includes|anchor|employees? reservation)\b(?!.{0,60}(?:fresh|offer for sale))", t)[0]      # what is set aside for staff or anchors is part of the offer, never its size
     cut = re.search(r"offer (?:for|of) sale", t, re.I)
     parts = {"fresh": t[:cut.start()] if cut else t, "sale": t[cut.start():] if cut else ""}
-    if not re.search(r"fresh", parts["fresh"], re.I):
+    if not re.search(r"fresh", parts["fresh"], re.I) and not (cut and re.search(r"\d", parts["fresh"])):
         parts["fresh"] = ""
     out = {}
     for k, x in parts.items():
-        m, n = MONEY.search(x), re.search(r"(\d[\d,]{5,}) ?(?:equity )?shares", x, re.I)
+        m, n = MONEY.search(x), re.search(r"(\d[\d,]{5,})", x)
         out[k] = round(crore(m), 2) if m else round(f2(n[1]) * top / 1e7, 2) if n and top else 0.0 if not x else None
     return out | {"total": round(out["fresh"] + out["sale"], 2)} if None not in out.values() and out["fresh"] + out["sale"] > 0 else None
+
+
+def second(r):
+    """The size worked out another way: the shares on offer in the exchange's book, with the anchors' shares, at the price. Rs crore, or None."""
+    n, top = ((r["bids"] or {}).get("total") or [0, 0, 0])[2], r["price"] or (r["band"] or [None])[-1]
+    a = re.search(r"(?i)anchor[^.;]{0,60}?(\d[\d,]{5,})", r["size"] or "")
+    return round((n + (int(a[1].replace(",", "")) if a else 0)) * top / 1e7, 1) if n and top else None
 
 
 def draft(path, top, off):
@@ -421,6 +429,11 @@ def drafts(rows):
     f = LIVE / "drafts.json"
     D = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     need = [r for r in rows if not r["pros"] and r["sym"] not in D and (r["close"] or "9") >= (datetime.now() - timedelta(days=30)).strftime("%Y-%m-%d")]
+    for r in rows:                                                             # the size is read better than when the draft was: read the stored file again
+        o, p = offer(r["size"], r["price"] or (r["band"] or [None])[-1]), RAW / "rhp" / f"{r['sym']}.pdf"
+        if r["sym"] in D and not r["pros"] and D[r["sym"]].get("off") != o and p.exists():
+            D[r["sym"]] = {k: D[r["sym"]][k] for k in ("pdf", "on", "sha256")} | {"off": o} | draft(p, r["price"] or (r["band"] or [None])[-1], o)
+            f.write_text(json.dumps(D, ensure_ascii=False, indent=0), encoding="utf-8")
     if not need:
         return D
     q = {"nextValue": 1, "next": "n", "search": "", "fromDate": "", "toDate": "", "fromYear": "", "toYear": "", "deptId": "", "sid": 3, "ssid": 15, "smid": 11, "ssidhidden": 15, "intmid": -1, "sText": "Filings", "ssText": "Public Issues", "smText": "Red Herring Documents filed with ROC", "doDirect": 0}
@@ -441,7 +454,7 @@ def drafts(rows):
             p = RAW / "rhp" / f"{r['sym']}.pdf"
             p.write_bytes(b)
             top = r["price"] or (r["band"] or [None])[-1]
-            D[r["sym"]] = {"pdf": m[1], "on": datetime.strptime(hit[0], "%b %d, %Y").strftime("%Y-%m-%d"), "sha256": hashlib.sha256(b).hexdigest()} | draft(p, top, offer(r["size"], top))
+            D[r["sym"]] = {"pdf": m[1], "on": datetime.strptime(hit[0], "%b %d, %Y").strftime("%Y-%m-%d"), "sha256": hashlib.sha256(b).hexdigest(), "off": offer(r["size"], top)} | draft(p, top, offer(r["size"], top))
         except Exception as e:                                                  # one draft that cannot be read is left for the next run
             print("draft not read:", r["sym"], type(e).__name__, str(e)[:80])
     f.write_text(json.dumps(D, ensure_ascii=False, indent=0), encoding="utf-8")
@@ -537,6 +550,9 @@ def assemble():
     D = drafts(list(rows.values()))
     for s, r in rows.items():
         r["offer"] = offer(r["size"], r["price"] or (r["band"] or [None])[-1])
+        r["second"] = second(r)
+        if r["offer"] and r["second"] and r["final"] and r["close"] and not .8 < r["second"] / r["offer"]["total"] < 1.25:      # two readings of one offer disagree: show neither
+            r["offer"], r["unclear"] = None, True
         r["draft"] = D.get(s) if not r["pros"] else None
     BOOK.write_text(json.dumps({"made": datetime.now().isoformat(timespec="seconds"), "rows": sorted(rows.values(), key=lambda r: r["open"] or "", reverse=True)}, ensure_ascii=False, indent=0), encoding="utf-8")
     R = list(rows.values())
@@ -545,6 +561,15 @@ def assemble():
 
 def selftest():
     o = offer("Initial Public offer comprising of Fresh issue aggregating up to Rs. 3,000.00 million and Offer for Sale of up to 12,736,000 Equity shares (Anchor Allocation portion of 1,23,11,365 Equity Shares)", 106)
+    want = (("Initial Public Offer comprising of Offer for Sale of upto 126,436,650 Equity Shares (including Employee Reservation Portion aggregating up to Rs. 700 million and Anchor Portion of 37,793,739 Equity Shares)", 1785, 0.0, 22568.94),
+            ("Initial Public offer comprising of Fresh issue aggregating up to Rs. 4,250 million and Offer for Sale of up to 7,12,25,656 Equity Shares (Including Eligible Employee Reservation portion aggregating up to Rs. 40 million and Anchor reservation portion of 4,69,61,517 Equity Shares)", 100, 425.0, 712.26),
+            ("Initial Public offering comprising of Fresh issue aggregating up to Rs. 12,000 million and Offer for sale aggregating up to Rs. 22,095 million (Including Eligible Employee Reservation portion aggregating up to Rs. 22.50 million)", 98, 1200.0, 2209.5),
+            ("Initial public offering comprising of aggregating up to Rs. 7500 million and offer for sale up to 10,04,94,200 Equity Shares (including Anchor portion of 9,63,24,729 Equity Shares)", 34, 750.0, 341.68),
+            ("Initial Public offer comprising of Fresh issue up to 9,897,000 and offer for sale up to 1,350,000 Equity Shares (including Anchor portion of 33,74,100 Equity Shares)", 100, 98.97, 13.5),
+            ("Initial Public Offer comprising of Fresh Issue of up to 27,00,00,000 equity shares (including Employee Reservation Portion aggregating up to Rs. 5,000 million)", 1000, 27000.0, 0.0))
+    for t, p, a, b in want:
+        x = offer(t, p)
+        assert (x["fresh"], x["sale"]) == (a, b), (x, t)
     assert o == {"fresh": 300.0, "sale": 135.0, "total": 435.0} and offer("Initial Public Offering comprising of Offer of sale up to 16,191,500 Equity Shares.", 337)["fresh"] == 0
     r = next(uses("Utilisation of Net Proceeds\n(₹ in million)\nParticulars Amount\nRepayment of borrowings 1,500.00\nFunding working capital 700.00\nGeneral corporate purposes(1) [●]\nNet Proceeds [●]\n", True))
     assert [x[1] for x in r] == [150.0, 70.0]

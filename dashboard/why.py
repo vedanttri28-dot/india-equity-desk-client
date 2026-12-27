@@ -82,10 +82,14 @@ def day_all(con):
                         continue
                     f = adj[i][d] / c
                 book.setdefault(i, []).append((d, (h or c) * f, (l or c) * f, c * f, (v or 0) / f, val or 0))
+            for i in [i for i in book if i not in adj]:                        # outside the Nifty 500: NSE's own list of splits, bonuses and dividends
+                if L := ohlc.acts(o, i):
+                    vals = {x[0]: x[5] for x in book[i]}
+                    book[i] = [(d, h, l, c, v, vals[d]) for d, _, h, l, c, v in ohlc.adjust([(x[0], x[3], x[1], x[2], x[3], x[4]) for x in book[i]], L)]
         finally:
             o.close()
         for i, r in book.items():
-            if i not in adj:                                                   # no adjusted close: keep only what follows the last jump too large to be a day's trading
+            if i not in adj:                                                   # a jump too large to be a day's trading is still left: keep only what follows it
                 j = max((k for k in range(1, len(r)) if not 0.6 < r[k][3] / r[k - 1][3] < 1.6), default=0)
                 r = r[j:]
             if len(r) < 25 or r[-1][0] != ds[0] or not r[-2][3]:
@@ -185,9 +189,30 @@ def seg_day(con, seg, prev, on):
                     P.setdefault(i, {})[d] = c
         finally:
             o.close()
-        out = {i: 100 * (p[on] / p[prev] - 1) for i, p in P.items() if len(p) == 2}
-        return {i: x for i, x in out.items() if -45 < x < 60}                  # these closes are as printed: a split or bonus is not a move
+        new = ohlc.resplits(prev, on)                                          # these closes are as printed: a split or bonus is not a move
+        out = {i: 100 * (p[on] * new.get(i, (1,))[0] / p[prev] - 1) for i, p in P.items() if len(p) == 2}
+        return {i: x for i, x in out.items() if -45 < x < 60}
     return B.mem(("why_seg", seg, prev, on), build) if seg else {}
+
+
+def recut(con, isin, on, day):
+    """One sentence for a share that split or gave a bonus in the last week: a reader who saw the price fall to a fraction must not take that for the move, or the move for the split."""
+    a = (date.fromisoformat(on) - timedelta(days=7)).isoformat()
+    n, L = B.mem(("why_recut", on), lambda: ohlc.resplits(a, on)).get(isin, (1, []))
+    if not L:
+        return ""
+    t = " ".join(x for _, x in L).lower()
+    what = "split and bonus" if "bonus" in t and re.search("split|sub", t) else "bonus" if "bonus" in t else "split" if n > 1 else "merging of shares"
+    size = f"{n:g} shares for every 1" if n > 1 and abs(n - round(n)) < 1e-6 else f"{round(n * 10) / 10:g} shares for every 1" if n > 1 else f"1 share for every {1 / n:g}"
+    r = bars(con, isin, 12, on)
+    k = next((j for j, x in enumerate(r) if x[0] >= L[0][0]), 0)
+    if not k or r[-1][0] != on:
+        return ""
+    if k == len(r) - 1:
+        return f" The {what} ({size}) took effect this day. The price before it is put on the same share count, so this move is trading and not the {what}."
+    first, both = 100 * (r[k][4] / r[k - 1][4] - 1), 100 * (r[-1][4] / r[k - 1][4] - 1)
+    way = lambda x: f"{'up' if x > 0 else 'down'} {pct(x)}"
+    return f" This is trading, not the {what} ({size}): that took effect on {T.day(L[0][0])} and is already taken out. The share was {way(first)} that day and is {way(both)} since the close before it."
 
 
 def because(con, isin, upto=None):
@@ -236,9 +261,10 @@ def because(con, isin, upto=None):
     say += traded(v)
     if gm is not None:
         say += f"; {seg_word(seg)} shares {'rose' if gm > 0 else 'fell'} {pct(gm)} on the day" if abs(gm) >= 0.05 else f"; {seg_word(seg)} shares were flat"
+    say = say + "." + recut(con, isin, on, m["day"])
     odd = big and sure == "Nothing found"
     why.sort(key=lambda w: (not w.get("hard"), {"results": 0, "split": 0, "press": 1, "before": 1}.get(w["kind"], 2), w["kind"] != "before"))
-    return {"isin": isin, "symbol": f.get("symbol"), "name": f.get("name"), "seg": seg, "on": on, "day": round(m["day"], 4), "vol": round(v, 1) if v else None, "shares": m.get("sh"), "group": round(gm, 2) if gm is not None else None, "big": big, "say": say + ".", "sure": sure, "odd": odd, "usual": round(m["sd"], 2),
+    return {"isin": isin, "symbol": f.get("symbol"), "name": f.get("name"), "seg": seg, "on": on, "day": round(m["day"], 4), "vol": round(v, 1) if v else None, "shares": m.get("sh"), "group": round(gm, 2) if gm is not None else None, "big": big, "say": say, "sure": sure, "odd": odd, "usual": round(m["sd"], 2),
             "why": [{k: x for k, x in w.items() if k not in ("hard", "weak")} | {"when": T.day(w["at"][:10]) if w["at"] else None} for w in why[:6]], "close": round(m["close"], 2),
             "week": rnd(m.get("week")), "month": rnd(m.get("month")), "year": rnd(m.get("year")), "newhi": m.get("newhi"), "newlo": m.get("newlo")}
 
@@ -294,6 +320,8 @@ def _selftest(con=None):
     con = con or sqlite3.connect(f"file:{(Path(__file__).resolve().parents[1] / 'data/research.db').as_posix()}?mode=ro", uri=True)
     b = because(con, "INE323A01026", "2026-12-24")
     assert b and round(b["day"]) == -11 and b["sure"] == "Reported" and any("bonus" in (w["text"] + w["label"]).lower() for w in b["why"]) and b["why"][0]["kind"] == "press" and any(w["kind"] == "before" for w in b["why"]) and not any(w["label"].startswith("Traded without its bonus") for w in b["why"]), b
+    assert "is already taken out" in b["say"] and "up 19.5% that day" in b["say"] and "up 6.0% since" in b["say"], b["say"]        # the split was the day before: the fall is trading, and the page has to say so
+    assert "took effect this day" in because(con, "INE323A01026", "2026-12-23")["say"] and "taken out" not in because(con, "INE101A01026", "2026-12-24")["say"]
     q = past(con, "INE323A01026")
     assert len(q) > 5 and all(x["note"] is None or re.search(r"(rose|fell) [\d.]+% that day(, so much of it was the group|: this was the company alone)\.$", x["note"]) for x in q) and any(x["note"] for x in q)
     assert act_text("Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share") == "Share split, face value \u20b910 to \u20b92" and act_text("Bonus 3:1") == "Bonus of 3 new shares for every 1 held" and act_text("Dividend - Rs 270 Per Share | record 04-Aug-2026") == "Dividend of \u20b9270 a share" and act_text("Interim Dividend - Re 0.50 Per Share") == "Interim Dividend of \u20b90.5 a share"

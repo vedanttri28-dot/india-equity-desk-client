@@ -205,7 +205,7 @@ def of_rivals(con, v, nm):
         if i in nm and abs(w) >= .6 and len(o) >= 3 and all((y < .1) if w > 0 else (y > -.1) for y in o):
             facts = [["Your fund", f"{w + wb:.2f}%"], ["Benchmark", f"{wb:.2f}%"]] + [[x["name"], f"{y + wb:.2f}%"] for x, y in zip(f[1:], o)]
             out.append(ask("alone", i, f"{nm[i]}: you are the only one {'above' if w > 0 else 'below'} the benchmark", f"You hold {abs(w):.1f} points {'more' if w > 0 else 'less'} than the benchmark. None of the {len(o)} rivals has the same view. This is a position to be sure about.", facts,
-                           [["Weights", f"Each fund house's own portfolio file, {T.day(p + '-28')[3:]}", None, "filed"], ["Benchmark weights", "Worked out by us from NSE's members, prices and free float", None, "ours"]], "look", 2.4 + abs(w), B.month_end(con, p)))
+                           [["Weights", f"Each fund house's own portfolio file, {T.day(p + '-28')[3:]}", None, "filed"], v["bench"]["how"]], "look", 2.4 + abs(w), B.month_end(con, p)))
     return out
 
 
@@ -219,7 +219,7 @@ def of_nobody(con, v, nm):
         ever = [q for q in v["months"] if any(v["w"][x["key"]].get(q, {}).get(n, 0) >= .02 for x in f)]
         u = U.get(i) or {}
         out.append(ask("alone", i, f"{nm[i]}: {wb:.1f}% of the benchmark, and no fund in your group owns it", (f"The last to hold it was in the files for {T.day(ever[-1] + '-28')[3:]}. " if ever else f"None has owned it since our files begin in {T.day(v['months'][0] + '-28')[3:]}. ") + "If it does well, every one of them loses to the benchmark together, and the first to own it is alone.", [["Benchmark weight", f"{wb:.2f}%"], ["Funds that own it", f"0 of {len(f)}"], ["Share price, one year", f"{u['y1']:+.0f}%" if u.get("y1") is not None else "Not known"], ["Price to earnings", f"{u['pe']:.0f} times" if u.get("pe") else "Not meaningful"], ["Sales, quarter to " + (u.get("q") or ""), f"{u['yoy']:+.0f}% on a year before" if u.get("yoy") is not None else "Not known"]],
-                       [["Weights", f"Each fund house's own portfolio file, {T.day(p + '-28')[3:]}", None, "filed"], ["Benchmark weights", "Worked out by us from NSE's members, prices and free float", None, "ours"]], "look", 3 + wb, B.month_end(con, p)))
+                       [["Weights", f"Each fund house's own portfolio file, {T.day(p + '-28')[3:]}", None, "filed"], v["bench"]["how"]], "look", 3 + wb, B.month_end(con, p)))
     return out
 
 

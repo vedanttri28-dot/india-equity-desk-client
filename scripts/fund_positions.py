@@ -26,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fund_managers as FM
+import ohlc
 
 RAW = FM.ROOT / "data" / "raw" / "fund_positions_source"
 NAV = FM.ROOT / "data" / "raw" / "amfi_nav"
@@ -85,7 +86,7 @@ def lines(scheme, isins, unit=1e-2):
         raw = str(x.get("isin") or "").strip().upper()
         if not re.fullmatch(r"IN[E98][0-9A-Z]{9}", raw):
             continue
-        r = out.setdefault(isins.get(raw, raw), [raw, x.get("name"), x.get("industry"), 0.0, 0.0, 0.0])
+        r = out.setdefault(ohlc.one_share(raw, isins) or raw, [raw, x.get("name"), x.get("industry"), 0.0, 0.0, 0.0])
         for k, v in ((3, x.get("quantity")), (4, (x.get("value_lakh") or 0) * unit), (5, x.get("weight"))):
             r[k] += v or 0
     return out
@@ -97,7 +98,7 @@ def load(con):
         with open(p, newline="", encoding="utf-8-sig") as g:
             con.executemany("INSERT OR IGNORE INTO amfi_cap_rank VALUES (?,?,?,?,?)", [(x["asof"], int(x["rank"]), x["isin"], x["symbol"], x["company"]) for x in csv.DictReader(g)])
     con.commit()
-    isins = {a: i for a, i in con.execute("SELECT alias, isin FROM entity_alias WHERE alias_type = 'old_isin'")}
+    isins = ohlc.wanted(con)
     done = {r[0] for r in con.execute("SELECT sha256 FROM fund_position_file")}
     n = new = 0
     for m in sorted(RAW.glob("*/manifest.json")):
@@ -138,7 +139,16 @@ def load(con):
             con.execute("INSERT INTO fund_position_file VALUES (?,?,?,?,?,?)", (f["sha256"], f["house"], f["period"], f"{m.parent.name}/{f['file']}", datetime.now(FM.IST).isoformat(timespec="seconds"), rows))
             con.commit()
             n += 1
-    return {"files": n, "rows_added": new}
+    return {"files": n, "rows_added": new, "joined": join_codes(con)}
+
+
+def join_codes(con):
+    """A split or a new face value gives a share a new ISIN. The rows under the newer code move to the code the share already has here, so it is one holding and not a sale and a purchase.
+    raw_isin keeps what the file printed."""
+    L = [(i, a) for a, i in ohlc.wanted(con).items() if a != i and len(a) == 12]
+    n = sum(con.execute("UPDATE fund_position SET isin = ? WHERE isin = ?", x).rowcount for x in L)
+    con.commit()
+    return n
 
 
 def norm(n):

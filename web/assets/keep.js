@@ -3,8 +3,8 @@
    the store has confirmed. Until then the save waits in this browser and is tried again, also after the page was closed. */
 "use strict";
 {
-const {ls, save, cell} = kit, BOX = "keeping", KEYS = {books: "books", follow: "follow", journal: "journal", screens: "scs", ideaViews: "idv", votes: "votes"};
-const NAMES = {books: "Draft portfolios", follow: "Funds and managers you follow", journal: "Trade journal", screens: "Saved screens", ideaViews: "Saved views of the ideas list", votes: "How you voted, and why"};
+const {ls, save, cell} = kit, BOX = "keeping", KEYS = {books: "books", follow: "follow", journal: "journal", screens: "scs", ideaViews: "idv", votes: "votes", checks: "checks", desk: "dk", tries: "tries", folds: "folds"}, SLOW = {desk: 1, folds: 1};      // SLOW: clicked often, so saved once it has been left alone for a while
+const NAMES = {books: "Draft portfolios", follow: "Funds and managers you follow", journal: "Trade journal", screens: "Saved screens", ideaViews: "Saved views of the ideas list", votes: "How you voted, and why", checks: "Findings you checked", desk: "The fund you look at", tries: "Weights you are trying out", folds: "Blocks you keep open"};
 const sorted = v => Array.isArray(v) ? v.map(sorted) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v;
 const sum = v => { let a = 5381, b = 52711; for (const c of JSON.stringify(sorted(v)) ?? "") { const k = c.codePointAt(0); a = Math.imul(a, 33) ^ k; b = Math.imul(b, 31) + k | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
 const none = v => v == null || (Array.isArray(v) ? !v.length : typeof v === "object" && !Object.keys(v).length);
@@ -13,7 +13,7 @@ let heard = () => {};
 const put = ls.set.bind(ls); ls.set = (k, v) => { put(k, v); if (k === "updates" || k in KEYS) heard(); };          // every part of the page stores through here
 
 window.keepPart = () => ({
-  kp: {on: null, who: "", role: "", where: "", n: 0, total: null, copied: {}, people: [], docs: {}}, kc: "", ke: "", kbusy: false, kt: 0, kin: false, khist: null, kdoc: "", kfor: "", ksync: "",
+  kp: {on: null, who: "", role: "", where: "", n: 0, total: null, copied: {}, people: [], docs: {}}, kc: "", ke: "", kbusy: false, kt: 0, kin: false, khist: null, kdoc: "", kfor: "", ksync: "", folds: ls.get("folds", {}),
   kb: {pass: "", known: {}, out: [], ...ls.get(BOX, {})},
   kwrite() { put(BOX, this.kb); },
   async kask(what, body = {}) {
@@ -33,7 +33,10 @@ window.keepPart = () => ({
   kname(d) { return NAMES[d] || "Holdings: " + (this.dks?.schemes.find(s => "holdings/" + s.key === d)?.name || (d === "holdings/" + this.dk?.key ? this.dk.name : d.slice(11).replaceAll("-", " "))); },
   kapply(d, p) {                               // take a version from the store into this browser
     if (d.startsWith("holdings/")) { const k = d.slice(9), m = {...this.ups}; if (p) m[k] = {...p, old: m[k]?.old || []}; else delete m[k]; this.ups = m; put("updates", m); if (k === this.dk?.key) { this.upgone = null; this.upSave(); } return; }
+    if (d === "desk") { if (p?.key && p.key !== this.dk?.key) { this.dk = p; put("desk", p); this.shk = ""; this.reopen(); this.loadAlerts(); } return; }
     const k = KEYS[d]; this[k] = p ?? (Array.isArray(this[k]) ? [] : {}); put(d, this[k]);
+    if (d === "tries") this.loadTry();
+    if (d === "folds" || d === "checks" || d === "votes") dispatchEvent(new Event("insredraw"));
     if (d === "books") { if (!this.books[this.bn]) this.bn = Object.keys(this.books)[0] || ""; put("book", this.bn); this.loadBook(); }
   },
   kqueue(d, action, payload, parent, reason = "") { this.kb.out.push({id: fresh(), doc: d, action, payload: payload == null ? null : JSON.parse(JSON.stringify(payload)), parent: parent || "", reason, sum: sum(payload)}); },
@@ -41,6 +44,8 @@ window.keepPart = () => ({
     if (!this.kin) return;
     const m = this.kmap(), {known, out} = this.kb;
     for (const d of new Set([...Object.keys(m), ...Object.keys(known)])) {
+      if (d === "desk" && !m[d]?.key) continue;
+      if (SLOW[d] && !leaving) { const s = sum(m[d]), z = (this._ks ||= {}); if (z[d]?.s !== s) z[d] = {s, at: Date.now()}; if (s !== known[d]?.sum && Date.now() - z[d].at < 12000) { clearTimeout(this._kd); this._kd = setTimeout(() => this.klook(), 12500); continue; } }
       const v = none(m[d]) ? null : m[d], last = out.filter(o => o.doc === d && o.action !== "aside").pop(), was = last ? last.sum : known[d]?.sum ?? sum(null); if (sum(v) === was) continue;
       if (last && !last.tried) { if (v) Object.assign(last, {payload: JSON.parse(JSON.stringify(v)), action: "save", sum: sum(v)}); else Object.assign(last, {payload: null, action: "delete", sum: sum(null)}); }      // not sent yet: one version is enough
       else this.kqueue(d, v ? "save" : "delete", v, last?.id || known[d]?.id, v ? this._kwhy?.[d] || "" : d.startsWith("holdings/") ? "Went back to the published portfolio" : "Removed on the page");
@@ -62,28 +67,29 @@ window.keepPart = () => ({
   async kload() {                              // at the start, every minute, and after signing in: what does the store have that this browser does not?
     if (this.kbusy) return; let r;
     try { r = await this.kask("saved"); } catch (e) { if (e.code !== 401) this.ke = e.message; else this.kin = false; return; }
-    if (!r.on) { this.kp.on = false; return; }
+    if (!r.on) { this.kp.on = false; this.kp.gate = r.gate || ""; return; }
     if (this.kbusy) return;                                                    // a save started while we asked: its answer is newer than this one
-    const {docs, ...rest} = r, first = !this.kin; this.kp = {...this.kp, ...rest, docs}; this.ke = ""; const m = this.kmap(), took = [];
+    const {docs, ...rest} = r, first = !this.kin; this.kp = {...this.kp, ...rest, docs}; document.documentElement.dataset.role = r.role || ""; this.ke = ""; const m = this.kmap(), took = [];
     for (const [d, x] of Object.entries(docs)) {
       const k = this.kb.known[d], v = none(m[d]) ? null : m[d], theirs = x.deleted ? null : x.payload, mine = this.kb.out.some(o => o.doc === d) || sum(v) !== (k?.sum ?? sum(null));
       if (k?.id === x.id || k?.no) continue;                                   // 'no': the store refused what is typed here; it stays until it is put right
       if (sum(v) === sum(theirs)) { this.kb.known[d] = {id: x.id, sum: sum(theirs), at: x.at}; continue; }
       if (mine && k) continue;                                                 // changed here and elsewhere: the change made here goes on top, the other stays in the earlier versions
-      if (mine && v) this.kqueue(d, "aside", v, "", "Was in a browser that had not saved online before");
+      if (mine && v && !SLOW[d]) this.kqueue(d, "aside", v, "", "Was in a browser that had not saved online before");
       this.kb.known[d] = {id: x.id, sum: sum(theirs), at: x.at}; this.kapply(d, theirs); took.push(d);
     }
     this.kin = true; this.kwrite(); if (took.length) this.say(first ? "Your saved lists are here." : "A list changed on another device. This page now shows it."); this.klook();
   },
   async kjoin() { const code = this.kc.trim(); if (!code) return; this.ke = ""; try { const r = await fetch("/api/ledger/join", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({code})}).then(r => r.json()); if (!r.pass) { this.ke = r.say || "That code is not right."; return; } this.kb.pass = r.pass; this.kc = ""; this.kwrite(); await this.kload(); } catch { this.ke = "The app did not answer. Try again in a moment."; } },
+  kout() { this.klook(true); const t = Date.now(), go = () => this.kb.out.length && this.kp.on && this.kp.who && Date.now() - t < 6000 ? (this.ksend(), setTimeout(go, 400)) : window.deskOut(!!(this.kp.on && this.kp.who) && !this.kb.out.length); go(); },
   kleave() { this.kb = {pass: "", known: {}, out: []}; this.kwrite(); this.kin = false; this.kp = {...this.kp, who: "", docs: {}}; this.khist = null; this.say("New changes now stay in this browser only. What was saved stays saved."); },
 
   get kwait() { return this.kb.out.length; },
   get kstate() {                               // [tone, short words] for the line at the foot of every page
     if (this.kp.on === null) return ["", this.ke ? "Saving: no answer yet" : "Checking the store"];
-    if (!this.kp.on || !this.kp.who) return ["", "Lists stay in this browser"];
+    if (!this.kp.on || !this.kp.who) return ["", (this.kp.gate ? `Signed in as ${this.kp.gate}. ` : "") + "Lists stay in this browser"];
     if (this.kwait) return this.ke ? ["bad", `${this.kwait} not saved yet, trying again`] : ["", "Saving"];
-    const t = this.klast; return ["good", t ? "Saved " + this.kwhen(t.at) : "Nothing to save yet"];
+    const t = this.klast, me = this.kp.gate ? `Signed in as ${this.kp.gate}. ` : ""; return ["good", me + (t ? "Saved " + this.kwhen(t.at) : "Nothing to save yet")];
   },
   get klast() { const a = Object.entries(this.kb.known).filter(([, k]) => k?.at).map(([doc, k]) => ({doc, ...k})); return a.sort((x, y) => x.at < y.at ? 1 : -1)[0] || null; },
   kwhen(t) { const d = new Date(t), z = {timeZone: "Asia/Kolkata"}; return (d.toDateString() === new Date().toDateString() ? "" : d.toLocaleDateString("en-GB", {day: "numeric", month: "short", ...z}) + ", ") + d.toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit", second: "2-digit", ...z}); },

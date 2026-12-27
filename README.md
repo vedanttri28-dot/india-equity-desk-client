@@ -38,7 +38,7 @@ The first start unpacks the figures into `data/`: about 1.2 GB on disk, and a mi
 - `db/` holds that database, compressed and split into parts.
 - `streamlit_app.py` puts the page inside Streamlit and passes questions and answers between the two. `web/bridge.js` is the other half.
 
-Holdings that you type stay in your own browser unless the owner has given you a saving code.
+With logins in the app's Secrets, nobody sees anything before signing in and each person's lists are kept apart on the server. Without them the app is open and what you type stays in your own browser.
 
 ## Where the figures come from
 

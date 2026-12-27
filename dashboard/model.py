@@ -21,7 +21,7 @@ import today as T
 
 STALE = 10          # days; the screen runs weekly
 LABEL = {"avoid": "Model: avoid", "watch": "Model: watching", "lean": "Model: mild caution", "paper": "Model: paper test"}
-CHECK = {"results": "Its sales no longer support what the price needs", "price": "It fell to a 52-week low", "new_gap": "It stopped giving a figure it used to give", "pledge": "Promoters have pledged shares", "filings": "It made a filing that needs reading"}
+CHECK = {"results": "Its sales no longer support what the price needs", "price": "It fell to a 52-week low", "new_gap": "Our text reader found a figure it did not repeat, and nobody has checked it", "pledge": "Promoters have pledged shares", "filings": "It made a filing that needs reading"}
 
 
 def mark(con):
@@ -51,6 +51,11 @@ def flags(con, days=14):
     return out
 
 
+def hearsay(x):
+    """On the longer avoid list only for findings nobody has read. Screens up to 21 December 2026 counted those; since then they count for nothing."""
+    return all("found by a text detector, needs your check" in r for r in x.get("reasons") or [""])
+
+
 def views(con):
     def build():
         b, fl, out = screens(con)[0], flags(con), {}
@@ -65,6 +70,8 @@ def views(con):
             sure = r[0].startswith("Verified")
             out[x["isin"]] = {"view": "avoid", "text": T.clean(r[0].removeprefix("Verified: ")).split(";")[0].rstrip(".") + ".", "sure": sure}
         for x in b.get("capped_avoid") or []:
+            if hearsay(x):
+                continue
             out.setdefault(x["isin"], {"view": "lean", "text": f"Number {x['rank']} of {x['qualifying']} shares that meet its avoid rule.", "sure": False})
         for i, s in con.execute("SELECT isin, setup FROM exploratory_log ORDER BY logged_at"):
             out.setdefault(i, {"view": "paper", "text": "It is following this share on paper only, to see whether its rule works.", "sure": False})
@@ -164,6 +171,6 @@ if __name__ == "__main__":
     c = sqlite3.connect(f"file:{(T.ROOT / 'data' / 'research.db').as_posix()}?mode=ro", uri=True)
     B.fresh(c)
     print("model ok:", _selftest(c), "shares with a view")
-    print(moved(c), record(c), warnings(c), hedge(c, "s-uti-utitransportationandlogistics"), flags(c), sep="\n")
+    print(moved(c), record(c), warnings(c), flags(c), sep="\n")
     for i, v in list(views(c).items())[:18]:
         print(i, v["label"], "|", v["text"], v["flags"])

@@ -43,7 +43,7 @@ def held(v, k, q, p):
 def frozen(v, k):
     """The first portfolio left alone, beside what was really held. Money that came in later does not matter: both are returns."""
     F = files(v, k)
-    if len(F) < 6:
+    if len(F) < 2:
         return None
     val = dict(held(v, k, F[0][1], F[0][0])[1])
     ix = {r[3]: j for j, r in enumerate(v["rows"])}
@@ -95,8 +95,9 @@ def rel(v, i, ps):
 
 
 def around(v, p, back=3, ahead=3):
-    j = v["months"].index(p)
-    return v["months"][max(0, j - back):j], v["months"][j + 1:j + 1 + ahead]
+    M = TL.tip(v)
+    j = M.index(p)
+    return M[max(0, j - back):j], M[j + 1:j + 1 + ahead]
 
 
 def winners(v, k):
@@ -201,24 +202,26 @@ def weather(v, k):
     return up, down
 
 
-def page(con, key):
+def page(con, key, n=0, e=""):
     B.fresh(con)
     if key not in B.base(con)["schemes"]:
         return {"found": False}
-    return B.mem(("mirror", OWN, X.OWN, key, T.now().date().isoformat()), lambda: _page(con, key))
+    return B.mem(("mirror", OWN, X.OWN, key, n, e, T.now().date().isoformat()), lambda: _page(con, key, n, e))
 
 
-def _page(con, key):
-    v = R.versus(con, key)
+def _page(con, key, n=0, e=""):
+    import span
+    v = span.cut(R.versus(con, key), n, e)
+    most = max((len(files(v, f["key"])) for f in v["funds"]), default=0)
     name = lambda i: v["rows"][i][1] if not v["rows"][i][1].isupper() else v["rows"][i][1].title()
     nm = lambda i: N.person(v["rows"][i][3], con) or name(i)
     me = next(f for f in v["funds"] if f["key"] == key)
-    oth = [f for f in v["funds"] if f["key"] != key and len(files(v, f["key"])) >= 6]
+    oth = [f for f in v["funds"] if f["key"] != key and len(files(v, f["key"])) >= min(6, most)]
     size = me["size"] or 0
     crore = lambda pts: inr(abs(pts) / 100 * size)                             # points of the fund in rupees, on today's size
     F = files(v, key)
-    if len(F) < 6:
-        return {"found": True, "short": True, "name": me["name"], "n": len(F), "cards": []}
+    if len(F) < 2:                                                             # one month has no pattern in it
+        return {"found": True, "short": True, "name": me["name"], "n": len(F), "cards": [], "span": f"{T.month(v['start'])} to {T.month(v['months'][-1])}"}
     span = f"{T.month(F[0][1])} to {T.month(F[-1][0])}"
     ref = lambda a: ", ".join(a)
     cards = []
@@ -324,7 +327,7 @@ def _page(con, key):
     # 7. the way out
     ex, aum = exits(con, v, key)
     slow = [r for r in ex if r[4] > 20]
-    if slow:
+    if slow and v["late"]:                                                     # about today's portfolio, so it has no place beside an older span
         val = sum(r[2] for r in slow)
         cards.append({"id": "exits", "tone": -1 if val > .05 * aum else 0, "h": f"{inr(val)} crore of the fund could not be sold within a month.", "say": f"{plur(len(slow), 'holding')} would take more than 20 sessions to sell at a tenth of the usual trading. {slow[0][0]} would take {slow[0][4]:,} and give up about {slow[0][5]:.0f}% of its value on the way out.",
                       "points": [f"That is {100 * val / aum:.1f}% of the fund.", "When a small company disappoints, everyone who owns it needs the same door. Those are the holdings where a mistake cannot be undone."] + ([f"{o['name']}: {sum(r[2] for r in e if r[4] > 20) / a2 * 100:.1f}% of the fund is as slow." for o in oth if (e := exits(con, v, o["key"])) and (a2 := e[1]) and (e := e[0])]),

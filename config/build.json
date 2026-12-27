@@ -1,0 +1,4 @@
+{
+ "paid": false,
+ "hide_when_paid": ["screener", "grey_market"]
+}

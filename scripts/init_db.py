@@ -36,7 +36,8 @@ PRESERVE = ("forward_prediction", "forward_decision", "forward_watch", "test_reg
             "module_admission", "agent_review", "operator_label",
             "exploratory_screen", "exploratory_log", "exploratory_outcome", "job_first_seen", "periodic_review", "graduation_state",
             "broker_view", "broker_check", "fund_hedge", "fund_hedge_score", "fund_hedge_q", "fund_hedge_q_score",      # what brokers published on the day we looked; the records of tests 59 and 60
-            "portfolio", "portfolio_holding", "portfolio_snapshot", "app_event", "app_event_conflict", "app_sync_log")   # gap_identity: stable cross-sector gap ids (gap_ids.py). price_daily_former is NOT carried: init_db reloads Yahoo + bhavcopy rows from raw (vintage is in the PK)
+            "portfolio", "portfolio_holding", "portfolio_snapshot", "app_event", "app_event_conflict", "app_sync_log",
+            "learner_week", "learner_call", "council_week", "council_vote", "trade_idea", "index_weight_official", "list_change")   # gap_identity: stable cross-sector gap ids (gap_ids.py). price_daily_former is NOT carried: init_db reloads Yahoo + bhavcopy rows from raw (vintage is in the PK)
 
 
 def backup(db_path):
@@ -72,6 +73,10 @@ def carry_over(con, old_path):
         cl = ", ".join(f'"{c}"' for c in cols)
         con.execute(f"INSERT OR IGNORE INTO main.{t} ({cl}) SELECT {cl} FROM old.{t}")
         added[t] = con.execute(f"SELECT count(*) FROM main.{t}").fetchone()[0] - before
+        have = {r[0] for r in con.execute("SELECT name FROM main.sqlite_master WHERE type = 'trigger'")}
+        for name, sql in con.execute("SELECT name, sql FROM old.sqlite_master WHERE type = 'trigger' AND tbl_name = ?", (t,)).fetchall():
+            if name not in have:                            # a record that may not be edited stays that way after a rebuild
+                con.execute(sql)
     con.commit()
     con.execute("DETACH DATABASE old")
     return added

@@ -6,6 +6,7 @@
 /data/cache/*.from
 /data/cache/*.new
 /db/side.zip*
+/db/*.zst
 /next/
 __pycache__/
 *.pyc

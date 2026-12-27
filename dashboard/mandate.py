@@ -216,7 +216,7 @@ def panel(con, u, f):
     seen = set()
     L = [x for x in p["lines"] if not (x["kind"] in seen or seen.add(x["kind"]))]
     return {"what": what, "kind": p["kind"], "lines": [{"name": KIND[x["kind"]], "lo": x["lo"], "hi": x["hi"], "text": x["what"]} for x in L], "quote": (p["doc"]["allocation"][:900] if p["doc"] else None), "url": p["doc"]["source"] if p["doc"] else None, "seen": T.day(p["doc"]["retrieved"][:10]) if p["doc"] else None,
-            "split": {k: r1(v) for k, v in split.items()}, "odd": [{"isin": i if f[i]["ours"] else None, "symbol": f[i]["symbol"], "w": r1(x), "state": s, "text": why} for x, i, s, why in sorted(odd, reverse=True)[:8] if i in f], "nodd": len(odd),
+            "split": {k: r1(v) for k, v in split.items()}, "odd": [{"isin": i if f[i]["ours"] else None, "symbol": f[i]["symbol"], "w": r1(x * share), "state": s, "text": why} for x, i, s, why in sorted(odd, reverse=True)[:8] if i in f], "nodd": len(odd),
             "not": ["Shares of the sponsor's own group: at most 25% of the fund (paragraph 13.1, item 6). We do not hold a list of each sponsor's group.", "Shares, bonds and futures together: at most 100% of the fund (paragraph 13.18). Futures are not in the monthly files we read."],
             "sebi": {"url": SEBI["doc"], "name": SEBI["name"]}, "verification": "inferred"}
 
@@ -228,7 +228,7 @@ def homes(con, key, isin):
     for k in dict.fromkeys(k for p in who for k in pm.members(con, p)):
         s, why = may(con, k, isin)
         u = pm.unit(con, k)
-        out.append({"key": k, "name": b[k]["name"], "state": s, "text": why, "w": r1(u["w"].get(isin, 0)), "b": r1(u["b"].get(isin, 0)), "bench": u["bench"]["name"]})
+        out.append({"key": k, "name": b[k]["name"], "state": s, "text": why, "w": r1(pm.filed(u).get(isin, 0)), "b": r1(u["b"].get(isin, 0)), "bench": u["bench"]["name"]})
     return sorted(out, key=lambda x: (x["key"] != key, x["name"]))
 
 

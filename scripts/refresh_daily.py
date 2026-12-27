@@ -241,8 +241,8 @@ def fii_dii(con):
 
 
 def large_deals(con):
-    """NSE bulk/block/short-sale snapshot (latest session only; the historical endpoint answers 503) -> large_deal.
-    History therefore starts when the worker starts. announced_at = first seen."""
+    """NSE bulk/block/short-sale snapshot (latest session only) -> large_deal. announced_at = first seen.
+    Older days, and any day this list misses, come from NSE's archive: fetch_deals.py."""
     import requests
     s = requests.Session(); s.headers.update({"User-Agent": "Mozilla/5.0", "Accept": "application/json",
                                               "Referer": "https://www.nseindia.com/report-detail/display-bulk-and-block-deals"})
@@ -337,7 +337,7 @@ if __name__ == "__main__":
     out = {}
     if sys.argv[1:] == ["overseas"]:                    # by hand: finished overseas bars only, nothing from NSE
         print(fetch_prices(con, kinds={k for _, k in targets(con).values()} - {"stock", "index"}), load_increments(con)); sys.exit()
-    for name, fn in (("prices", lambda: fetch_prices(con)), ("load", lambda: load_increments(con)), ("indices", lambda: refresh_indices(con)), ("fii_dii", lambda: fii_dii(con)), ("large_deals", lambda: large_deals(con)), ("ecb_fx", lambda: ecb_fx(con))):
+    for name, fn in (("prices", lambda: fetch_prices(con)), ("load", lambda: load_increments(con)), ("indices", lambda: refresh_indices(con)), ("fii_dii", lambda: fii_dii(con)), ("large_deals", lambda: large_deals(con)), ("missed_deals", lambda: __import__("fetch_deals").recent(con)), ("ecb_fx", lambda: ecb_fx(con))):
         try:
             out[name] = fn()
         except Exception as e:                         # one failing source must not stop the others

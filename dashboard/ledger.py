@@ -25,7 +25,8 @@ from pathlib import Path
 
 SCHEMA = 1
 IST = timezone(timedelta(hours=5, minutes=30))
-KINDS = {"books": dict, "follow": list, "journal": list, "screens": list, "ideaViews": dict, "votes": dict}      # kept whole, as the page has them
+KINDS = {"books": dict, "follow": list, "journal": list, "screens": list, "ideaViews": dict, "votes": dict, "checks": dict,      # kept whole, as the page has them
+         "desk": dict, "tries": dict, "folds": dict}                                                                  # the fund they look at, weights they are trying out, blocks they keep open
 DOC = re.compile(r"holdings/s-[a-z0-9-]{2,140}|" + "|".join(KINDS))
 ISIN = re.compile(r"IN[A-Z0-9]{10}")
 ID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")

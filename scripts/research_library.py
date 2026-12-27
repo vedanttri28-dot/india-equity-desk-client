@@ -67,6 +67,17 @@ def documents(con_db):
                    v["url"], p, v.get("sha256"))
 
 
+def link(lib, s="main"):
+    """page_doc: which document a page row belongs to. The same is in the page table, but there SQLite has to walk past the whole text of a page to read it: 14 s for a common word."""
+    lib.execute(f"CREATE TABLE IF NOT EXISTS {s}.page_doc (id INTEGER PRIMARY KEY, doc_id TEXT, page_no INTEGER)")
+    lib.execute(f"DELETE FROM {s}.page_doc WHERE doc_id NOT IN (SELECT doc_id FROM {s}.doc)")
+    lib.execute(f"INSERT INTO {s}.page_doc SELECT rowid, doc_id, page_no FROM {s}.page WHERE rowid > (SELECT coalesce(max(id), 0) FROM {s}.page_doc)")
+    lib.commit()
+    a, b = (lib.execute(f"SELECT count(*) FROM {s}.{t}").fetchone()[0] for t in ("page_doc", "page"))
+    assert a == b, (a, b)
+    return a
+
+
 def build():
     db = sqlite3.connect(f"file:{(ROOT / 'data/research.db').as_posix()}?mode=ro", uri=True)
     lib = sqlite3.connect(LIB)
@@ -98,6 +109,7 @@ def build():
         if new % 100 == 0:
             lib.commit(); print("indexed", new)
     lib.commit()
+    link(lib)
     print("removed duplicate filings", len(dup), "new", new, "already indexed", skipped, "missing/unreadable", failed,
           lib.execute("SELECT kind, count(*), sum(pages), sum(announced_at IS NULL) FROM doc GROUP BY kind").fetchall())
 
@@ -142,6 +154,10 @@ def _selftest():
     assert len(search('"target 50"', "2026-12-17", lib=lib)) == 1 and not search("openings", "2026-12-17", sym="Y", lib=lib)
     assert fts_query('NEAR(a b) OR "x y" -z') == '"x y" "NEAR" "a" "b" "OR" "-z"'          # operators neutralised
     assert len(search("openings", "2026-12-17", lib=lib)) == 2                             # porter stemming: openings ~ opening
+    assert link(lib) == 3
+    lib.execute("DELETE FROM page WHERE doc_id = 'c'"); lib.execute("DELETE FROM doc WHERE doc_id = 'c'")          # the last rows go and their numbers are used again
+    lib.execute("INSERT INTO doc VALUES ('d','Z',NULL,'call','2026-11',NULL,'t','u','p',NULL,1,'t')"); lib.execute("INSERT INTO page (text, doc_id, page_no) VALUES ('x','d',7)")
+    assert link(lib) == 3 and lib.execute("SELECT doc_id, page_no FROM page_doc ORDER BY id DESC").fetchone() == ("d", 7)
 
 
 if __name__ == "__main__":

@@ -213,8 +213,9 @@ def business(con, isin):
     return (round(st.mean(s)), len(s) / 5) if s else (None, 0), pro, con_
 
 
-def traded(w, isin, side, pct):
-    """Weights after buying or selling pct % of the fund; the rest moves in proportion."""
+def traded(u, isin, side, pct):
+    """Weights of the shares after buying or selling pct % of the whole fund; the rest moves in proportion."""
+    w, pct = u["w"], pct / (u.get("nav") or 1)
     have = w.get(isin, 0)
     if side == "buy":
         new = {i: x * (1 - pct / 100) for i, x in w.items()}
@@ -231,17 +232,18 @@ def fit(con, isin, u, side, pct):
     if not u:
         return (None, 0), [], [], None
     f, w, b, pro, con_ = B.facts(con), dict(u["w"]), u["b"], [], []
-    have = w.get(isin, 0)
+    nav = u.get("nav") or 1                                                   # w holds shares of the money in shares; what the page prints is of the whole fund
+    have = pm.filed(u).get(isin, 0)
     pct = min(pct, have) if side == "sell" else pct
-    new = traded(w, isin, side, pct)
+    new = traded(u, isin, side, pct)
     a, z = pm.te_split(con, w, b), pm.te_split(con, new, b)
     sec = f[isin]["sector"]
-    gap = lambda x: sum(v for i, v in x.items() if i in f and f[i]["sector"] == sec) - sum(v for i, v in b.items() if i in f and f[i]["sector"] == sec)
+    gap = lambda x: nav * sum(v for i, v in x.items() if i in f and f[i]["sector"] == sec) - sum(v for i, v in b.items() if i in f and f[i]["sector"] == sec)
     g0, g1 = gap(w), gap(new)
     d = f[isin].get("delivery")
-    cr = pct / 100 * sum(u["val"].values()) if u["val"] else None
+    cr = pct / 100 * sum(u["val"].values()) / nav if u["val"] else None
     days = cr / (d * pm.SPEED) if cr and d else None
-    out = {"pct": r2(pct), "crore": round(cr) if cr else None, "days": r1(days), "te0": a and a["te"], "te1": z and z["te"], "w0": r2(have), "w1": r2(new.get(isin, 0)), "b": r2(b.get(isin, 0)), "a0": r2(have - b.get(isin, 0)), "a1": r2(new.get(isin, 0) - b.get(isin, 0)), "sector": sec, "s0": r1(g0), "s1": r1(g1), "name": u["name"], "bench": u["bench"]["name"]}
+    out = {"pct": r2(pct), "crore": round(cr) if cr else None, "days": r1(days), "te0": a and a["te"], "te1": z and z["te"], "w0": r2(have), "w1": r2(nav * new.get(isin, 0)), "b": r2(b.get(isin, 0)), "a0": r2(have - b.get(isin, 0)), "a1": r2(nav * new.get(isin, 0) - b.get(isin, 0)), "sector": sec, "s0": r1(g0), "s1": r1(g1), "name": u["name"], "bench": u["bench"]["name"]}
     s = 50
     if a and z:
         dte = z["te"] - a["te"] if abs(z["te"] - a["te"]) >= .05 else 0
@@ -352,7 +354,7 @@ def trade(con, isin, side="buy", key=None, picks=None, pct=1.0):
     cr = (m["whatif"] or {}).get("crore") or 0
     g = gates(con, isin, side, cr)
     if u:
-        g[1:1] = MD.after(con, u, isin, side, traded(u["w"], isin, side, pct), cr)
+        g[1:1] = MD.after(con, u, isin, side, traded(u, isin, side, pct), cr)
     stop = [x["name"] for x in g if not x["ok"]]
     t = m["total"]
     word = "Not enough evidence" if t is None else f"Evidence leans {'for' if t >= 60 else 'against' if t < 45 else 'neither way on'} {'buying' if side == 'buy' else 'selling'}"
@@ -396,7 +398,7 @@ def compare(con, a, b, key=None, picks=None, pct=1.0, side="ab"):
     G = [gates(con, i, "buy", (x["whatif"] or {}).get("crore") or 0) for i, x in zip((a, b), X)]
     if u:
         for i, x, g in zip((a, b), X, G):
-            g[1:1] = MD.after(con, u, i, "buy", traded(u["w"], i, "buy", pct), (x["whatif"] or {}).get("crore") or 0)
+            g[1:1] = MD.after(con, u, i, "buy", traded(u, i, "buy", pct), (x["whatif"] or {}).get("crore") or 0)
     bad = [[g["name"] for g in q if not g["ok"]] for q in G]
     sa, sb = f[a]["symbol"], f[b]["symbol"]
     ta, tb = X[0]["total"], X[1]["total"]

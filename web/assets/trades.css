@@ -1,0 +1,16 @@
+
+.tdg{display:grid;grid-template-columns:minmax(230px,290px) minmax(0,1fr);gap:22px;align-items:start;margin:16px 0 8px}
+.tdl{position:sticky;top:76px}.tdl h3{margin:16px 0 6px;font:600 14px/1.3 var(--sans);color:var(--soft)}.tdl h3:first-child{margin-top:0}
+.tdl button{display:block;width:100%;padding:9px 12px;border-radius:9px;text-align:left;font-size:15.5px;font-weight:600;line-height:1.35;color:var(--ink)}.tdl button small{display:block;margin-top:1px;font-size:13px;font-weight:400;color:var(--soft)}
+.tdl button[aria-pressed=true]{background:var(--sec);color:#fff}.tdl button[aria-pressed=true] small,.tdl button[aria-pressed=true] .tda{color:#fff}.tda{font-weight:400;color:var(--soft)}
+.tdx{padding:20px 22px;border-radius:14px;background:var(--raise);border:1px solid var(--line)}.tdx header .itags{margin:0 0 6px}.tdx h2{margin:0;font:600 25px/1.25 var(--serif)}.tdx .lead2{margin:8px 0 0;font-size:16px}
+.tdh{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.tdh h3{margin:0 0 4px;font:650 17px/1.35 var(--sans)}.tdh>div:only-child{grid-column:1/-1}
+.tdw{list-style:none;margin:6px 0 0;padding:0}.tdw li{padding:9px 0;border-top:1px solid var(--line)}.tdw li:first-child{border-top:0;padding-top:4px}.tdw b{font-size:13.5px;font-weight:650;color:var(--soft)}.tdw p{margin:1px 0 0;font-size:15px;line-height:1.5}
+.tdc{display:grid;grid-template-columns:1fr 1.6fr;gap:8px 34px}.tdc ul{list-style:none;margin:0;padding:0}.tdc>div+div ul{columns:2;column-gap:34px}.tdc li{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}.tdc li b{margin-left:auto;font:500 14.5px/1 var(--mono)}.tdc li.off{opacity:.72}.tdc h3{margin:6px 0;font:650 16px/1.3 var(--sans)}
+@media (min-width:621px) and (max-width:900px){.tdg{grid-template-columns:minmax(0,1fr)}.tdl{position:static}}
+@media (max-width:900px){.tdc,.tdh{grid-template-columns:1fr;gap:16px}}
+@media (max-width:620px){.tdg{grid-template-columns:minmax(0,1fr)}.tdl{position:static}.tdl button{padding:11px 12px}.tdx{padding:16px 14px}.tdx h2{font-size:21px}.tdc>div+div ul{columns:1}}
+
+.ondesk .htb{flex-wrap:wrap;overflow:visible}
+@media (min-width:621px){.ondesk .htb:has(button:nth-of-type(8)) button{padding:0 10px;font-size:14.5px;min-height:36px}}
+@media (max-width:620px){.ondesk .htb{gap:6px;border-bottom:0;padding:0}.ondesk .htb button{min-height:44px;padding:0 12px;border-radius:9px;background:var(--raise2);font-size:14.5px}.ondesk .htb button[aria-pressed=true]{background:var(--sec)}}

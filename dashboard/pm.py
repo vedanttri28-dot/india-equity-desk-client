@@ -42,15 +42,21 @@ def tables(con):
         out = {"bench": {}, "official": {}, "who": {}, "people": {}, "as_of": None}
         if not has("scheme_benchmark"):
             return out
-        sk = lambda h, s: f"s-{h}-{FP.norm(s)}"
-        for r in T.rows(con, "SELECT * FROM scheme_benchmark"):
+        now = dict(B.old("SELECT was, now FROM alias"))
+        sk = lambda h, s: now.get(k := f"s-{h}-{FP.norm(s)}", k)
+        for r in sorted(T.rows(con, "SELECT * FROM scheme_benchmark"), key=lambda r: f"s-{r['house']}-{FP.norm(r['scheme'])}" not in now):      # a renamed fund has two rows: the one under today's name comes last and stays
             out["bench"][sk(r["house"], r["scheme"])] = {"name": r["name"], "legs": json.loads(r["legs"]), "kind": r["kind"], "note": r["note"], "category": r["category"], "scheme": r["scheme"], "house": r["house"], "official": r["official_scheme"]}
         out["as_of"] = T.one(con, "SELECT max(as_of) FROM scheme_official")
         off = {}
         for r in T.rows(con, "SELECT * FROM scheme_official ORDER BY as_of"):
             off[r["house"], r["scheme"]] = r
+        plain = {(h, FP.norm(s).replace("heath", "health").replace("balanceadv", "balancedadv")): r for (h, s), r in off.items()}      # AMFI's own misprints
+        cats = {re.sub("[^a-z]", "", (r["category"] or "").lower()): r["category"] for r in off.values()}
         for k, b in out["bench"].items():
-            o = off.get((b["house"], b["official"] or b["scheme"]))
+            o = off.get((b["house"], b["official"] or b["scheme"])) or plain.get((b["house"], re.sub("alloc$", "allocation", re.sub("advt$", "advantage", k.split("-")[2].replace("elsstaxsaver", "elss")))))
+            if not o and not b["category"]:                                    # AMFI has no line for it (closed-end series, pension schemes): the kind its own name states, if it states one
+                n = k.split("-")[2]
+                b["category"] = "ELSS" if re.search("elss|tax(ad|series)|longterm(adv|wealth)", n) and "ELSS" in cats.values() else next((v for c, v in sorted(cats.items(), key=lambda x: -len(x[0])) if c and c in n), None)
             if o:
                 out["official"][k] = o
         near = max((r[0] for r in con.execute("SELECT max(last_month) FROM fund_manager_role") if r[0]), default=None)
@@ -62,7 +68,12 @@ def tables(con):
             o = out["official"].get(k)
             if o and o["fund"]:
                 fund_of[b["house"], FP.norm(o["fund"])].add(k)
-        for r in T.rows(con, "SELECT house, fund, manager, role, since, joint, last_month, first_month FROM fund_manager_role"):
+        R0, first = T.rows(con, "SELECT house, fund, manager, role, since, joint, last_month, first_month FROM fund_manager_role"), {}
+        for r in R0:
+            if r["first_month"]:
+                k = (r["house"], FP.norm(r["fund"]))
+                first[k] = min(first.get(k, "9999"), r["first_month"])
+        for r in R0:
             r["manager"] = T.person(r["manager"])
             p = person(r["manager"])
             if not p:
@@ -77,12 +88,12 @@ def tables(con):
             for k in fund_of.get((r["house"], FP.norm(r["fund"])), ()):
                 o = e["funds"].get(k)
                 if not o or now and not o["now"]:
-                    e["funds"][k] = {"since": r["since"] or r["first_month"], "sole": not r["joint"], "role": r["role"], "now": now, "to": None if now else r["last_month"]}
+                    e["funds"][k] = {"since": r["since"] or r["first_month"], "loose": not r["since"] and r["first_month"] == first.get((r["house"], FP.norm(r["fund"]))), "sole": not r["joint"], "role": r["role"], "now": now, "to": None if now else r["last_month"]}
         for pk, e in out["people"].items():
             e["name"] = e.pop("short", None) or e["name"]
             for k, f in e["funds"].items():
                 if f["now"]:
-                    out["who"].setdefault(k, []).append({"key": pk, "name": e["name"], "since": f["since"], "sole": f["sole"], "role": f["role"]})
+                    out["who"].setdefault(k, []).append({"key": pk, "name": e["name"], "since": f["since"], "loose": f["loose"], "sole": f["sole"], "role": f["role"]})
         return out
     return mem("pm_tables", build)
 
@@ -108,9 +119,8 @@ def desk_list(con):
                 s = None
             if not s and not o:
                 continue
-            h = (s or x)["house"]
-            m = s["months"][s["last"]] if s else None
-            sch[k] = {"key": k, "name": s["name"] if s else B.nice(x["scheme"]), "house": h, "category": CAT(x and x["category"]) or (s and s["kind"]) or "Other", "size": round(m["aum"]) if m and m["aum"] else round(o["aum_cr"]) if o and o["aum_cr"] else None,
+            h, z = (s or x)["house"], fund_size(con, k)
+            sch[k] = {"key": k, "name": s["name"] if s else B.nice(x["scheme"]), "house": h, "category": CAT(x and x["category"]) or (s and s["kind"]) or "Other", "size": z["cr"], "size_on": z["on"], "size_src": z["src"],
                       "month": T.month(s["last"]) if s else None, "held": bool(s), "passive": bool(s and s["passive"]), "bench": x and x["name"], "who": [p["key"] for p in t["who"].get(k, [])]}
         ppl = [{"key": pk, "name": e["name"], "house": e["house"], "funds": sorted((k for k, f in e["funds"].items() if f["now"] and k in sch), key=lambda k: -(sch[k]["size"] or 0)), "past": sorted(k for k, f in e["funds"].items() if not f["now"] and k in sch)} for pk, e in t["people"].items()]
         ppl = [p for p in ppl if p["funds"]]
@@ -148,6 +158,14 @@ def bench_w(con, k, p):
 
     def one(ix):
         def build():
+            if o := official(con, ix):                                         # NSE's own weights, where they have been loaded (scripts/index_official.py)
+                if p in o:
+                    return B.norm100(o[p])
+                q = max((m for m in o if back(p, 6) <= m < p), default=None)
+                if q:
+                    return carried(con, ix, o[q], q, p)
+            if p < B.FEED and (w := dict(B.old("SELECT isin, weight_pct FROM index_weight WHERE index_name = ? AND period = ?", ix, p))):
+                return B.norm100(w)                                            # carried back from April 2025 by price: scripts/fund_history.py
             q = T.one(con, "SELECT max(period) FROM index_weight WHERE index_name = ? AND period BETWEEN ? AND ?", ix, back(p, 3), p) or T.one(con, "SELECT min(period) FROM index_weight WHERE index_name = ? AND period BETWEEN ? AND ?", ix, p, back(p, -2))
             return B.norm100(dict(con.execute("SELECT isin, weight_pct FROM index_weight WHERE index_name = ? AND period = ? AND weight_pct > 0", (ix, q)))) if q else {}
         return mem(("ixw", ix, p), build)
@@ -158,6 +176,65 @@ def bench_w(con, k, p):
     return B.norm100(out)
 
 
+def official(con, ix):
+    """month -> {isin: weight} as NSE Indices prints them. {} until a licensed or hand-loaded file is there."""
+    def build():
+        out = {}
+        if T.one(con, "SELECT 1 FROM sqlite_master WHERE name = 'index_weight_official'"):
+            for n, p, i, w in con.execute("SELECT index_name, period, isin, weight_pct FROM index_weight_official"):
+                out.setdefault(n, {}).setdefault(p, {})[i] = w
+        return out
+    return mem(("ixo",), build).get(ix, {})
+
+
+def carried(con, ix, w, q, p):
+    """Official weights of month q taken to month p by each share's price. Who is a member in p comes from our own list for p: a share that left goes out, one that joined comes in at our weight for it."""
+    w = dict(w)
+    for m in months_between(q, p):
+        r = B.returns(con, m)                                                  # from the end of m to the end of the next month
+        w = {i: x * (1 + (r.get(i) or 0)) for i, x in w.items()}
+    w, ours = B.norm100(w), dict(con.execute("SELECT isin, weight_pct FROM index_weight WHERE index_name = ? AND period = ? AND weight_pct > 0", (ix, p)))
+    return B.norm100({i: w.get(i, x) for i, x in ours.items()} if ours else w)
+
+
+def months_between(q, p):
+    out = []
+    while q < p:
+        out.append(q)
+        q = back(q, -1)
+    return out
+
+
+def bench_how(con, k):
+    """Where the benchmark's weights come from, in words the reader can check. -> [what, said, link, 'filed' | 'ours']"""
+    b = tables(con)["bench"].get(k) or {}
+    say, ours = [], False
+    for ix, _ in b.get("legs") or [("NIFTY 500", 1.0)]:
+        o, r = official(con, ix), con.execute("SELECT basis, source FROM index_weight WHERE index_name = ? ORDER BY period DESC LIMIT 1", (ix,)).fetchone()
+        if o:
+            say.append(f"{ix}: NSE's own published weights, {len(o)} month ends to {T.month(max(o))}. Months between them are carried by each share's price, which is our estimate")
+            ours = ours or max(o) < B.FEED
+        elif r and r[0] == "tracked":
+            who = [x.strip() for x in re.sub("^holdings of ", "", r[1] or "").split(",")]
+            who = ", ".join(B.nice(x).replace(" Etf", " ETF") if x.isupper() else x for x in who[:2]) + (f" and {len(who) - 2} more" if len(who) > 2 else "")
+            say.append(f"{ix}: read from the monthly files of index funds that copy it" + (f" ({who})" if who else ""))
+        else:
+            ours, c = True, CHECK.get(ix)
+            say.append(f"{ix}: our estimate, the index's members by price and free float" + (f". On {T.day(c['on'])} the {c['matched']} largest were within {max(.01, c['largest']):.2f} points of NSE's own factsheet" if c else "") if ix.startswith("Nifty Transp") or not r else f"{ix}: our estimate, {r[1]}")
+    return ["Benchmark weights", ". ".join(say), None, "ours" if ours else "filed"]
+
+
+def bench_old(con, k):
+    """What the benchmark weights before April 2025 rest on, and how far they miss the index's own monthly return. None when there are none."""
+    legs = (tables(con)["bench"].get(k) or {}).get("legs") or [("NIFTY 500", 1.0)]
+    r = [x for ix, _ in legs for x in B.old("SELECT first, miss, worst, note FROM index_check WHERE index_name = ? AND first IS NOT NULL", ix)]
+    if not r:
+        return None
+    m, w = max(x[1] for x in r), max(x[2] for x in r)
+    return {"from": T.month(max(x[0] for x in r)), "to": T.month(back(B.FEED)), "miss": m, "worst": w, "say": f"The index rebuilt this way misses its own published return by {m:.1f} points a month on average and {w:.1f} at worst"}
+
+
+CHECK = json.loads(f.read_text(encoding="utf-8")) if (f := Path(__file__).resolve().parents[1] / "data/processed/index_check.json").exists() else {}      # ours beside NSE's factsheet: scripts/index_official.py check
 # benchmark list -> the index whose daily level we hold; for BSE indices the nearest NSE one
 LEVEL = {"Nifty 200 Quality 30": "NIFTY200 Quality 30", "Nifty 500 Multicap 50:25:25": "Nifty500 Multicap 50:25:25", "Nifty 500 Shariah": "Nifty500 Shariah", "Nifty Healthcare": "Nifty Healthcare Index", "BSE 1000": "Nifty 1000", "BSE 250 LargeMidCap": "Nifty LargeMidcap 250", "BSE Healthcare": "Nifty Healthcare Index",
          "BSE Housing": "Nifty Housing", "BSE India Infrastructure": "Nifty Infrastructure", "BSE PSU": "Nifty PSE", "BSE Quality": "NIFTY200 Quality 30", "BSE Teck": "NIFTY IT", "S&P BSE 150 MidCap": "NIFTY Midcap 150", "S&P BSE 250 SmallCap": "NIFTY Smallcap 250", "S&P Bse 100": "Nifty 100", "S&P Bse 500": "Nifty 500", "S&P Bse Sensex": "Nifty 50"}
@@ -212,6 +289,35 @@ def members(con, key):
 def size_of(s, p=None):
     m = s["months"].get(p or s["last"]) or {}
     return m.get("aum") or 0
+
+
+def fund_size(con, k):
+    """How big one scheme is: rupees crore, the day it is for and where it stands. The only place that decides this, so that every page prints the same figure.
+    The fund house's own month-end portfolio file comes first, because the weights are shares of that total; AMFI's table is used only for a fund without a file."""
+    s, o = B.base(con)["schemes"].get(k), tables(con)["official"].get(k) or {}
+    if s and s["live"] and size_of(s):
+        return {"cr": round(size_of(s)), "on": T.day(B.month_end(con, s["last"])), "src": "portfolio file"}
+    if o.get("aum_cr"):
+        return {"cr": round(o["aum_cr"]), "on": T.day(o["as_of"]), "src": "AMFI"}
+    return {"cr": round(size_of(s)), "on": T.day(B.month_end(con, s["last"])), "src": "portfolio file"} if s and size_of(s) else {"cr": None, "on": None, "src": None}
+
+
+def filed(u):
+    """isin -> its weight in the whole fund, as the fund house prints it (several schemes: rupees held over their size). Every page prints this one. u["w"] leaves the cash out: it is for sums, never for show."""
+    p, n = u.get("file") or {}, u.get("nav") or 1
+    return {i: p.get(i) or x * n for i, x in u["w"].items()}
+
+
+def today_(con, u):
+    """isin -> the filed weight carried to the newest close: each share grows or shrinks with its price, and cash and bonds stay as they were. (weights, the day), or (None, None). An estimate: it assumes nothing was traded since."""
+    px, w = daily(con), filed(u)
+    d0 = max((d for d in px.index if d <= u["typed"]), default=None) if u.get("typed") else B.month_end(con, u["month"])
+    if d0 not in px.index or px.index[-1] <= d0:
+        return None, None
+    r = (px.iloc[-1] / px.loc[d0] - 1).dropna()
+    grown = {i: x * (1 + float(r.get(i, 0))) for i, x in w.items()}
+    whole = 100 + sum(grown.values()) - sum(w.values())
+    return {i: 100 * x / whole for i, x in grown.items()}, T.day(px.index[-1])
 
 
 def unit(con, key, picks=None, p=None):
@@ -350,13 +456,14 @@ def fund(con, key, picks=None):
         s = next((s for s in desk_list(con)["schemes"] if s["key"] == key), None)
         if s:                                                                  # listed by AMFI, but its portfolio file is not readable here
             t = tables(con)
-            return {"found": True, "held": False, "key": key, "name": s["name"], "house": next(h["name"] for h in desk_list(con)["houses"] if h["key"] == s["house"]), "category": s["category"], "size": s["size"], "bench": s["bench"], "who": who(con, [key]), "standing": standing(con, key), "note": "We hold no portfolio for this scheme: the fund house's site does not let a program read its monthly file. AMFI's published returns are shown; holdings pages stay empty."}
+            return {"found": True, "held": False, "key": key, "name": s["name"], "house": next(h["name"] for h in desk_list(con)["houses"] if h["key"] == s["house"]), "category": s["category"], "size": s["size"], "size_on": s["size_on"], "size_src": s["size_src"], "bench": s["bench"], "who": who(con, [key]), "standing": standing(con, key), "note": "We hold no portfolio for this scheme: the fund house's site does not let a program read its monthly file. AMFI's published returns are shown; holdings pages stay empty."}
         return {"found": False}
 
     def build():
         f, lst, fl = B.facts(con), S.lists(con), B.flows(con)
-        w, b = u["w"], u["b"]
-        a = {i: w.get(i, 0) - b.get(i, 0) for i in set(w) | set(b)}
+        w, b, sh, nav = u["w"], u["b"], filed(u), u.get("nav") or 1
+        est, eday = today_(con, u)
+        a = {i: sh.get(i, 0) - b.get(i, 0) for i in set(w) | set(b)}
         te, now = te_split(con, w, b), since(con, w, b, u["month"], u.get("typed"))
         ret = now["_r"] if now else {}
         crore = lambda i: u["val"].get(i)
@@ -370,7 +477,7 @@ def fund(con, key, picks=None):
             m = mv.get(i)
             n, dn = (None, None) if u.get("typed") or i in own_ else cn.get(i, (0, 0))          # a weight set by hand has no share count
             what = None if not m or m[1] <= {"Held"} else next(iter(m[1])) if len(m[1]) == 1 else "Bought" if m[0] > 0 else "Sold"
-            return share(con, i, f, lst, {"n": n, "dn": dn, "w": r2(w.get(i, 0)), "all": r2((u.get("file") or {}).get(i) or w.get(i, 0) * u.get("nav", 1)), "b": r2(b.get(i, 0)), "a": r2(a[i]), "part": r1(te["part"].get(i)) if te else None, "ret": r1(ret.get(i)), "add": r2(now["_c"].get(i)) if now else None,
+            return share(con, i, f, lst, {"n": n, "dn": dn, "w": r2(sh.get(i, 0)), "est": r2(est.get(i, 0)) if est else None, "b": r2(b.get(i, 0)), "a": r2(a[i]), "part": r1(te["part"].get(i)) if te else None, "ret": r1(ret.get(i)), "add": r2(now["_c"].get(i)) if now else None,
                     "crore": round(crore(i)) if crore(i) else None, "days": r1(crore(i) / (d * SPEED)) if crore(i) and d else None, "moved": what if what != "Held" else None, "cr": round(m[0]) if m and what and what != "Held" else None,
                     "own": round(100 * fl["own"].get(i, 0) / fl["schemes"]) if fl["schemes"] else None})
         rows = sorted((row(i) for i in a if w.get(i, 0) >= .005 or b.get(i, 0) >= .15), key=lambda r: -r["a"])
@@ -380,7 +487,7 @@ def fund(con, key, picks=None):
         for i, x in (te["part"] if te else {}).items():
             tes[f[i]["sector"] if i in f else "Not classified"] += x
         num = lambda x, s: sum(1 for i in x if x[i] > 0 and (f[i]["sector"] if i in f else "Not classified") == s)
-        sect = [{"name": s, "n": num(w, s), "nb": num(b, s), "w": r1(sw["sectors"].get(s, 0)), "b": r1(sb["sectors"].get(s, 0)) if sb else None, "a": r1(sw["sectors"].get(s, 0) - (sb["sectors"].get(s, 0) if sb else 0)), "part": r1(tes.get(s))} for s in secs]
+        sect = [{"name": s, "n": num(w, s), "nb": num(b, s), "w": r1(nav * sw["sectors"].get(s, 0)), "b": r1(sb["sectors"].get(s, 0)) if sb else None, "a": r1(nav * sw["sectors"].get(s, 0) - (sb["sectors"].get(s, 0) if sb else 0)), "part": r1(tes.get(s))} for s in secs]
         sect = [s for s in sect if max(s["w"], s["b"] or 0) >= .3]
         act = 100 - B.meet(w, b) if b else None
         e = B.base(con)["ent"].get(key) or {"members": u["ks"], "w": w}
@@ -390,7 +497,7 @@ def fund(con, key, picks=None):
         under = [r for r in rows[::-1] if r["a"] < -FLAT]
         zero = [r for r in under if r["w"] < .005]
         slow = sorted((r for r in rows if r["days"] and r["days"] > 5), key=lambda r: -r["days"])
-        top10 = sum(sorted(w.values(), reverse=True)[:10])
+        top10 = sum(sorted(sh.values(), reverse=True)[:10])
         big = max(w, key=w.get)
         st0 = standing(con, u["ks"][0]) if len(u["ks"]) == 1 else None
         val, legs = B.style(con, w), None
@@ -406,13 +513,14 @@ def fund(con, key, picks=None):
             bits.append(f"expect it to stray about {te['te']:.1f} points a year from the benchmark")
         if now:
             bits.append(f"since {now['from']} it is {'ahead' if now['gap'] > 0 else 'behind'} by {abs(now['gap']):.2f} points if nothing was traded")
-        out = {"found": True, "held": True, "key": key, "name": u["name"], "house": u["house"], "category": CAT(u["bench"]["category"]), "size": u["size"], "cash": u["cash"], "month": T.month(u["month"]), "typed": u.get("typed") and T.day(u["typed"]), "bench": u["bench"]["name"], "kind": u["bench"]["kind"], "note": u["bench"]["note"],
+        z = fund_size(con, key) if key.startswith("s-") and not u.get("typed") else {"on": T.day(B.month_end(con, u["month"])), "src": "typed by you" if u.get("typed") else "portfolio files"}
+        out = {"found": True, "held": True, "key": key, "name": u["name"], "house": u["house"], "category": CAT(u["bench"]["category"]), "size": u["size"], "size_on": z["on"], "size_src": z["src"], "cash": u["cash"], "month": T.month(u["month"]), "typed": u.get("typed") and T.day(u["typed"]), "bench": u["bench"]["name"], "kind": u["bench"]["kind"], "note": u["bench"]["note"],
                "who": who(con, u["ks"]), "funds": [{"key": k, "name": B.base(con)["schemes"][k]["name"], "size": round(size_of(B.base(con)["schemes"][k]))} for k in u["ks"]] if len(u["ks"]) > 1 else [],
-               "head": ". ".join(x[0].upper() + x[1:] for x in bits) + "." if bits else "", "active": r1(act), "n": sum(x > 0 for x in w.values()), "bn": len(b), "top10": r1(top10), "biggest": {"symbol": f[big]["symbol"], "w": r1(w[big])},
+               "head": ". ".join(x[0].upper() + x[1:] for x in bits) + "." if bits else "", "active": r1(act), "n": sum(x > 0 for x in w.values()), "bn": len(b), "top10": r1(top10), "biggest": {"symbol": f[big]["symbol"], "w": r1(sh[big])}, "eday": eday,
                "te": te and {k: te[k] for k in ("te", "beta", "vol", "bvol", "covered")}, "now": now and {k: v for k, v in now.items() if k[0] != "_"}, "record": rec and {k: rec[k] for k in ("months", "from", "to", "te", "ir", "beta", "fall", "beat", "pa", "bpa", "line")} | {"near": near[:2]}, "standing": st0,
                "rows": rows, "over": len(over), "under": len(under), "zero": len(zero), "zerow": r1(sum(r["b"] for r in zero)), "sectors": sect, "size_w": sw["size"], "size_b": sb and sb["size"], "style": val["legs"], "value": val["value"],
                "slow": slow[:12], "risky": sorted((r for r in rows if r["part"]), key=lambda r: -r["part"])[:10], "rules": rules(con, u, f), "mandate": __import__("mandate").panel(con, u, f),
-               "notes": ["Weights are shares of the money in listed shares, so cash and bonds do not blur the comparison." + (f" Outside listed shares: {u['cash']}% of the fund." if u["cash"] else ""),
+               "notes": ["Filed weight is the share of the whole fund, as the fund house's own file prints it for the end of that month. Estimated today is the same weight after the price moves since then, if nothing was traded." + (f" The rest of the fund, {u['cash']}%, is not in listed shares." if u["cash"] else ""),
                          "Straying from the benchmark (tracking error) uses the last year of daily prices and today's gaps. It is an estimate of size, not of direction.",
                          "Days to sell assumes one fund can trade a fifth of a normal day's delivery without moving the price. That share is our judgement.", B.cover(con)]}
         if u.get("typed"):
@@ -427,8 +535,9 @@ def who(con, ks):
     seen = {}
     for k in ks:
         for p in tables(con)["who"].get(k, []):
-            o = seen.setdefault(p["key"], {"key": p["key"], "name": p["name"], "since": p["since"], "sole": p["sole"]})
-            o["since"] = min(filter(None, (o["since"], p["since"])), default=None)
+            o = seen.setdefault(p["key"], {"key": p["key"], "name": p["name"], "since": p["since"], "loose": p["loose"], "sole": p["sole"]})      # loose: the house does not print the start, and this is only the first month our files name them
+            if p["since"] and (not o["since"] or p["since"] < o["since"]):
+                o["since"], o["loose"] = p["since"], p["loose"]
     return [{**p, "since": when(p["since"])} for p in seen.values()]
 
 
@@ -443,16 +552,16 @@ def rules(con, u, f):
 
 
 def changed(con, u, picks):
-    """The fund with some weights set by hand. Money that is freed or needed goes to or comes from cash, and cash below zero is shown as it is."""
+    """The fund with some weights set by hand, in percent of the whole fund. Money that is freed or needed goes to or comes from cash, and cash below zero is shown as it is."""
     f = B.facts(con)
     if isinstance(picks, T.Whole):                                             # the full list as its manager typed it, in percent of the whole fund
         w = {i: x for i, x in picks.items() if i in f and x > 0}
         size = picks.crore or u["size"] or 0
         return {**u, "w": B.norm100(w), "cash": r1(100 - sum(w.values())), "nav": sum(w.values()) / 100, "file": None, "size": size or None, "val": {i: x * size / 100 for i, x in w.items()} if size else {}, "typed": picks.on, "lost": len(picks) - len(w)} if w else None
     share_, each = 1 - (u["cash"] or 0) / 100, sum(u["val"].values()) / 100
-    w = {**u["w"], **{i: float(x) for i, x in picks.items() if i in f}}
+    w = {**u["w"], **{i: float(x) / share_ for i, x in picks.items() if i in f}}
     w = {i: x for i, x in w.items() if x > 0}
-    return {**u, "file": None, "w": B.norm100(w), "cash": r1(100 - share_ * sum(w.values())), "val": {i: x * each for i, x in w.items()}, "tried": {i: x for i, x in picks.items() if i in f}, "name": f"{u['name']} with your changes"}
+    return {**u, "file": {i: x for i, x in (u.get("file") or {}).items() if i not in picks} | {i: float(x) for i, x in picks.items() if i in f}, "nav": share_ * sum(w.values()) / 100, "w": B.norm100(w), "cash": r1(100 - share_ * sum(w.values())), "val": {i: x * each for i, x in w.items()}, "tried": {i: x for i, x in picks.items() if i in f}, "name": f"{u['name']} with your changes"}
 
 
 def bench_px(con, u):
@@ -656,7 +765,16 @@ def _selftest(con=None):
         L = desk_list(con)
         k = L["first"]["key"]
         x = fund(con, k)
-        assert x["found"] and abs(sum(r["w"] for r in x["rows"]) - 100) < 1.5 and abs(sum(r["b"] for r in x["rows"]) - 100) < 4
+        assert x["found"] and abs(sum(r["w"] for r in x["rows"]) + (x["cash"] or 0) - 100) < 1.5 and abs(sum(r["b"] for r in x["rows"]) - 100) < 4
+        for z in [z for z in L["schemes"] if z["held"]][::7]:                   # one figure on every page: the size in the switcher is the size on the fund page, and filed weights and the rest of the fund make a whole
+            u, n = unit(con, z["key"]), fund_size(con, z["key"])
+            assert u["size"] == n["cr"] == z["size"] and z["size_on"] and z["size_src"], (z["name"], u["size"], n)
+            w, (e, on) = filed(u), today_(con, u)
+            assert abs(sum(w.values()) + (u["cash"] or 0) - 100) < 1.2, (z["name"], sum(w.values()), u["cash"])
+            assert e is None or on and abs(sum(e.values()) - sum(w.values())) < 6, (z["name"], sum(e.values()), sum(w.values()))
+        i = max((r for r in x["rows"] if r["isin"]), key=lambda r: r["w"])       # typing the weight a share already has changes nothing
+        same = fund(con, k, {i["isin"]: i["w"]})
+        assert abs(same["cash"] - x["cash"]) < .11 and abs(next(r["w"] for r in same["rows"] if r["isin"] == i["isin"]) - i["w"]) < .011
         s = ship(con, k)
         assert s["found"] and (s.get("empty") or abs(s["line"][-1]["sum"] - s["total"]) < .02)
         return k, x, s

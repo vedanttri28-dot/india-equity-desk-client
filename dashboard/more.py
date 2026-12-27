@@ -17,6 +17,7 @@ import calls
 import checks
 import committee
 import edge
+import brain
 import guide
 import ipo
 import lab
@@ -30,14 +31,16 @@ import rivals as R
 import sales
 import shortlist
 import sites
+import span
 import timeline
 import today as T
+import trades
 import whatif
 from core import mechanical
 
 ROOT = Path(__file__).resolve().parents[1]
 OWN = N.mark(Path(__file__))
-NAMES = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener", "f_bonds", "f_list", "f_sites", "f_sales", "f_quant", "f_edge", "f_team", "f_assume", "f_calls", "f_checks", "f_ipo", "f_ranks", "f_guide"}
+NAMES = {"f_times", "f_mirror", "f_proof", "f_claims", "f_lab", "f_labs", "f_next", "f_screener", "f_bonds", "f_list", "f_sites", "f_sales", "f_quant", "f_edge", "f_team", "f_assume", "f_calls", "f_checks", "f_ipo", "f_ranks", "f_guide", "f_ask", "f_span", "f_trades"}
 BOOK = ROOT / "data/screener.db"
 PARTS = [("analysis", "Pros, cons and growth"), ("peers", "Peers"), ("quarters", "Quarterly results"), ("profit-loss", "Profit and loss"), ("balance-sheet", "Balance sheet"), ("cash-flow", "Cash flow"), ("ratios", "Ratios"), ("shareholding", "Shareholding"), ("documents", "Documents"), ("chart", "Price chart")]
 
@@ -114,10 +117,14 @@ def route(con, name, key, one):
     i = one("isin")
     ok = re.fullmatch(r"IN[A-Z0-9]{10}", i or "")
     if name == "f_times":
-        n, r = one("n"), one("r")
-        return timeline.page(con, key, r if r in B.base(con)["schemes"] else "", int(n) if n.isdigit() else 12)
+        r = one("r")
+        return timeline.page(con, key, r if r in B.base(con)["schemes"] else "", *span.ask(one))
     if name == "f_mirror":
-        return mirror.page(con, key)
+        return mirror.page(con, key, *span.ask(one))
+    if name == "f_span":
+        return span.page(con, key, *span.ask(one))
+    if name == "f_trades":
+        return trades.page(con, key)
     if name == "f_proof":
         return P.page(con, key, i) if ok else {"found": False}
     if name == "f_claims":
@@ -127,7 +134,7 @@ def route(con, name, key, one):
     if name == "f_labs":
         return labs(con, key)
     if name == "f_sales":
-        return sales.page(con, key)
+        return sales.page(con, key, *span.ask(one))
     if name == "f_sites":
         if not ok:                                  # no company asked for: the fund's largest holding
             v = R.versus(con, key)
@@ -140,11 +147,14 @@ def route(con, name, key, one):
         return {"f_assume": assume, "f_calls": calls, "f_checks": checks}[name].page(con, key, i if ok else None)
     if name == "f_guide":
         return guide.page(con, key, one("q") or "", one("c"), one("t"))
+    if name == "f_ask":
+        import desk
+        return brain.page(con, key, one("q") or "", one("c") or "", one("t") or "", span.ask(one)[0], one("h") or "", desk.parse(one("p")) if one("p") else None)
     if name == "f_ipo":
         a = one("a") or ""
         return ipo.page(con, key, a if re.fullmatch(r"[A-Za-z0-9&-]{1,24}", a) else None)
     if name == "f_ranks":
-        return ranks.page(con, key)
+        return ranks.page(con, key, *span.ask(one))
     if name == "f_quant":
         return quant.page(con, key, i if ok else None)
     if name == "f_edge":
@@ -161,7 +171,10 @@ def route(con, name, key, one):
 
 def warm(con, key):
     timeline.warm(con, key)
-    mirror.page(con, key)
+    for n in (6, 3, 12, 0):
+        mirror.page(con, key, n)
+        span.page(con, key, n, "")
+    trades.page(con, key)
     claims(con, key)
     labs(con, key)
     whatif.page(con, key)

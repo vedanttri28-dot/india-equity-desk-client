@@ -30,7 +30,7 @@ def caps(con):
         d = T.now().date()
         half = (f"{d.year}-07-01", f"{d.year}-12-31") if d.month > 6 else (f"{d.year}-01-01", f"{d.year}-06-30")
         eff = f"1 Feb {d.year + 1}" if d.month > 6 else f"1 Aug {d.year}"
-        old = {i: r for i, r in con.execute("SELECT isin, rank FROM amfi_cap_rank WHERE as_of = (SELECT max(as_of) FROM amfi_cap_rank)")}
+        old = B.cap_ranks(con)
         f = B.facts(con)
         avg = dict(con.execute("SELECT entity, avg(adj_close) FROM price_daily WHERE +kind = 'stock' AND date BETWEEN ? AND ? AND adj_close > 0 GROUP BY entity", half))
         cap = {}
@@ -112,7 +112,7 @@ def nxt(con, key, picks=None):
         return {"found": False}
 
     def build():
-        f, w, b = B.facts(con), u["w"], u["b"]
+        f, w, b = B.facts(con), pm.filed(u), u["b"]
         px, sk, fl = pm.daily(con), streaks(con), B.flows(con)
         bm = {}
         for n in (63, 126):

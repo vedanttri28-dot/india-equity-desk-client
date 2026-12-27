@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [p for p in (str(ROOT / "scripts"),) if p not in sys.path]
 import boat as B
+import edition
 import notes as N
 import today as T
 
@@ -80,17 +81,19 @@ def book():
                     d["plans"].append(["General purposes, and the costs of the offer. The draft leaves the split open", round(f["open"], 1), "open"])
                 elif not o["fresh"]:
                     d["bar"] = {"sale": round(o["sale"], 1)}
+            r["grey"] = [] if edition.hides("grey_market") else r["grey"]
             q = [x for x in r["grey"] if not r["listed"] or x[0] < r["listed"]]   # a quote on the listing day already knows the price
             g = q[-1] if q else None
             first, last = r.get("first"), r.get("last")
             z = {"id": r["sym"], "sym": r["sym"], "name": re.sub(r"(?i)\s+(limited|ltd\.?)(\s*-.*)?$", "", r["name"]).strip(), "open": r["open"], "close": r["close"], "listed": r["listed"], "band": r["band"], "price": top, "fixed": r["price"] is not None, "lot": r["lot"], "leads": r["leads"], "registrar": r["registrar"],
-                 "bids": {k: [None if v[0] is None else round(v[0], 1), v[1], v[2]] for k, v in (r["bids"] or {}).items()}, "bids_at": r["bids_at"][:16], "final": r["final"], "grey": r["grey"], "g": g and [g[0], g[1], round(100 * g[1] / top, 1) if top else None], "url": r["grey_url"], "deep": d}
+                 "bids": {k: [None if v[0] is None else round(v[0], 1), v[1], v[2]] for k, v in (r["bids"] or {}).items()}, "bids_at": r["bids_at"][:16], "final": r["final"], "grey": r["grey"], "g": g and [g[0], g[1], round(100 * g[1] / top, 1) if top else None], "url": None if edition.hides("grey_market") else r["grey_url"], "deep": d,
+                 "words": re.sub(r"\s+", " ", r["size"] or "").strip() or None, "second": r.get("second"), "unclear": r.get("unclear") and not d}
             z["state"] = "listed" if r["listed"] and r["listed"] <= today else "coming" if (r["open"] or "9") > today else "open" if (r["close"] or "0") >= today else "closed" if (r["close"] or "0") >= (T.now().date() - timedelta(14)).isoformat() else "off"      # off: two weeks past the close and still no price on the NSE
             if first and r["price"]:
                 z["rise"] = [round(100 * (first[0] / r["price"] - 1), 1), round(100 * (first[1] / r["price"] - 1), 1), round(100 * (last[0] / r["price"] - 1), 1) if last else None, last and T.day(last[1])]
             L.append(z)
         return {"live": L, "deep": D, "made": raw["made"], "grey": grade(L)}
-    return B.mem(("ipobook", OWN, stamp(), T.now().date().isoformat()), build)
+    return B.mem(("ipobook", OWN, edition.hidden(), stamp(), T.now().date().isoformat()), build)
 
 
 def grade(L):
@@ -151,6 +154,10 @@ SRC = [["Money, sellers and their cost", "final or red herring prospectus of eac
        ["Listing and latest prices", "NSE daily price files", "https://www.nseindia.com/all-reports", "filed"], ["Grey market premium", "InvestorGain: unofficial, unregulated and checked by nobody", "https://www.investorgain.com/report/live-ipo-gmp/331/", "outside"], ["Grouping of the plans, and the points for and against", "our own fixed rules", None, "ours"]]
 
 
+def src():
+    return [s for s in SRC if s[0] != "Grey market premium" or not edition.hides("grey_market")]
+
+
 def page(con, key, i=None):
     if not DEEP.exists():
         return {"found": False, "why": "No prospectus has been read yet."}
@@ -163,13 +170,14 @@ def page(con, key, i=None):
             d = next((x for x in K["deep"].values() if x["id"] == i or i.startswith("IN") and x["isin"] == i), None)
             z = d and next((x for x in K["live"] if x["deep"] and x["deep"]["id"] == d["id"]), None) or d and {"id": d["id"], "sym": None, "name": d["name"], "state": "older", "listed": None, "open": None, "close": None, "price": d["price"], "deep": d, "bids": {}, "grey": [], "g": None}
         if not z:
-            return {"found": True, "one": None, "miss": "We hold no prospectus or offer for this one. Prospectuses are read for the last twelve months, and back to 2021 for companies on the desk.", "kind": KIND, "src": SRC}
-        return {"found": True, "one": {**z, "points": points(z, K["grey"]), "days": {k: z.get(k) and T.day(z[k]) for k in ("open", "close", "listed")}}, "grade": {k: v for k, v in K["grey"].items() if k != "rows"}, "kind": KIND, "src": SRC}
-    slim = lambda z: {k: z.get(k) for k in ("id", "sym", "name", "open", "close", "listed", "state", "band", "price", "g", "url", "rise", "lot")} | {"t": (z["bids"].get("total") or [None])[0], "q": (z["bids"].get("qib") or [None])[0], "r": (z["bids"].get("retail") or [None])[0], "mf": (z["bids"].get("mf") or [None, None])[1], "grey": z["grey"][-14:] if z["state"] != "listed" else [],
+            return {"found": True, "one": None, "miss": "We hold no prospectus or offer for this one. Prospectuses are read for the last twelve months, and back to 2021 for companies on the desk.", "kind": KIND, "src": src()}
+        return {"found": True, "one": {**z, "points": points(z, K["grey"]), "days": {k: z.get(k) and T.day(z[k]) for k in ("open", "close", "listed")}}, "grade": {k: v for k, v in K["grey"].items() if k != "rows"}, "kind": KIND, "src": src()}
+    nog = {"nog": 1} if edition.hides("grey_market") else {}
+    slim = lambda z: nog | {k: z.get(k) for k in ("id", "sym", "name", "open", "close", "listed", "state", "band", "price", "g", "url", "rise", "lot")} | {"t": (z["bids"].get("total") or [None])[0], "q": (z["bids"].get("qib") or [None])[0], "r": (z["bids"].get("retail") or [None])[0], "mf": (z["bids"].get("mf") or [None, None])[1], "grey": z["grey"][-14:] if z["state"] != "listed" else [],
                                                                                                                                   "total": (z["deep"] or {}).get("total"), "bar": (z["deep"] or {}).get("bar"), "fresh": (z["deep"] or {}).get("fresh"), "say": [p for p in points(z, K["grey"]) if p[0]][:3] if z["state"] not in ("listed", "off") else []}
     on = {z["deep"]["id"]: z["id"] for z in K["live"] if z["deep"]}
     deep_ = [{k: d[k] for k in ("id", "name", "on", "isin", "total", "fresh", "sale", "bar")} | {"go": on.get(d["id"], d["id"]), "mine": d["isin"] in U, "w": round(U[d["isin"]][3], 2) if d["isin"] in U else 0} for d in sorted(K["deep"].values(), key=lambda d: d["on"], reverse=True)]
-    return {"found": True, "live": [slim(z) for z in K["live"]], "deep": deep_, "grade": K["grey"], "kind": KIND, "unread": sum(1 for d in deep_ if not d["bar"]), "made": K["made"] and T.day(K["made"]) + ", " + K["made"][11:16], "src": SRC}
+    return {"found": True, "live": [slim(z) for z in K["live"]], "deep": deep_, "grade": K["grey"], "kind": KIND, "unread": sum(1 for d in deep_ if not d["bar"]), "made": K["made"] and T.day(K["made"]) + ", " + K["made"][11:16], "src": src()}
 
 
 def _selftest(con=None):

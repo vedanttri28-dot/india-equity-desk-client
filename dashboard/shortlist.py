@@ -17,7 +17,7 @@ import boat as B
 import model as M
 import notes as N
 import today as T
-from core import sessions
+from core import findings, sessions
 
 OWN = N.mark(Path(__file__))
 METRIC = {"capex": "spending on plant and equipment", "ebitda margin": "operating margin", "net debt": "net debt", "order book": "order book", "utilisation": "how full its plants are", "market share": "market share", "working capital days": "days of working capital",
@@ -151,6 +151,22 @@ def status(r, now, S):
     return "left", gone
 
 
+def unread(i, F, V):
+    """The text reader's findings on one share as the page shows them, each with what a person has said about it."""
+    out = []
+    for e in F.get(i) or []:
+        v = V.get(e["id"])
+        what = METRIC.get(e["metric"] or "", e["metric"])
+
+        def call(q):
+            k, w = q.get("call") or {}, (q.get("quote") or "").strip()
+            on = T.day(k["call_date"]) if k.get("call_date") else T.month(q["period"]) if re.fullmatch(r"\d{4}-\d\d", q.get("period") or "") else q.get("period")
+            return {"on": on, "url": k.get("url"), "quote": None if not w or w.startswith("[") else w[:417] + ("…" if len(w) > 417 else "")}
+        out.append({"id": e["id"], "what": what, "text": "A target it had given may have changed." if e["kind"] == "target" else f"Others in its industry gave a figure for {what} that quarter. The reader found none here." if e["kind"] == "peers" else f"It gave a figure for {what} before. The reader found none on this call.",
+                    "a": call(e["before"]), "z": call(e["now"]), "mark": [v[0], T.day(v[1]), v[2]] if v else None})
+    return out
+
+
 def reason(r, x, v, S):
     """The model's own reason, in full sentences, on today's figures where there are any."""
     need, grew, like, L = v.get("need"), v.get("grew"), r["side"] == "watch", []
@@ -172,7 +188,7 @@ def reason(r, x, v, S):
         o = next((y for y in (S.get("avoid") or []) + (S.get("capped_avoid") or []) if y["isin"] == r["isin"]), None)
         if o:
             k = re.match(r"(?:Low weight, needs your check: )?(\d+)", (o.get("reasons") or [""])[-1])
-            L.insert(0, f"It left the list because our text reader found {k[1] if k else 'some'} figures it used to give and did not repeat on its last calls. Nobody has checked those findings by hand, so treat this as open. The price still looks low: it needs {need:.0f}% growth a year, and sales grew {grew:.0f}%.")
+            L.insert(0, f"Our text reader found {k[1] if k else 'some'} figures it used to give and did not repeat on its last calls. Nobody has checked them, so they do not count against it. The price still looks low: it needs {need:.0f}% growth a year, and sales grew {grew:.0f}%.")
             L[1:] = []
     return L or ["The model stored no reason."]
 
@@ -189,8 +205,10 @@ def diary(con, rows):
     for r in rows:
         like = r["side"] == "watch"
         out.append([r["from"], r["isin"], r["name"], "was put on the list of shares it likes" if like else "was put on the list of shares to avoid", 1 if like else -1, None])
-        if r["left"]:
-            out.append([r["left"], r["isin"], r["name"], "left the list of shares it likes" if like else "left the list of shares to avoid", 0, None])
+        if r.get("back"):
+            out.append(["2026-12-27", r["isin"], r["name"], "is back on the list of shares it likes. A finding that nobody has checked no longer takes a share off", 0, None])
+        if r["left"] or r.get("gone"):
+            out.append([r["left"] or r["gone"], r["isin"], r["name"], "left the list of shares it likes" if like else "left the list of shares to avoid", 0, None])
     nm = {(r["side"], r["isin"]): r["name"] for r in rows}
     for side, i, item, seen, at in con.execute("SELECT t.side, t.isin, k.item, k.observed, min(k.checked_at) FROM thesis_check k JOIN thesis t USING (thesis_id) WHERE k.verdict IN ('breaks', 'flag') AND k.item != 'new_gap' GROUP BY t.side, t.isin, k.item, k.observed"):
         if (side, i) in nm and item in M.CHECK:
@@ -219,8 +237,15 @@ def ahead(day):
     return d if d > day or T.now().hour < 20 else d + timedelta(7)
 
 
+def record(con):
+    """The dated record of every change (scripts/list_log.py): rows are only ever added, so the count is enough to see something new."""
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name = 'list_change'").fetchone():
+        return []
+    return [list(r) for r in con.execute("SELECT screen_as_of, isin, symbol, was, now, price, price_on, written_at, basis, sha FROM list_change ORDER BY id DESC")]
+
+
 def page(con, key):
-    return B.mem(("shortlist", OWN, M.mark(con), key), lambda: _page(con, key))
+    return B.mem(("shortlist", OWN, M.mark(con), len(record(con)), tuple(sorted(findings.marks(con).items())), key), lambda: _page(con, key))
 
 
 def _page(con, key):
@@ -231,7 +256,9 @@ def _page(con, key):
     L, S, nm, E, end = names(con), M.screens(con)[0], T.names(con), reading.every(con), last(con)
     if not L:
         return {"found": False, "why": "The model has not stored a list yet."}
-    isins = sorted({r["isin"] for r in L.values()})
+    wait_in = S.get("waiting") or []                                           # new names that meet the rule but have findings nobody has read
+    isins = sorted({r["isin"] for r in L.values()} | {x["isin"] for x in wait_in})
+    FND, SAID = findings.listing(con, isins, S["as_of"]), findings.said(con) | {int(k): (*v, "checked by the desk's owner") for k, v in (S.get("marks") or {}).items()}
     q = ",".join("?" * len(isins))
     val = {r[0]: {"pe": r[1], "peer": r[2], "need": pct(r[3]), "grew": pct(r[4]), "check": r[5]} for r in con.execute(f"SELECT isin, pe, peer_pe, implied_g_12, sales_cagr_5y, pe_check FROM valuation_snapshot WHERE isin IN ({q})", isins)}
     px, ix = past(con, isins, (date.fromisoformat(min(r.get("ref") or r["from"] for r in L.values())) - timedelta(10)).isoformat())
@@ -252,18 +279,25 @@ def _page(con, key):
     for (side, i), r in L.items():
         ref = r.get("ref") or max(d for d in days if d < r["from"])
         a, z = px.get(i, {}).get(ref), px.get(i, {}).get(end)
-        x = seen.get(i)
+        r["gone"], x = r["left"], seen.get(i)
         if x and not (x in (S.get(side) or []) or x in (S.get(f"capped_{side}") or [])):
             x = None
         st, stt = status(r, now, S)
         vl = val.get(i, {})
+        ck = unread(i, FND, SAID)
+        todo = sum(1 for e in ck if not e["mark"])
+        if st != "left" and r["left"]:                                         # it dropped below the shown names for a while and never stopped qualifying
+            r["left"], r["back"] = None, bool(ck)
+        if side == "watch" and st == "left" and ck and not any(e["mark"] and e["mark"][0] == "true" for e in ck) and None not in (vl.get("need"), vl.get("grew"), vl.get("pe"), vl.get("peer")) and vl["need"] < vl["grew"] and vl["pe"] < vl["peer"]:
+            st, r["left"], r["back"] = "below", None, True                     # it still meets the price rule, and only findings nobody has marked true took it off: since 27 December 2026 that is not enough
+            stt = "Stays on the list while its findings wait to be checked" if todo else "Its findings were checked and turned out false, so it stays"
         ch, ic = (100 * (z / a - 1) if a and z else None), (100 * (ix[end] / ix[ref] - 1) if ref in ix and end in ix else None)
         rd = E.get(i) or {}
         raw = dict(con.execute("SELECT date, close FROM price_daily WHERE entity = ? AND date IN (?, ?)", (i, ref, end)))
-        row = {"isin": i, "sym": r["sym"], "name": who(i, r["sym"], nm, con), "sector": nm.get(i, {}).get("sector") or "", "side": side, "from": r["from"], "left": r["left"], "since": T.day(ref), "st": st, "status": stt,
+        row = {"isin": i, "sym": r["sym"], "name": who(i, r["sym"], nm, con), "sector": nm.get(i, {}).get("sector") or "", "side": side, "from": r["from"], "left": r["left"], "since": T.day(ref), "st": st, "status": stt, "back": r.get("back"), "gone": r["gone"],
                "p0": raw.get(ref), "p1": raw.get(end), "ch": None if ch is None else round(ch, 1), "ix": None if ic is None else round(ic, 1), "gap": None if ch is None or ic is None else round(ch - ic, 1), "paper": r.get("paper") or [None] * 3,
                "need": vl.get("need"), "need0": pct(r["then"].get("implied_growth")), "grew": vl.get("grew"), "pe": vl.get("pe") and round(vl["pe"], 1), "peer": vl.get("peer") and round(vl["peer"], 1),
-               "why": reason(r, x, vl, S), "said": said(x) if x and side == "avoid" else [], "may": may(con, key, i, mandate), "miss": [MISSING[c["item"]] for c in (x or {}).get("checks") or [] if c.get("ok") is False and c["item"] in MISSING],
+               "why": reason(r, x, vl, S), "checks": ck, "todo": todo, "said": said(x) if x and side == "avoid" else [], "may": may(con, key, i, mandate), "miss": [MISSING[c["item"]] for c in (x or {}).get("checks") or [] if c.get("ok") is False and c["item"] in MISSING],
                "wrong": ("It would be wrong if the next results grow slower than the price needs, or if the share closes below its lowest point of the year." if side == "watch" else "It would be wrong if the next results grow as fast as the price needs."),
                "next": when.get(i), "pledge": [round(pledge[i][0], 2), T.month(pledge[i][1][:7])] if i in pledge and pledge[i][0] is not None else None,
                "read": [rd.get("case"), rd.get("word"), rd.get("line"), rd.get("yes"), rd.get("no")] if rd.get("case") else None, "against": [s["text"] for s in rd.get("six") or [] if s["v"] == (-1 if side == "watch" else 1)][:3],
@@ -279,7 +313,8 @@ def _page(con, key):
         for g in ("watch", "avoid"):
             m = [px[r["isin"]][d1] / px[r["isin"]][d0] for r in out if r["side"] == g and (L[g, r["isin"]].get("ref") or r["from"]) <= d0 and (not r["left"] or d0 < r["left"]) and d0 in px.get(r["isin"], {}) and d1 in px[r["isin"]]]
             line[g].append(line[g][-1] * (sum(m) / len(m) if m else 1))
-    nxt = [{"isin": x["isin"], "name": who(x["isin"], x["symbol"], nm, con), "side": k, "rank": x["rank"], "of": x["qualifying"]} for k in ("watch", "avoid") for x in (S.get(f"capped_{k}") or [])[:12] if (k, x["isin"]) not in L]
+    waiting = [{"isin": x["isin"], "name": who(x["isin"], x["symbol"], nm, con), "checks": unread(x["isin"], FND, SAID)} for x in wait_in]
+    nxt = [{"isin": x["isin"], "name": who(x["isin"], x["symbol"], nm, con), "side": k, "rank": x["rank"], "of": x["qualifying"]} for k in ("watch", "avoid") for x in [x for x in S.get(f"capped_{k}") or [] if k == "watch" or not M.hearsay(x)][:12] if (k, x["isin"]) not in L]
     done = sum(r["paper"][2] is not None for r in out)
     wait = sorted(sessions.add_sessions(L[r["side"], r["isin"]]["ref"], 20).isoformat() for r in out if r["paper"][2] is None and L[r["side"], r["isin"]].get("ref"))
     loose = sum(1 for x in seen.values() for e in x.get("evidence") or [] if isinstance(e, dict) and e.get("label") == "needs_human_confirmation")
@@ -287,12 +322,12 @@ def _page(con, key):
     run = date.fromisoformat(S["as_of"])
     due = ahead(T.now().date())
     res = {"found": True, "rows": out, "on": T.day(S["as_of"]), "old": (T.now().date() - run).days > M.STALE, "checked": T.day((con.execute("SELECT max(checked_at) FROM thesis_check").fetchone()[0] or S["as_of"])[:10]), "prices": T.day(end), "due": T.day(due.isoformat()), "month": T.month(fl["month"]), "schemes": fl["schemes"],
-           "line": {"x": xs, **{k: [round(v, 2) for v in y] for k, y in line.items()}}, "done": done, "first": wait and T.day(wait[0]), "loose": loose, "since": T.day(min(r["from"] for r in out)), "diary": diary(con, out), "next": nxt[:10], "rivals": riv,
-           "moved": M.moved(con), "warn": M.warnings(con),
+           "line": {"x": xs, **{k: [round(v, 2) for v in y] for k, y in line.items()}}, "done": done, "first": wait and T.day(wait[0]), "loose": loose, "since": T.day(min(r["from"] for r in out)), "diary": diary(con, out), "next": nxt[:10], "rivals": riv, "waiting": waiting,
+           "moved": M.moved(con), "warn": M.warnings(con), "log": record(con),
            "src": [["The two lists", f"Our own model's weekly screen of the Nifty 500, last run {T.day(S['as_of'])}", "ours"], ["Growth the price needs, and price to profit", "Yearly accounts as collected by Screener, restated, with the latest close", "https://www.screener.in", "outside"],
                    ["What companies said", "Results-call transcripts filed with the NSE, linked beside each line", "filed"], ["Prices", f"NSE closing prices to {T.day(end)}, dividends in the shares and not in the index", "https://www.nseindia.com/all-reports", "filed"],
                    ["What mutual funds hold and traded", f"Each fund house's monthly portfolio file, {T.month(fl['month'])}, {fl['schemes']} active equity schemes", "filed"], ["Result dates and pledges", "NSE board-meeting and pledge disclosures", "https://www.nseindia.com/companies-listing/corporate-filings-board-meetings", "filed"]]}
-    T.assert_plain(res, skip=B.SKIP + ("sym", "quote", "note", "may", "side", "st", "from", "left", "x", "text", "why", "src", "diary", "next"))
+    T.assert_plain(res, skip=B.SKIP + ("sym", "quote", "gone", "mark", "id", "note", "may", "side", "st", "from", "left", "x", "text", "why", "src", "diary", "next", "log"))
     return res
 
 
@@ -313,6 +348,10 @@ def _selftest(con=None):
         assert r["gap"] is None or abs(r["gap"] - (r["ch"] - r["ix"])) < .11
     b = next((r for r in R if r["sym"] == "BOSCHLTD"), None)                   # split and bonus of 23 December 2026: 20 new shares for one
     assert b is None or (b["p0"] < 5000 and b["ch"] > -40)
+    for r in R:                                                                # a finding nobody has read never takes a share off the liked list by itself
+        assert r["todo"] == sum(1 for e in r["checks"] if not e["mark"]) and not (r["back"] and any((e["mark"] or [0])[0] == "true" for e in r["checks"]))
+    t = next((r for r in R if r["sym"] == "TCS" and r["side"] == "watch"), None)
+    assert t is None or t["st"] != "left" or not t["todo"] or t["need"] >= t["grew"] or t["pe"] >= t["peer"]
     n = len(p["line"]["x"])
     assert n == len(p["line"]["watch"]) == len(p["line"]["avoid"]) == len(p["line"]["ix"]) and p["line"]["ix"][0] == 100
     return len(like), len(bad)

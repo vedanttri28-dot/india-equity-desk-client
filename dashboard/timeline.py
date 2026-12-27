@@ -25,13 +25,17 @@ import today as T
 import why as W
 
 BET = 0.25                                                                     # a gap under a quarter of a per cent of the fund is not counted as a bet
-SPANS = (1, 3, 6, 12, 60)
 OWN = N.mark(Path(__file__))                                                   # a change here reworks this page only (not in boat.CODE)
 GOOD = {"deal", "order", "sales", "plant", "money", "price", "stop", "rating", "people", "press", "legal"}
 SPUN = R.SPUN
 r2 = lambda x: None if x is None else round(float(x), 2)
 pl = lambda n, w: f"{n} {w}{'' if n == 1 else 's'}"
 up = lambda x: "rose" if x > 0 else "fell"
+
+
+def tip(v):
+    """Every month we hold, also when the page shows only some of them."""
+    return v.get("all") or v["months"]
 
 
 def prev(v, p):
@@ -148,7 +152,7 @@ def moved(con, isin, a, z):
 
 def lately(v, k, i, n=6):
     """Net change in this fund's number of shares over the last months, in %. -100 = sold out, None = no trade, 999 = new."""
-    mv = moves(v, k, i, v["months"][-n:])
+    mv = moves(v, k, i, tip(v)[-n:])
     if not mv:
         return None
     if mv[-1][1] == "X":
@@ -163,8 +167,8 @@ def lately(v, k, i, n=6):
 
 def now_say(v, me, o, i, more, gain, E):
     """What the call means today. (tone, label, sentence)"""
-    last = v["months"][-1]
-    a, b, bm = v["w"][me["key"]][last].get(i, 0), v["w"][o["key"]][last].get(i, 0), v["b"][last].get(i, 0)
+    last = tip(v)[-1]
+    a, b, bm = (v["w"][me["key"]].get(last) or {}).get(i, 0), (v["w"][o["key"]].get(last) or {}).get(i, 0), v["b"][last].get(i, 0)
     r, late, who = E.get(v["rows"][i][3]), lately(v, o["key"], i), o["name"]
     case, line = (r["case"], r["line"]) if r else (None, "It is outside the shares we follow closely, so start with its accounts.")
     if gain > 0 and more:                                                      # they won by holding more
@@ -221,7 +225,7 @@ def habits(v, k, ps):
         n5 += sum(e[i] for i in sorted(g, key=lambda i: -g[i])[:5])
     after = {"buy": [], "sell": []}
     for p in ps:
-        q = v["months"][v["months"].index(p) + 1:][:3]
+        q = tip(v)[tip(v).index(p) + 1:][:3]
         if len(q) < 3:
             continue
         for i, x in (((v["mv"].get(k, {}).get(p)) or {}).get("m") or {}).items():
@@ -275,8 +279,8 @@ def lessons(v, me, o, h, g, ps):
 
 def changes(con, v, me, others, ps, E, name):
     """The five fixed rules of the docstring. At most five names each, the largest first."""
-    last, k = v["months"][-1], me["key"]
-    w, b, mine = v["w"][k][last], v["b"][last], R.total(v, k, ps)
+    last, k = tip(v)[-1], me["key"]                                             # what to do is about today, whichever months are being looked at
+    w, b, mine = v["w"][k].get(last) or {}, v["b"][last], R.total(v, k, ps)
     live = [o for o in others if last in v["w"][o["key"]]]
     out = {x: [] for x in ("buy", "cut", "bank", "keep", "leave")}
     may = {}
@@ -312,31 +316,41 @@ def changes(con, v, me, others, ps, E, name):
     return {x: [t[1] for t in sorted(L, key=lambda t: -t[0])[:5]] for x, L in out.items()}
 
 
-def page(con, key, other="", n=12):
+def page(con, key, other="", n=12, e=""):
     B.fresh(con)
     if key not in B.base(con)["schemes"]:
         return {"found": False}
-    n = n if n in SPANS else 12
-    v = R.versus(con, key)
+    import span
+    v = span.cut(R.versus(con, key, other), n, e)
     live = [f for f in v["funds"] if f["files"]]
     others = [f for f in live if not f["me"]]
     if not live or not live[0]["me"] or not others:
         return {"found": True, "alone": True, "why": "No fund measured against the same benchmark has its holdings in our files, so there is nobody to compare with yet."}
-    ps = [p for p in v["months"][-n:] if R.earned(v, key, p)]
+    ps = [p for p in v["months"] if R.earned(v, key, p)]
+    if not ps:
+        return {"found": True, "alone": True, "why": f"We hold no portfolio file of yours for the months chosen, {T.month(v['months'][0])} to {T.month(v['months'][-1])}. Move the time slider."}
     have = {o["key"]: [p for p in ps if R.earned(v, o["key"], p)] for o in others}
     lead = lambda o: grown(o["nav"].get(p) for p in ps) if all(p in o["nav"] for p in ps) else -999
     if other not in have or not have[other]:                                   # the best of those we can follow for most of the period
         ok = [o for o in others if len(have[o["key"]]) >= .8 * len(ps)] or [max(others, key=lambda o: len(have[o["key"]]))]
         other = max(ok, key=lead)["key"]
-    return B.mem(("times", key, other, n, OWN, N.mark(N.FILE), N.wave(con)), lambda: _page(con, v, live[0], others, next(o for o in others if o["key"] == other), ps, have))
+    return B.mem(("times", key, other, n, e, OWN, N.mark(N.FILE), N.wave(con)), lambda: _page(con, v, live[0], others, next(o for o in others if o["key"] == other), ps, have))
 
 
 def _page(con, v, me, others, o, ps, have):
     both, E, last = have[o["key"]], X.every(con), v["months"][-1]
     name = lambda i: N.person(v["rows"][i][3], con) or v["rows"][i][1]
     if not both:
-        return {"found": True, "alone": True, "why": f"We hold too few portfolio files of {o['name']} to compare."}
-    d = {}
+        first = min((m, f["name"]) for f in others for m in (v.get("all") and R.versus(con, me["key"], o["key"] if v.get("plus") else "")["funds"][[x["key"] for x in v["funds"]].index(f["key"])]["months"] or f["months"])[:1])
+        return {"found": True, "alone": True, "why": f"No rival's portfolio file for these months is here. The first is {first[1]}'s, for {T.month(first[0])}: move the time slider past it."}
+    d, run = {}, []
+    for f, said in ((me, "this fund"), (o, f"{o['name']}'s fund")):             # months before a manager took over are not that manager's bets
+        w = [x for x in f["who"] if x.get("since")]
+        early = [p for p in both if w and p < min(x["since"] for x in w)[:7]]
+        if early:
+            t0 = min(w, key=lambda x: x["since"])
+            run.append(f"{t0['name']} has run {said} " + (f"at least since {T.month(t0['since'][:7])}, the first month our files name its manager. We cannot say who chose the bets in the {len(early)} earlier months here." if t0["loose"] else
+                       f"since {T.month(t0['since'][:7])}. {len(early)} of these {len(both)} months came before that, so the bets in them were chosen by whoever ran it then."))
     for p in both:
         for i, x in R.earned(v, o["key"], p, me["key"]).items():
             d[i] = d.get(i, 0) + x
@@ -344,7 +358,7 @@ def _page(con, v, me, others, o, ps, have):
     top = sorted(d, key=lambda i: -d[i])
     up_, down = [i for i in top[:6] if d[i] >= 4], [i for i in top[::-1][:4] if d[i] <= -4]
     h = {f["key"]: habits(v, f["key"], ps) for f in [me] + others}
-    out = {"found": True, "other": o["key"], "name": o["name"], "from": both[0], "to": both[-1], "n": len(ps), "both": len(both), "asked": len(ps), "last": last,
+    out = {"found": True, "other": o["key"], "name": o["name"], "from": both[0], "to": both[-1], "n": len(ps), "both": len(both), "asked": len(ps), "last": last, "run": run,
            "theirs": [call(con, v, me, o, i, d[i], both, E, name) for i in up_], "yours": [call(con, v, me, o, i, d[i], both, E, name) for i in down],
            "habits": [h[f["key"]] for f in [me] + others], "lessons": lessons(v, me, o, h[me["key"]], h[o["key"]], both), "change": changes(con, v, me, others, ps, E, name),
            "src": [["Holdings, share counts and trades", f"Each fund house's own monthly portfolio file, to {T.month(last)}", None, "filed"], ["Share and index returns", "NSE closing prices", "https://www.nseindia.com/all-reports", "filed"], ["What was public", "Company filings to the NSE and results, dated by the exchange", None, "filed"],
@@ -355,16 +369,22 @@ def _page(con, v, me, others, o, ps, have):
 
 def warm(con, key):
     v = R.versus(con, key)
-    for n in (12, 6, 3, 60, 1):
+    for n in (6, 12, 3, 1, 2, 4, 0):
         page(con, key, "", n)
     for f in v["funds"]:
         if f["files"] and not f["me"]:
-            page(con, key, f["key"], 12)
+            page(con, key, f["key"], 6)
 
 
 def _selftest(con, key="s-uti-utitransportationandlogistics"):
     v = R.versus(con, key)
     a = page(con, key)
+    z = v["months"][-12]
+    w = page(con, key, "", 2, v["months"][5])                                  # a window from before any rival's first file says so
+    assert "habits" in w or "The first is" in w["why"], w
+    x = page(con, key, "", 2, z)                                               # an older window ends where it should, and what to do now is still about today
+    assert x["to"] <= z and x["last"] == z and len(x["habits"]) >= 3 and all(c["months"][-1] <= z for c in x["theirs"] + x["yours"])
+    assert [q["isin"] for q in page(con, key, "", 0)["change"]["buy"]] == [q["isin"] for q in x["change"]["buy"]]
     assert a["found"] and a["theirs"] and a["other"] != key and len(a["habits"]) >= 3
     k, both = a["other"], [p for p in v["months"][-12:] if R.earned(v, key, p) and R.earned(v, a["other"], p)]
     want = sum(sum(R.earned(v, k, p).values()) - sum(R.earned(v, key, p).values()) for p in both)      # every share's part must add up to the whole gap between the two funds

@@ -80,16 +80,22 @@ def rows(kind, D, last3):
         if n == "All others" or not a or any(p not in x["m"] for p in last3):       # a maker that slipped under FADA's cut-off in one month cannot be added up
             continue
         by = [[p, x["m"][p][0], x["m"][p][1], round(100 * x["m"][p][0] / tot[p][0], 2), round(100 * x["m"][p][1] / tot[p][1], 2)] for p in ms if p in x["m"]]
-        out.append({"name": n, "isin": x["isin"], "sold": a, "was": b, "grew": round(100 * (a / b - 1), 5) if b else None, "share": round(100 * a / A[0], 5), "before": round(100 * b / A[1], 5), "d": round(100 * a / A[0] - 100 * b / A[1], 5), "up": sum(y[3] > y[4] for y in by), "by": by})
+        out.append({"name": n, "isin": x["isin"], "sold": a, "was": b, "grew": round(100 * (a / b - 1), 5) if b else None, "share": round(100 * a / A[0], 5), "before": round(100 * b / A[1], 5), "d": round(100 * a / A[0] - 100 * b / A[1], 5), "up": sum(y[3] > y[4] for y in by if y[0] in last3), "by": by})
     return sorted(out, key=lambda r: -r["sold"]), [A, round(100 * (A[0] / A[1] - 1), 5)]
 
 
-def page(con, key):
+def page(con, key, n=3, e=""):
+    """`n` months up to `e`, as chosen with the slider; each month is set against the same month a year before."""
     F = load()["rows"]
     if len(F) < 3:
         return {"found": False}
     ms = sorted(F)
-    last3, z = ms[-3:], ms[-1]
+    till = [p for p in ms if not e or p <= e]
+    if not till:
+        return {"found": True, "before": T.month(ms[0]), "to": T.month(ms[-1])}
+    last3 = till[-n:] if n else till
+    short = len(last3) < n
+    z = last3[-1]
     D = table()
     v = R.versus(con, key)
     own, avg = {}, {}
@@ -107,7 +113,7 @@ def page(con, key):
             r["w"], r["peer"] = (own.get(r["isin"], 0), avg.get(r["isin"])) if r["isin"] else (None, None)
         now, then = F[z]["total"][k]
         kinds.append({"k": k, "name": n, "low": low, "rows": L, "sold": A[0], "was": A[1], "grew": g, "last": [now, then, round(100 * (now / then - 1), 1)], "page": F[z]["page"].get(k), "by": [[p, *F[p]["total"][k]] for p in ms]})
-    return {"found": True, "span": [T.month(last3[0]), T.month(z)], "month": T.month(z), "months": [T.month(p) for p in ms], "out": T.day(F[z]["out"]), "url": F[z]["url"], "kinds": kinds, "stock": [[T.month(p), *F[p]["stock"]] for p in ms if F[p].get("stock")],
+    return {"found": True, "span": [T.month(last3[0]), T.month(z)], "month": T.month(z), "months": [T.month(p) for p in last3], "keys": last3, "short": short, "first": T.month(ms[0]), "out": T.day(F[z]["out"]), "url": F[z]["url"], "kinds": kinds, "stock": [[T.month(p), *F[p]["stock"]] for p in ms if F[p].get("stock")],
             "all": F[z]["total"]["Total"], "funds": sum(1 for f in v.get("funds", []) if f["files"] and f["months"]) - 1 if v.get("found") else 0,
             "src": [["Vehicles sold to customers", f"FADA release of {T.day(F[z]['out'])}, counted from vehicle registrations", F[z]["url"], "outside"], ["Earlier months", f"FADA releases for {T.month(ms[0])} to {T.month(ms[-2])}", "https://www.fada.in/press-release-list.php", "outside"]]}
 
@@ -125,7 +131,7 @@ def company(con, isin):
                 n = r["name"].split(",")[0]
                 move = "held steady at" if abs(r["d"]) < .1 else f"{'rose' if r['d'] > 0 else 'fell'} from {r['before']:.1f}% to"
                 out.append([f"Dealers sold {ind(r['sold'])} {n} {low} in the three months to {T.month(ms[-1])}, {'about as many as' if abs(r['grew']) < 1 else format(abs(r['grew']), '.0f') + ('% more than' if r['grew'] > 0 else '% fewer than')} a year before. All makers together sold {abs(g):.0f}% {'more' if g >= 0 else 'fewer'}. "
-                            f"Its share of {low} {move} {r['share']:.1f}%. The share was higher than a year before in {r['up']} of the {len(r['by'])} months from {T.month(ms[0])}.", F[ms[-1]]["url"] + f"#page={F[ms[-1]]['page'].get(k, 1)}", T.day(F[ms[-1]]["out"])])
+                            f"Its share of {low} {move} {r['share']:.1f}%. The share was higher than a year before in {sum(y[3] > y[4] for y in r['by'])} of the {len(r['by'])} months from {T.month(ms[0])}.", F[ms[-1]]["url"] + f"#page={F[ms[-1]]['page'].get(k, 1)}", T.day(F[ms[-1]]["out"])])
     return out
 
 

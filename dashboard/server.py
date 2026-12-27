@@ -23,6 +23,7 @@ import smart                                                                  # 
 import markets                                                                # noqa: E402
 import supply                                                                 # noqa: E402
 import brokers, company, factors, mine, openings, pm, tech, trade                            # noqa: E402
+import edition
 import hedge
 import ledger
 import mandate
@@ -303,7 +304,7 @@ def fund_desk(con, name, one):
     if not boat.ready(con):
         return 200, {"found": False, "error": "No fund portfolios are loaded yet. Run scripts/fund_positions.py refresh."}
     if name == "desks":
-        return 200, pm.desk_list(con)
+        return 200, {**pm.desk_list(con), "hide": sorted(edition.hidden())}
     if name == "fgrid":
         return 200, factors.grid(con)
     if name in ("houses", "skill"):
@@ -357,6 +358,8 @@ def plain(name, qs):
     one = lambda k: (qs.get(k) or [""])[0].strip()
     if name == "sync":
         return 200, sync()
+    if (no := edition.off(name)):
+        return 200, no
     con = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
     try:
         if name in front.NAMES:
@@ -521,7 +524,7 @@ PLAIN = front.NAMES | markets.NAMES | OWN | {"sync", "desks", "fund", "ship", "n
 HOSTS = re.compile(r"(127\.0\.0\.1|localhost|\[::1\]|[a-z0-9-]+\.[a-z0-9-]+\.ts\.net)(:\d+)?$", re.I)      # this PC, and its private Tailscale name
 ASSETS = {"app.js": "text/javascript", "keep.js": "text/javascript", "deep.js": "text/javascript", "deep.css": "text/css", "desk.js": "text/javascript", "desk.css": "text/css", "term.js": "text/javascript", "supply.js": "text/javascript", "pm.js": "text/javascript", "update.js": "text/javascript", "own.js": "text/javascript", "home.js": "text/javascript", "books.js": "text/javascript", "pm.css": "text/css", "term.css": "text/css", "calm.css": "text/css", "phone.css": "text/css",
           "insight.css": "text/css", "insight.js": "text/javascript", "india.js": "text/javascript", "india.css": "text/css", "case.css": "text/css", "case.js": "text/javascript", "times.js": "text/javascript", "ahead.js": "text/javascript",
-          "quant.js": "text/javascript", "quant.css": "text/css", "desks.js": "text/javascript", "assume.js": "text/javascript", "reveal.js": "text/javascript", "ipo.js": "text/javascript", "ranks.js": "text/javascript", "ranks.css": "text/css", "guide.css": "text/css", "guide.js": "text/javascript"}
+          "quant.js": "text/javascript", "quant.css": "text/css", "desks.js": "text/javascript", "assume.js": "text/javascript", "reveal.js": "text/javascript", "ipo.js": "text/javascript", "ranks.js": "text/javascript", "ranks.css": "text/css", "trades.js": "text/javascript", "trades.css": "text/css", "span.js": "text/javascript", "span.css": "text/css", "guide.css": "text/css", "guide.js": "text/javascript"}
 FONTS = ("fraunces", "plus-jakarta-sans", "ibm-plex-mono-400", "ibm-plex-mono-500", "ibm-plex-sans", "overpass", "overpass-mono")
 VENDOR = {"alpine-3.14.9.min.js": "text/javascript", "app.webmanifest": "application/manifest+json", **{f"icon-{s}.png": "image/png" for s in (180, 192, 512)}, **{f"{n}-{s}.woff2": "font/woff2" for n in FONTS for s in ("latin", "latin-ext")}}   # nothing else is served from disk
 
@@ -737,7 +740,7 @@ def warm_loop():
 
 
 # ---------- answers kept for a moment ----------
-HOT, HOTL, AGE = {}, threading.Lock(), {"page": 30, "pulse": 20, "alerts": 60, "fnews": 60, "sync": 0, "f_guide": 0, "f_day": 60, "f_news": 60, "f_macro": 60}      # seconds an answer counts as new; others 120
+HOT, HOTL, AGE = {}, threading.Lock(), {"page": 30, "pulse": 20, "alerts": 60, "fnews": 60, "sync": 0, "f_guide": 0, "f_ask": 0, "f_day": 60, "f_news": 60, "f_macro": 60}      # seconds an answer counts as new; others 120
 LIVE = {"board", "chart", "find", "wire", "talk", "lookup", "comove", "world", "heat"}                        # markets.py keeps its own
 
 

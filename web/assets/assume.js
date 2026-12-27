@@ -69,7 +69,7 @@ function answer(d, o, L) {
   return `<p class="asay">${w ? `With ${w} for a full year, ${more1}.` : `Move a slider. Everything starts from the last four quarters, to ${esc(d.to)}.`}</p>
     ${fall(o, L)}
     <dl class="asd">${row("Sales", cr(o.s), cr(r.s), 100 * (r.s / o.s - 1))}${row("Operating profit", cr(o.op), cr(r.op), o.op > 0 ? 100 * (r.op / o.op - 1) : null)}${row("Kept from ₹100 of sales", `₹${num(100 * o.op / o.s, 1)}`, `₹${num(100 * r.op / r.s, 1)}`)}${d.pe ? row(`Share price at ₹${num(pe, 0)} for ₹1 of profit`, `₹${Math.round(d.price).toLocaleString("en-IN")}`, val ? `₹${Math.round(val).toLocaleString("en-IN")}` : "No profit to value", ch) : ""}</dl>
-    ${none(ch) || !(d.w || d.b) ? "" : `<p class="asf">${d.w ? `You hold ${num(d.w, 2)}%, so the fund would ${ch >= 0 ? "gain" : "lose"} <b class="${tone(ch)}">${num(Math.abs(d.w * ch / 100), 2)}%</b>. The benchmark, with ${num(d.b, 2)}%, would ${ch >= 0 ? "gain" : "lose"} ${num(Math.abs(d.b * ch / 100), 2)}%.` : `You hold none. The benchmark, with ${num(d.b, 2)}%, would ${ch >= 0 ? "gain" : "lose"} ${num(Math.abs(d.b * ch / 100), 2)}%.`}</p>`}
+    ${none(ch) || !(d.w || d.b) ? "" : `<p class="asf">${d.w ? `You hold ${num(d.w, 2)}%${INS.fw()}, so the fund would ${ch >= 0 ? "gain" : "lose"} <b class="${tone(ch)}">${num(Math.abs(d.w * ch / 100), 2)}%</b>. The benchmark, with ${num(d.b, 2)}%, would ${ch >= 0 ? "gain" : "lose"} ${num(Math.abs(d.b * ch / 100), 2)}%.` : `You hold none. The benchmark, with ${num(d.b, 2)}%, would ${ch >= 0 ? "gain" : "lose"} ${num(Math.abs(d.b * ch / 100), 2)}%.`}</p>`}
     ${d.pe ? "" : `<p class="mut">It made a loss over the last four quarters, so there is no price for ₹1 of profit to work with.</p>`}`;
 }
 

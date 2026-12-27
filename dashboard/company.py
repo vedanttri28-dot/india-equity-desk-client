@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path[:0] = [p for p in (str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1] / "scripts")) if p not in sys.path]
 import boat as B                                                               # noqa: E402
 import explore as E                                                            # noqa: E402
+import ohlc                                                                    # noqa: E402
 import pm                                                                      # noqa: E402
 import today as T                                                              # noqa: E402
 
@@ -327,10 +328,12 @@ def estimates(sym):
         return None
     read = lambda d: json.loads((EST / d / f"{sym}.json").read_text(encoding="utf-8"))
     a, z = read(days[0]), read(days[-1])
+    cut = ohlc.resplits(days[0], days[-1], "symbol").get(sym, (1, []))[0]            # an older profit a share is on the older share count
     out = []
     for k, nm in (("0q", "This quarter"), ("+1q", "Next quarter"), ("0y", "This year"), ("+1y", "Next year")):
         e, r, rv, tr = ((z.get(x) or {}).get(k) or {} for x in ("earnings_estimate", "revenue_estimate", "eps_revisions", "eps_trend"))
         e0 = ((a.get("earnings_estimate") or {}).get(k) or {}).get("avg")
+        e0 = e0 / cut if e0 else e0
         if e.get("avg") is None and r.get("avg") is None:
             continue
         old = tr.get("90daysAgo")

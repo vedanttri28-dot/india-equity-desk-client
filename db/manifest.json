@@ -1,7 +1,7 @@
 {
- "built": "2026-12-26T19:33:35+05:30",
+ "built": "2026-12-27T05:34:14+05:30",
  "stamp": 1700000000,
- "code": "c0e9a03f3cb49143",
+ "code": "7e51550e9f4dc242",
  "from": "https://github.com/vedanttri28-dot/india-equity-desk-client/releases/download/figures/",
  "rows": {
   "entity": 502,
@@ -20,20 +20,20 @@
   "concall_text_metric": 0,
   "disclosure_gap": 1278,
   "audio_prosody_metric": 1040,
-  "news_item": 53109,
+  "news_item": 52964,
   "vendor_fundamentals_snapshot": 318376,
   "company_classification": 502,
   "sector_member": 445,
   "company_document": 34870,
   "index_daily": 213631,
-  "news_link": 3347,
-  "forward_prediction": 2160,
+  "news_link": 3369,
+  "forward_prediction": 2196,
   "market_snapshot": 24325,
   "text_metric": 27551,
   "text_flag": 620,
   "audio_baseline": 232,
   "sector_link": 20,
-  "large_deal": 2037,
+  "large_deal": 41581,
   "analog_summary": 7283,
   "call_alignment": 2425,
   "exposure_disclosure": 185,
@@ -54,10 +54,10 @@
   "exploratory_log": 3,
   "exploratory_outcome": 3,
   "one_step_away": 6,
-  "fund_manager_holding": 858686,
+  "fund_manager_holding": 905469,
   "fund_benchmark_weight": 30264,
-  "fund_manager_performance": 12822,
-  "fund_manager_disclosure_log": 1868,
+  "fund_manager_performance": 13517,
+  "fund_manager_disclosure_log": 1968,
   "fund_scheme_month": 10763,
   "fund_position": 612468,
   "fund_position_file": 1051,
@@ -65,102 +65,172 @@
   "amfi_cap_rank": 21054,
   "scheme_official": 1632,
   "scheme_benchmark": 951,
-  "index_weight": 125115,
-  "fund_manager_role": 3071,
-  "broker_view": 738,
-  "holder_trade": 10766,
+  "index_weight": 125190,
+  "fund_manager_role": 3077,
+  "broker_view": 809,
+  "holder_trade": 11319,
   "fund_mandate": 788,
   "fund_hedge_q": 571,
   "fund_hedge_q_score": 0,
   "valuation_snapshot": 501,
-  "fund_nav_scheme": 678
+  "fund_nav_scheme": 678,
+  "learner_week": 1,
+  "council_week": 1,
+  "council_vote": 501,
+  "trade_idea": 37,
+  "index_weight_official": 0,
+  "list_change": 162
  },
+ "part": 48000000,
  "files": {
   "data/research.db": {
-   "bytes": 1088950272,
+   "bytes": 1123045376,
    "parts": [
-    "data__research.db.00.xz",
-    "data__research.db.01.xz",
-    "data__research.db.02.xz",
-    "data__research.db.03.xz",
-    "data__research.db.04.xz",
-    "data__research.db.05.xz",
-    "data__research.db.06.xz",
-    "data__research.db.07.xz",
-    "data__research.db.08.xz",
-    "data__research.db.09.xz",
-    "data__research.db.10.xz",
-    "data__research.db.11.xz",
-    "data__research.db.12.xz",
-    "data__research.db.13.xz",
-    "data__research.db.14.xz",
-    "data__research.db.15.xz",
-    "data__research.db.16.xz",
-    "data__research.db.17.xz",
-    "data__research.db.18.xz",
-    "data__research.db.19.xz",
-    "data__research.db.20.xz",
-    "data__research.db.21.xz",
-    "data__research.db.22.xz"
+    "data__research.db.00.zst",
+    "data__research.db.01.zst",
+    "data__research.db.02.zst",
+    "data__research.db.03.zst",
+    "data__research.db.04.zst",
+    "data__research.db.05.zst",
+    "data__research.db.06.zst",
+    "data__research.db.07.zst",
+    "data__research.db.08.zst",
+    "data__research.db.09.zst",
+    "data__research.db.10.zst",
+    "data__research.db.11.zst",
+    "data__research.db.12.zst",
+    "data__research.db.13.zst",
+    "data__research.db.14.zst",
+    "data__research.db.15.zst",
+    "data__research.db.16.zst",
+    "data__research.db.17.zst",
+    "data__research.db.18.zst",
+    "data__research.db.19.zst",
+    "data__research.db.20.zst",
+    "data__research.db.21.zst",
+    "data__research.db.22.zst",
+    "data__research.db.23.zst"
    ]
   },
   "data/ohlc.db": {
-   "bytes": 139468800,
+   "bytes": 145215488,
    "parts": [
-    "data__ohlc.db.00.xz",
-    "data__ohlc.db.01.xz",
-    "data__ohlc.db.02.xz"
+    "data__ohlc.db.00.zst",
+    "data__ohlc.db.01.zst",
+    "data__ohlc.db.02.zst",
+    "data__ohlc.db.03.zst"
    ]
   },
   "data/long.db": {
    "bytes": 18558976,
    "parts": [
-    "data__long.db.00.xz"
+    "data__long.db.00.zst"
    ]
   },
   "data/screener.db": {
    "bytes": 3244032,
    "parts": [
-    "data__screener.db.00.xz"
+    "data__screener.db.00.zst"
    ]
   },
   "data/nav.db": {
    "bytes": 593920,
    "parts": [
-    "data__nav.db.00.xz"
+    "data__nav.db.00.zst"
+   ]
+  },
+  "data/fund_history.db": {
+   "bytes": 55545856,
+   "parts": [
+    "data__fund_history.db.00.zst",
+    "data__fund_history.db.01.zst"
    ]
   },
   "data/statements.db": {
    "bytes": 11247616,
    "parts": [
-    "data__statements.db.00.xz"
+    "data__statements.db.00.zst"
    ]
   },
   "data/library.db": {
-   "bytes": 323010560,
+   "bytes": 325484544,
    "parts": [
-    "data__library.db.00.xz",
-    "data__library.db.01.xz",
-    "data__library.db.02.xz",
-    "data__library.db.03.xz",
-    "data__library.db.04.xz",
-    "data__library.db.05.xz",
-    "data__library.db.06.xz"
+    "data__library.db.00.zst",
+    "data__library.db.01.zst",
+    "data__library.db.02.zst",
+    "data__library.db.03.zst",
+    "data__library.db.04.zst",
+    "data__library.db.05.zst",
+    "data__library.db.06.zst"
    ]
   },
   "data/cache/boat.pkl": {
-   "bytes": 118405236,
+   "bytes": 137980576,
    "parts": [
-    "data__cache__boat.pkl.00.xz",
-    "data__cache__boat.pkl.01.xz",
-    "data__cache__boat.pkl.02.xz"
+    "data__cache__boat.pkl.00.zst",
+    "data__cache__boat.pkl.01.zst",
+    "data__cache__boat.pkl.02.zst"
    ]
   },
   "data/cache/desk.pkl": {
-   "bytes": 9804126,
+   "bytes": 9811588,
    "parts": [
-    "data__cache__desk.pkl.00.xz"
+    "data__cache__desk.pkl.00.zst"
+   ]
+  },
+  "data/cache/front.json": {
+   "bytes": 1253916,
+   "parts": [
+    "data__cache__front.json.00.zst"
    ]
   }
+ },
+ "sha": {
+  "data__research.db.00.zst": "8ccaece230cd1e820bc8a592dfda9969fa049e5e6a58f7c36cf9eaea930daef9",
+  "data__research.db.01.zst": "28d0e247a00a2a44ebca0aab98f0c135a3cb1241a0b6d18e47fb31012b59671d",
+  "data__research.db.02.zst": "431c1f01bd56e6cbe4b4eb281ea47fca4e9b11b1d2ab7cf35d17b3e120e6b768",
+  "data__research.db.03.zst": "8902146e1afb378e1c74fb4eebe8372dcc3cfa6c09df62d0038feffbfda03ea4",
+  "data__research.db.04.zst": "3f43326922a2896c61aa59b2be46107a98602cd9b8b2c5ac616ecb7123383f5a",
+  "data__research.db.05.zst": "b665f5bc606b875d0169e027d889d139bda50ad6adb61d262c01596f2180e01d",
+  "data__research.db.06.zst": "73c768c5eb0bc3a1e8c449ee81316b44ee156db197809a39cd8dba2e446baca5",
+  "data__research.db.07.zst": "b3680882b4e9ee6a8549059ab06df118600b7ed3d09ae79ad8cca32be99c12a3",
+  "data__research.db.08.zst": "fe9f4ef5ed975224b2d6c416012ecd2c23cea35ff9cca94157c821a90c893c7d",
+  "data__research.db.09.zst": "bb763ddedbc98712f78cf2a87bdd262f743c5eccb651c210e29b86c6f0a5c569",
+  "data__research.db.10.zst": "b63767617094667da618e784c55b5f180383f56b01b7c2c5619a3781840e0d04",
+  "data__research.db.11.zst": "5c83fe5774c1ab4c8b959170b32e21b1d7bd66b0a8a2ab9adbf6e60dcc8c1575",
+  "data__research.db.12.zst": "9b97e7d3285911ca04ec33ad92605f0f4c6c26d0870cf0a65121db87ee678df0",
+  "data__research.db.13.zst": "b9f6a3234391d974eca2503f4942e799cc9b1684d89f2882c65184c64017db2d",
+  "data__research.db.14.zst": "71ddc155116bed890a7c7d0f3ecacf492a8144a82182593f4c1cad0a0c84f017",
+  "data__research.db.15.zst": "86fe8c81add33d1eeb7c45b6b02c5d1f21d12be4718b11823ed9955f3c26d1f4",
+  "data__research.db.16.zst": "2cec90ef2dcca29198d981c886e5a4e211ee680a449dd8d9464fc4d23cf7fb46",
+  "data__research.db.17.zst": "c08908233720c195da762dbdeca6d50c7cbf0d5b77f8b96f5b6cbbffacd9423b",
+  "data__research.db.18.zst": "036c53d53782293429ea8f22e0eeaa7c750d7920e15f74be4c25c58fcffb4360",
+  "data__research.db.19.zst": "95950767336c82fdc3cd55fa9036c0b27dccb268aed1f2ba179199436cf721a4",
+  "data__research.db.20.zst": "d39c454486638290d2dc46b04d2ed382b0b8933c548cee9c7c73d23e27527fd5",
+  "data__research.db.21.zst": "1deddb7ed858a04163ae348e72e8c143a34b875a319ac6bfed042fcc74bb746b",
+  "data__research.db.22.zst": "a517ff618bf28cadcace4e9d034ca47875c3858c84d6efeeeb7cb823ff8441e1",
+  "data__research.db.23.zst": "6082b32ee5047da5eb215243292ee46ccf48c48585c6a8de4f4337aa0735862a",
+  "data__ohlc.db.00.zst": "eb5eeab1f1ec664ce7a1b5cf523cb41a50b31462989b7764dbe81ff972ddacb9",
+  "data__ohlc.db.01.zst": "048e2c770c64d59f90572b6e95b256c802258270452772fdb31330c4ec9ebd72",
+  "data__ohlc.db.02.zst": "84e9529e6e0776c038131ead8b26e5be98a6bdda112f50c1a1b078d133a2333b",
+  "data__ohlc.db.03.zst": "87202e5eefa0af06f0ddda808f2900bb8f0ba69e573edde1a180b2ba1dcb3c72",
+  "data__long.db.00.zst": "82573f0ef0e99b1e627caf6d77573491a392bfbca10ddf5f4c3d32ad7d3e2cb3",
+  "data__screener.db.00.zst": "fb6662dbd7042e8b3cfe9a42c9e48688989ac5835ebbabb99a05734d76fc087c",
+  "data__nav.db.00.zst": "bc5f3c50355ab0e2276c5af43942f0544e89ec5b9171657408b97cde6992a837",
+  "data__fund_history.db.00.zst": "b0f9c361626a32d0e4df6777649b1841387d5c8c0b459b247014058fbc1cb81e",
+  "data__fund_history.db.01.zst": "7b16ee9f02ac23984adb62c238885f9f4b6d34b88661939751870fb8fa3033c8",
+  "data__statements.db.00.zst": "00118f12fd9e29889749cfa17e1948a50c0f2fc5943da9d44f64defcfe0105b7",
+  "data__library.db.00.zst": "654e71cc332237a8d550ed2cb9914a29764145194370e0b95b3c09fc602ded8d",
+  "data__library.db.01.zst": "1cb1b755249c2d2c02cee5ff16181abe718bdd8ad6d6a12eedb8cb0c84d6c5d2",
+  "data__library.db.02.zst": "dd0355f0bdcdfdbf48608f0fa7a07b11d9a107ecc2307e9d1277869322054c41",
+  "data__library.db.03.zst": "27c28a985c2ffe2bcfdad7ab86412cd3b31685154e41f3ce367d922d2932a103",
+  "data__library.db.04.zst": "2b19aeb09b9e5e85711bf67d51463d7e6a31b038c8a005deccbb7277ed71c6a2",
+  "data__library.db.05.zst": "c7ec95462720fcf243f024b9c0d091800a80be422a612a03eb3d3bdb71aaa65d",
+  "data__library.db.06.zst": "4234e5873af1e46c6f148d134823ba32414386e0325647c007a50e0742ca4777",
+  "data__cache__boat.pkl.00.zst": "d91947a6063970821e08e3bed5b7c40484fea5bf9fe09868b50a86fe1f04dcf9",
+  "data__cache__boat.pkl.01.zst": "543f253100535c1658060a10cf7c6c9499db634e78998c2d5f3733bc89569425",
+  "data__cache__boat.pkl.02.zst": "f7553176fd598f353a89848993f9cc53128419fc3be319914930920388ab4798",
+  "data__cache__desk.pkl.00.zst": "ed7e26f2e28ed7dd865039ef99445ff25b6c07f33a6bcf5fc3c6925f7e5deb34",
+  "data__cache__front.json.00.zst": "0785d62d35a600e54b27e7fb65d8dc513b2435493ecae70631d086c5de15fe84"
  }
 }

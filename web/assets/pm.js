@@ -107,7 +107,7 @@ window.pmPart = get => ({
   reopen() { const t = this.tab; return this.openPm(t, this.arg).then(() => this.tab === t && this.openOwn(t, this.arg)); },
   setHouse(h) { if (h === "me") return this.setDesk("me"); const s = this.dks.schemes.filter(s => s.house === h), b = s.find(s => s.held && !s.passive) || s.find(s => s.held) || s[0]; this.setDesk(b.key, ""); },
   setWho(w) { if (!w) { this.dk.who = ""; ls.set("desk", this.dk); return; } const p = this.dks.people.find(p => p.key === w), S = this.dks.schemes; this.setDesk(p.funds.find(k => S.find(s => s.key === k)?.held) || p.funds[0], w); },
-  who1(f) { return (f?.who || []).map(w => w.name + (w.since ? `, since ${w.since}` : "") + (w.sole && f.who.length === 1 ? ", on their own" : "")).join("; "); },
+  who1(f) { return (f?.who || []).map(w => w.name + (w.since ? `, ${w.loose ? "at least " : ""}since ${w.since}` : "") + (w.sole && f.who.length === 1 ? ", on their own" : "")).join("; "); },
 
   // ---------- loading: one slot per page part, an older answer never replaces a newer one ----------
   async pull(slot, name, params) {
@@ -149,7 +149,7 @@ window.pmPart = get => ({
   },
   clearTry() { const t = {...this.tries}; delete t[this.dk.key]; this.tries = t; ls.set("tries", t); this.loadTry(); },
   loadTry() {
-    let p = Object.entries(this.tries0).map(([i, w]) => `${i}:${w}`).join(","); if (p && this.up) { const c = 1 - (this.pg.fund?.cash || 0) / 100; p = this.whole({...this.up.w, ...Object.fromEntries(Object.entries(this.tries0).map(([i, w]) => [i, w * c]))}, this.up); }      // on top of your own list, in its units
+    let p = Object.entries(this.tries0).map(([i, w]) => `${i}:${w}`).join(","); if (p && this.up) p = this.whole({...this.up.w, ...this.tries0}, this.up);      // on top of your own list
     if (!p) { this.pg.tf = this.pg.tp = null; this.pk.tf = this.pk.tp = ""; return; }
     const keep = [this.pg.tf, this.pg.tp], q = {key: this.dk.key, p}; this.pull("tf", "fund", q); this.pull("tp", "portfolio", q); [this.pg.tf, this.pg.tp] = [this.pg.tf || keep[0], this.pg.tp || keep[1]];      // the last answer stays up until the new one is in
   },
@@ -176,7 +176,7 @@ window.pmPart = get => ({
   // ---------- against the benchmark ----------
   get facts1() {
     const f = this.pg.fund; if (!f?.held) return []; const t = f.te || {}, n = f.now;
-    return [["Fund size", f.size ? this.cro(f.size) : "Not set", f.cash != null ? `${f.cash}% not in listed shares` : ""], ["Differs from benchmark", `${f.active}%`, f.active < 40 ? "of its shares: close to the index" : f.active > 65 ? "of its shares: a stock picker's book" : "of the money in shares", "Active share: the part of the portfolio that sits differently from the benchmark. Under 40% usually means close to the index."],
+    return [["Fund size", f.size ? this.cro(f.size) : "Not set", [f.size && f.size_on ? `on ${f.size_on}, ${f.size_src}` : "", f.cash != null ? `${f.cash}% not in listed shares` : ""].filter(Boolean).join("; ")], ["Differs from benchmark", `${f.active}%`, f.active < 40 ? "of its shares: close to the index" : f.active > 65 ? "of its shares: a stock picker's book" : "of the money in shares", "Active share: the part of the portfolio that sits differently from the benchmark. Under 40% usually means close to the index."],
       ["Likely to stray", t.te == null ? "Not known" : `${t.te} points`, "a year, up or down", "Expected tracking error, from a year of daily prices and today's gaps"], ["If the index moves 1%", t.beta == null ? "Not known" : `${t.beta}%`, "is the fund's usual move", "Beta against the fund's own benchmark"],
       [f.typed ? "Since your update" : "Since " + (n?.from || "month end"), n?.gap == null ? (f.typed ? "Not yet" : "Not known") : `${sg(n.gap)}${Math.abs(n.gap)} points`, n ? `fund ${this.s1(n.fund)}%, benchmark ${this.s1(n.bench)}%` : "" || (f.typed ? "starts with the next close" : ""), f.typed ? "Your list from the day you last changed it" : "If nothing was traded after the last published portfolio", n?.gap],
       ["Companies", String(f.n), `${f.bn} in the benchmark; top ten ${Math.round(f.top10)}%`]];
@@ -252,7 +252,6 @@ window.pmPart = get => ({
   get band1() { return [this.dk?.key === "me" ? "" : this.dkhouse?.name, ...this.pills1].filter(Boolean); },
   get pills1() { const f = this.pg.fund; if (!f) return []; const w = this.who1(f); return [f.held && f.house && this.dk.key !== "me" ? "Benchmark: " + f.bench : f.bench, w.length < 90 ? w : (f.who || []).length + " managers", f.typed ? "Your own list, " + f.typed : f.month ? "Portfolio of " + f.month : ""].filter(Boolean); },
   openTrd() { this.trd = true; kit.ls.set("trd", true); },
-  all1(r) { return r?.all ?? r?.w ?? 0; },      // a weight in the whole fund, as the fund house prints it; w is of the listed shares alone
   get mine1() { return this.pg.fund?.rows?.find(r => r.isin === this.arg) || null; },
   get candle() {
     const t = this.pg.tech; if (!t?.chart) return null;

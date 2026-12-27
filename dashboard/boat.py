@@ -7,6 +7,7 @@ import gc
 import math
 import pickle
 import re
+import sqlite3
 import statistics as st
 import sys
 import threading
@@ -21,6 +22,7 @@ import explore as E                                                            #
 import smart as S                                                              # noqa: E402
 import today as T                                                              # noqa: E402
 import fund_positions as FP                                                    # noqa: E402
+import ohlc                                                                    # noqa: E402
 
 KEY = re.compile(r"[smhl]-[a-z0-9-]{2,140}|me")
 SKIP = D.SKIP + ("key", "name", "house", "who", "a", "b", "scheme", "label", "manager")
@@ -58,7 +60,8 @@ CODE = [Path(__file__).with_name(n + ".py") for n in ("boat", "pm", "tech", "fac
 
 
 def stamp(con):
-    return (max(p.stat().st_mtime_ns for p in CODE if p.exists()), T.now().date().isoformat(), *con.execute("SELECT (SELECT max(id) FROM fund_position), (SELECT count(*) FROM fund_nav), (SELECT max(rowid) FROM price_daily), (SELECT max(id) FROM fund_manager_holding), (SELECT max(rowid) FROM valuation_snapshot), (SELECT max(date) FROM index_daily), (SELECT max(rowid) FROM event_reaction), (SELECT max(rowid) FROM company_financials), (SELECT max(computed_at) FROM selective_long_screen), (SELECT count(*) FROM exploratory_log)").fetchone())
+    ixo = con.execute("SELECT max(announced_at) FROM index_weight_official").fetchone()[0] if con.execute("SELECT 1 FROM sqlite_master WHERE name = 'index_weight_official'").fetchone() else None
+    return (ixo, max(p.stat().st_mtime_ns for p in CODE if p.exists()), T.now().date().isoformat(), *con.execute("SELECT (SELECT max(id) FROM fund_position), (SELECT count(*) FROM fund_nav), (SELECT max(rowid) FROM price_daily), (SELECT max(id) FROM fund_manager_holding), (SELECT max(rowid) FROM valuation_snapshot), (SELECT max(date) FROM index_daily), (SELECT max(rowid) FROM event_reaction), (SELECT max(rowid) FROM company_financials), (SELECT max(computed_at) FROM selective_long_screen), (SELECT count(*) FROM exploratory_log)").fetchone(), *(old("SELECT at FROM made") or [(None,)])[0])
 
 
 def fresh(con):
@@ -82,6 +85,26 @@ def nice(s):
     return " ".join(w if w in ("ESG", "PSU", "MNC", "ELSS", "SBI", "UTI", "HDFC", "ICICI", "DSP", "LIC", "MF", "NPS", "BNP", "HSBC", "PGIM", "ITI", "NJ", "IT") else w.capitalize() for w in s.split()) if s.isupper() else s
 
 
+# ---------- the months before April 2025 (scripts/fund_history.py) ----------
+HIST = E.ROOT / "data/fund_history.db"
+FEED = "2025-04"                                           # the monthly feed starts here; `months` holds the feed, `past` what was read from the houses' older files
+
+
+def old(sql, *a):
+    """Rows from the older files. Nothing when that database is not here."""
+    if not HIST.exists():
+        return []
+    c = sqlite3.connect(f"file:{HIST.as_posix()}?mode=ro", uri=True)
+    try:
+        return c.execute(sql, a).fetchall()
+    finally:
+        c.close()
+
+
+def every_month(s):
+    return {**s["past"], **s["months"]}
+
+
 # ---------- shared tables, rebuilt only when the data changes ----------
 def base(con):
     """Schemes, managers and houses with their month files. Built once: about two seconds."""
@@ -90,13 +113,17 @@ def base(con):
         mgr = {}
         for h, f, m, p in con.execute("SELECT house, fund, managers, max(period) FROM fund_manager_holding NOT INDEXED WHERE superseded_by IS NULL AND managers != '' AND announced_at <= ? GROUP BY house, fund", (now,)):
             mgr[h, f.lower()] = m
-        sch = {}
+        sch, now_ = {}, dict(old("SELECT was, now FROM alias"))                    # a fund that was renamed is one fund
         for r in T.rows(con, """SELECT house, house_name, scheme, fund, period, as_of, classification AS kind, aum_cr, value_cr, listed_pct, lines, managers, benchmark
                                 FROM fund_scheme_month WHERE announced_at <= ? ORDER BY period""", now):
             k = f"s-{r['house']}-{FP.norm(r['scheme'])}"
-            s = sch.setdefault(k, {"key": k, "house": r["house"], "months": {}})
+            k = now_.get(k, k)
+            s = sch.setdefault(k, {"key": k, "house": r["house"], "months": {}, "past": {}})
             s.update(house_name=r["house_name"], scheme=r["scheme"], name=nice(r["scheme"]), fund=r["fund"], kind=r["kind"], team=T.person(r["managers"] or mgr.get((r["house"], r["fund"].lower())) or s.get("team")))
             s["months"][r["period"]] = {"scheme": r["scheme"], "value": r["value_cr"], "aum": r["aum_cr"] or (100 * r["value_cr"] / r["listed_pct"] if r["listed_pct"] else None), "listed": r["listed_pct"], "lines": r["lines"], "as_of": r["as_of"]}
+        for i, k, n, p, d, v, a, w, m in old("SELECT id, key, scheme, period, as_of, value_cr, aum_cr, listed_pct, lines FROM scheme_month WHERE announced_at <= ? ORDER BY period", now):
+            if k in sch:
+                sch[k]["past"][p] = {"scheme": n, "value": v, "aum": a, "listed": w, "lines": m, "as_of": d, "id": i}
         newest = max(p for s in sch.values() for p in s["months"])
         for s in sch.values():
             s["last"] = max(s["months"])
@@ -122,6 +149,12 @@ def positions(con, period):
     """scheme key -> {isin: (weight, value cr, shares)} for one month."""
     def build():
         out, b = {}, base(con)
+        if period < FEED:
+            key = {s["past"][period]["id"]: k for k, s in b["schemes"].items() if period in s["past"]}
+            for m, i, w, v, q in old("SELECT x.sm, s.isin, x.weight_pct, x.value_cr, x.quantity FROM scheme_month m JOIN position x ON x.sm = m.id JOIN share s ON s.id = x.share WHERE m.period = ?", period):
+                if m in key:
+                    out.setdefault(key[m], {})[i] = (w or 0, v or 0, q or 0)
+            return out
         key = {(s["house"], m["scheme"], p): k for k, s in b["schemes"].items() for p, m in s["months"].items() if p == period}
         for h, s, i, w, v, q in con.execute("SELECT house, scheme, isin, weight_pct, value_cr, quantity FROM fund_position WHERE period = ? AND superseded_by IS NULL", (period,)):
             k = key.get((h, s, period))
@@ -131,11 +164,17 @@ def positions(con, period):
     return mem(("pos", period), build)
 
 
+def cap_ranks(con):
+    """isin -> place in AMFI's newest list, under the code our tables use (a split changes a share's code)."""
+    ids = {k: i for q in ("SELECT DISTINCT isin FROM fund_position", "SELECT isin FROM entity") for i, in con.execute(q) for k in ((i, i[:9]) if i[7:9] == "01" else (i,))}
+    return {ohlc.one_share(i, ids) or i: r for i, r in con.execute("SELECT isin, rank FROM amfi_cap_rank WHERE as_of = (SELECT max(as_of) FROM amfi_cap_rank) ORDER BY rank DESC")}
+
+
 def facts(con):
     """isin -> label, sector, size bucket, average daily delivery. Shares outside the Nifty 500 take the sector most of their file's industry label has."""
     def build():
         nm, sec, dl = T.names(con), D.sectors(con), D.delivery(con)
-        cap = {i: SIZE[0] if r <= 100 else SIZE[1] if r <= 250 else SIZE[2] for i, r in con.execute("SELECT isin, rank FROM amfi_cap_rank WHERE as_of = (SELECT max(as_of) FROM amfi_cap_rank)")}
+        cap = {i: SIZE[0] if r <= 100 else SIZE[1] if r <= 250 else SIZE[2] for i, r in cap_ranks(con).items()}
         ind, names, vote = {}, {}, {}
         for i, n, x in con.execute("SELECT isin, name, industry FROM fund_position WHERE period >= ? AND superseded_by IS NULL GROUP BY isin, name, industry", (back(base(con)["newest"], 3),)):
             names.setdefault(i, n or i)
@@ -163,6 +202,12 @@ def pos_of(con, k, p):
         s, out = base(con)["schemes"][k], {}
         for q, m in s["months"].items():
             out[q] = {i: (w or 0, v or 0, n or 0) for i, w, v, n in con.execute("SELECT isin, weight_pct, value_cr, quantity FROM fund_position WHERE house = ? AND scheme = ? AND period = ? AND superseded_by IS NULL", (s["house"], m["scheme"], q))}
+        ids = {m["id"]: q for q, m in s["past"].items()}
+        if ids:
+            for q in ids.values():
+                out[q] = {}
+            for m, i, w, v, n in old(f"SELECT x.sm, s.isin, x.weight_pct, x.value_cr, x.quantity FROM position x JOIN share s ON s.id = x.share WHERE x.sm IN ({','.join('?' * len(ids))})", *ids):
+                out[ids[m]][i] = (w or 0, v or 0, n or 0)
         return out
     return mem(("hist", k), build).get(p, {})
 
@@ -177,11 +222,21 @@ def split_factor(con, p0, p1):
         out = {}
         for (i, p), v in px.items():
             out.setdefault(p, {})[i] = st.median(v)
+        for p, i, v in old("SELECT p.period, s.isin, p.px FROM price p JOIN share s ON s.id = p.share"):
+            out.setdefault(p, {})[i] = v
         return out
+
+    def held(p, i):
+        """How many shares each scheme held in month p."""
+        if p < FEED:
+            return {k: v[i][2] for k, v in positions(con, p).items() if v.get(i, (0, 0, 0))[2]}
+        key = {(s["house"], m["scheme"]): k for k, s in base(con)["schemes"].items() for m in s["months"].values()}
+        return {key.get((h, s), (h, s)): q for h, s, q in con.execute("SELECT house, scheme, quantity FROM fund_position WHERE period = ? AND isin = ? AND quantity > 0 AND superseded_by IS NULL", (p, i))}
 
     def build():
         raw, a = mem("implied", implied), closes(con)
         x0, x1, d0, d1, out = raw.get(p0, {}), raw.get(p1, {}), month_end(con, p0), month_end(con, p1), {}
+        new = ohlc.resplits(d0, d1) if d0 and d1 else {}
         for i, v in x1.items():
             if i not in x0:
                 continue
@@ -190,8 +245,10 @@ def split_factor(con, p0, p1):
             if f is not None:
                 if f < 0.8 or f > 1.25:
                     out[i] = 1 / f
+            elif i in new:                                                     # outside our price list: NSE's own list of splits and bonuses
+                out[i] = new[i][0]
             elif r < 0.7:
-                q0, q1 = ({(h, s): q for h, s, q in con.execute("SELECT house, scheme, quantity FROM fund_position WHERE period = ? AND isin = ? AND quantity > 0 AND superseded_by IS NULL", (p, i))} for p in (p0, p1))
+                q0, q1 = held(p0, i), held(p1, i)
                 g = [q1[k] / q0[k] for k in q0 if k in q1]
                 if g and abs(st.median(g) * r - 1) < 0.35 and st.median(g) > 1.4:
                     out[i] = st.median(g)
@@ -208,7 +265,9 @@ def closes(con):
     def build():
         import pandas as pd
         from factor_returns import without_demergers
-        px = pd.read_sql("SELECT entity, date, adj_close FROM price_daily WHERE +kind = 'stock' AND adj_close > 0 AND date >= '2024-11-01'", con).pivot_table(index="date", columns="entity", values="adj_close")
+        px = pd.read_sql("SELECT entity, date, adj_close FROM price_daily WHERE +kind = 'stock' AND adj_close > 0 AND date >= '2020-12-01'", con)
+        gone = pd.read_sql("SELECT entity, date, adj_close FROM price_daily_former WHERE adj_close > 0 AND date BETWEEN '2020-12-01' AND '2025-04-30'", con)      # shares that were in the Nifty 500 then
+        px = pd.concat([px, gone[~gone.entity.isin(px.entity.unique())]]).pivot(index="date", columns="entity", values="adj_close")
         px = without_demergers(con, px).ffill(limit=5)
         ends = [month_end(con, p) for p in sorted({d[:7] for d in px.index})]
         px = px.loc[[d for d in ends if d in px.index]]
@@ -549,12 +608,12 @@ def boat(con, key, picks=None, peers="manager", only=None):
                     a["buy"].add(r["key"])
                 elif what in ("Exited", "Trimmed"):
                     a["sell"].add(r["key"])
-    avg = {}
+    avg, nav = {}, lambda e: 1 - (e["cash"] or 0) / 100                        # what the page prints is of the whole fund, cash included
     for r in top[:10]:
         for i, x in r["_e"]["w"].items():
-            avg[i] = avg.get(i, 0) + x / min(10, len(top))
+            avg[i] = avg.get(i, 0) + x * nav(r["_e"]) / min(10, len(top))
     own = lambda i: sum(i in r["_e"]["w"] for r in top[:10])
-    slim = lambda i: {"isin": i if f[i]["ours"] else None, "symbol": f[i]["symbol"], "sector": f[i]["sector"], "mine": round(me["w"].get(i, 0), 2), "peers": round(avg.get(i, 0), 2), "held": own(i), "buy": len(act.get(i, {}).get("buy", ())), "sell": len(act.get(i, {}).get("sell", ())), "net": round(act.get(i, {}).get("net", 0))}
+    slim = lambda i: {"isin": i if f[i]["ours"] else None, "symbol": f[i]["symbol"], "sector": f[i]["sector"], "mine": round(nav(me) * me["w"].get(i, 0), 2), "peers": round(avg.get(i, 0), 2), "held": own(i), "buy": len(act.get(i, {}).get("buy", ())), "sell": len(act.get(i, {}).get("sell", ())), "net": round(act.get(i, {}).get("net", 0))}
     ids = [i for i in act if i in f]
     buying = sorted((i for i in ids if len(act[i]["buy"]) > len(act[i]["sell"]) and i not in me["w"]), key=lambda i: (-(len(act[i]["buy"]) - len(act[i]["sell"])), -act[i]["net"]))[:10]
     selling = sorted((i for i in ids if len(act[i]["sell"]) > len(act[i]["buy"]) and i in me["w"]), key=lambda i: (-(len(act[i]["sell"]) - len(act[i]["buy"])), act[i]["net"]))[:10]
@@ -569,7 +628,7 @@ def boat(con, key, picks=None, peers="manager", only=None):
     line = lambda name, unit, m, v, tip: {"name": name, "unit": unit, "mine": None if m is None else round(m, 1), "mid": med([x for x in v if x is not None]), "low": round(min([x for x in v if x is not None]), 1) if any(x is not None for x in v) else None, "high": round(max([x for x in v if x is not None]), 1) if any(x is not None for x in v) else None, "tip": tip}
     g = lambda r, k: r["_r"][k] if r["_r"] else None
     table = [line("Not in listed shares", "%", me["cash"], [r["_e"]["cash"] for r in P], "Cash, debt, gold, units and derivatives margin together. The files do not split it further here."),
-             line("Number of companies", "", sm["n"], [r["_s"]["n"] for r in P], "Listed shares only."), line("Ten largest", "%", sm["top10"], [r["_s"]["top10"] for r in P], "Share of the money in shares."),
+             line("Number of companies", "", sm["n"], [r["_s"]["n"] for r in P], "Listed shares only."), line("Ten largest", "%", nav(me) * sm["top10"], [nav(r["_e"]) * r["_s"]["top10"] for r in P], "Share of the whole fund, filed weights."),
              line("Different from the Nifty 500", "%", act_of(me["w"]), [act_of(r["_e"]["w"]) for r in P], "Active share: 0 is the index, 100 shares nothing with it."), line("Large companies", "%", sm["size"]["Large"], [r["_s"]["size"]["Large"] for r in P], "AMFI's list: the 100 biggest."),
              line("Small companies", "%", sm["size"]["Small"], [r["_s"]["size"]["Small"] for r in P], "AMFI's list: rank 251 and below."), line("Trades under ₹35 crore a day", "%", sm["thin"], [r["_s"]["thin"] for r in P], "Average daily delivery below the policy's floor, or not known."),
              line("Return, last 12 months", "%", rm and rm["year"], [g(r, "year") for r in P], "Funds: AMFI NAV after fund costs. Your portfolio: today's weights held fixed, before costs and tax."), line("Volatility a year", "%", rm and rm["vol"], [g(r, "vol") for r in P], "From monthly returns."),
@@ -577,7 +636,7 @@ def boat(con, key, picks=None, peers="manager", only=None):
              line("How crowded", "%", crowding(con, me["w"]), [crowding(con, r["_e"]["w"]) for r in P], "Average share of active equity schemes that hold the same names.")]
     secs = sorted(set(sm["sectors"]) | {s for r in P for s in r["_s"]["sectors"]}, key=lambda s: -sm["sectors"].get(s, 0))
     ixs = shape(con, ix)["sectors"] if ix else {}
-    sect = [{"name": s, "mine": round(sm["sectors"].get(s, 0), 1), "peers": round(sum(r["_s"]["sectors"].get(s, 0) for r in P) / len(P), 1) if P else 0, "index": round(ixs.get(s, 0), 1)} for s in secs]
+    sect = [{"name": s, "mine": round(nav(me) * sm["sectors"].get(s, 0), 1), "peers": round(sum(nav(r["_e"]) * r["_s"]["sectors"].get(s, 0) for r in P) / len(P), 1) if P else 0, "index": round(ixs.get(s, 0), 1)} for s in secs]
     sect = [s for s in sect if max(s["mine"], s["peers"], s["index"]) >= 1][:16]
     lk = [{"a": i, "b": j, "v": round(meet(x["_e"]["w"], y["_e"]["w"]))} for i, x in enumerate(top) for j, y in enumerate(top) if i < j]
     mean = st.mean(r["score"] for r in top[:10]) if top else 0
@@ -760,12 +819,13 @@ def xray(con, key, picks=None):
         for i, (what, ch, cr) in (moves(con, s["key"]) or {}).items():
             a = now_m.setdefault(i, [0, set()])
             a[0] += cr; a[1].add(what)
-    lastw = book(con, e["members"], 1)["w"]
+    was_, nav = book(con, e["members"], 1), 1 - (e["cash"] or 0) / 100         # weights on the page are of the whole fund, cash included
+    lastw = {i: x * (1 - (was_["cash"] or 0) / 100) for i, x in was_["w"].items()}
     cn, held_in = counts(con, e["members"]), {}
     for i in e["w"]:
         if i in f:
             held_in[f[i]["sector"]] = held_in.get(f[i]["sector"], 0) + 1
-    act = lambda i: {"n": cn.get(i, (0, 0))[0], "dn": cn.get(i, (0, 0))[1], "isin": i if f[i]["ours"] else None, "symbol": f[i]["symbol"], "sector": f[i]["sector"], "w": round(e["w"].get(i, 0), 2), "was": round(lastw.get(i, 0), 2), "cr": round(now_m[i][0]) if i in now_m else 0,
+    act = lambda i: {"n": cn.get(i, (0, 0))[0], "dn": cn.get(i, (0, 0))[1], "isin": i if f[i]["ours"] else None, "symbol": f[i]["symbol"], "sector": f[i]["sector"], "w": round(nav * e["w"].get(i, 0), 2), "was": round(lastw.get(i, 0), 2), "cr": round(now_m[i][0]) if i in now_m else 0,
                      "what": "New" if i in now_m and i not in lastw else "Exited" if i in lastw and i not in e["w"] else "Added" if i in now_m and now_m[i][0] > 0 else "Trimmed" if i in now_m and now_m[i][0] < 0 else "Held", "index": round(ix.get(i, 0), 2), "list": tag(lst, i), "held": round(100 * flows(con)["own"].get(i, 0) / flows(con)["schemes"])}
     ids = [i for i in e["w"] if i in f]
     ch = sorted((i for i in now_m if i in f and abs(now_m[i][0]) >= 1), key=lambda i: -now_m[i][0])
@@ -792,8 +852,8 @@ def xray(con, key, picks=None):
     ys, ns = shape(con, yl)["sectors"] if yl else {}, shape(con, ix)["sectors"] if ix else {}
     out = {"found": True, "key": key, "name": e["name"], "house": e["house"], "type": e["type"], "month": T.month(e["month"]), "size": e["size"], "cash": e["cash"], "crowd": crowding(con, e["w"]), "active": round(100 - meet(e["w"], yl)) if yl else None, "yard": yard.replace("NIFTY", "Nifty").replace("S&P BSE", "BSE"),
            "schemes": [{"key": s["key"], "name": s["name"], "kind": s["kind"], "size": round(s["months"][s["last"]]["aum"] or 0), "month": T.month(s["last"]), "names": s["months"][s["last"]]["lines"], "cash": round(100 - s["months"][s["last"]]["listed"], 1), "team": s["team"] or "Not named in the files"} for s in sorted(sch, key=lambda s: -(s["months"][s["last"]]["aum"] or 0))],
-           "n": s0["n"], "top5": round(s0["top5"], 1), "top10": round(s0["top10"], 1), "top20": round(s0["top20"], 1), "names": round(s0["names"]), "thin": round(s0["thin"]), "sizes": [{"name": k, "mine": round(v), "index": round(shape(con, ix)["size"][k]) if ix else None} for k, v in s0["size"].items()],
-           "sectors": sorted([{"name": s, "n": held_in.get(s, 0), "mine": round(s0["sectors"].get(s, 0), 1), "index": round(ys.get(s, 0), 1), "by": round(s0["sectors"].get(s, 0) - ys.get(s, 0), 1)} for s in set(s0["sectors"]) | set(ys) if max(s0["sectors"].get(s, 0), ys.get(s, 0)) >= 1], key=lambda r: -r["by"]),
+           "n": s0["n"], "top5": round(nav * s0["top5"], 1), "top10": round(nav * s0["top10"], 1), "top20": round(nav * s0["top20"], 1), "names": round(s0["names"]), "thin": round(s0["thin"]), "sizes": [{"name": k, "mine": round(v), "index": round(shape(con, ix)["size"][k]) if ix else None} for k, v in s0["size"].items()],
+           "sectors": sorted([{"name": s, "n": held_in.get(s, 0), "mine": round(nav * s0["sectors"].get(s, 0), 1), "index": round(ys.get(s, 0), 1), "by": round(nav * s0["sectors"].get(s, 0) - ys.get(s, 0), 1)} for s in set(s0["sectors"]) | set(ys) if max(s0["sectors"].get(s, 0), ys.get(s, 0)) >= 1], key=lambda r: -r["by"]),
            "top": [act(i) for i in sorted(ids, key=lambda i: -e["w"][i])[:15]], "bought": [act(i) for i in ch[:12] if now_m[i][0] > 0], "sold": [act(i) for i in ch[::-1][:12] if now_m[i][0] < 0], "ours": [act(i) for i in ids if i in lst and not lst[i].startswith("capped")],
            "record": rec and {k: v for k, v in rec.items() if k != "x"}, "style": style(con, e["w"]), "timeline": line[::-1], "turnover": round(12 * st.mean(t)) if len(t) >= 6 else None, "turn_n": len(t), "attribution": at,
            "hits": {"hit": hn, "n": hd, "chance": E.coin(hn, hd) if hd else None, "rows": sorted([{"name": k, "hit": v[0], "n": v[1]} for k, v in hits.items()], key=lambda r: -r["n"])} if hd >= 6 else None, "since": T.month(months[0]), "cover": cover(con),

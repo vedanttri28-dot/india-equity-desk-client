@@ -185,7 +185,7 @@ def funds_by_month(con, key, i):
         return None
     return {"months": ms, "b": [v["b"].get(p, {}).get(n, 0) for p in ms], "r": [v["r"][p].get(n) for p in ms], "m": [v["bench"]["month"].get(p) for p in ms],
             "funds": [{"name": f["name"], "me": f["me"], "w": [None if p not in v["w"][f["key"]] else v["w"][f["key"]][p].get(n, 0) for p in ms], "n": [v["q"][f["key"]].get(p, {}).get(n) for p in ms], "x": [(v["mv"][f["key"]].get(p) or {}).get("m", {}).get(n) for p in ms], "carried": sorted(f["carried"])} for f in v["funds"] if f["files"]],
-            "src": [["Weights and share counts", "Each fund house's own monthly portfolio file", None, "filed"], ["Benchmark weight", "Worked out by us from NSE's members, prices and free float", None, "ours"]]}
+            "src": [["Weights and share counts", "Each fund house's own monthly portfolio file", None, "filed"], R.P.bench_how(con, key)]}
 
 
 def safe(fn, *a):
@@ -278,22 +278,27 @@ def _sources(con, key):
     import sales
     vs = sorted(sales.load()["rows"]) or ["2026-11"]
     calls = len({(q["sym"], q.get("doc")) for n in N.read() + D.read() for q in n["proof"] if "page" in q})
-    files = [[x["name"], x["house"], len(x["months"]), T.day(max(x["months"]) + "-28")[3:] if x["months"] else "returns only", ", ".join(T.day(m + "-28")[3:] for m in x["carried"]) or "none"] for x in v["funds"]]
+    files = [[x["name"], x["house"], len(x["months"]), T.month(max(x["months"])) if x["months"] else "returns only", ", ".join(T.month(m) for m in x["carried"]) or "none", T.month(min(x["months"])) if x["months"] else ""] for x in v["funds"]]
+    old, est = B.old("SELECT count(DISTINCT key), count(DISTINCT house), min(period), count(*) FROM scheme_month")[:1] or [(0, 0, None, 0)], v["bench"].get("est")
+    b = B.base(con)["schemes"]
+    live, how = [s for s in b.values() if s["live"]], R.P.bench_how(con, key)
     return {"found": True, "files": files, "data": [
         ["Share prices and volumes", "NSE closing prices through Yahoo Finance, checked against the NSE's own daily file", f"{day(p[0])} to {day(p[1])}", f"{p[2]} shares", "Daily, evening", "https://www.nseindia.com/all-reports", "filed"],
         ["Share prices before 2019", "Yahoo Finance weekly history, cleaned of undone splits and false prints by fixed rules", "From each share's first day on Yahoo, 1996 at the earliest, to 2018", "Shares in this category and the indices", "Once", "https://finance.yahoo.com", "outside"],
-        ["Fund portfolios", "The monthly portfolio file each fund house must publish", months, f"{sum(x['files'] for x in v['funds'])} funds compared here", "When a new month is published", None, "filed"],
+        ["Fund portfolios", "The monthly portfolio file each fund house must publish", months, f"{v['kin']['with']} other funds of your kind have files here; {len(live)} funds at {len({s['house'] for s in live})} houses in all", "When a new month is published", None, "filed"],
+        *([["Fund portfolios before April 2025", f"The same files, from the archive pages of the {old[0][1]} houses that let a program read them. For the other houses the holdings start in April 2025", f"{T.month(old[0][2])} at the earliest, to Mar 2025", f"{old[0][3]:,} month-ends of {sum(bool(s['past']) for s in live)} funds still open", "Once", None, "filed"]] if old[0][0] else []),
         ["Fund returns and size", "AMFI scheme performance, direct plan, after costs", f"As on {day(o)}", "Every open equity scheme", "Weekly", "https://www.amfiindia.com/research-information/other-data/scheme-performance", "filed"],
-        ["Benchmark weights", "NSE index members with each day's price and free float", months, v["bench"]["name"], "Daily", "https://www.niftyindices.com", "ours"],
+        [how[0], how[1] + ". Days after the last month end are carried by price: our estimate", f"Apr 2025 to {T.month(v['months'][-1])}" if est else months, v["bench"]["name"], "Every month", how[2], how[3]],
+        *([["Benchmark weights before April 2025", f"Carried back from April 2025 by each share's price, with the members NSE's notices name. {est['say']}", f"{est['from']} to {est['to']}", v["bench"]["name"], "Once", "https://www.nseindia.com/resources/exchange-communication-press-releases", "ours"]] if est else []),
         ["Company filings", "NSE corporate announcements", f"{day(f[0])} to {day(f[1])}", f"{f[2]:,} filings", "Every minute while the desk PC is on", "https://www.nseindia.com/companies-listing/corporate-filings-announcements", "filed"],
-        ["Headlines", "Economic Times and Mint public feeds. A word search also reads the public feeds of The Hindu, BusinessLine, Business Standard, ET Infra, Autocar Professional, The Loadstar, gCaptain and others", f"{day(h[0])} to {day(h[1])}", f"{h[2]:,} stored", "Every minute while the desk PC is on", None, "outside"],
+        ["Headlines", "Economic Times and Mint public feeds. They show only the latest, so older headlines cannot be added. A word search also reads the public feeds of The Hindu, BusinessLine, Business Standard, ET Infra, Autocar Professional, The Loadstar, gCaptain and others", f"{day(h[0])} to {day(h[1])}", f"{h[2]:,} stored", "Every minute while the desk PC is on", None, "outside"],
         ["Management's words", "Results-call transcripts filed by each company", "Latest call of each company; page and date beside every quote", f"{calls} calls quoted", "When a call is filed", None, "filed"],
         ["Accounts, ten years", "Company results as collected by Screener; restated by the companies where later years changed", "Year to March 2017 onward", "NIFTY 500 companies", "Weekly", "https://www.screener.in", "filed"],
         ["Cost and currency shares", "Annual report, year to March 2026, read by hand with the page noted", "Year to March 2026", f"{ev:,} figures", "Yearly", None, "filed"],
         ["Big holders' trades", "Takeover-rule and insider disclosures to the NSE", f"{day(ht[0])} to {day(ht[1])}", f"{ht[2]:,} reports", "Daily", "https://www.nseindia.com/companies-listing/corporate-filings-insider-trading", "filed"],
-        ["Bulk and block deals", "NSE daily list", f"{day(ld[0])} to {day(ld[1])}", f"{ld[2]:,} rows", "Daily", "https://www.nseindia.com/report-detail/display-bulk-and-block-deals", "filed"],
+        ["Bulk and block deals", "NSE's daily list, and its archive for the days before 14 Dec 2026", f"{day(ld[0])} to {day(ld[1])}", f"{ld[2]:,} rows", "Daily", "https://www.nseindia.com/report-detail/display-bulk-and-block-deals", "filed"],
         ["Broker targets", "Read from public headlines. Their estimates, on their assumptions, not ours", f"{day(bv[0])} to {day(bv[1])}", f"{bv[2]:,} headlines", "Daily", None, "outside"],
-        ["Analyst averages", "Yahoo Finance consensus. Estimates by brokers, not facts", "From 15 Dec 2026; one copy a day", "NIFTY 500 companies", "Daily", "https://finance.yahoo.com", "outside"],
+        ["Analyst averages", "Yahoo Finance consensus. Estimates by brokers, not facts. Yahoo shows only today's, so older ones cannot be added", "From 15 Dec 2026; one copy a day", "NIFTY 500 companies", "Daily", "https://finance.yahoo.com", "outside"],
         ["Oil, metals, currencies", "Yahoo Finance front-month futures; European Central Bank fixing for the rupee", "From 2000 to 2007, by series", "11 series", "Daily", "https://finance.yahoo.com", "outside"],
         ["Vehicles sold to customers, by maker", "FADA, the dealers' body, monthly releases counted from registrations", f"{T.month(vs[0])} to {T.month(vs[-1])}, each beside the same month a year before", "Cars, two-wheelers, trucks, three-wheelers, tractors", "Early each month", "https://www.fada.in/press-release-list.php", "outside"],
         ["India's bond yields and policy rates", "Reserve Bank of India, Weekly Statistical Supplement and front page; the days between are worked out from the NSE's 10-year bond index", "2012 to now", "The 10-year yield since 2012; other lengths since Dec 2026", "Weekly from the RBI, daily from the NSE", "https://www.rbi.org.in/Scripts/WSSViewDetail.aspx?TYPE=Section&PARAM1=4", "filed"],
@@ -357,7 +362,7 @@ def route(con, name, one):
         return 404, {"found": False}
     key, i = solo(con, ask), one("isin")
     ok = re.fullmatch(r"IN[A-Z0-9]{10}", i or "")
-    fn = {"f_day": lambda: day_(con, key), "f_ideas": lambda: ideas(con, key), "f_note": lambda: note(con, key, one("id")), "f_rivals": lambda: R.versus(con, key), "f_drivers": lambda: D.board(con, key), "f_driver": lambda: D.one(con, key, one("id")),
+    fn = {"f_day": lambda: day_(con, key), "f_ideas": lambda: ideas(con, key), "f_note": lambda: note(con, key, one("id")), "f_rivals": lambda: R.versus(con, key, one("r") or ""), "f_drivers": lambda: D.board(con, key), "f_driver": lambda: D.one(con, key, one("id")),
           "f_chart": lambda: H.chart(con, i) if ok else {"found": False}, "f_what": lambda: what(con, key, i), "f_reading": lambda: readings(con, key, bool(one("all"))), "f_read": lambda: X.one(con, key, i) if ok else {"found": False},
           "f_sources": lambda: sources(con, key), "f_news": lambda: news(con, one("q")), "f_scan": lambda: scan(con, key), "f_macro": lambda: page1(con, key, one("x")), "f_names": lambda: names(con, key),
           "f_market": lambda: {"found": True, "rows": market(con, key), "on": T.day(last_day(con)), "src": [["Prices and volumes", "NSE closing prices", "https://www.nseindia.com/all-reports", "filed"], ["Reasons", "Company filings to the NSE; Economic Times and Mint headlines", None, "filed"]]}}

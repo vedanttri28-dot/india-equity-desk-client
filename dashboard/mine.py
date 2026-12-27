@@ -27,7 +27,8 @@ QUIET = ("copy of newspaper", "analysts/institutional investor meet", "trading w
 def ours(con, u, floor=.3):
     """Shares that matter to this fund: held, or of size in the benchmark. isin -> (weight, benchmark weight)."""
     f = B.facts(con)
-    return {i: (u["w"].get(i, 0), u["b"].get(i, 0)) for i in set(u["w"]) | {i for i, x in u["b"].items() if x >= floor} if f.get(i, {}).get("ours")}
+    w = pm.filed(u)
+    return {i: (w.get(i, 0), u["b"].get(i, 0)) for i in set(w) | {i for i, x in u["b"].items() if x >= floor} if f.get(i, {}).get("ours")}
 
 
 # ---------- results season ----------
@@ -224,7 +225,8 @@ def sides(con, isin=None, sector=None):
         for k, s in b.items():
             if not s["live"] or s["passive"] or s["kind"] != "Equity":
                 continue
-            w = sum(x for i, x in B.book(con, [k], None)["w"].items() if f.get(i, {}).get("sector") == sector)
+            z = B.book(con, [k], None)
+            w = (1 - (z["cash"] or 0) / 100) * sum(x for i, x in z["w"].items() if f.get(i, {}).get("sector") == sector)
             bw = sum(x for i, x in pm.bench_w(con, k, s["last"]).items() if f.get(i, {}).get("sector") == sector)
             if w or bw:
                 L.append({"key": k, "name": s["name"], "house": s["house_name"], "who": s["team"], "w": r2(w), "b": r2(bw), "a": r2(w - bw), "cr": round(w / 100 * (s["months"][s["last"]]["aum"] or 0)), "what": "", "net": None})
@@ -237,7 +239,7 @@ def sides(con, isin=None, sector=None):
         x[0] += r["a"] > pm.FLAT; x[1] += r["a"] < -pm.FLAT; x[2] += r["cr"]
     hs = sorted(({"name": h, "over": x[0], "under": x[1], "cr": round(x[2])} for h, x in H.items()), key=lambda r: -r["cr"])
     out = {"found": True, "name": name, "isin": isin, "rows": L[:200], "of": len(L), "over": sum(r["a"] > pm.FLAT for r in L), "under": sum(r["a"] < -pm.FLAT and r["w"] > 0 for r in L), "none": sum(not r["w"] for r in L), "houses": hs, "month": T.month(B.base(con)["newest"]),
-           "sectors": sorted({x["sector"] for x in f.values() if x["ours"]}), "note": "Weights against each fund's own benchmark, last published portfolios. Sector weights are shares of the money in listed shares."}
+           "sectors": sorted({x["sector"] for x in f.values() if x["ours"]}), "note": "Filed weights, shares of the whole fund at the end of its last published month, against each fund's own benchmark."}
     T.assert_plain(out, skip=SKIP + ("house",))
     return out
 
@@ -254,10 +256,11 @@ def heat(con, key, by="sector", months=12):
         u = pm.unit(con, key, None, p)
         if not u:
             continue
-        for i in set(u["w"]) | set(u["b"]):
+        sh = pm.filed(u)
+        for i in set(sh) | set(u["b"]):
             g = f.get(i, {}).get("sector", "Not classified") if by == "sector" else i
             names[g] = g if by == "sector" else f.get(i, {}).get("symbol", i)
-            cells[g][p] = cells[g].get(p, 0) + u["w"].get(i, 0) - u["b"].get(i, 0)
+            cells[g][p] = cells[g].get(p, 0) + sh.get(i, 0) - u["b"].get(i, 0)
     rows = [{"name": names[g], "isin": None if by == "sector" else g, "v": [r1(c.get(p, 0)) for p in ps]} for g, c in cells.items()]
     rows.sort(key=lambda r: -max(abs(x) for x in r["v"]))
     out = {"found": True, "cols": [T.month(p) for p in ps], "rows": rows[:24 if by == "sector" else 45], "by": by}

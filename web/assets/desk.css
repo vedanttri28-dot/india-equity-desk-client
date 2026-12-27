@@ -104,13 +104,13 @@ footer .act{background:none!important;box-shadow:none!important}
 .deskrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;border-top:1px solid var(--line);padding-top:18px}.deskrow h3{margin-bottom:6px}.deskrow li{font-size:15px;margin-bottom:8px}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 24px;padding:4px 12px;font-size:14px;color:var(--soft)}.keys kbd,.res kbd{font:inherit;font-size:13px;color:var(--dim)}
 @media (hover:hover) and (pointer:fine){.al .do button:hover,.t .x:hover{background:var(--raise2);color:var(--ink)}.t.d tbody tr:hover td{background:color-mix(in srgb,var(--raise) 60%,transparent)}}
-@media (max-width:1000px){.g2,.g2.even,.g3{grid-template-columns:minmax(0,1fr)}.deskrow{grid-template-columns:1fr;gap:18px}}
+@media (max-width:1180px){.g2,.g2.even,.g3{grid-template-columns:minmax(0,1fr)}}@media (max-width:1000px){.deskrow{grid-template-columns:1fr;gap:18px}}
 @media (max-width:620px){.bar2>*{flex:1 1 100%}.bar2>.act{flex:1 1 auto;justify-content:center}.al>li{grid-template-columns:auto minmax(0,1fr)}.al .do{grid-column:1/-1}.hb li,.hb.wide li{grid-template-columns:minmax(0,8.4em) minmax(40px,1fr) 5.4em;gap:0 8px;font-size:14px}.facts{grid-template-columns:1fr 1fr}.facts dd{font-size:17px}.t .sy,.t input.w,.t .x{min-height:40px}.t input.w{height:40px}.tools .find{width:44px;justify-content:center}.net{max-width:350px}.gone .wrap{font-size:14px}}
 
 
 @media print{
  html,html[data-theme]{--bg:#fff;--raise:#fff;--raise2:#eee;--line:#bbb;--ink:#000;--soft:#222;--dim:#444;--good:#0d5c31;--warn:#6b4500;--info:#1a4fa3;--bad:#92230f;--good-bg:#fff;--warn-bg:#fff;--info-bg:#fff;--bad-bg:#fff;background:#fff}
- body{padding:0;font-size:11pt}.top,footer,.bar2,.ctl,.seg,.act,.x,.ib,#toast,#tt,.pk,.do{display:none!important}
+ body{padding:0;font-size:11pt}.top,.bar2,.ctl,.seg,.act,.x,.ib,#toast,#tt,.pk,.do{display:none!important}footer .kst,footer button{display:none!important}footer{position:static!important;border:0}
  #side[open]{position:static;width:auto;height:auto;border:0;transform:none}#side::backdrop{display:none}body:has(#side[open]) main,body:has(#side[open]) .gone{display:none}
  .pn,section,li{break-inside:avoid}.scroll{overflow:visible}
 }

@@ -15,7 +15,7 @@ window.homePart = get => ({
   hmKeys(e) { const L = this.hmTiles.map(t => t.k), i = L.indexOf(this.hmJob), n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: L.length - 1}[e.key]; if (n === undefined) return; e.preventDefault(); this.hmSet(L[(n + L.length) % L.length]); this.$nextTick(() => document.querySelector(".jt[aria-selected=true]")?.focus()); },
   hmPick(isin) { this.hmCo = {isin, symbol: this.symOf(isin) || isin}; ls.set("homeco", this.hmCo); },
   get hmC() { const R = (this.pg.fund?.rows || []).filter(r => r.isin); return this.hmCo || [...R].filter(r => r.w && r.a > 0).sort((a, b) => b.a - a.a)[0] || R[0] || null; },
-  get hmHeld() { const c = this.hmC, r = c && this.pg.fund?.rows?.find(r => r.isin === c.isin); return !c || !this.pg.fund?.held ? "" : r ? `You hold ${this.p2(this.all1(r))}, the benchmark ${this.p2(r.b || 0)}.` : "Neither you nor your benchmark holds it."; },
+  get hmHeld() { const c = this.hmC, r = c && this.pg.fund?.rows?.find(r => r.isin === c.isin); return !c || !this.pg.fund?.held ? "" : r ? `You hold ${this.p2(r.w)} (${this.wl0}), the benchmark ${this.p2(r.b || 0)}.` : "Neither you nor your benchmark holds it."; },
   get hmDay() { return new Date().toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long"}); },
 
   openHome() {                               // in the order a reader sees them; each answer fills its own line when it arrives
@@ -76,9 +76,8 @@ window.homePart = get => ({
         ["What do my own trades say about me?", "When you buy, when you sell, what you hold on to, and what each habit brought.", go("mirror")],
         ["Show me every fund's return against the benchmark", "All funds of your kind, by month, then by sector, then by share.", go("rivals")]],
       deal: [
-        ["Which shares does our hedge model like, and which would it avoid?", "Every name since 17 December 2026, the reason, the result so far, and which mutual funds are buying or selling it.", go("hedging")],
-        ["Do six separate readings agree with the model?", "Business, price, news, outside forces, chart and owners each say yes or no, then the best case on each side.", go("hedging", "team")],
-        ["Does any rule or fund here have a real edge?", "Five questions that separate skill from luck, asked of the model, your fund and your rivals.", go("hedging", "edge")],
+        ["Which trades did the model find for my fund?", "What to sell, what to buy instead, the reasons, the case against and what would prove each one wrong.", go("hedging")],
+        ["Which shares does the model like, and which would it avoid?", "Every name since 17 December 2026, the reason, the result so far, and which mutual funds are buying or selling it.", go("hedging", "list")],
         ["Which shares have the strongest case right now?", "Each claim with its figures, its documents and the case against it.", go("ideas")],
         ["What should I settle first?", n?.ask?.[0]?.title || "The gaps that stand out, ranked.", go("next")],
         [`Should I buy ${S}?`, this.hmHeld || "Pros, cons, limits, costs and what rivals did.", () => this.setTr({isin: i, side: "buy"})],
@@ -93,7 +92,7 @@ window.homePart = get => ({
         [`What happened to ${S}, and why?`, this.hmHeld || "The move, the reason, six questions answered and the case to buy, wait or sell.", go("file", i)],
         [`What does the chart of ${S} say?`, "One quarter to thirty years, with averages, volume and RSI, read in words.", go("file", i, "chart")],
         [`What is the proof for and against ${S}?`, "Cash, returns on capital, orders, price, calls and chart, each with its document.", go("file", i, "proof")],
-        [`Show me everything Screener has on ${S}`, "Every table, with a link to the same place on Screener.", go("file", i, "screener")],
+        ...(this.dks?.hide || []).includes("screener") ? [] : [[`Show me everything Screener has on ${S}`, "Every table, with a link to the same place on Screener.", go("file", i, "screener")]],
         [`What if ${S}'s sales go up or down?`, "Change sales, prices, materials or the P/E and see the profit and the share price that follow.", go("file", i, "assume")],
         [`Do the numbers say ${S} deserves its place?`, "Six measurements, what it adds to your fund's risk, and what each weight would do.", go("file", i, "quant")],
         ["Did the chief sound sure on the last call?", "Each chief against their own earlier calls, with the questions they would not answer.", go("calls")],

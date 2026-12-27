@@ -18,6 +18,7 @@ import drivers as D
 import factors
 import markets as M
 import notes as N
+import ohlc
 import rivals as R
 import tech as X
 import today as T
@@ -272,14 +273,10 @@ def prices(con, U):
     for i, d, c in con.execute(f"SELECT entity, date, close FROM price_daily WHERE entity IN ({n}) AND close > 0 AND date >= ? ORDER BY date", (*U, (T.now().date() - timedelta(days=75)).isoformat())) if U else []:
         last.setdefault(i, []).append((d, c))
     gone = [i for i in U if len(last.get(i, ())) < 2]
-    if gone and R.OHLC.exists():                                                # small companies outside the Nifty 500: NSE's daily file
-        import sqlite3
-        o = sqlite3.connect(f"file:{R.OHLC.as_posix()}?mode=ro", uri=True)
-        for i in gone:
-            q = o.execute("SELECT date, c FROM ohlc WHERE isin = ? AND c > 0 ORDER BY date DESC LIMIT 44", (i,)).fetchall()[::-1]
-            if len(q) > 1 and all(.65 < b[1] / a[1] < 1.5 for a, b in zip(q, q[1:])):
-                last[i] = q
-        o.close()
+    for i in gone:                                                              # small companies outside the Nifty 500: NSE's daily file, splits and dividends taken out
+        q = [(r[0], r[4]) for r in ohlc.read(con, i, (T.now().date() - timedelta(days=75)).isoformat()) if r[4]][-44:]
+        if len(q) > 1 and all(.65 < b[1] / a[1] < 1.5 for a, b in zip(q, q[1:])):
+            last[i] = q
     live = M.shares(con, {i: u[5] for i, u in U.items() if u[3] > 0 or u[2] >= .5 or not (u[2] or u[4])})
     for i, u in U.items():
         p = last.get(i)
