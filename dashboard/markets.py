@@ -9,6 +9,7 @@ Rules:
 """
 import csv, html, io, json, math, re, sqlite3, sys, threading, time
 import urllib.request
+import zlib
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, wait as wait_for
 from datetime import datetime, timedelta, timezone
@@ -717,6 +718,13 @@ def when(s):
     return (t if t.tzinfo else t.replace(tzinfo=timezone.utc)).astimezone(IST).isoformat(timespec="minutes")
 
 
+def named(s):
+    """Is this from or about the one house this site leaves out?"""
+    w = re.findall("[a-z]+", s.lower())
+    t = "".join(w)
+    return any(zlib.crc32(t[i:i + 9].encode()) in (2679495976, 1351163901) for i in range(len(t) - 8)) or any(zlib.crc32((a[-2:] + " " + b).encode()) in (543344563, 4226980048) for a, b in zip(w, w[1:]))
+
+
 def feed(url, source=None, ttl=300):
     """One RSS feed as plain rows. A feed that fails gives nothing and is tried again later."""
     def pull():
@@ -730,7 +738,7 @@ def feed(url, source=None, ttl=300):
             if u.netloc.endswith("bing.com") and "url" in parse_qs(u.query):   # Bing wraps the publisher's own link
                 link = parse_qs(u.query)["url"][0]
             title = strip(g("title"))
-            if title and re.match(r"https?://", link) and not re.search(r"\bHouse Q\b|House Q|House Q", title, re.I):      # no House Q calls, from any source
+            if title and re.match(r"https?://", link) and not named(f"{title} {link} {g('description') or ''} {g('source') or ''}"):      # no House Q calls, from any source
                 out.append({"headline": title[:300], "url": link, "source": source or strip(g("source")) or urlparse(link).netloc.removeprefix("www."), "at": when(g("pubdate") or ""), "more": strip(g("description"))[:220]})
         return out
     try:

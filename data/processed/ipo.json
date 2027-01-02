@@ -1,6 +1,6 @@
 {
 "mark": "3ad1d60b4742",
-"made": "2026-12-27T20:04:45",
+"made": "2027-01-02T19:05:10",
 "issues": {
 "https://www.sebi.gov.in/filings/public-issues/dec-2026/appl-containers-limited-prospectus_106472.html": {
 "name": "APPL Containers Limited",
@@ -12765,6 +12765,190 @@ null,
 "pages": 315,
 "cover": null,
 "price": 385.0
+},
+"https://www.sebi.gov.in/filings/public-issues/dec-2026/supreet-chemicals-limited-prospectus_106509.html": {
+"name": "SUPREET CHEMICALS LIMITED",
+"on": "2026-12-29",
+"isin": null,
+"pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798526567609.pdf",
+"pages": 436,
+"cover": {
+"fresh": 400.0,
+"sale": 0,
+"total": 400.0
+},
+"price": null,
+"uses": [
+[
+"Financing the capital expenditure requirements of our Company towards Manufacturing Facility 4 (“Proposed Greenfield Project”)",
+272.5,
+"build"
+],
+[
+"Repayment or prepayment, in full or in part, of all or a portion of certain outstanding borrowings availed by our Company",
+65.0,
+"loans"
+],
+[
+"General corporate purposes",
+35.76,
+"open"
+]
+],
+"at": 96,
+"net": 373.26
+},
+"https://www.sebi.gov.in/filings/public-issues/dec-2026/krishna-buildspace-limited-prospectus_106497.html": {
+"name": "KRISHNA BUILDSPACE LIMITED",
+"on": "2026-12-28",
+"isin": null,
+"pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798436238370.pdf",
+"pages": 611,
+"cover": {
+"fresh": 122.4,
+"sale": 12.24,
+"total": 134.64
+},
+"sellers": [
+[
+"Mohanbhai Chanabhai Sorathiya",
+"promoter",
+8.16,
+0.34,
+600000
+],
+[
+"Jayantibhai Chanabhai Sorathia",
+"promoter",
+4.08,
+0.34,
+300000
+]
+],
+"shown": 1.0,
+"price": null,
+"uses": [
+[
+"Funding working capital requirements of our Company",
+80.0,
+"working"
+],
+[
+"Funding capital expenditure requirements towards purchase of equipment/machineries",
+5.17,
+"build"
+],
+[
+"General corporate purposes",
+22.63,
+"open"
+]
+],
+"at": 144,
+"net": 107.8
+},
+"https://www.sebi.gov.in/filings/public-issues/dec-2026/sagar-defence-engineering-limited-prospectus_106491.html": {
+"name": "Sagar Defence Engineering Limited",
+"on": "2026-12-24",
+"isin": null,
+"pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798431278721.pdf",
+"pages": 542,
+"cover": {
+"fresh": 1200.0,
+"sale": 2209.5,
+"total": 3409.5
+},
+"sellers": [
+[
+"Mridul Babbar",
+"promoter",
+180.0,
+null,
+18367346
+],
+[
+"Lakshay Dang",
+"promoter",
+180.0,
+null,
+18367346
+],
+[
+"Saurabh Avinash Patil",
+"promoter",
+160.0,
+null,
+16326530
+],
+[
+"Ankit Kumar",
+"promoter",
+160.0,
+null,
+16326530
+],
+[
+"Amit Singla",
+"promoter",
+40.0,
+null,
+4081632
+],
+[
+"Manoj Kanhaiyalal Agrawal",
+"promoter",
+100.0,
+null,
+10204081
+],
+[
+"Book Built Offer Ramkamalprasad Tribhuwan Singh",
+"promoter group",
+180.0,
+null,
+18367346
+],
+[
+"Amish Deepak Desai",
+"promoter group",
+100.0,
+null,
+10204081
+],
+[
+"Ankit Deepak Desai",
+"promoter group",
+100.0,
+null,
+10204081
+]
+],
+"shown": 0.543,
+"price": null,
+"uses": [
+[
+"Funding of capital expenditure to be incurred for setting up of the Manufacturing and Technology Campus at Juvvaladinne Fishing Harbor, in Bogole Mandal, SPSR, Nellore District, in Andhra Pradesh",
+724.78,
+"reach"
+],
+[
+"Funding purchase of new machinery for our facilities in Chakan, Pune, Maharashtra",
+82.72,
+"build"
+],
+[
+"Investment in research and development",
+170.0,
+"reach"
+],
+[
+"Inorganic growth through unidentified acquisitions and other strategic initiatives and general corporate purposes",
+173.1,
+"open"
+]
+],
+"at": 123,
+"net": 1150.6
 }
 }
 }

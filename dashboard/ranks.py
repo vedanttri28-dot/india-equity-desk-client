@@ -145,7 +145,7 @@ def month_ends(line, a, b):
 def risk(L, ix, a, b, daily, years):
     """How rough the ride was from a to b. Needs the whole span."""
     x = L.cut(a, b)
-    if L.d[0] > a or len(x.d) < (200 if daily else 11):
+    if L.d[0] > a or len(x.d) < (200 if daily else 11) or L.ret(a, b, years) is None:      # no NAV near one of the two ends: nothing is said rather than a guess
         return None
     y = (date.fromisoformat(b) - date.fromisoformat(x.d[0])).days / 365.25
     r = [q / p - 1 for p, q in zip(x.v, x.v[1:])]
@@ -308,16 +308,25 @@ def _page(con, key):
         E = min(L[k].d[-1] for k in ks if L[k].d[-1] >= (date.fromisoformat(top) - timedelta(days=10)).isoformat())
         ks = [k for k in ks if L[k].d[-1] >= E]
     else:                                                                      # one rule for everyone: the last month-end they all have
+        own = {}
         for k in ks:
             ends = {}
             for d, v in zip(L[k].d, L[k].v):
                 ends[d[:7]] = (d, v)
-            L[k] = Line([ends[m] for m in sorted(ends) if m < top[:7] or date.fromisoformat(top).day > 27])
-        last = max(L[k].d[-1] for k in ks)
-        ks = [k for k in ks if L[k].d[-1][:7] == last[:7]]
+            own[k] = z = L[k].d[-1]                                             # a fund whose NAVs stop on the 24th has no month-end for that month, whatever the others have
+            L[k] = Line([ends[m] for m in sorted(ends) if m < z[:7] or int(z[8:]) > 27])
+        late = (date.fromisoformat(top) - timedelta(days=10)).isoformat()
+        ks = [k for k in ks if L[k].d]
+        last = min((L[k].d[-1][:7] for k in ks if own[k] >= late), default="")
+        for k in ks:
+            L[k] = Line([(d, v) for d, v in zip(L[k].d, L[k].v) if d[:7] <= last])
+        ks = [k for k in ks if L[k].d and L[k].d[-1][:7] == last]
         if key not in ks:
             return {"found": False, "why": "This fund has no NAV for the last month, so it cannot be ranked beside the others."}
-        E = min(L[k].d[-1] for k in ks)
+        E = max(L[k].d[-1] for k in ks)                                          # the 28th for one and the 30th for another are the same month-end: each uses its own
+    ks = [k for k in ks if L[k].d and L[k].d[0] <= E]                             # a fund whose first NAV came after that day has nothing to rank yet
+    if key not in ks:
+        return {"found": False, "why": "This fund is too new: its first NAV came after the last day all its rivals have one for."}
     e = date.fromisoformat(E)
     start = {s: (e - timedelta(days=7) if s == "1w" else date(e.year - 1, 12, 31) if s == "ytd" else back(e, m)).isoformat() for s, _, m in SPANS}
     spans = [s for s in SPANS if daily or s[0] != "1w"]
